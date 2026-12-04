@@ -10,6 +10,7 @@ var classvcl_1_1AbstractViewerDrawer =
     [ "pushDrawableObjects", "classvcl_1_1AbstractViewerDrawer.html#af4136383bd7d5179cead61835830d170", null ],
     [ "pushEditor", "classvcl_1_1AbstractViewerDrawer.html#ac31357878edf3f75d61a991fa852119b", null ],
     [ "pushUndoRedoAction", "classvcl_1_1AbstractViewerDrawer.html#a85aa178c33e278f96be220b1156290ba", null ],
+    [ "readElementIdRequest", "classvcl_1_1AbstractViewerDrawer.html#a5547fd07dca379b1d328f8fd2a18901f", null ],
     [ "redo", "classvcl_1_1AbstractViewerDrawer.html#a773086835a4c3c4d5d9d9f002986057d", null ],
     [ "registerGlobalAction", "classvcl_1_1AbstractViewerDrawer.html#a32a4a6e88c5ddb587e760f827d00062e", null ],
     [ "setBackgroundColor", "classvcl_1_1AbstractViewerDrawer.html#a70ae128ec3a33435ccb3638675e8aaab", null ],

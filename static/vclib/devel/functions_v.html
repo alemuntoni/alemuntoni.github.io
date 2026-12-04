@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -182,7 +192,7 @@ $(function(){initNavTree('functions_v.html','',''); });
 <li>viewerDpiScale()&#160;:&#160;<a class="el" href="classvcl_1_1Editor.html#aa2ffac2281ebccfe507ae49f5c18190a">vcl::Editor&lt; ViewerDrawer &gt;</a></li>
 <li>ViewerGlobalActionMap&#160;:&#160;<a class="el" href="structvcl_1_1ViewerSettings.html#ab60906278ce67df3e11f0f777d7e353b">vcl::ViewerSettings</a></li>
 <li>viewerProjectionMatrix()&#160;:&#160;<a class="el" href="classvcl_1_1Editor.html#a0e484c4cf07b13631f8540bbd3bf1289">vcl::Editor&lt; ViewerDrawer &gt;</a></li>
-<li>viewerReadIdRequest()&#160;:&#160;<a class="el" href="classvcl_1_1Editor.html#aaaf97e5573abc139d16b49322cf52ab2">vcl::Editor&lt; ViewerDrawer &gt;</a></li>
+<li>viewerReadElementIdRequest()&#160;:&#160;<a class="el" href="classvcl_1_1Editor.html#a971b5aac4ff3c0280bc93a14f55a72d4">vcl::Editor&lt; ViewerDrawer &gt;</a></li>
 <li>viewerRegisterGlobalAction()&#160;:&#160;<a class="el" href="classvcl_1_1Editor.html#acc7e2bd61a059cc4f3a962587305af00">vcl::Editor&lt; ViewerDrawer &gt;</a></li>
 <li>viewerSetContinuousRedraw()&#160;:&#160;<a class="el" href="classvcl_1_1Editor.html#a4dd0f5810202574607f9d3ed88740a90">vcl::Editor&lt; ViewerDrawer &gt;</a></li>
 <li>viewerSettings()&#160;:&#160;<a class="el" href="classvcl_1_1HeadlessMeshViewer.html#ac2455ed3f317029986897b750745a491">vcl::HeadlessMeshViewer</a></li>

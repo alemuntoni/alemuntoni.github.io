@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -240,10 +250,10 @@ Functions</h2></td></tr>
 <tr class="memitem:ga70dad48ffd4a840c11d422b0c3121393" id="r_ga70dad48ffd4a840c11d422b0c3121393"><td class="memTemplParams" colspan="2">template&lt;typename Obj1, typename Obj2&gt; </td></tr>
 <tr class="memitem:ga70dad48ffd4a840c11d422b0c3121393 template"><td class="memItemLeft" align="right" valign="top">auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga70dad48ffd4a840c11d422b0c3121393">vcl::intersectFunction</a> ()</td></tr>
 <tr class="memdesc:ga70dad48ffd4a840c11d422b0c3121393"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return a proper intersect function between a Obj1 object and an Obj2 object.  <br /></td></tr>
-<tr class="memitem:ga7b79d4eedf32fad30b018aee8f8f5b88" id="r_ga7b79d4eedf32fad30b018aee8f8f5b88"><td class="memTemplParams" colspan="2">template&lt;FaceConcept FaceType, Ray3Concept RayType&gt; <br />
-requires std::same_as&lt; typename RayType::ScalarType, <a class="el" href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">ScalarType</a>&lt;<a class="el" href="group__mesh__traits.html#ga3e4d3910ffdfe614f2b11e797623d1a1">VertexType</a>&lt;<a class="el" href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">FaceType</a>&gt;&gt;&gt;</td></tr>
-<tr class="memitem:ga7b79d4eedf32fad30b018aee8f8f5b88 template"><td class="memItemLeft" align="right" valign="top">std::optional&lt; typename RayType::PointType &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga7b79d4eedf32fad30b018aee8f8f5b88">vcl::intersection</a> (const <a class="el" href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">FaceType</a> &amp;face, const RayType &amp;ray, std::optional&lt; std::reference_wrapper&lt; typename RayType::ScalarType &gt; &gt; t={})</td></tr>
-<tr class="memdesc:ga7b79d4eedf32fad30b018aee8f8f5b88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the intersection point between a ray and a face, if it exists.     <br /></td></tr>
+<tr class="memitem:ga532d09c90c92d4108db004e8564aa1ea" id="r_ga532d09c90c92d4108db004e8564aa1ea"><td class="memTemplParams" colspan="2">template&lt;FaceConcept FaceType, Ray3Concept RayType&gt; <br />
+requires std:: same_as&lt;typename RayType::ScalarType, <a class="el" href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">ScalarType</a>&lt;<a class="el" href="group__mesh__traits.html#ga3e4d3910ffdfe614f2b11e797623d1a1">VertexType</a>&lt;<a class="el" href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">FaceType</a>&gt;&gt;&gt;</td></tr>
+<tr class="memitem:ga532d09c90c92d4108db004e8564aa1ea template"><td class="memItemLeft" align="right" valign="top">std::optional&lt; typename RayType::PointType &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga532d09c90c92d4108db004e8564aa1ea">vcl::intersection</a> (const <a class="el" href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">FaceType</a> &amp;face, const RayType &amp;ray, std::optional&lt; std::reference_wrapper&lt; typename RayType::ScalarType &gt; &gt; t={})</td></tr>
+<tr class="memdesc:ga532d09c90c92d4108db004e8564aa1ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the intersection point between a ray and a face, if it exists.     <br /></td></tr>
 <tr class="memitem:ga5dee7f78e8443c9bdf0d382997a20e44" id="r_ga5dee7f78e8443c9bdf0d382997a20e44"><td class="memTemplParams" colspan="2">template&lt;Line3Concept LineType, Triangle3Concept TriangleType&gt; <br />
 requires std::same_as&lt; typename LineType::ScalarType, typename TriangleType::ScalarType&gt;</td></tr>
 <tr class="memitem:ga5dee7f78e8443c9bdf0d382997a20e44 template"><td class="memItemLeft" align="right" valign="top">std::optional&lt; typename LineType::PointType &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga5dee7f78e8443c9bdf0d382997a20e44">vcl::intersection</a> (const LineType &amp;line, const TriangleType &amp;triangle, std::optional&lt; std::reference_wrapper&lt; typename LineType::ScalarType &gt; &gt; t={}, std::optional&lt; std::reference_wrapper&lt; typename LineType::ScalarType &gt; &gt; u={}, std::optional&lt; std::reference_wrapper&lt; typename LineType::ScalarType &gt; &gt; v={})</td></tr>
@@ -251,10 +261,10 @@ requires std::same_as&lt; typename LineType::ScalarType, typename TriangleType::
 <tr class="memitem:gaba60df4752cc6a0ad3deb049beb2a289" id="r_gaba60df4752cc6a0ad3deb049beb2a289"><td class="memTemplParams" colspan="2">template&lt;PlaneConcept PlaneType, Segment3Concept SegmentType&gt; </td></tr>
 <tr class="memitem:gaba60df4752cc6a0ad3deb049beb2a289 template"><td class="memItemLeft" align="right" valign="top">std::optional&lt; typename SegmentType::PointType &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaba60df4752cc6a0ad3deb049beb2a289">vcl::intersection</a> (const PlaneType &amp;plane, const SegmentType &amp;segment)</td></tr>
 <tr class="memdesc:gaba60df4752cc6a0ad3deb049beb2a289"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the intersection point between a plane and a segment, if it exists.  <br /></td></tr>
-<tr class="memitem:ga87f8c90709c6a23414fcd0ebfdaa65b7" id="r_ga87f8c90709c6a23414fcd0ebfdaa65b7"><td class="memTemplParams" colspan="2">template&lt;Ray3Concept RayType, FaceConcept FaceType&gt; <br />
-requires std::same_as&lt; typename RayType::ScalarType, <a class="el" href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">ScalarType</a>&lt;<a class="el" href="group__mesh__traits.html#ga3e4d3910ffdfe614f2b11e797623d1a1">VertexType</a>&lt;<a class="el" href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">FaceType</a>&gt;&gt;&gt;</td></tr>
-<tr class="memitem:ga87f8c90709c6a23414fcd0ebfdaa65b7 template"><td class="memItemLeft" align="right" valign="top">std::optional&lt; typename RayType::PointType &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga87f8c90709c6a23414fcd0ebfdaa65b7">vcl::intersection</a> (const RayType &amp;ray, const <a class="el" href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">FaceType</a> &amp;face, std::optional&lt; std::reference_wrapper&lt; typename RayType::ScalarType &gt; &gt; t={})</td></tr>
-<tr class="memdesc:ga87f8c90709c6a23414fcd0ebfdaa65b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the intersection point between a ray and a face, if it exists.  <br /></td></tr>
+<tr class="memitem:gae6661c4a02502b007ab6790e80d58574" id="r_gae6661c4a02502b007ab6790e80d58574"><td class="memTemplParams" colspan="2">template&lt;Ray3Concept RayType, FaceConcept FaceType&gt; <br />
+requires std:: same_as&lt;typename RayType::ScalarType, <a class="el" href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">ScalarType</a>&lt;<a class="el" href="group__mesh__traits.html#ga3e4d3910ffdfe614f2b11e797623d1a1">VertexType</a>&lt;<a class="el" href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">FaceType</a>&gt;&gt;&gt;</td></tr>
+<tr class="memitem:gae6661c4a02502b007ab6790e80d58574 template"><td class="memItemLeft" align="right" valign="top">std::optional&lt; typename RayType::PointType &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gae6661c4a02502b007ab6790e80d58574">vcl::intersection</a> (const RayType &amp;ray, const <a class="el" href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">FaceType</a> &amp;face, std::optional&lt; std::reference_wrapper&lt; typename RayType::ScalarType &gt; &gt; t={})</td></tr>
+<tr class="memdesc:gae6661c4a02502b007ab6790e80d58574"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the intersection point between a ray and a face, if it exists.  <br /></td></tr>
 <tr class="memitem:ga27727a8f2e75a537dd740f7aad6c9b98" id="r_ga27727a8f2e75a537dd740f7aad6c9b98"><td class="memTemplParams" colspan="2">template&lt;Ray3Concept RayType, Triangle3Concept TriangleType&gt; <br />
 requires std:: same_as&lt;typename RayType::ScalarType, typename TriangleType::ScalarType&gt;</td></tr>
 <tr class="memitem:ga27727a8f2e75a537dd740f7aad6c9b98 template"><td class="memItemLeft" align="right" valign="top">std::optional&lt; typename RayType::PointType &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga27727a8f2e75a537dd740f7aad6c9b98">vcl::intersection</a> (const RayType &amp;ray, const TriangleType &amp;triangle, std::optional&lt; std::reference_wrapper&lt; typename RayType::ScalarType &gt; &gt; t={}, std::optional&lt; std::reference_wrapper&lt; typename RayType::ScalarType &gt; &gt; u={}, std::optional&lt; std::reference_wrapper&lt; typename RayType::ScalarType &gt; &gt; v={})</td></tr>
@@ -1310,14 +1320,14 @@ const inline</span> object called <span class="tt">intersFun</span> of <span cla
 
 </div>
 </div>
-<a id="ga7b79d4eedf32fad30b018aee8f8f5b88" name="ga7b79d4eedf32fad30b018aee8f8f5b88"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga7b79d4eedf32fad30b018aee8f8f5b88">&#9670;&#160;</a></span>intersection() <span class="overload">[1/5]</span></h2>
+<a id="ga532d09c90c92d4108db004e8564aa1ea" name="ga532d09c90c92d4108db004e8564aa1ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga532d09c90c92d4108db004e8564aa1ea">&#9670;&#160;</a></span>intersection() <span class="overload">[1/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
 template&lt;FaceConcept FaceType, Ray3Concept RayType&gt; <br />
-requires std::same_as&lt; typename RayType::ScalarType, <a class="el" href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">ScalarType</a>&lt;<a class="el" href="group__mesh__traits.html#ga3e4d3910ffdfe614f2b11e797623d1a1">VertexType</a>&lt;<a class="el" href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">FaceType</a>&gt;&gt;&gt;</div>
+requires std:: same_as&lt;typename RayType::ScalarType, <a class="el" href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">ScalarType</a>&lt;<a class="el" href="group__mesh__traits.html#ga3e4d3910ffdfe614f2b11e797623d1a1">VertexType</a>&lt;<a class="el" href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">FaceType</a>&gt;&gt;&gt;</div>
       <table class="memname">
         <tr>
           <td class="memname">std::optional&lt; typename RayType::PointType &gt; vcl::intersection </td>
@@ -1461,14 +1471,14 @@ template&lt;PlaneConcept PlaneType, Segment3Concept SegmentType&gt; </div>
 
 </div>
 </div>
-<a id="ga87f8c90709c6a23414fcd0ebfdaa65b7" name="ga87f8c90709c6a23414fcd0ebfdaa65b7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga87f8c90709c6a23414fcd0ebfdaa65b7">&#9670;&#160;</a></span>intersection() <span class="overload">[4/5]</span></h2>
+<a id="gae6661c4a02502b007ab6790e80d58574" name="gae6661c4a02502b007ab6790e80d58574"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae6661c4a02502b007ab6790e80d58574">&#9670;&#160;</a></span>intersection() <span class="overload">[4/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
 template&lt;Ray3Concept RayType, FaceConcept FaceType&gt; <br />
-requires std::same_as&lt; typename RayType::ScalarType, <a class="el" href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">ScalarType</a>&lt;<a class="el" href="group__mesh__traits.html#ga3e4d3910ffdfe614f2b11e797623d1a1">VertexType</a>&lt;<a class="el" href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">FaceType</a>&gt;&gt;&gt;</div>
+requires std:: same_as&lt;typename RayType::ScalarType, <a class="el" href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">ScalarType</a>&lt;<a class="el" href="group__mesh__traits.html#ga3e4d3910ffdfe614f2b11e797623d1a1">VertexType</a>&lt;<a class="el" href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">FaceType</a>&gt;&gt;&gt;</div>
       <table class="memname">
         <tr>
           <td class="memname">std::optional&lt; typename RayType::PointType &gt; vcl::intersection </td>

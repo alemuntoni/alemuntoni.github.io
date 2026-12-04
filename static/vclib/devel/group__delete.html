@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -168,6 +178,12 @@ Functions</h2></td></tr>
 <tr class="memitem:ga13a9dd1cf0220bb84edffc32f8df0fd3" id="r_ga13a9dd1cf0220bb84edffc32f8df0fd3"><td class="memTemplParams" colspan="2">template&lt;EdgeMeshConcept MeshType&gt; </td></tr>
 <tr class="memitem:ga13a9dd1cf0220bb84edffc32f8df0fd3 template"><td class="memItemLeft" align="right" valign="top">auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga13a9dd1cf0220bb84edffc32f8df0fd3">vcl::deleteEdgesIf</a> (MeshType &amp;m, Range auto &amp;&amp;edgeFilterRng)</td></tr>
 <tr class="memdesc:ga13a9dd1cf0220bb84edffc32f8df0fd3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deletes all edges from the mesh whose corresponding flag in the range is evaluated to <span class="tt">true</span>.  <br /></td></tr>
+<tr class="memitem:gad8719110857d348d50d60376c9961f7b" id="r_gad8719110857d348d50d60376c9961f7b"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="group__base.html#gaad3b8881d04e1f5089dfe33766882205">ElemId</a> ELEM_ID, MeshConcept MeshType&gt; </td></tr>
+<tr class="memitem:gad8719110857d348d50d60376c9961f7b template"><td class="memItemLeft" align="right" valign="top">auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gad8719110857d348d50d60376c9961f7b">vcl::deleteElementsIf</a> (MeshType &amp;m, const std::function&lt; bool(typename MeshType::template ConstElementType&lt; ELEM_ID &gt;)&gt; &amp;elemFilter)</td></tr>
+<tr class="memdesc:gad8719110857d348d50d60376c9961f7b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deletes all elements of type <span class="tt">ELEM_ID</span> from the mesh that satisfy the provided filter function.  <br /></td></tr>
+<tr class="memitem:ga71710765833aa22eb033dfcbe7d10f08" id="r_ga71710765833aa22eb033dfcbe7d10f08"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="group__base.html#gaad3b8881d04e1f5089dfe33766882205">ElemId</a> ELEM_ID, MeshConcept MeshType&gt; </td></tr>
+<tr class="memitem:ga71710765833aa22eb033dfcbe7d10f08 template"><td class="memItemLeft" align="right" valign="top">auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga71710765833aa22eb033dfcbe7d10f08">vcl::deleteElementsIf</a> (MeshType &amp;m, Range auto &amp;&amp;elemFilterRng)</td></tr>
+<tr class="memdesc:ga71710765833aa22eb033dfcbe7d10f08"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deletes all elements of type <span class="tt">ELEM_ID</span> from the mesh whose corresponding flag in the range is evaluated to <span class="tt">true</span>.  <br /></td></tr>
 <tr class="memitem:gaccc3fceb97e2f01bb27cbd4ac8d4bee1" id="r_gaccc3fceb97e2f01bb27cbd4ac8d4bee1"><td class="memTemplParams" colspan="2">template&lt;FaceMeshConcept MeshType&gt; </td></tr>
 <tr class="memitem:gaccc3fceb97e2f01bb27cbd4ac8d4bee1 template"><td class="memItemLeft" align="right" valign="top">auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaccc3fceb97e2f01bb27cbd4ac8d4bee1">vcl::deleteFacesIf</a> (MeshType &amp;m, const std::function&lt; bool(typename MeshType::ConstFace)&gt; &amp;faceFilter)</td></tr>
 <tr class="memdesc:gaccc3fceb97e2f01bb27cbd4ac8d4bee1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deletes all faces from the mesh that satisfy the provided filter function.  <br /></td></tr>
@@ -263,6 +279,88 @@ template&lt;EdgeMeshConcept MeshType&gt; </div>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The number of edges deleted. </dd></dl>
+
+</div>
+</div>
+<a id="gad8719110857d348d50d60376c9961f7b" name="gad8719110857d348d50d60376c9961f7b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad8719110857d348d50d60376c9961f7b">&#9670;&#160;</a></span>deleteElementsIf() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="group__base.html#gaad3b8881d04e1f5089dfe33766882205">ElemId</a> ELEM_ID, MeshConcept MeshType&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">auto vcl::deleteElementsIf </td>
+          <td>(</td>
+          <td class="paramtype">MeshType &amp;</td>          <td class="paramname"><span class="paramname"><em>m</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::function&lt; bool(typename MeshType::template ConstElementType&lt; ELEM_ID &gt;)&gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>elemFilter</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Deletes all elements of type <span class="tt">ELEM_ID</span> from the mesh that satisfy the provided filter function. </p>
+<p>This function iterates over all valid elements of type <span class="tt">ELEM_ID</span> and deletes those for which <span class="tt">elemFilter</span> returns <span class="tt">true</span>. It also updates all internal references in the mesh so that references to the deleted elements are properly invalidated.</p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">ELEM_ID</td><td>The element ID to delete (e.g., vertex, edge, face). </td></tr>
+    <tr><td class="paramname">MeshType</td><td>type of the input mesh. It must satisfy the <span class="tt"><a class="el" href="conceptvcl_1_1MeshConcept.html" title="Concept that checks whether a type T satisfies the Mesh concept.">MeshConcept</a></span>.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">m</td><td>input mesh, to be modified in-place. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">elemFilter</td><td>a function that takes an element as input and returns a boolean value that tells whether the element should be deleted (<span class="tt">true</span>) or kept (<span class="tt">false</span>).</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The number of elements deleted. </dd></dl>
+
+</div>
+</div>
+<a id="ga71710765833aa22eb033dfcbe7d10f08" name="ga71710765833aa22eb033dfcbe7d10f08"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga71710765833aa22eb033dfcbe7d10f08">&#9670;&#160;</a></span>deleteElementsIf() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="group__base.html#gaad3b8881d04e1f5089dfe33766882205">ElemId</a> ELEM_ID, MeshConcept MeshType&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">auto vcl::deleteElementsIf </td>
+          <td>(</td>
+          <td class="paramtype">MeshType &amp;</td>          <td class="paramname"><span class="paramname"><em>m</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Range auto &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>elemFilterRng</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Deletes all elements of type <span class="tt">ELEM_ID</span> from the mesh whose corresponding flag in the range is evaluated to <span class="tt">true</span>. </p>
+<p>This function iterates over all valid elements of type <span class="tt">ELEM_ID</span> and deletes those whose corresponding flag in <span class="tt">elemFilterRng</span> is <span class="tt">true</span>. It also updates all internal references in the mesh so that references to the deleted elements are properly invalidated.</p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">ELEM_ID</td><td>The element ID to delete (e.g., vertex, edge, face). </td></tr>
+    <tr><td class="paramname">MeshType</td><td>type of the input mesh. It must satisfy the <span class="tt"><a class="el" href="conceptvcl_1_1MeshConcept.html" title="Concept that checks whether a type T satisfies the Mesh concept.">MeshConcept</a></span>.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">m</td><td>input mesh, to be modified in-place. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">elemFilterRng</td><td>range of values that are evaluated as booleans, one for each valid element of the input mesh. Its type must satisfy the <span class="tt"><a class="el" href="conceptvcl_1_1Range.html" title="Utility concept that is evaluated true if T is a range, e.g. if has a begin and an end.">Range</a></span> concept. If the value is <span class="tt">true</span>, the corresponding element is deleted.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The number of elements deleted. </dd></dl>
 
 </div>
 </div>

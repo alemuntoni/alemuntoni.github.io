@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -210,7 +220,7 @@ $(function(){initNavTree('utility_8h_source.html','',''); });
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>} <span class="comment">// namespace vcl::detail</span></div>
 <div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span> </div>
 <div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span><span class="preprocessor">#endif </span><span class="comment">// VCL_ALGORITHMS_MESH_UTILITY_H</span></div>
-<div class="ttc" id="agroup__mesh__traits_html_ga416a1ba7d13e66d631aa764f2491c057"><div class="ttname"><a href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">vcl::IndexType</a></div><div class="ttdeci">typename detail::IndexTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type IndexType</div><div class="ttdoc">Extracts the index type (e.g. uint, uint64_t) from an Element, Container, or Mesh.</div><div class="ttdef"><b>Definition</b> traits.h:555</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_ga416a1ba7d13e66d631aa764f2491c057"><div class="ttname"><a href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">vcl::IndexType</a></div><div class="ttdeci">typename detail::IndexTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type IndexType</div><div class="ttdoc">Extracts the index type (e.g. uint, uint64_t) from an Element, Container, or Mesh.</div><div class="ttdef"><b>Definition</b> traits.h:557</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

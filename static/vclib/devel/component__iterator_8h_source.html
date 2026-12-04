@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -206,9 +216,9 @@ $(function(){initNavTree('component__iterator_8h_source.html','',''); });
 <div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keyword">using </span>CompType        = comp::ComponentTypeT&lt;COMP_ID, ContainerType&gt;;</div>
 <div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="keyword">using </span>RawDataType     = CompType::DataType;</div>
 <div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <span class="keyword">using </span>DataType        = std::conditional_t&lt;</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        std::is_const_v&lt;ContainerType&gt;,</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        <span class="keyword">const</span> RawDataType,</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        RawDataType&gt;;</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>               std::is_const_v&lt;ContainerType&gt;,</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>               <span class="keyword">const</span> RawDataType,</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>               RawDataType&gt;;</div>
 <div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <span class="keyword">using </span>reference       = Base::reference;</div>
 <div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <span class="keyword">using </span>pointer         = Base::pointer;</div>
 <div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <span class="keyword">using </span>difference_type = Base::difference_type;</div>

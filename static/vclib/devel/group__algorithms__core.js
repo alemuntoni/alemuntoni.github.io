@@ -18,6 +18,7 @@ var group__algorithms__core =
     [ "vcl::lookAtMatrixLeftHanded", "group__algorithms__core.html#ga034a32b0f0dd10eeaaa61b9f34e56abe", null ],
     [ "vcl::lookAtMatrixLeftHanded", "group__algorithms__core.html#ga2ebc5ce4ca1d1348db7d0aee561043fc", null ],
     [ "vcl::projectScreenPosition", "group__algorithms__core.html#ga60a70455d3cd4e27796f216ab912435d", null ],
+    [ "vcl::projectWindowPosition", "group__algorithms__core.html#gaa20b99b41d51f7100ad1fc86191d8cf6", null ],
     [ "vcl::random", "group__algorithms__core.html#ga5c46b9d1e5b0e1c8e36e091e9d4aeef1", null ],
     [ "vcl::random", "group__algorithms__core.html#ga4df2709fa13188b7b71405ab99fc055d", null ],
     [ "vcl::random", "group__algorithms__core.html#ga84232bbd011331a53cb7c861547108ef", null ],
@@ -36,5 +37,6 @@ var group__algorithms__core =
     [ "vcl::sphericalFibonacciPointSet", "group__algorithms__core.html#ga438da980623645640c78105766bde287", null ],
     [ "vcl::trianglePointVisibility", "group__algorithms__core.html#ga9928af42e442b4e28f3232f698a0912b", null ],
     [ "vcl::trianglePointVisibility", "group__algorithms__core.html#gacd3fb0fe60790cd9aca934b9d3461f6a", null ],
-    [ "vcl::unprojectScreenPosition", "group__algorithms__core.html#gaa497ec7bc156d5ac2f9384d15eda21ce", null ]
+    [ "vcl::unprojectScreenPosition", "group__algorithms__core.html#gaa497ec7bc156d5ac2f9384d15eda21ce", null ],
+    [ "vcl::unprojectWindowPosition", "group__algorithms__core.html#ga212834ef81bafcebcfa47bf7af790866", null ]
 ];

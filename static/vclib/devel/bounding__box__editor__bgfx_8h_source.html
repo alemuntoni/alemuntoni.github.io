@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -373,11 +383,11 @@ $(function(){initNavTree('bounding__box__editor__bgfx_8h_source.html','',''); })
 <div class="ttc" id="aclassvcl_1_1BoundingBoxEditorBGFX_html_af0f5cf8f491efac217c911823793315e"><div class="ttname"><a href="classvcl_1_1BoundingBoxEditorBGFX.html#af0f5cf8f491efac217c911823793315e">vcl::BoundingBoxEditorBGFX::loadSettings</a></div><div class="ttdeci">void loadSettings(const nlohmann::json &amp;j) override</div><div class="ttdoc">Loads the editor settings from a JSON object.</div><div class="ttdef"><b>Definition</b> bounding_box_editor_bgfx.h:51</div></div>
 <div class="ttc" id="aclassvcl_1_1Color_html"><div class="ttname"><a href="classvcl_1_1Color.html">vcl::Color</a></div><div class="ttdoc">The Color class represents a 32 bit color.</div><div class="ttdef"><b>Definition</b> color.h:37</div></div>
 <div class="ttc" id="aclassvcl_1_1DrawableObject_html_a62c5b447e47b1f95fcfb0411d6a86d08"><div class="ttname"><a href="classvcl_1_1DrawableObject.html#a62c5b447e47b1f95fcfb0411d6a86d08">vcl::DrawableObject::draw</a></div><div class="ttdeci">virtual void draw(const DrawObjectSettings &amp;settings={})=0</div><div class="ttdoc">This member function must draw the object. It will be called at every frame.</div></div>
-<div class="ttc" id="aclassvcl_1_1Editor_html_a0d6e8ce4a28ce424d7a742aa93d49f93"><div class="ttname"><a href="classvcl_1_1Editor.html#a0d6e8ce4a28ce424d7a742aa93d49f93">vcl::Editor::viewerUpdate</a></div><div class="ttdeci">void viewerUpdate() const</div><div class="ttdoc">Requests the viewer to redraw the frame.</div><div class="ttdef"><b>Definition</b> editor.h:389</div></div>
+<div class="ttc" id="aclassvcl_1_1Editor_html_a0d6e8ce4a28ce424d7a742aa93d49f93"><div class="ttname"><a href="classvcl_1_1Editor.html#a0d6e8ce4a28ce424d7a742aa93d49f93">vcl::Editor::viewerUpdate</a></div><div class="ttdeci">void viewerUpdate() const</div><div class="ttdoc">Requests the viewer to redraw the frame.</div><div class="ttdef"><b>Definition</b> editor.h:392</div></div>
 <div class="ttc" id="aclassvcl_1_1Editor_html_a70afdea8677c56ffb7b80a50b523b0ca"><div class="ttname"><a href="classvcl_1_1Editor.html#a70afdea8677c56ffb7b80a50b523b0ca">vcl::Editor::setActive</a></div><div class="ttdeci">virtual void setActive(bool active)</div><div class="ttdoc">Sets the editor active state.</div><div class="ttdef"><b>Definition</b> editor.h:74</div></div>
 <div class="ttc" id="aclassvcl_1_1Editor_html_a78ba3f4192169e9783c8e2c168fd708d"><div class="ttname"><a href="classvcl_1_1Editor.html#a78ba3f4192169e9783c8e2c168fd708d">vcl::Editor::drawList</a></div><div class="ttdeci">std::shared_ptr&lt; DrawableObjectVector &gt; drawList() const</div><div class="ttdoc">Returns the shared drawable object vector of the viewer.</div><div class="ttdef"><b>Definition</b> editor.h:311</div></div>
 <div class="ttc" id="aclassvcl_1_1Editor_html_a8fcf4e8aa7fa37192c4a23e35dda32ab"><div class="ttname"><a href="classvcl_1_1Editor.html#a8fcf4e8aa7fa37192c4a23e35dda32ab">vcl::Editor::isActive</a></div><div class="ttdeci">bool isActive() const</div><div class="ttdoc">Returns whether the editor is currently active.</div><div class="ttdef"><b>Definition</b> editor.h:64</div></div>
-<div class="ttc" id="aclassvcl_1_1Editor_html_acc7e2bd61a059cc4f3a962587305af00"><div class="ttname"><a href="classvcl_1_1Editor.html#acc7e2bd61a059cc4f3a962587305af00">vcl::Editor::viewerRegisterGlobalAction</a></div><div class="ttdeci">void viewerRegisterGlobalAction(const std::string &amp;name, std::pair&lt; Key::Enum, KeyModifiers &gt; defaultShortcut, std::function&lt; void()&gt; callback)</div><div class="ttdoc">Registers a global action in the viewer.</div><div class="ttdef"><b>Definition</b> editor.h:423</div></div>
+<div class="ttc" id="aclassvcl_1_1Editor_html_acc7e2bd61a059cc4f3a962587305af00"><div class="ttname"><a href="classvcl_1_1Editor.html#acc7e2bd61a059cc4f3a962587305af00">vcl::Editor::viewerRegisterGlobalAction</a></div><div class="ttdeci">void viewerRegisterGlobalAction(const std::string &amp;name, std::pair&lt; Key::Enum, KeyModifiers &gt; defaultShortcut, std::function&lt; void()&gt; callback)</div><div class="ttdoc">Registers a global action in the viewer.</div><div class="ttdef"><b>Definition</b> editor.h:426</div></div>
 <div class="ttc" id="agroup__core__bounding__box_html_ga1ad883eeb58e2a302d15ce6ba179752f"><div class="ttname"><a href="group__core__bounding__box.html#ga1ad883eeb58e2a302d15ce6ba179752f">vcl::boundingBox</a></div><div class="ttdeci">auto boundingBox(const PointType &amp;p)</div><div class="ttdoc">Compute the bounding box of a single point.</div><div class="ttdef"><b>Definition</b> bounding_box.h:44</div></div>
 <div class="ttc" id="astructvcl_1_1BoundingBoxEditorSettings_html"><div class="ttname"><a href="structvcl_1_1BoundingBoxEditorSettings.html">vcl::BoundingBoxEditorSettings</a></div><div class="ttdef"><b>Definition</b> bounding_box_editor_settings.h:20</div></div>
 </div><!-- fragment --></div><!-- contents -->

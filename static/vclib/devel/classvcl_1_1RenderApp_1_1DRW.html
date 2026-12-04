@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -165,8 +175,8 @@ Static Public Member Functions</h2></td></tr>
 <tr class="memdesc:a2a07f478a301225c111d935d640a83a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">A Drawer object can request the DPI scale of the window.  <br /></td></tr>
 <tr class="memitem:a47ff88e48e11f9f84f4fb4167f38acd2" id="r_a47ff88e48e11f9f84f4fb4167f38acd2"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a47ff88e48e11f9f84f4fb4167f38acd2">readDepth</a> (RenderApp *r, const <a class="el" href="group__space__core.html#gabcd1d34238352136246bc056ee8672e1">Point2i</a> &amp;point, ReadBufferTypes::CallbackReadBuffer callback=nullptr)</td></tr>
 <tr class="memdesc:a47ff88e48e11f9f84f4fb4167f38acd2"><td class="mdescLeft">&#160;</td><td class="mdescRight">A Drawer object can request the depth value at a specific point on the canvas. This function is called by the Drawer object to request the depth value at the specified point.  <br /></td></tr>
-<tr class="memitem:a84f6380b90b6c574f834cd5365c9dfc9" id="r_a84f6380b90b6c574f834cd5365c9dfc9"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a84f6380b90b6c574f834cd5365c9dfc9">readId</a> (RenderApp *r, const <a class="el" href="group__space__core.html#gabcd1d34238352136246bc056ee8672e1">Point2i</a> &amp;point, ReadBufferTypes::CallbackReadBuffer callback=nullptr)</td></tr>
-<tr class="memdesc:a84f6380b90b6c574f834cd5365c9dfc9"><td class="mdescLeft">&#160;</td><td class="mdescRight">A Drawer object can request the ID at a specific point on the canvas. This function is called by the Drawer object to request the ID at the specified point.  <br /></td></tr>
+<tr class="memitem:a61fbf85bdcc24aabfe2fe73666081951" id="r_a61fbf85bdcc24aabfe2fe73666081951"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a61fbf85bdcc24aabfe2fe73666081951">readId</a> (RenderApp *r, const <a class="el" href="group__space__core.html#gabcd1d34238352136246bc056ee8672e1">Point2i</a> &amp;point, ReadBufferTypes::CallbackReadBuffer callback=nullptr, uint radius=0)</td></tr>
+<tr class="memdesc:a61fbf85bdcc24aabfe2fe73666081951"><td class="mdescLeft">&#160;</td><td class="mdescRight">A Drawer object can request the ID at a specific point on the canvas. This function is called by the Drawer object to request the ID at the specified point.  <br /></td></tr>
 <tr class="memitem:a9f5ae6d2c599f3f1630ede75fdc52281" id="r_a9f5ae6d2c599f3f1630ede75fdc52281"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9f5ae6d2c599f3f1630ede75fdc52281">screenshot</a> (RenderApp *r, const std::string &amp;filename, uint multiplier=1)</td></tr>
 <tr class="memdesc:a9f5ae6d2c599f3f1630ede75fdc52281"><td class="mdescLeft">&#160;</td><td class="mdescRight">A Drawer object can request a screenshot of the canvas. This function is called by the Drawer object to request a screenshot of the canvas.  <br /></td></tr>
 <tr class="memitem:ad1975bf8460b71eeefcde46e1374f106" id="r_ad1975bf8460b71eeefcde46e1374f106"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad1975bf8460b71eeefcde46e1374f106">setCanvasDefaultClearColor</a> (RenderApp *r, const <a class="el" href="classvcl_1_1Color.html">Color</a> &amp;color)</td></tr>
@@ -182,7 +192,7 @@ static void&#160;</td><td class="memItemRight" valign="bottom"><b>setContinuousR
 class vcl::RenderApp&lt; WindowManagerT, CanvasT, Drawers &gt;::DRW</div><p>The <a class="el" href="classvcl_1_1RenderApp_1_1DRW.html" title="The RenderApp::DRW inner class is an Attorney that allow access to some private member functions of t...">RenderApp::DRW</a> inner class is an Attorney that allow access to some private member functions of the <a class="el" href="classvcl_1_1RenderApp.html" title="The RenderApp class is a template class that combines a canvas, a window manager, and a set of drawer...">RenderApp</a> class to the Drawer classes. </p>
 <p>The member functions of the <a class="el" href="classvcl_1_1RenderApp_1_1DRW.html" title="The RenderApp::DRW inner class is an Attorney that allow access to some private member functions of t...">RenderApp::DRW</a> inner class can be called only by the Drawer classes. For example, to call the canvasFrameBuffer member function, the Drawer can call it in the following way:</p>
 <div class="fragment"><div class="line"><a class="code hl_function" href="#aab326a66e4f8420dd5e4faba7e36abc2">RenderApp::DRW::canvasFrameBuffer</a>(<span class="keyword">static_cast&lt;</span>RenderApp*<span class="keyword">&gt;</span>(<span class="keyword">this</span>));</div>
-<div class="ttc" id="aclassvcl_1_1RenderApp_1_1DRW_html_aab326a66e4f8420dd5e4faba7e36abc2"><div class="ttname"><a href="#aab326a66e4f8420dd5e4faba7e36abc2">vcl::RenderApp::DRW::canvasFrameBuffer</a></div><div class="ttdeci">static auto canvasFrameBuffer(const RenderApp *r)</div><div class="ttdoc">A Drawer object can request the frame buffer of the canvas.</div><div class="ttdef"><b>Definition</b> render_app.h:724</div></div>
+<div class="ttc" id="aclassvcl_1_1RenderApp_1_1DRW_html_aab326a66e4f8420dd5e4faba7e36abc2"><div class="ttname"><a href="#aab326a66e4f8420dd5e4faba7e36abc2">vcl::RenderApp::DRW::canvasFrameBuffer</a></div><div class="ttdeci">static auto canvasFrameBuffer(const RenderApp *r)</div><div class="ttdoc">A Drawer object can request the frame buffer of the canvas.</div><div class="ttdef"><b>Definition</b> render_app.h:725</div></div>
 </div><!-- fragment --> </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="aab326a66e4f8420dd5e4faba7e36abc2" name="aab326a66e4f8420dd5e4faba7e36abc2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aab326a66e4f8420dd5e4faba7e36abc2">&#9670;&#160;</a></span>canvasFrameBuffer()</h2>
@@ -353,8 +363,8 @@ template&lt;template&lt; typename &gt; typename WindowManagerT, template&lt; typ
 
 </div>
 </div>
-<a id="a84f6380b90b6c574f834cd5365c9dfc9" name="a84f6380b90b6c574f834cd5365c9dfc9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a84f6380b90b6c574f834cd5365c9dfc9">&#9670;&#160;</a></span>readId()</h2>
+<a id="a61fbf85bdcc24aabfe2fe73666081951" name="a61fbf85bdcc24aabfe2fe73666081951"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61fbf85bdcc24aabfe2fe73666081951">&#9670;&#160;</a></span>readId()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -377,7 +387,12 @@ template&lt;template&lt; typename &gt; typename WindowManagerT, template&lt; typ
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">ReadBufferTypes::CallbackReadBuffer</td>          <td class="paramname"><span class="paramname"><em>callback</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
+          <td class="paramtype">ReadBufferTypes::CallbackReadBuffer</td>          <td class="paramname"><span class="paramname"><em>callback</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint</td>          <td class="paramname"><span class="paramname"><em>radius</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -391,7 +406,8 @@ template&lt;template&lt; typename &gt; typename WindowManagerT, template&lt; typ
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">point</td><td>The point on the canvas where the ID must be read. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">callback</td><td>The callback function that will be called when the ID is read. The callback function should have the following signature: <span class="tt">void callback(const ReadData&amp; value)</span>, where <span class="tt">value</span> is the ID value read from the canvas encoded into 4 bytes (unsigned 32 bit integer).</td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">callback</td><td>The callback function that will be called when the ID is read. The callback function should have the following signature: <span class="tt">void callback(const ReadData&amp; value)</span>, where <span class="tt">value</span> is a <span class="tt">ByteData</span> buffer containing 8 bytes per pixel in the <span class="tt">(2 * radius + 1)</span> window around <span class="tt">point</span>: the first 4 bytes (<span class="tt">uint32_t</span>) pack the Object ID in the lower 16 bits and an optional Custom ID in the upper 16 bits, while the next 4 bytes (<span class="tt">uint32_t</span>) store the Element ID. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">radius</td><td>The radius of the area around the point where the ID must be read. If radius is 0, only the point is read.</td></tr>
   </table>
   </dd>
 </dl>

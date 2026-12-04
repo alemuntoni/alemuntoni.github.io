@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -168,52 +178,52 @@ Functions</h2></td></tr>
 <tr class="memitem:gad25ba512cb80f8d2703e103e4b12c860" id="r_gad25ba512cb80f8d2703e103e4b12c860"><td class="memTemplParams" colspan="2">template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </td></tr>
 <tr class="memitem:gad25ba512cb80f8d2703e103e4b12c860 template"><td class="memItemLeft" align="right" valign="top">MeshType&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gad25ba512cb80f8d2703e103e4b12c860">vcl::loadMesh</a> (const std::string &amp;filename, LogType &amp;log=<a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a>, const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;settings=<a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a>())</td></tr>
 <tr class="memdesc:gad25ba512cb80f8d2703e103e4b12c860"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a mesh from a file with the given filename and stores it in the returned mesh object. Checks automatically the file format to load from the given filename.  <br /></td></tr>
-<tr class="memitem:ga6c6ab49556b1ff15c2b6bdbd263924f8" id="r_ga6c6ab49556b1ff15c2b6bdbd263924f8"><td class="memTemplParams" colspan="2">template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </td></tr>
-<tr class="memitem:ga6c6ab49556b1ff15c2b6bdbd263924f8 template"><td class="memItemLeft" align="right" valign="top">MeshType&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga6c6ab49556b1ff15c2b6bdbd263924f8">vcl::loadMesh</a> (const std::string &amp;filename, <a class="el" href="classvcl_1_1MeshInfo.html">MeshInfo</a> &amp;loadedInfo, const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;settings, LogType &amp;log=<a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a>)</td></tr>
-<tr class="memdesc:ga6c6ab49556b1ff15c2b6bdbd263924f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a mesh from a file with the given filename and stores it in the returned mesh object. Checks automatically the file format to load from the given filename.  <br /></td></tr>
-<tr class="memitem:ga6e13a6f533bb2192dd92c3e93d27db75" id="r_ga6e13a6f533bb2192dd92c3e93d27db75"><td class="memTemplParams" colspan="2">template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </td></tr>
-<tr class="memitem:ga6e13a6f533bb2192dd92c3e93d27db75 template"><td class="memItemLeft" align="right" valign="top">MeshType&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga6e13a6f533bb2192dd92c3e93d27db75">vcl::loadMesh</a> (const std::string &amp;filename, <a class="el" href="classvcl_1_1MeshInfo.html">MeshInfo</a> &amp;loadedInfo, LogType &amp;log=<a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a>, const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;settings=<a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a>())</td></tr>
-<tr class="memdesc:ga6e13a6f533bb2192dd92c3e93d27db75"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a mesh from a file with the given filename and stores it in the returned mesh object. Checks automatically the file format to load from the given filename.  <br /></td></tr>
 <tr class="memitem:ga7fe57201fc4370e7c9a65a8a3748eb74" id="r_ga7fe57201fc4370e7c9a65a8a3748eb74"><td class="memTemplParams" colspan="2">template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </td></tr>
 <tr class="memitem:ga7fe57201fc4370e7c9a65a8a3748eb74 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga7fe57201fc4370e7c9a65a8a3748eb74">vcl::loadMesh</a> (MeshType &amp;m, const std::string &amp;filename, const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;settings, LogType &amp;log=<a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a>)</td></tr>
 <tr class="memdesc:ga7fe57201fc4370e7c9a65a8a3748eb74"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a mesh from a file with the given filename and stores it in the given mesh object. Checks automatically the file format to load from the given filename.  <br /></td></tr>
 <tr class="memitem:ga0f8e92f1b0fb7f135ec498cf08a91578" id="r_ga0f8e92f1b0fb7f135ec498cf08a91578"><td class="memTemplParams" colspan="2">template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </td></tr>
 <tr class="memitem:ga0f8e92f1b0fb7f135ec498cf08a91578 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga0f8e92f1b0fb7f135ec498cf08a91578">vcl::loadMesh</a> (MeshType &amp;m, const std::string &amp;filename, LogType &amp;log=<a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a>, const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;settings=<a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a>())</td></tr>
 <tr class="memdesc:ga0f8e92f1b0fb7f135ec498cf08a91578"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a mesh from a file with the given filename and stores it in the given mesh object. Checks automatically the file format to load from the given filename.  <br /></td></tr>
-<tr class="memitem:gae21495ee10c361e020eab171bd4dd48d" id="r_gae21495ee10c361e020eab171bd4dd48d"><td class="memTemplParams" colspan="2">template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </td></tr>
-<tr class="memitem:gae21495ee10c361e020eab171bd4dd48d template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gae21495ee10c361e020eab171bd4dd48d">vcl::loadMesh</a> (MeshType &amp;m, const std::string &amp;filename, <a class="el" href="classvcl_1_1MeshInfo.html">MeshInfo</a> &amp;loadedInfo, const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;settings, LogType &amp;log=<a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a>)</td></tr>
-<tr class="memdesc:gae21495ee10c361e020eab171bd4dd48d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a mesh from a file with the given filename and stores it in the given mesh object. Checks automatically the file format to load from the given filename.  <br /></td></tr>
-<tr class="memitem:ga755d0d9e718e4c4da1b8c4199e876917" id="r_ga755d0d9e718e4c4da1b8c4199e876917"><td class="memTemplParams" colspan="2">template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </td></tr>
-<tr class="memitem:ga755d0d9e718e4c4da1b8c4199e876917 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga755d0d9e718e4c4da1b8c4199e876917">vcl::loadMesh</a> (MeshType &amp;m, const std::string &amp;filename, <a class="el" href="classvcl_1_1MeshInfo.html">MeshInfo</a> &amp;loadedInfo, LogType &amp;log=<a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a>, const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;settings=<a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a>())</td></tr>
-<tr class="memdesc:ga755d0d9e718e4c4da1b8c4199e876917"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a mesh from a file with the given filename and stores it in the given mesh object. Checks automatically the file format to load from the given filename.  <br /></td></tr>
 <tr class="memitem:ga0ee2c2495481e5aaeefbe627e97a40fc" id="r_ga0ee2c2495481e5aaeefbe627e97a40fc"><td class="memTemplParams" colspan="2">template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </td></tr>
 <tr class="memitem:ga0ee2c2495481e5aaeefbe627e97a40fc template"><td class="memItemLeft" align="right" valign="top">std::vector&lt; MeshType &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga0ee2c2495481e5aaeefbe627e97a40fc">vcl::loadMeshes</a> (const std::string &amp;filename, const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;settings, LogType &amp;log=<a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a>)</td></tr>
 <tr class="memdesc:ga0ee2c2495481e5aaeefbe627e97a40fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a list of meshes from a file with the given filename and stores it in the returned vector. Checks automatically the file format to load from the given filename.  <br /></td></tr>
 <tr class="memitem:gad5629c42a30413954abe2d96fc560994" id="r_gad5629c42a30413954abe2d96fc560994"><td class="memTemplParams" colspan="2">template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </td></tr>
 <tr class="memitem:gad5629c42a30413954abe2d96fc560994 template"><td class="memItemLeft" align="right" valign="top">std::vector&lt; MeshType &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gad5629c42a30413954abe2d96fc560994">vcl::loadMeshes</a> (const std::string &amp;filename, LogType &amp;log=<a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a>, const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;settings=<a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a>())</td></tr>
 <tr class="memdesc:gad5629c42a30413954abe2d96fc560994"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a list of meshes from a file with the given filename and stores it in the returned vector. Checks automatically the file format to load from the given filename.  <br /></td></tr>
-<tr class="memitem:ga55a33db3632e6ac8c83ed57decc014a1" id="r_ga55a33db3632e6ac8c83ed57decc014a1"><td class="memTemplParams" colspan="2">template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </td></tr>
-<tr class="memitem:ga55a33db3632e6ac8c83ed57decc014a1 template"><td class="memItemLeft" align="right" valign="top">std::vector&lt; MeshType &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga55a33db3632e6ac8c83ed57decc014a1">vcl::loadMeshes</a> (const std::string &amp;filename, std::vector&lt; <a class="el" href="classvcl_1_1MeshInfo.html">MeshInfo</a> &gt; &amp;loadedInfo, const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;settings, LogType &amp;log=<a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a>)</td></tr>
-<tr class="memdesc:ga55a33db3632e6ac8c83ed57decc014a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a list of meshes from a file with the given filename and stores it in the returned vector. Checks automatically the file format to load from the given filename.  <br /></td></tr>
-<tr class="memitem:gacebd31b1a712120a66ae8b28428827ef" id="r_gacebd31b1a712120a66ae8b28428827ef"><td class="memTemplParams" colspan="2">template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </td></tr>
-<tr class="memitem:gacebd31b1a712120a66ae8b28428827ef template"><td class="memItemLeft" align="right" valign="top">std::vector&lt; MeshType &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gacebd31b1a712120a66ae8b28428827ef">vcl::loadMeshes</a> (const std::string &amp;filename, std::vector&lt; <a class="el" href="classvcl_1_1MeshInfo.html">MeshInfo</a> &gt; &amp;loadedInfo, LogType &amp;log=<a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a>, const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;settings=<a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a>())</td></tr>
-<tr class="memdesc:gacebd31b1a712120a66ae8b28428827ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a list of meshes from a file with the given filename and stores it in the returned vector. Checks automatically the file format to load from the given filename.  <br /></td></tr>
 <tr class="memitem:ga083d464bc02639b2d5d2d46731b44d4b" id="r_ga083d464bc02639b2d5d2d46731b44d4b"><td class="memTemplParams" colspan="2">template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </td></tr>
 <tr class="memitem:ga083d464bc02639b2d5d2d46731b44d4b template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga083d464bc02639b2d5d2d46731b44d4b">vcl::loadMeshes</a> (std::vector&lt; MeshType &gt; &amp;meshes, const std::string &amp;filename, const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;settings, LogType &amp;log=<a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a>)</td></tr>
 <tr class="memdesc:ga083d464bc02639b2d5d2d46731b44d4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a list of meshes from a file with the given filename and stores it in the given vector. Checks automatically the file format to load from the given filename.  <br /></td></tr>
 <tr class="memitem:gaa65ff4bc5eb4aad49ae79091227f017f" id="r_gaa65ff4bc5eb4aad49ae79091227f017f"><td class="memTemplParams" colspan="2">template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </td></tr>
 <tr class="memitem:gaa65ff4bc5eb4aad49ae79091227f017f template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaa65ff4bc5eb4aad49ae79091227f017f">vcl::loadMeshes</a> (std::vector&lt; MeshType &gt; &amp;meshes, const std::string &amp;filename, LogType &amp;log=<a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a>, const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;settings=<a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a>())</td></tr>
 <tr class="memdesc:gaa65ff4bc5eb4aad49ae79091227f017f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a list of meshes from a file with the given filename and stores it in the given vector. Checks automatically the file format to load from the given filename.  <br /></td></tr>
-<tr class="memitem:gace793f303f73b4d3535ba88d50af603f" id="r_gace793f303f73b4d3535ba88d50af603f"><td class="memTemplParams" colspan="2">template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </td></tr>
-<tr class="memitem:gace793f303f73b4d3535ba88d50af603f template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gace793f303f73b4d3535ba88d50af603f">vcl::loadMeshes</a> (std::vector&lt; MeshType &gt; &amp;meshes, const std::string &amp;filename, std::vector&lt; <a class="el" href="classvcl_1_1MeshInfo.html">MeshInfo</a> &gt; &amp;loadedInfo, const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;settings, LogType &amp;log=<a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a>)</td></tr>
-<tr class="memdesc:gace793f303f73b4d3535ba88d50af603f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a list of meshes from a file with the given filename and stores it in the given vector. Checks automatically the file format to load from the given filename.  <br /></td></tr>
-<tr class="memitem:ga466ca92447216e56fe8632c97fa60eb4" id="r_ga466ca92447216e56fe8632c97fa60eb4"><td class="memTemplParams" colspan="2">template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </td></tr>
-<tr class="memitem:ga466ca92447216e56fe8632c97fa60eb4 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga466ca92447216e56fe8632c97fa60eb4">vcl::loadMeshes</a> (std::vector&lt; MeshType &gt; &amp;meshes, const std::string &amp;filename, std::vector&lt; <a class="el" href="classvcl_1_1MeshInfo.html">MeshInfo</a> &gt; &amp;loadedInfo, LogType &amp;log=<a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a>, const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;settings=<a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a>())</td></tr>
-<tr class="memdesc:ga466ca92447216e56fe8632c97fa60eb4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a list of meshes from a file with the given filename and stores it in the given vector. Checks automatically the file format to load from the given filename.  <br /></td></tr>
 <tr class="memitem:ga6aab95f6dc00af3d5e166a507aedb283" id="r_ga6aab95f6dc00af3d5e166a507aedb283"><td class="memItemLeft" align="right" valign="top">std::set&lt; <a class="el" href="classvcl_1_1FileFormat.html">FileFormat</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga6aab95f6dc00af3d5e166a507aedb283">vcl::loadMeshesFormats</a> ()</td></tr>
 <tr class="memdesc:ga6aab95f6dc00af3d5e166a507aedb283"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the set of mesh formats supported for loading multiple Meshes from file.  <br /></td></tr>
+<tr class="memitem:ga91bc4bb2b875d5e389c0c341428cb757" id="r_ga91bc4bb2b875d5e389c0c341428cb757"><td class="memTemplParams" colspan="2">template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </td></tr>
+<tr class="memitem:ga91bc4bb2b875d5e389c0c341428cb757 template"><td class="memItemLeft" align="right" valign="top">std::pair&lt; std::vector&lt; MeshType &gt;, std::vector&lt; <a class="el" href="classvcl_1_1MeshInfo.html">MeshInfo</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga91bc4bb2b875d5e389c0c341428cb757">vcl::loadMeshesWithInfo</a> (const std::string &amp;filename, const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;settings, LogType &amp;log=<a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a>)</td></tr>
+<tr class="memdesc:ga91bc4bb2b875d5e389c0c341428cb757"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a list of meshes from a file with the given filename and returns a pair containing the loaded meshes vector and a vector of <a class="el" href="classvcl_1_1MeshInfo.html" title="A simple class that allows to store which elements and their components have been imported/loaded or ...">MeshInfo</a> describing the loaded components for each mesh. Checks automatically the file format to load from the given filename.  <br /></td></tr>
+<tr class="memitem:gaaf6dd90cea8f966db293f68c1d6268a0" id="r_gaaf6dd90cea8f966db293f68c1d6268a0"><td class="memTemplParams" colspan="2">template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </td></tr>
+<tr class="memitem:gaaf6dd90cea8f966db293f68c1d6268a0 template"><td class="memItemLeft" align="right" valign="top">std::pair&lt; std::vector&lt; MeshType &gt;, std::vector&lt; <a class="el" href="classvcl_1_1MeshInfo.html">MeshInfo</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaaf6dd90cea8f966db293f68c1d6268a0">vcl::loadMeshesWithInfo</a> (const std::string &amp;filename, LogType &amp;log=<a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a>, const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;settings=<a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a>())</td></tr>
+<tr class="memdesc:gaaf6dd90cea8f966db293f68c1d6268a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a list of meshes from a file with the given filename and returns a pair containing the loaded meshes vector and a vector of <a class="el" href="classvcl_1_1MeshInfo.html" title="A simple class that allows to store which elements and their components have been imported/loaded or ...">MeshInfo</a> describing the loaded components for each mesh. Checks automatically the file format to load from the given filename.  <br /></td></tr>
+<tr class="memitem:gaecf49337fd449830084e0c10704a2181" id="r_gaecf49337fd449830084e0c10704a2181"><td class="memTemplParams" colspan="2">template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </td></tr>
+<tr class="memitem:gaecf49337fd449830084e0c10704a2181 template"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="classvcl_1_1MeshInfo.html">MeshInfo</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaecf49337fd449830084e0c10704a2181">vcl::loadMeshesWithInfo</a> (std::vector&lt; MeshType &gt; &amp;meshes, const std::string &amp;filename, const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;settings, LogType &amp;log=<a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a>)</td></tr>
+<tr class="memdesc:gaecf49337fd449830084e0c10704a2181"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a list of meshes from a file with the given filename, stores it in the given vector, and returns a vector of <a class="el" href="classvcl_1_1MeshInfo.html" title="A simple class that allows to store which elements and their components have been imported/loaded or ...">MeshInfo</a> describing the loaded components for each mesh. Checks automatically the file format to load from the given filename.  <br /></td></tr>
+<tr class="memitem:gacabc2476242c28ec1457fcbaf55361ae" id="r_gacabc2476242c28ec1457fcbaf55361ae"><td class="memTemplParams" colspan="2">template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </td></tr>
+<tr class="memitem:gacabc2476242c28ec1457fcbaf55361ae template"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="classvcl_1_1MeshInfo.html">MeshInfo</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gacabc2476242c28ec1457fcbaf55361ae">vcl::loadMeshesWithInfo</a> (std::vector&lt; MeshType &gt; &amp;meshes, const std::string &amp;filename, LogType &amp;log=<a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a>, const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;settings=<a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a>())</td></tr>
+<tr class="memdesc:gacabc2476242c28ec1457fcbaf55361ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a list of meshes from a file with the given filename, stores it in the given vector, and returns a vector of <a class="el" href="classvcl_1_1MeshInfo.html" title="A simple class that allows to store which elements and their components have been imported/loaded or ...">MeshInfo</a> describing the loaded components for each mesh. Checks automatically the file format to load from the given filename.  <br /></td></tr>
 <tr class="memitem:gaca2ffd01c19343c95dea0e1966921f45" id="r_gaca2ffd01c19343c95dea0e1966921f45"><td class="memItemLeft" align="right" valign="top">std::set&lt; <a class="el" href="classvcl_1_1FileFormat.html">FileFormat</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaca2ffd01c19343c95dea0e1966921f45">vcl::loadMeshFormats</a> ()</td></tr>
 <tr class="memdesc:gaca2ffd01c19343c95dea0e1966921f45"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the set of mesh formats supported for loading a single <a class="el" href="classvcl_1_1Mesh.html" title="The Mesh class represents a generic mesh composed of element containers (VertexContainer,...">Mesh</a> from file.  <br /></td></tr>
+<tr class="memitem:gadf6b2b69e95179738df6698aae435864" id="r_gadf6b2b69e95179738df6698aae435864"><td class="memTemplParams" colspan="2">template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </td></tr>
+<tr class="memitem:gadf6b2b69e95179738df6698aae435864 template"><td class="memItemLeft" align="right" valign="top">std::pair&lt; MeshType, <a class="el" href="classvcl_1_1MeshInfo.html">MeshInfo</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gadf6b2b69e95179738df6698aae435864">vcl::loadMeshWithInfo</a> (const std::string &amp;filename, const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;settings, LogType &amp;log=<a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a>)</td></tr>
+<tr class="memdesc:gadf6b2b69e95179738df6698aae435864"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a mesh from a file with the given filename and returns a pair containing the loaded mesh object and information about the loaded mesh components. Checks automatically the file format to load from the given filename.  <br /></td></tr>
+<tr class="memitem:gad478a997dcbc08c1d118e02cf0394f73" id="r_gad478a997dcbc08c1d118e02cf0394f73"><td class="memTemplParams" colspan="2">template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </td></tr>
+<tr class="memitem:gad478a997dcbc08c1d118e02cf0394f73 template"><td class="memItemLeft" align="right" valign="top">std::pair&lt; MeshType, <a class="el" href="classvcl_1_1MeshInfo.html">MeshInfo</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gad478a997dcbc08c1d118e02cf0394f73">vcl::loadMeshWithInfo</a> (const std::string &amp;filename, LogType &amp;log=<a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a>, const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;settings=<a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a>())</td></tr>
+<tr class="memdesc:gad478a997dcbc08c1d118e02cf0394f73"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a mesh from a file with the given filename and returns a pair containing the loaded mesh object and information about the loaded mesh components. Checks automatically the file format to load from the given filename.  <br /></td></tr>
+<tr class="memitem:ga85ea849de6a118b99c8a838477f904e0" id="r_ga85ea849de6a118b99c8a838477f904e0"><td class="memTemplParams" colspan="2">template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </td></tr>
+<tr class="memitem:ga85ea849de6a118b99c8a838477f904e0 template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classvcl_1_1MeshInfo.html">MeshInfo</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga85ea849de6a118b99c8a838477f904e0">vcl::loadMeshWithInfo</a> (MeshType &amp;m, const std::string &amp;filename, const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;settings, LogType &amp;log=<a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a>)</td></tr>
+<tr class="memdesc:ga85ea849de6a118b99c8a838477f904e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a mesh from a file with the given filename, stores it in the given mesh object, and returns information about the loaded mesh components. Checks automatically the file format to load from the given filename.  <br /></td></tr>
+<tr class="memitem:ga62af46fb1fc49b8cbbe10c3278c2d49a" id="r_ga62af46fb1fc49b8cbbe10c3278c2d49a"><td class="memTemplParams" colspan="2">template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </td></tr>
+<tr class="memitem:ga62af46fb1fc49b8cbbe10c3278c2d49a template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classvcl_1_1MeshInfo.html">MeshInfo</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga62af46fb1fc49b8cbbe10c3278c2d49a">vcl::loadMeshWithInfo</a> (MeshType &amp;m, const std::string &amp;filename, LogType &amp;log=<a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a>, const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;settings=<a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a>())</td></tr>
+<tr class="memdesc:ga62af46fb1fc49b8cbbe10c3278c2d49a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a mesh from a file with the given filename, stores it in the given mesh object, and returns information about the loaded mesh components. Checks automatically the file format to load from the given filename.  <br /></td></tr>
 <tr class="memitem:ga50de9bdc1377f0e237c225e72f8d9152" id="r_ga50de9bdc1377f0e237c225e72f8d9152"><td class="memTemplParams" colspan="2">template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </td></tr>
 <tr class="memitem:ga50de9bdc1377f0e237c225e72f8d9152 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga50de9bdc1377f0e237c225e72f8d9152">vcl::loadObj</a> (MeshType &amp;m, const std::string &amp;filename, <a class="el" href="classvcl_1_1MeshInfo.html">MeshInfo</a> &amp;loadedInfo, const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;settings=<a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a>(), LogType &amp;log=<a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a>)</td></tr>
 <tr class="memdesc:ga50de9bdc1377f0e237c225e72f8d9152"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads from the given input obj file and puts the content into the mesh m.  <br /></td></tr>
@@ -243,7 +253,7 @@ Functions</h2></td></tr>
 <p>List of functions that allow to load from file an input Mesh. </p>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="ga76ddbe5b0ded12d876fd7277be8eaa72" name="ga76ddbe5b0ded12d876fd7277be8eaa72"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga76ddbe5b0ded12d876fd7277be8eaa72">&#9670;&#160;</a></span>loadMesh() <span class="overload">[1/8]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ga76ddbe5b0ded12d876fd7277be8eaa72">&#9670;&#160;</a></span>loadMesh() <span class="overload">[1/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -295,7 +305,7 @@ template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </div>
 </div>
 </div>
 <a id="gad25ba512cb80f8d2703e103e4b12c860" name="gad25ba512cb80f8d2703e103e4b12c860"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gad25ba512cb80f8d2703e103e4b12c860">&#9670;&#160;</a></span>loadMesh() <span class="overload">[2/8]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#gad25ba512cb80f8d2703e103e4b12c860">&#9670;&#160;</a></span>loadMesh() <span class="overload">[2/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -331,122 +341,6 @@ template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </div>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">filename</td><td>The filename of the file containing the mesh data. </td></tr>
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">log</td><td>The logger object to use for logging messages during loading. Default is the nullLogger object. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">settings</td><td>settings for loading the file. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>The mesh object containing the loaded mesh.</dd></dl>
-<dl class="exception"><dt>Exceptions</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classvcl_1_1UnknownFileFormatException.html" title="Exception thrown when the file format is unknown.">vcl::UnknownFileFormatException</a></td><td>if the file extension is not recognized. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="ga6c6ab49556b1ff15c2b6bdbd263924f8" name="ga6c6ab49556b1ff15c2b6bdbd263924f8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga6c6ab49556b1ff15c2b6bdbd263924f8">&#9670;&#160;</a></span>loadMesh() <span class="overload">[3/8]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </div>
-      <table class="memname">
-        <tr>
-          <td class="memname">MeshType vcl::loadMesh </td>
-          <td>(</td>
-          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>filename</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="classvcl_1_1MeshInfo.html">MeshInfo</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>loadedInfo</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>settings</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">LogType &amp;</td>          <td class="paramname"><span class="paramname"><em>log</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Loads a mesh from a file with the given filename and stores it in the returned mesh object. Checks automatically the file format to load from the given filename. </p>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
-  <table class="tparams">
-    <tr><td class="paramname">MeshType</td><td>The type of mesh to load. It must satisfy the <a class="el" href="conceptvcl_1_1MeshConcept.html" title="Concept that checks whether a type T satisfies the Mesh concept.">MeshConcept</a>. </td></tr>
-    <tr><td class="paramname">LogType</td><td>The type of logger to use. It must satisfy the <a class="el" href="conceptvcl_1_1LoggerConcept.html" title="The LoggerConcept is satisfied if the type T is a valid Logger type.">LoggerConcept</a>.</td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">filename</td><td>The filename of the file containing the mesh data. </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">loadedInfo</td><td>Information about the mesh components that have been loaded from the file. </td></tr>
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">log</td><td>The logger object to use for logging messages during loading. Default is the nullLogger object. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">settings</td><td>settings for loading the file. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>The mesh object containing the loaded mesh.</dd></dl>
-<dl class="exception"><dt>Exceptions</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classvcl_1_1UnknownFileFormatException.html" title="Exception thrown when the file format is unknown.">vcl::UnknownFileFormatException</a></td><td>if the file extension is not recognized. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="ga6e13a6f533bb2192dd92c3e93d27db75" name="ga6e13a6f533bb2192dd92c3e93d27db75"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga6e13a6f533bb2192dd92c3e93d27db75">&#9670;&#160;</a></span>loadMesh() <span class="overload">[4/8]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </div>
-      <table class="memname">
-        <tr>
-          <td class="memname">MeshType vcl::loadMesh </td>
-          <td>(</td>
-          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>filename</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="classvcl_1_1MeshInfo.html">MeshInfo</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>loadedInfo</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">LogType &amp;</td>          <td class="paramname"><span class="paramname"><em>log</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>settings</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a>()</span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Loads a mesh from a file with the given filename and stores it in the returned mesh object. Checks automatically the file format to load from the given filename. </p>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
-  <table class="tparams">
-    <tr><td class="paramname">MeshType</td><td>The type of mesh to load. It must satisfy the <a class="el" href="conceptvcl_1_1MeshConcept.html" title="Concept that checks whether a type T satisfies the Mesh concept.">MeshConcept</a>. </td></tr>
-    <tr><td class="paramname">LogType</td><td>The type of logger to use. It must satisfy the <a class="el" href="conceptvcl_1_1LoggerConcept.html" title="The LoggerConcept is satisfied if the type T is a valid Logger type.">LoggerConcept</a>.</td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">filename</td><td>The filename of the file containing the mesh data. </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">loadedInfo</td><td>Information about the mesh components that have been loaded from the file. </td></tr>
     <tr><td class="paramdir">[in,out]</td><td class="paramname">log</td><td>The logger object to use for logging messages during loading. Default is the nullLogger object. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">settings</td><td>settings for loading the file. </td></tr>
   </table>
@@ -463,7 +357,7 @@ template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </div>
 </div>
 </div>
 <a id="ga7fe57201fc4370e7c9a65a8a3748eb74" name="ga7fe57201fc4370e7c9a65a8a3748eb74"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga7fe57201fc4370e7c9a65a8a3748eb74">&#9670;&#160;</a></span>loadMesh() <span class="overload">[5/8]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7fe57201fc4370e7c9a65a8a3748eb74">&#9670;&#160;</a></span>loadMesh() <span class="overload">[3/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -520,7 +414,7 @@ template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </div>
 </div>
 </div>
 <a id="ga0f8e92f1b0fb7f135ec498cf08a91578" name="ga0f8e92f1b0fb7f135ec498cf08a91578"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga0f8e92f1b0fb7f135ec498cf08a91578">&#9670;&#160;</a></span>loadMesh() <span class="overload">[6/8]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0f8e92f1b0fb7f135ec498cf08a91578">&#9670;&#160;</a></span>loadMesh() <span class="overload">[4/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -562,132 +456,6 @@ template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </div>
   <table class="params">
     <tr><td class="paramdir">[out]</td><td class="paramname">m</td><td>The mesh object in which to store the loaded mesh. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">filename</td><td>The filename of the file containing the mesh data. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">settings</td><td>settings for loading the file. </td></tr>
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">log</td><td>The logger object to use for logging messages during loading. Default is the nullLogger object.</td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="exception"><dt>Exceptions</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classvcl_1_1UnknownFileFormatException.html" title="Exception thrown when the file format is unknown.">vcl::UnknownFileFormatException</a></td><td>if the file extension is not recognized. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="gae21495ee10c361e020eab171bd4dd48d" name="gae21495ee10c361e020eab171bd4dd48d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gae21495ee10c361e020eab171bd4dd48d">&#9670;&#160;</a></span>loadMesh() <span class="overload">[7/8]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </div>
-      <table class="memname">
-        <tr>
-          <td class="memname">void vcl::loadMesh </td>
-          <td>(</td>
-          <td class="paramtype">MeshType &amp;</td>          <td class="paramname"><span class="paramname"><em>m</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>filename</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="classvcl_1_1MeshInfo.html">MeshInfo</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>loadedInfo</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>settings</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">LogType &amp;</td>          <td class="paramname"><span class="paramname"><em>log</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Loads a mesh from a file with the given filename and stores it in the given mesh object. Checks automatically the file format to load from the given filename. </p>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
-  <table class="tparams">
-    <tr><td class="paramname">MeshType</td><td>The type of mesh to load. It must satisfy the <a class="el" href="conceptvcl_1_1MeshConcept.html" title="Concept that checks whether a type T satisfies the Mesh concept.">MeshConcept</a>. </td></tr>
-    <tr><td class="paramname">LogType</td><td>The type of logger to use. It must satisfy the <a class="el" href="conceptvcl_1_1LoggerConcept.html" title="The LoggerConcept is satisfied if the type T is a valid Logger type.">LoggerConcept</a>.</td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[out]</td><td class="paramname">m</td><td>The mesh object in which to store the loaded mesh. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">filename</td><td>The filename of the file containing the mesh data. </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">loadedInfo</td><td>Information about the mesh components that have been loaded from the file. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">settings</td><td>settings for loading the file. </td></tr>
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">log</td><td>The logger object to use for logging messages during loading. Default is the nullLogger object.</td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="exception"><dt>Exceptions</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classvcl_1_1UnknownFileFormatException.html" title="Exception thrown when the file format is unknown.">vcl::UnknownFileFormatException</a></td><td>if the file extension is not recognized. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="ga755d0d9e718e4c4da1b8c4199e876917" name="ga755d0d9e718e4c4da1b8c4199e876917"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga755d0d9e718e4c4da1b8c4199e876917">&#9670;&#160;</a></span>loadMesh() <span class="overload">[8/8]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </div>
-      <table class="memname">
-        <tr>
-          <td class="memname">void vcl::loadMesh </td>
-          <td>(</td>
-          <td class="paramtype">MeshType &amp;</td>          <td class="paramname"><span class="paramname"><em>m</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>filename</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="classvcl_1_1MeshInfo.html">MeshInfo</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>loadedInfo</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">LogType &amp;</td>          <td class="paramname"><span class="paramname"><em>log</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>settings</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a>()</span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Loads a mesh from a file with the given filename and stores it in the given mesh object. Checks automatically the file format to load from the given filename. </p>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
-  <table class="tparams">
-    <tr><td class="paramname">MeshType</td><td>The type of mesh to load. It must satisfy the <a class="el" href="conceptvcl_1_1MeshConcept.html" title="Concept that checks whether a type T satisfies the Mesh concept.">MeshConcept</a>. </td></tr>
-    <tr><td class="paramname">LogType</td><td>The type of logger to use. It must satisfy the <a class="el" href="conceptvcl_1_1LoggerConcept.html" title="The LoggerConcept is satisfied if the type T is a valid Logger type.">LoggerConcept</a>.</td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[out]</td><td class="paramname">m</td><td>The mesh object in which to store the loaded mesh. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">filename</td><td>The filename of the file containing the mesh data. </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">loadedInfo</td><td>Information about the mesh components that have been loaded from the file. </td></tr>
     <tr><td class="paramdir">[in,out]</td><td class="paramname">log</td><td>The logger object to use for logging messages during loading. Default is the nullLogger object. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">settings</td><td>settings for loading the file.</td></tr>
   </table>
@@ -703,7 +471,7 @@ template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </div>
 </div>
 </div>
 <a id="ga0ee2c2495481e5aaeefbe627e97a40fc" name="ga0ee2c2495481e5aaeefbe627e97a40fc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga0ee2c2495481e5aaeefbe627e97a40fc">&#9670;&#160;</a></span>loadMeshes() <span class="overload">[1/8]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0ee2c2495481e5aaeefbe627e97a40fc">&#9670;&#160;</a></span>loadMeshes() <span class="overload">[1/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -755,7 +523,7 @@ template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </div>
 </div>
 </div>
 <a id="gad5629c42a30413954abe2d96fc560994" name="gad5629c42a30413954abe2d96fc560994"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gad5629c42a30413954abe2d96fc560994">&#9670;&#160;</a></span>loadMeshes() <span class="overload">[2/8]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#gad5629c42a30413954abe2d96fc560994">&#9670;&#160;</a></span>loadMeshes() <span class="overload">[2/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -791,122 +559,6 @@ template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </div>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">filename</td><td>The filename of the file containing the mesh data. </td></tr>
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">log</td><td>The logger object to use for logging messages during loading. Default is the nullLogger object. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">settings</td><td>settings for loading the file. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>The vector of mesh objects in which to store the loaded meshes.</dd></dl>
-<dl class="exception"><dt>Exceptions</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classvcl_1_1UnknownFileFormatException.html" title="Exception thrown when the file format is unknown.">vcl::UnknownFileFormatException</a></td><td>if the file extension is not recognized. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="ga55a33db3632e6ac8c83ed57decc014a1" name="ga55a33db3632e6ac8c83ed57decc014a1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga55a33db3632e6ac8c83ed57decc014a1">&#9670;&#160;</a></span>loadMeshes() <span class="overload">[3/8]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </div>
-      <table class="memname">
-        <tr>
-          <td class="memname">std::vector&lt; MeshType &gt; vcl::loadMeshes </td>
-          <td>(</td>
-          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>filename</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::vector&lt; <a class="el" href="classvcl_1_1MeshInfo.html">MeshInfo</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>loadedInfo</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>settings</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">LogType &amp;</td>          <td class="paramname"><span class="paramname"><em>log</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Loads a list of meshes from a file with the given filename and stores it in the returned vector. Checks automatically the file format to load from the given filename. </p>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
-  <table class="tparams">
-    <tr><td class="paramname">MeshType</td><td>The type of mesh to load. It must satisfy the <a class="el" href="conceptvcl_1_1MeshConcept.html" title="Concept that checks whether a type T satisfies the Mesh concept.">MeshConcept</a>. </td></tr>
-    <tr><td class="paramname">LogType</td><td>The type of logger to use. It must satisfy the <a class="el" href="conceptvcl_1_1LoggerConcept.html" title="The LoggerConcept is satisfied if the type T is a valid Logger type.">LoggerConcept</a>.</td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">filename</td><td>The filename of the file containing the mesh data. </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">loadedInfo</td><td><a class="el" href="classvcl_1_1Vector.html" title="The Vector class is a generic container of objects of type T, that could have fixed or dynamic size,...">Vector</a> of information about the meshes components that have been loaded from the file. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">settings</td><td>settings for loading the file. </td></tr>
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">log</td><td>The logger object to use for logging messages during loading. Default is the nullLogger object. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>The vector of mesh objects in which to store the loaded meshes.</dd></dl>
-<dl class="exception"><dt>Exceptions</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classvcl_1_1UnknownFileFormatException.html" title="Exception thrown when the file format is unknown.">vcl::UnknownFileFormatException</a></td><td>if the file extension is not recognized. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="gacebd31b1a712120a66ae8b28428827ef" name="gacebd31b1a712120a66ae8b28428827ef"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gacebd31b1a712120a66ae8b28428827ef">&#9670;&#160;</a></span>loadMeshes() <span class="overload">[4/8]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </div>
-      <table class="memname">
-        <tr>
-          <td class="memname">std::vector&lt; MeshType &gt; vcl::loadMeshes </td>
-          <td>(</td>
-          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>filename</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::vector&lt; <a class="el" href="classvcl_1_1MeshInfo.html">MeshInfo</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>loadedInfo</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">LogType &amp;</td>          <td class="paramname"><span class="paramname"><em>log</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>settings</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a>()</span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Loads a list of meshes from a file with the given filename and stores it in the returned vector. Checks automatically the file format to load from the given filename. </p>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
-  <table class="tparams">
-    <tr><td class="paramname">MeshType</td><td>The type of mesh to load. It must satisfy the <a class="el" href="conceptvcl_1_1MeshConcept.html" title="Concept that checks whether a type T satisfies the Mesh concept.">MeshConcept</a>. </td></tr>
-    <tr><td class="paramname">LogType</td><td>The type of logger to use. It must satisfy the <a class="el" href="conceptvcl_1_1LoggerConcept.html" title="The LoggerConcept is satisfied if the type T is a valid Logger type.">LoggerConcept</a>.</td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">filename</td><td>The filename of the file containing the mesh data. </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">loadedInfo</td><td><a class="el" href="classvcl_1_1Vector.html" title="The Vector class is a generic container of objects of type T, that could have fixed or dynamic size,...">Vector</a> of information about the meshes components that have been loaded from the file. </td></tr>
     <tr><td class="paramdir">[in,out]</td><td class="paramname">log</td><td>The logger object to use for logging messages during loading. Default is the nullLogger object. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">settings</td><td>settings for loading the file. </td></tr>
   </table>
@@ -923,7 +575,7 @@ template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </div>
 </div>
 </div>
 <a id="ga083d464bc02639b2d5d2d46731b44d4b" name="ga083d464bc02639b2d5d2d46731b44d4b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga083d464bc02639b2d5d2d46731b44d4b">&#9670;&#160;</a></span>loadMeshes() <span class="overload">[5/8]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ga083d464bc02639b2d5d2d46731b44d4b">&#9670;&#160;</a></span>loadMeshes() <span class="overload">[3/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -980,7 +632,7 @@ template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </div>
 </div>
 </div>
 <a id="gaa65ff4bc5eb4aad49ae79091227f017f" name="gaa65ff4bc5eb4aad49ae79091227f017f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gaa65ff4bc5eb4aad49ae79091227f017f">&#9670;&#160;</a></span>loadMeshes() <span class="overload">[6/8]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa65ff4bc5eb4aad49ae79091227f017f">&#9670;&#160;</a></span>loadMeshes() <span class="overload">[4/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1022,132 +674,6 @@ template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </div>
   <table class="params">
     <tr><td class="paramdir">[out]</td><td class="paramname">meshes</td><td>The vector of mesh objects in which to store the loaded meshes. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">filename</td><td>The filename of the file containing the mesh data. </td></tr>
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">log</td><td>The logger object to use for logging messages during loading. Default is the nullLogger object. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">settings</td><td>settings for loading the file.</td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="exception"><dt>Exceptions</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classvcl_1_1UnknownFileFormatException.html" title="Exception thrown when the file format is unknown.">vcl::UnknownFileFormatException</a></td><td>if the file extension is not recognized. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="gace793f303f73b4d3535ba88d50af603f" name="gace793f303f73b4d3535ba88d50af603f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gace793f303f73b4d3535ba88d50af603f">&#9670;&#160;</a></span>loadMeshes() <span class="overload">[7/8]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </div>
-      <table class="memname">
-        <tr>
-          <td class="memname">void vcl::loadMeshes </td>
-          <td>(</td>
-          <td class="paramtype">std::vector&lt; MeshType &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>meshes</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>filename</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::vector&lt; <a class="el" href="classvcl_1_1MeshInfo.html">MeshInfo</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>loadedInfo</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>settings</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">LogType &amp;</td>          <td class="paramname"><span class="paramname"><em>log</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Loads a list of meshes from a file with the given filename and stores it in the given vector. Checks automatically the file format to load from the given filename. </p>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
-  <table class="tparams">
-    <tr><td class="paramname">MeshType</td><td>The type of mesh to load. It must satisfy the <a class="el" href="conceptvcl_1_1MeshConcept.html" title="Concept that checks whether a type T satisfies the Mesh concept.">MeshConcept</a>. </td></tr>
-    <tr><td class="paramname">LogType</td><td>The type of logger to use. It must satisfy the <a class="el" href="conceptvcl_1_1LoggerConcept.html" title="The LoggerConcept is satisfied if the type T is a valid Logger type.">LoggerConcept</a>.</td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[out]</td><td class="paramname">meshes</td><td>The vector of mesh objects in which to store the loaded meshes. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">filename</td><td>The filename of the file containing the mesh data. </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">loadedInfo</td><td><a class="el" href="classvcl_1_1Vector.html" title="The Vector class is a generic container of objects of type T, that could have fixed or dynamic size,...">Vector</a> of information about the meshes components that have been loaded from the file. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">settings</td><td>settings for loading the file. </td></tr>
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">log</td><td>The logger object to use for logging messages during loading. Default is the nullLogger object.</td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="exception"><dt>Exceptions</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classvcl_1_1UnknownFileFormatException.html" title="Exception thrown when the file format is unknown.">vcl::UnknownFileFormatException</a></td><td>if the file extension is not recognized. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="ga466ca92447216e56fe8632c97fa60eb4" name="ga466ca92447216e56fe8632c97fa60eb4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga466ca92447216e56fe8632c97fa60eb4">&#9670;&#160;</a></span>loadMeshes() <span class="overload">[8/8]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </div>
-      <table class="memname">
-        <tr>
-          <td class="memname">void vcl::loadMeshes </td>
-          <td>(</td>
-          <td class="paramtype">std::vector&lt; MeshType &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>meshes</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>filename</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::vector&lt; <a class="el" href="classvcl_1_1MeshInfo.html">MeshInfo</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>loadedInfo</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">LogType &amp;</td>          <td class="paramname"><span class="paramname"><em>log</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>settings</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a>()</span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Loads a list of meshes from a file with the given filename and stores it in the given vector. Checks automatically the file format to load from the given filename. </p>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
-  <table class="tparams">
-    <tr><td class="paramname">MeshType</td><td>The type of mesh to load. It must satisfy the <a class="el" href="conceptvcl_1_1MeshConcept.html" title="Concept that checks whether a type T satisfies the Mesh concept.">MeshConcept</a>. </td></tr>
-    <tr><td class="paramname">LogType</td><td>The type of logger to use. It must satisfy the <a class="el" href="conceptvcl_1_1LoggerConcept.html" title="The LoggerConcept is satisfied if the type T is a valid Logger type.">LoggerConcept</a>.</td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[out]</td><td class="paramname">meshes</td><td>The vector of mesh objects in which to store the loaded meshes. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">filename</td><td>The filename of the file containing the mesh data. </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">loadedInfo</td><td><a class="el" href="classvcl_1_1Vector.html" title="The Vector class is a generic container of objects of type T, that could have fixed or dynamic size,...">Vector</a> of information about the meshes components that have been loaded from the file. </td></tr>
     <tr><td class="paramdir">[in,out]</td><td class="paramname">log</td><td>The logger object to use for logging messages during loading. Default is the nullLogger object. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">settings</td><td>settings for loading the file.</td></tr>
   </table>
@@ -1191,6 +717,226 @@ template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </div>
 
 </div>
 </div>
+<a id="ga91bc4bb2b875d5e389c0c341428cb757" name="ga91bc4bb2b875d5e389c0c341428cb757"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga91bc4bb2b875d5e389c0c341428cb757">&#9670;&#160;</a></span>loadMeshesWithInfo() <span class="overload">[1/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::pair&lt; std::vector&lt; MeshType &gt;, std::vector&lt; <a class="el" href="classvcl_1_1MeshInfo.html">MeshInfo</a> &gt; &gt; vcl::loadMeshesWithInfo </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>filename</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>settings</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LogType &amp;</td>          <td class="paramname"><span class="paramname"><em>log</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Loads a list of meshes from a file with the given filename and returns a pair containing the loaded meshes vector and a vector of <a class="el" href="classvcl_1_1MeshInfo.html" title="A simple class that allows to store which elements and their components have been imported/loaded or ...">MeshInfo</a> describing the loaded components for each mesh. Checks automatically the file format to load from the given filename. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">MeshType</td><td>The type of mesh to load. It must satisfy the <a class="el" href="conceptvcl_1_1MeshConcept.html" title="Concept that checks whether a type T satisfies the Mesh concept.">MeshConcept</a>. </td></tr>
+    <tr><td class="paramname">LogType</td><td>The type of logger to use. It must satisfy the <a class="el" href="conceptvcl_1_1LoggerConcept.html" title="The LoggerConcept is satisfied if the type T is a valid Logger type.">LoggerConcept</a>.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">filename</td><td>The filename of the file containing the mesh data. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">settings</td><td>settings for loading the file. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">log</td><td>The logger object to use for logging messages during loading. Default is the nullLogger object. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A pair containing the vector of loaded mesh objects and a vector of <a class="el" href="classvcl_1_1MeshInfo.html" title="A simple class that allows to store which elements and their components have been imported/loaded or ...">MeshInfo</a> objects describing the components loaded for each mesh.</dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classvcl_1_1UnknownFileFormatException.html" title="Exception thrown when the file format is unknown.">vcl::UnknownFileFormatException</a></td><td>if the file extension is not recognized. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaaf6dd90cea8f966db293f68c1d6268a0" name="gaaf6dd90cea8f966db293f68c1d6268a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaaf6dd90cea8f966db293f68c1d6268a0">&#9670;&#160;</a></span>loadMeshesWithInfo() <span class="overload">[2/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::pair&lt; std::vector&lt; MeshType &gt;, std::vector&lt; <a class="el" href="classvcl_1_1MeshInfo.html">MeshInfo</a> &gt; &gt; vcl::loadMeshesWithInfo </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>filename</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LogType &amp;</td>          <td class="paramname"><span class="paramname"><em>log</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>settings</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a>()</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Loads a list of meshes from a file with the given filename and returns a pair containing the loaded meshes vector and a vector of <a class="el" href="classvcl_1_1MeshInfo.html" title="A simple class that allows to store which elements and their components have been imported/loaded or ...">MeshInfo</a> describing the loaded components for each mesh. Checks automatically the file format to load from the given filename. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">MeshType</td><td>The type of mesh to load. It must satisfy the <a class="el" href="conceptvcl_1_1MeshConcept.html" title="Concept that checks whether a type T satisfies the Mesh concept.">MeshConcept</a>. </td></tr>
+    <tr><td class="paramname">LogType</td><td>The type of logger to use. It must satisfy the <a class="el" href="conceptvcl_1_1LoggerConcept.html" title="The LoggerConcept is satisfied if the type T is a valid Logger type.">LoggerConcept</a>.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">filename</td><td>The filename of the file containing the mesh data. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">log</td><td>The logger object to use for logging messages during loading. Default is the nullLogger object. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">settings</td><td>settings for loading the file. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A pair containing the vector of loaded mesh objects and a vector of <a class="el" href="classvcl_1_1MeshInfo.html" title="A simple class that allows to store which elements and their components have been imported/loaded or ...">MeshInfo</a> objects describing the components loaded for each mesh.</dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classvcl_1_1UnknownFileFormatException.html" title="Exception thrown when the file format is unknown.">vcl::UnknownFileFormatException</a></td><td>if the file extension is not recognized. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaecf49337fd449830084e0c10704a2181" name="gaecf49337fd449830084e0c10704a2181"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaecf49337fd449830084e0c10704a2181">&#9670;&#160;</a></span>loadMeshesWithInfo() <span class="overload">[3/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="classvcl_1_1MeshInfo.html">MeshInfo</a> &gt; vcl::loadMeshesWithInfo </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; MeshType &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>meshes</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>filename</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>settings</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LogType &amp;</td>          <td class="paramname"><span class="paramname"><em>log</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Loads a list of meshes from a file with the given filename, stores it in the given vector, and returns a vector of <a class="el" href="classvcl_1_1MeshInfo.html" title="A simple class that allows to store which elements and their components have been imported/loaded or ...">MeshInfo</a> describing the loaded components for each mesh. Checks automatically the file format to load from the given filename. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">MeshType</td><td>The type of mesh to load. It must satisfy the <a class="el" href="conceptvcl_1_1MeshConcept.html" title="Concept that checks whether a type T satisfies the Mesh concept.">MeshConcept</a>. </td></tr>
+    <tr><td class="paramname">LogType</td><td>The type of logger to use. It must satisfy the <a class="el" href="conceptvcl_1_1LoggerConcept.html" title="The LoggerConcept is satisfied if the type T is a valid Logger type.">LoggerConcept</a>.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">meshes</td><td>The vector of mesh objects in which to store the loaded meshes. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">filename</td><td>The filename of the file containing the mesh data. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">settings</td><td>settings for loading the file. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">log</td><td>The logger object to use for logging messages during loading. Default is the nullLogger object. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="classvcl_1_1Vector.html" title="The Vector class is a generic container of objects of type T, that could have fixed or dynamic size,...">Vector</a> of <a class="el" href="classvcl_1_1MeshInfo.html" title="A simple class that allows to store which elements and their components have been imported/loaded or ...">MeshInfo</a> objects describing the components loaded from the file for each mesh.</dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classvcl_1_1UnknownFileFormatException.html" title="Exception thrown when the file format is unknown.">vcl::UnknownFileFormatException</a></td><td>if the file extension is not recognized. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gacabc2476242c28ec1457fcbaf55361ae" name="gacabc2476242c28ec1457fcbaf55361ae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gacabc2476242c28ec1457fcbaf55361ae">&#9670;&#160;</a></span>loadMeshesWithInfo() <span class="overload">[4/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="classvcl_1_1MeshInfo.html">MeshInfo</a> &gt; vcl::loadMeshesWithInfo </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; MeshType &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>meshes</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>filename</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LogType &amp;</td>          <td class="paramname"><span class="paramname"><em>log</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>settings</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a>()</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Loads a list of meshes from a file with the given filename, stores it in the given vector, and returns a vector of <a class="el" href="classvcl_1_1MeshInfo.html" title="A simple class that allows to store which elements and their components have been imported/loaded or ...">MeshInfo</a> describing the loaded components for each mesh. Checks automatically the file format to load from the given filename. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">MeshType</td><td>The type of mesh to load. It must satisfy the <a class="el" href="conceptvcl_1_1MeshConcept.html" title="Concept that checks whether a type T satisfies the Mesh concept.">MeshConcept</a>. </td></tr>
+    <tr><td class="paramname">LogType</td><td>The type of logger to use. It must satisfy the <a class="el" href="conceptvcl_1_1LoggerConcept.html" title="The LoggerConcept is satisfied if the type T is a valid Logger type.">LoggerConcept</a>.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">meshes</td><td>The vector of mesh objects in which to store the loaded meshes. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">filename</td><td>The filename of the file containing the mesh data. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">log</td><td>The logger object to use for logging messages during loading. Default is the nullLogger object. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">settings</td><td>settings for loading the file. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="classvcl_1_1Vector.html" title="The Vector class is a generic container of objects of type T, that could have fixed or dynamic size,...">Vector</a> of <a class="el" href="classvcl_1_1MeshInfo.html" title="A simple class that allows to store which elements and their components have been imported/loaded or ...">MeshInfo</a> objects describing the components loaded from the file for each mesh.</dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classvcl_1_1UnknownFileFormatException.html" title="Exception thrown when the file format is unknown.">vcl::UnknownFileFormatException</a></td><td>if the file extension is not recognized. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="gaca2ffd01c19343c95dea0e1966921f45" name="gaca2ffd01c19343c95dea0e1966921f45"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gaca2ffd01c19343c95dea0e1966921f45">&#9670;&#160;</a></span>loadMeshFormats()</h2>
 
@@ -1217,6 +963,226 @@ template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </div>
 <p>Returns the set of mesh formats supported for loading a single <a class="el" href="classvcl_1_1Mesh.html" title="The Mesh class represents a generic mesh composed of element containers (VertexContainer,...">Mesh</a> from file. </p>
 <p>The set contains all the mesh formats that can be loaded using all the external libraries compiled with VCLib.</p>
 <dl class="section return"><dt>Returns</dt><dd>A set of mesh formats supported for loading. </dd></dl>
+
+</div>
+</div>
+<a id="gadf6b2b69e95179738df6698aae435864" name="gadf6b2b69e95179738df6698aae435864"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gadf6b2b69e95179738df6698aae435864">&#9670;&#160;</a></span>loadMeshWithInfo() <span class="overload">[1/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::pair&lt; MeshType, <a class="el" href="classvcl_1_1MeshInfo.html">MeshInfo</a> &gt; vcl::loadMeshWithInfo </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>filename</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>settings</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LogType &amp;</td>          <td class="paramname"><span class="paramname"><em>log</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Loads a mesh from a file with the given filename and returns a pair containing the loaded mesh object and information about the loaded mesh components. Checks automatically the file format to load from the given filename. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">MeshType</td><td>The type of mesh to load. It must satisfy the <a class="el" href="conceptvcl_1_1MeshConcept.html" title="Concept that checks whether a type T satisfies the Mesh concept.">MeshConcept</a>. </td></tr>
+    <tr><td class="paramname">LogType</td><td>The type of logger to use. It must satisfy the <a class="el" href="conceptvcl_1_1LoggerConcept.html" title="The LoggerConcept is satisfied if the type T is a valid Logger type.">LoggerConcept</a>.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">filename</td><td>The filename of the file containing the mesh data. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">settings</td><td>settings for loading the file. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">log</td><td>The logger object to use for logging messages during loading. Default is the nullLogger object. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A pair containing the loaded mesh object and a <a class="el" href="classvcl_1_1MeshInfo.html" title="A simple class that allows to store which elements and their components have been imported/loaded or ...">MeshInfo</a> object describing the components loaded from the file.</dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classvcl_1_1UnknownFileFormatException.html" title="Exception thrown when the file format is unknown.">vcl::UnknownFileFormatException</a></td><td>if the file extension is not recognized. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gad478a997dcbc08c1d118e02cf0394f73" name="gad478a997dcbc08c1d118e02cf0394f73"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad478a997dcbc08c1d118e02cf0394f73">&#9670;&#160;</a></span>loadMeshWithInfo() <span class="overload">[2/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::pair&lt; MeshType, <a class="el" href="classvcl_1_1MeshInfo.html">MeshInfo</a> &gt; vcl::loadMeshWithInfo </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>filename</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LogType &amp;</td>          <td class="paramname"><span class="paramname"><em>log</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>settings</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a>()</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Loads a mesh from a file with the given filename and returns a pair containing the loaded mesh object and information about the loaded mesh components. Checks automatically the file format to load from the given filename. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">MeshType</td><td>The type of mesh to load. It must satisfy the <a class="el" href="conceptvcl_1_1MeshConcept.html" title="Concept that checks whether a type T satisfies the Mesh concept.">MeshConcept</a>. </td></tr>
+    <tr><td class="paramname">LogType</td><td>The type of logger to use. It must satisfy the <a class="el" href="conceptvcl_1_1LoggerConcept.html" title="The LoggerConcept is satisfied if the type T is a valid Logger type.">LoggerConcept</a>.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">filename</td><td>The filename of the file containing the mesh data. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">log</td><td>The logger object to use for logging messages during loading. Default is the nullLogger object. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">settings</td><td>settings for loading the file. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A pair containing the loaded mesh object and a <a class="el" href="classvcl_1_1MeshInfo.html" title="A simple class that allows to store which elements and their components have been imported/loaded or ...">MeshInfo</a> object describing the components loaded from the file.</dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classvcl_1_1UnknownFileFormatException.html" title="Exception thrown when the file format is unknown.">vcl::UnknownFileFormatException</a></td><td>if the file extension is not recognized. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga85ea849de6a118b99c8a838477f904e0" name="ga85ea849de6a118b99c8a838477f904e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga85ea849de6a118b99c8a838477f904e0">&#9670;&#160;</a></span>loadMeshWithInfo() <span class="overload">[3/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classvcl_1_1MeshInfo.html">MeshInfo</a> vcl::loadMeshWithInfo </td>
+          <td>(</td>
+          <td class="paramtype">MeshType &amp;</td>          <td class="paramname"><span class="paramname"><em>m</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>filename</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>settings</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LogType &amp;</td>          <td class="paramname"><span class="paramname"><em>log</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Loads a mesh from a file with the given filename, stores it in the given mesh object, and returns information about the loaded mesh components. Checks automatically the file format to load from the given filename. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">MeshType</td><td>The type of mesh to load. It must satisfy the <a class="el" href="conceptvcl_1_1MeshConcept.html" title="Concept that checks whether a type T satisfies the Mesh concept.">MeshConcept</a>. </td></tr>
+    <tr><td class="paramname">LogType</td><td>The type of logger to use. It must satisfy the <a class="el" href="conceptvcl_1_1LoggerConcept.html" title="The LoggerConcept is satisfied if the type T is a valid Logger type.">LoggerConcept</a>.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">m</td><td>The mesh object in which to store the loaded mesh. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">filename</td><td>The filename of the file containing the mesh data. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">settings</td><td>settings for loading the file. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">log</td><td>The logger object to use for logging messages during loading. Default is the nullLogger object. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A <a class="el" href="classvcl_1_1MeshInfo.html" title="A simple class that allows to store which elements and their components have been imported/loaded or ...">MeshInfo</a> object describing the components loaded from the file.</dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classvcl_1_1UnknownFileFormatException.html" title="Exception thrown when the file format is unknown.">vcl::UnknownFileFormatException</a></td><td>if the file extension is not recognized. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga62af46fb1fc49b8cbbe10c3278c2d49a" name="ga62af46fb1fc49b8cbbe10c3278c2d49a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga62af46fb1fc49b8cbbe10c3278c2d49a">&#9670;&#160;</a></span>loadMeshWithInfo() <span class="overload">[4/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classvcl_1_1MeshInfo.html">MeshInfo</a> vcl::loadMeshWithInfo </td>
+          <td>(</td>
+          <td class="paramtype">MeshType &amp;</td>          <td class="paramname"><span class="paramname"><em>m</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>filename</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LogType &amp;</td>          <td class="paramname"><span class="paramname"><em>log</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>settings</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="structvcl_1_1LoadSettings.html">LoadSettings</a>()</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Loads a mesh from a file with the given filename, stores it in the given mesh object, and returns information about the loaded mesh components. Checks automatically the file format to load from the given filename. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">MeshType</td><td>The type of mesh to load. It must satisfy the <a class="el" href="conceptvcl_1_1MeshConcept.html" title="Concept that checks whether a type T satisfies the Mesh concept.">MeshConcept</a>. </td></tr>
+    <tr><td class="paramname">LogType</td><td>The type of logger to use. It must satisfy the <a class="el" href="conceptvcl_1_1LoggerConcept.html" title="The LoggerConcept is satisfied if the type T is a valid Logger type.">LoggerConcept</a>.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">m</td><td>The mesh object in which to store the loaded mesh. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">filename</td><td>The filename of the file containing the mesh data. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">log</td><td>The logger object to use for logging messages during loading. Default is the nullLogger object. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">settings</td><td>settings for loading the file. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A <a class="el" href="classvcl_1_1MeshInfo.html" title="A simple class that allows to store which elements and their components have been imported/loaded or ...">MeshInfo</a> object describing the components loaded from the file.</dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classvcl_1_1UnknownFileFormatException.html" title="Exception thrown when the file format is unknown.">vcl::UnknownFileFormatException</a></td><td>if the file extension is not recognized. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

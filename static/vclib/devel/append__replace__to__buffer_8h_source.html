@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -218,16 +228,16 @@ $(function(){initNavTree('append__replace__to__buffer_8h_source.html','',''); })
 <div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span> </div>
 <div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>    assert(vertsToDuplicate.size() == facesToReassign.size());</div>
 <div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span> </div>
-<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> NUM_ROWS = mesh.faceCount();</div>
-<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>    <span class="keyword">auto</span> faceCompIndices = detail::faceCompactIndices(mesh, <span class="keyword">true</span>);</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> NUM_ROWS        = mesh.faceCount();</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>    <span class="keyword">auto</span>            faceCompIndices = detail::faceCompactIndices(mesh, <span class="keyword">true</span>);</div>
 <div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span> </div>
 <div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>    <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> vFirst = mesh.vertexCount();</div>
 <div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>    <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> vLast  = mesh.vertexCount() + vertsToDuplicate.size();</div>
 <div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>    <span class="keywordflow">for</span> (<a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> vi = vFirst; <span class="keyword">const</span> <span class="keyword">auto</span>&amp; faces : facesToReassign) {</div>
 <div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>        <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; f : faces) {</div>
-<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>            <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> fRow = faceCompIndices.empty() ? f.first : faceCompIndices[f.first];</div>
-<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>            at(buffer, fRow, f.second, NUM_ROWS, <a class="code hl_function" href="group__mesh__stat.html#gad5656feacf649e99e4d3113855f20249">largestFaceSize</a>, storage) =</div>
-<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>                vi;</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>            <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> fRow =</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>                faceCompIndices.empty() ? f.first : faceCompIndices[f.first];</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>            at(buffer, fRow, f.second, NUM_ROWS, <a class="code hl_function" href="group__mesh__stat.html#gad5656feacf649e99e4d3113855f20249">largestFaceSize</a>, storage) = vi;</div>
 <div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>        }</div>
 <div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>        ++vi;</div>
 <div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>    }</div>
@@ -257,8 +267,8 @@ $(function(){initNavTree('append__replace__to__buffer_8h_source.html','',''); })
 <div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>    <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> vFirst = mesh.vertexCount();</div>
 <div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>    <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> vLast  = mesh.vertexCount() + vertsToDuplicate.size();</div>
 <div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span> </div>
-<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> NUM_ROWS = indexMap.<a class="code hl_function" href="classvcl_1_1TriPolyIndexBiMap.html#a9f575e40492b76d5abc79063b0e64885">triangleCount</a>();</div>
-<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>    <span class="keyword">auto</span> vertCompIndices = detail::vertCompactIndices(mesh, <span class="keyword">true</span>);</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> NUM_ROWS        = indexMap.<a class="code hl_function" href="classvcl_1_1TriPolyIndexBiMap.html#a9f575e40492b76d5abc79063b0e64885">triangleCount</a>();</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>    <span class="keyword">auto</span>            vertCompIndices = detail::vertCompactIndices(mesh, <span class="keyword">true</span>);</div>
 <div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span> </div>
 <div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>    <span class="comment">// the facesToReassign lists for each vertex contain pairs that in the</span></div>
 <div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>    <span class="comment">// second element store the index of the vertex in the face. However, the</span></div>
@@ -270,346 +280,348 @@ $(function(){initNavTree('append__replace__to__buffer_8h_source.html','',''); })
 <div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>                                    vertsToDuplicate, facesToReassign)) {</div>
 <div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>        <span class="comment">// vert is the vertex index in the mesh that we need to reassign with</span></div>
 <div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>        <span class="comment">// the index vi in the buffer</span></div>
-<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>        <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> targetVert = vertCompIndices.empty() ? vert : vertCompIndices[vert];</div>
-<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span> </div>
-<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>        <span class="comment">// for each face f that has at least a vertex to reassign</span></div>
-<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>        <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; f : faces) {</div>
-<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>            <span class="comment">// get the triangle indices of the face using the index map</span></div>
-<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>            <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> tBegin = indexMap.<a class="code hl_function" href="classvcl_1_1TriPolyIndexBiMap.html#ab7695eca101d5a788daf6caa0900131a">triangleBegin</a>(f.first);</div>
-<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>            <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> tEnd   = tBegin + indexMap.<a class="code hl_function" href="classvcl_1_1TriPolyIndexBiMap.html#a9f575e40492b76d5abc79063b0e64885">triangleCount</a>(f.first);</div>
-<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>            <span class="keywordflow">for</span> (<a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> t = tBegin; t &lt; tEnd;</div>
-<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>                 ++t) {                        <span class="comment">// look into the triangles</span></div>
-<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>                <span class="keywordflow">for</span> (uint j = 0; j &lt; 3; ++j) { <span class="comment">// for each vertex of triangle</span></div>
-<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>                    <span class="keyword">auto</span>&amp; triVert = at(buffer, t, j, NUM_ROWS, 3, storage);</div>
-<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>                    <span class="keywordflow">if</span> (triVert == targetVert) {</div>
-<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>                        triVert = vi;</div>
-<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>                    }</div>
-<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>                }</div>
-<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>            }</div>
-<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>        }</div>
-<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>        ++vi;</div>
-<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>    }</div>
-<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>}</div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>        <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> targetVert =</div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>            vertCompIndices.empty() ? vert : vertCompIndices[vert];</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span> </div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>        <span class="comment">// for each face f that has at least a vertex to reassign</span></div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>        <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; f : faces) {</div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>            <span class="comment">// get the triangle indices of the face using the index map</span></div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>            <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> tBegin = indexMap.<a class="code hl_function" href="classvcl_1_1TriPolyIndexBiMap.html#ab7695eca101d5a788daf6caa0900131a">triangleBegin</a>(f.first);</div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>            <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> tEnd   = tBegin + indexMap.<a class="code hl_function" href="classvcl_1_1TriPolyIndexBiMap.html#a9f575e40492b76d5abc79063b0e64885">triangleCount</a>(f.first);</div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>            <span class="keywordflow">for</span> (<a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> t = tBegin; t &lt; tEnd;</div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>                 ++t) {                        <span class="comment">// look into the triangles</span></div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>                <span class="keywordflow">for</span> (uint j = 0; j &lt; 3; ++j) { <span class="comment">// for each vertex of triangle</span></div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>                    <span class="keyword">auto</span>&amp; triVert = at(buffer, t, j, NUM_ROWS, 3, storage);</div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>                    <span class="keywordflow">if</span> (triVert == targetVert) {</div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>                        triVert = vi;</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>                    }</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>                }</div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>            }</div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>        }</div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>        ++vi;</div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>    }</div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>}</div>
 </div>
-<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span></div>
-<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span><span class="keyword">template</span>&lt;FaceMeshConcept MeshType&gt;</div>
-<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span><span class="keywordtype">void</span> permuteFaceVertexIndicesByFunctionToBuffer(</div>
-<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>    <span class="keyword">const</span> MeshType&amp; mesh,</div>
-<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>    <span class="keyword">auto</span>*           buffer,</div>
-<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>    <span class="keyword">const</span> std::function&lt;<span class="keywordtype">bool</span>(<a class="code hl_typedef" href="group__mesh__traits.html#ga2fdea29c6da94cfa9a0a76de3d1b361e">ConstFaceType&lt;MeshType&gt;</a>, <a class="code hl_typedef" href="group__mesh__traits.html#ga2fdea29c6da94cfa9a0a76de3d1b361e">ConstFaceType&lt;MeshType&gt;</a>)&gt;&amp;</div>
-<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>                       func,</div>
-<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>    TriPolyIndexBiMap&amp; indexMap = detail::indexMap)</div>
-<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>{</div>
-<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>    <span class="keyword">using </span><a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a>         = <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType&lt;MeshType&gt;</a>;</div>
-<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>    <span class="keyword">using </span>BufferElementType = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(*buffer)&gt;;</div>
-<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span> </div>
-<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>    <span class="comment">// get the list of face indices sorted by material ID and using the given</span></div>
-<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>    <span class="comment">// face comparator function. The result contains original container indices</span></div>
-<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>    <span class="comment">// of non-deleted faces in sorted order:</span></div>
-<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>    <span class="keyword">auto</span> sortedFaceContainerIndices =</div>
-<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>        sortFaceIndicesByFunction(mesh, func, <span class="keyword">false</span>);</div>
-<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span> </div>
-<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>    <span class="comment">// sortedFaceContainerIndices[newPos] = originalContainerIndex</span></div>
-<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>    <span class="comment">// (only non-deleted faces, in the desired new order)</span></div>
-<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span> </div>
-<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>    <span class="keywordtype">bool</span> isIndexMapEmpty = indexMap.<a class="code hl_function" href="classvcl_1_1TriPolyIndexBiMap.html#a9f575e40492b76d5abc79063b0e64885">triangleCount</a>() == 0;</div>
-<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span> </div>
-<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>    <span class="comment">// temporary copy of the buffer</span></div>
-<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>    <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> buffSize =</div>
-<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>        isIndexMapEmpty ? mesh.faceCount() : indexMap.<a class="code hl_function" href="classvcl_1_1TriPolyIndexBiMap.html#a9f575e40492b76d5abc79063b0e64885">triangleCount</a>();</div>
-<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>    std::vector&lt;BufferElementType&gt; bufferCopy(buffSize * 3);</div>
-<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span> </div>
-<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>    <span class="comment">// temporary indexmap (not used if input map is empty)</span></div>
-<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>    TriPolyIndexBiMap indexMapCopy;</div>
-<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span> </div>
-<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>    <span class="keywordflow">if</span> (!isIndexMapEmpty)</div>
-<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>        indexMapCopy.reserve(indexMap.<a class="code hl_function" href="classvcl_1_1TriPolyIndexBiMap.html#a9f575e40492b76d5abc79063b0e64885">triangleCount</a>(), indexMap.<a class="code hl_function" href="classvcl_1_1TriPolyIndexBiMap.html#ad4cf26786ba40eb67233efd6b616de96">polygonCount</a>());</div>
-<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span> </div>
-<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>    <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> copiedTriangles = 0;</div>
-<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>    <span class="keyword">auto</span> faceCompIndices = detail::faceCompactIndices(mesh, <span class="keyword">true</span>);</div>
-<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span> </div>
-<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>    <span class="keywordflow">for</span> (std::size_t i = 0; i &lt; sortedFaceContainerIndices.size(); ++i) {</div>
-<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>        <span class="comment">// place the triangles associated to the face at new position i</span></div>
-<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>        <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> polyIndex = sortedFaceContainerIndices[i];</div>
-<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>        <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> firstTri =</div>
-<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>            isIndexMapEmpty ?</div>
-<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>                (faceCompIndices.empty() ? polyIndex : faceCompIndices[polyIndex]) :</div>
-<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span>                indexMap.triangleBegin(polyIndex);</div>
-<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span>        <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> nTris =</div>
-<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span>            isIndexMapEmpty ? 1 : indexMap.<a class="code hl_function" href="classvcl_1_1TriPolyIndexBiMap.html#a9f575e40492b76d5abc79063b0e64885">triangleCount</a>(polyIndex);</div>
-<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span> </div>
-<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span>        std::copy(</div>
-<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span>            buffer + firstTri * 3,</div>
-<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span>            buffer + (firstTri + nTris) * 3,</div>
-<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span>            bufferCopy.data() + copiedTriangles * 3);</div>
-<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span> </div>
-<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span>        <span class="keywordflow">if</span> (!isIndexMapEmpty) {</div>
-<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span>            <span class="keywordflow">for</span> (<a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> t = copiedTriangles; t &lt; copiedTriangles + nTris;</div>
-<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span>                 ++t) {</div>
-<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span>                indexMapCopy.insert(t, polyIndex);</div>
-<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span>            }</div>
-<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span>        }</div>
-<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span> </div>
-<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span>        copiedTriangles += nTris;</div>
-<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span>    }</div>
-<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span> </div>
-<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span>    <span class="comment">// copy back</span></div>
-<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span>    std::copy(</div>
-<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span>        bufferCopy.begin(), bufferCopy.begin() + copiedTriangles * 3, buffer);</div>
-<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span> </div>
-<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span>    <span class="keywordflow">if</span> (!isIndexMapEmpty)</div>
-<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span>        indexMap = std::move(indexMapCopy);</div>
-<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span>}</div>
-<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span></div>
-<div class="line"><a id="l00434" name="l00434"></a><span class="lineno">  434</span><span class="keyword">template</span>&lt;MeshConcept MeshType&gt;</div>
-<div class="foldopen" id="foldopen00435" data-start="{" data-end="}">
-<div class="line"><a id="l00435" name="l00435"></a><span class="lineno"><a class="line" href="group__append__replace__to__buffer.html#gaad259e3fe1173997112002e118016d25">  435</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="group__append__replace__to__buffer.html#gaad259e3fe1173997112002e118016d25">appendDuplicateVertexSelectionToBuffer</a>(</div>
-<div class="line"><a id="l00436" name="l00436"></a><span class="lineno">  436</span>    <span class="keyword">const</span> MeshType&amp;                       mesh,</div>
-<div class="line"><a id="l00437" name="l00437"></a><span class="lineno">  437</span>    <span class="keyword">const</span> std::list&lt;<a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType&lt;MeshType&gt;</a>&gt;&amp; vertsToDuplicate,</div>
-<div class="line"><a id="l00438" name="l00438"></a><span class="lineno">  438</span>    <span class="keyword">auto</span>*                                 buffer)</div>
-<div class="line"><a id="l00439" name="l00439"></a><span class="lineno">  439</span>{</div>
-<div class="line"><a id="l00440" name="l00440"></a><span class="lineno">  440</span>    <span class="keyword">using </span><a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> = <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType&lt;MeshType&gt;</a>;</div>
-<div class="line"><a id="l00441" name="l00441"></a><span class="lineno">  441</span> </div>
-<div class="line"><a id="l00442" name="l00442"></a><span class="lineno">  442</span>    <span class="comment">// no vertices to duplicate, do nothing</span></div>
-<div class="line"><a id="l00443" name="l00443"></a><span class="lineno">  443</span>    <span class="keywordflow">if</span> (vertsToDuplicate.empty())</div>
-<div class="line"><a id="l00444" name="l00444"></a><span class="lineno">  444</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00445" name="l00445"></a><span class="lineno">  445</span> </div>
-<div class="line"><a id="l00446" name="l00446"></a><span class="lineno">  446</span>    <span class="keywordflow">for</span> (<a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> i = mesh.vertexCount(); <span class="keyword">const</span> <span class="keyword">auto</span>&amp; v : vertsToDuplicate) {</div>
-<div class="line"><a id="l00447" name="l00447"></a><span class="lineno">  447</span>        buffer[i] = mesh.vertex(v).selected();</div>
-<div class="line"><a id="l00448" name="l00448"></a><span class="lineno">  448</span>        ++i;</div>
-<div class="line"><a id="l00449" name="l00449"></a><span class="lineno">  449</span>    }</div>
-<div class="line"><a id="l00450" name="l00450"></a><span class="lineno">  450</span>}</div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span></div>
+<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span><span class="keyword">template</span>&lt;FaceMeshConcept MeshType&gt;</div>
+<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span><span class="keywordtype">void</span> permuteFaceVertexIndicesByFunctionToBuffer(</div>
+<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>    <span class="keyword">const</span> MeshType&amp; mesh,</div>
+<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>    <span class="keyword">auto</span>*           buffer,</div>
+<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>    <span class="keyword">const</span> std::function&lt;<span class="keywordtype">bool</span>(<a class="code hl_typedef" href="group__mesh__traits.html#ga2fdea29c6da94cfa9a0a76de3d1b361e">ConstFaceType&lt;MeshType&gt;</a>, <a class="code hl_typedef" href="group__mesh__traits.html#ga2fdea29c6da94cfa9a0a76de3d1b361e">ConstFaceType&lt;MeshType&gt;</a>)&gt;&amp;</div>
+<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>                       func,</div>
+<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>    TriPolyIndexBiMap&amp; indexMap = detail::indexMap)</div>
+<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>{</div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>    <span class="keyword">using </span><a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a>         = <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType&lt;MeshType&gt;</a>;</div>
+<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>    <span class="keyword">using </span>BufferElementType = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(*buffer)&gt;;</div>
+<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span> </div>
+<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>    <span class="comment">// get the list of face indices sorted by material ID and using the given</span></div>
+<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>    <span class="comment">// face comparator function. The result contains original container indices</span></div>
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>    <span class="comment">// of non-deleted faces in sorted order:</span></div>
+<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>    <span class="keyword">auto</span> sortedFaceContainerIndices =</div>
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>        sortFaceIndicesByFunction(mesh, func, <span class="keyword">false</span>);</div>
+<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span> </div>
+<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>    <span class="comment">// sortedFaceContainerIndices[newPos] = originalContainerIndex</span></div>
+<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>    <span class="comment">// (only non-deleted faces, in the desired new order)</span></div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span> </div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>    <span class="keywordtype">bool</span> isIndexMapEmpty = indexMap.<a class="code hl_function" href="classvcl_1_1TriPolyIndexBiMap.html#a9f575e40492b76d5abc79063b0e64885">triangleCount</a>() == 0;</div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span> </div>
+<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>    <span class="comment">// temporary copy of the buffer</span></div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>    <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> buffSize =</div>
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>        isIndexMapEmpty ? mesh.faceCount() : indexMap.<a class="code hl_function" href="classvcl_1_1TriPolyIndexBiMap.html#a9f575e40492b76d5abc79063b0e64885">triangleCount</a>();</div>
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>    std::vector&lt;BufferElementType&gt; bufferCopy(buffSize * 3);</div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span> </div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>    <span class="comment">// temporary indexmap (not used if input map is empty)</span></div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>    TriPolyIndexBiMap indexMapCopy;</div>
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span> </div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>    <span class="keywordflow">if</span> (!isIndexMapEmpty)</div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>        indexMapCopy.reserve(indexMap.<a class="code hl_function" href="classvcl_1_1TriPolyIndexBiMap.html#a9f575e40492b76d5abc79063b0e64885">triangleCount</a>(), indexMap.<a class="code hl_function" href="classvcl_1_1TriPolyIndexBiMap.html#ad4cf26786ba40eb67233efd6b616de96">polygonCount</a>());</div>
+<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span> </div>
+<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>    <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> copiedTriangles = 0;</div>
+<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>    <span class="keyword">auto</span>      faceCompIndices = detail::faceCompactIndices(mesh, <span class="keyword">true</span>);</div>
+<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span> </div>
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>    <span class="keywordflow">for</span> (std::size_t i = 0; i &lt; sortedFaceContainerIndices.size(); ++i) {</div>
+<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>        <span class="comment">// place the triangles associated to the face at new position i</span></div>
+<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>        <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> polyIndex = sortedFaceContainerIndices[i];</div>
+<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>        <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> firstTri =</div>
+<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>            isIndexMapEmpty ?</div>
+<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span>                (faceCompIndices.empty() ? polyIndex :</div>
+<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span>                                           faceCompIndices[polyIndex]) :</div>
+<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span>                indexMap.triangleBegin(polyIndex);</div>
+<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span>        <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> nTris =</div>
+<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span>            isIndexMapEmpty ? 1 : indexMap.<a class="code hl_function" href="classvcl_1_1TriPolyIndexBiMap.html#a9f575e40492b76d5abc79063b0e64885">triangleCount</a>(polyIndex);</div>
+<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span> </div>
+<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span>        std::copy(</div>
+<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span>            buffer + firstTri * 3,</div>
+<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span>            buffer + (firstTri + nTris) * 3,</div>
+<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span>            bufferCopy.data() + copiedTriangles * 3);</div>
+<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span> </div>
+<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span>        <span class="keywordflow">if</span> (!isIndexMapEmpty) {</div>
+<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span>            <span class="keywordflow">for</span> (<a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> t = copiedTriangles; t &lt; copiedTriangles + nTris;</div>
+<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span>                 ++t) {</div>
+<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span>                indexMapCopy.insert(t, polyIndex);</div>
+<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span>            }</div>
+<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span>        }</div>
+<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span> </div>
+<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span>        copiedTriangles += nTris;</div>
+<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span>    }</div>
+<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span> </div>
+<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span>    <span class="comment">// copy back</span></div>
+<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span>    std::copy(</div>
+<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span>        bufferCopy.begin(), bufferCopy.begin() + copiedTriangles * 3, buffer);</div>
+<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span> </div>
+<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span>    <span class="keywordflow">if</span> (!isIndexMapEmpty)</div>
+<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span>        indexMap = std::move(indexMapCopy);</div>
+<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span>}</div>
+<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span></div>
+<div class="line"><a id="l00436" name="l00436"></a><span class="lineno">  436</span><span class="keyword">template</span>&lt;MeshConcept MeshType&gt;</div>
+<div class="foldopen" id="foldopen00437" data-start="{" data-end="}">
+<div class="line"><a id="l00437" name="l00437"></a><span class="lineno"><a class="line" href="group__append__replace__to__buffer.html#gaad259e3fe1173997112002e118016d25">  437</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="group__append__replace__to__buffer.html#gaad259e3fe1173997112002e118016d25">appendDuplicateVertexSelectionToBuffer</a>(</div>
+<div class="line"><a id="l00438" name="l00438"></a><span class="lineno">  438</span>    <span class="keyword">const</span> MeshType&amp;                       mesh,</div>
+<div class="line"><a id="l00439" name="l00439"></a><span class="lineno">  439</span>    <span class="keyword">const</span> std::list&lt;<a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType&lt;MeshType&gt;</a>&gt;&amp; vertsToDuplicate,</div>
+<div class="line"><a id="l00440" name="l00440"></a><span class="lineno">  440</span>    <span class="keyword">auto</span>*                                 buffer)</div>
+<div class="line"><a id="l00441" name="l00441"></a><span class="lineno">  441</span>{</div>
+<div class="line"><a id="l00442" name="l00442"></a><span class="lineno">  442</span>    <span class="keyword">using </span><a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> = <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType&lt;MeshType&gt;</a>;</div>
+<div class="line"><a id="l00443" name="l00443"></a><span class="lineno">  443</span> </div>
+<div class="line"><a id="l00444" name="l00444"></a><span class="lineno">  444</span>    <span class="comment">// no vertices to duplicate, do nothing</span></div>
+<div class="line"><a id="l00445" name="l00445"></a><span class="lineno">  445</span>    <span class="keywordflow">if</span> (vertsToDuplicate.empty())</div>
+<div class="line"><a id="l00446" name="l00446"></a><span class="lineno">  446</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00447" name="l00447"></a><span class="lineno">  447</span> </div>
+<div class="line"><a id="l00448" name="l00448"></a><span class="lineno">  448</span>    <span class="keywordflow">for</span> (<a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> i = mesh.vertexCount(); <span class="keyword">const</span> <span class="keyword">auto</span>&amp; v : vertsToDuplicate) {</div>
+<div class="line"><a id="l00449" name="l00449"></a><span class="lineno">  449</span>        buffer[i] = mesh.vertex(v).selected();</div>
+<div class="line"><a id="l00450" name="l00450"></a><span class="lineno">  450</span>        ++i;</div>
+<div class="line"><a id="l00451" name="l00451"></a><span class="lineno">  451</span>    }</div>
+<div class="line"><a id="l00452" name="l00452"></a><span class="lineno">  452</span>}</div>
 </div>
-<div class="line"><a id="l00451" name="l00451"></a><span class="lineno">  451</span></div>
-<div class="line"><a id="l00492" name="l00492"></a><span class="lineno">  492</span><span class="keyword">template</span>&lt;MeshConcept MeshType&gt;</div>
-<div class="foldopen" id="foldopen00493" data-start="{" data-end="}">
-<div class="line"><a id="l00493" name="l00493"></a><span class="lineno"><a class="line" href="group__append__replace__to__buffer.html#gaae2eb87ef708dfa355ef43b23fd11304">  493</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="group__append__replace__to__buffer.html#gaae2eb87ef708dfa355ef43b23fd11304">appendDuplicateVertexNormalsToBuffer</a>(</div>
-<div class="line"><a id="l00494" name="l00494"></a><span class="lineno">  494</span>    <span class="keyword">const</span> MeshType&amp;                       mesh,</div>
-<div class="line"><a id="l00495" name="l00495"></a><span class="lineno">  495</span>    <span class="keyword">const</span> std::list&lt;<a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType&lt;MeshType&gt;</a>&gt;&amp; vertsToDuplicate,</div>
-<div class="line"><a id="l00496" name="l00496"></a><span class="lineno">  496</span>    <span class="keyword">auto</span>*                                 buffer,</div>
-<div class="line"><a id="l00497" name="l00497"></a><span class="lineno">  497</span>    <span class="keywordtype">bool</span>                                  normalize = <span class="keyword">false</span>,</div>
-<div class="line"><a id="l00498" name="l00498"></a><span class="lineno">  498</span>    <a class="code hl_enumeration" href="group__base.html#ga16a1bfbea022f6766d2f3ebbf69a3b52">MatrixStorageType</a> storage = MatrixStorageType::ROW_MAJOR)</div>
-<div class="line"><a id="l00499" name="l00499"></a><span class="lineno">  499</span>{</div>
-<div class="line"><a id="l00500" name="l00500"></a><span class="lineno">  500</span>    <span class="keyword">using namespace </span>detail;</div>
-<div class="line"><a id="l00501" name="l00501"></a><span class="lineno">  501</span>    <span class="keyword">using </span><a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> = <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType&lt;MeshType&gt;</a>;</div>
-<div class="line"><a id="l00502" name="l00502"></a><span class="lineno">  502</span> </div>
-<div class="line"><a id="l00503" name="l00503"></a><span class="lineno">  503</span>    <span class="comment">// no vertices to duplicate, do nothing</span></div>
-<div class="line"><a id="l00504" name="l00504"></a><span class="lineno">  504</span>    <span class="keywordflow">if</span> (vertsToDuplicate.empty())</div>
-<div class="line"><a id="l00505" name="l00505"></a><span class="lineno">  505</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00506" name="l00506"></a><span class="lineno">  506</span> </div>
-<div class="line"><a id="l00507" name="l00507"></a><span class="lineno">  507</span>    requireVertexNormal(mesh);</div>
+<div class="line"><a id="l00453" name="l00453"></a><span class="lineno">  453</span></div>
+<div class="line"><a id="l00494" name="l00494"></a><span class="lineno">  494</span><span class="keyword">template</span>&lt;MeshConcept MeshType&gt;</div>
+<div class="foldopen" id="foldopen00495" data-start="{" data-end="}">
+<div class="line"><a id="l00495" name="l00495"></a><span class="lineno"><a class="line" href="group__append__replace__to__buffer.html#gaae2eb87ef708dfa355ef43b23fd11304">  495</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="group__append__replace__to__buffer.html#gaae2eb87ef708dfa355ef43b23fd11304">appendDuplicateVertexNormalsToBuffer</a>(</div>
+<div class="line"><a id="l00496" name="l00496"></a><span class="lineno">  496</span>    <span class="keyword">const</span> MeshType&amp;                       mesh,</div>
+<div class="line"><a id="l00497" name="l00497"></a><span class="lineno">  497</span>    <span class="keyword">const</span> std::list&lt;<a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType&lt;MeshType&gt;</a>&gt;&amp; vertsToDuplicate,</div>
+<div class="line"><a id="l00498" name="l00498"></a><span class="lineno">  498</span>    <span class="keyword">auto</span>*                                 buffer,</div>
+<div class="line"><a id="l00499" name="l00499"></a><span class="lineno">  499</span>    <span class="keywordtype">bool</span>                                  normalize = <span class="keyword">false</span>,</div>
+<div class="line"><a id="l00500" name="l00500"></a><span class="lineno">  500</span>    <a class="code hl_enumeration" href="group__base.html#ga16a1bfbea022f6766d2f3ebbf69a3b52">MatrixStorageType</a> storage = MatrixStorageType::ROW_MAJOR)</div>
+<div class="line"><a id="l00501" name="l00501"></a><span class="lineno">  501</span>{</div>
+<div class="line"><a id="l00502" name="l00502"></a><span class="lineno">  502</span>    <span class="keyword">using namespace </span>detail;</div>
+<div class="line"><a id="l00503" name="l00503"></a><span class="lineno">  503</span>    <span class="keyword">using </span><a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> = <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType&lt;MeshType&gt;</a>;</div>
+<div class="line"><a id="l00504" name="l00504"></a><span class="lineno">  504</span> </div>
+<div class="line"><a id="l00505" name="l00505"></a><span class="lineno">  505</span>    <span class="comment">// no vertices to duplicate, do nothing</span></div>
+<div class="line"><a id="l00506" name="l00506"></a><span class="lineno">  506</span>    <span class="keywordflow">if</span> (vertsToDuplicate.empty())</div>
+<div class="line"><a id="l00507" name="l00507"></a><span class="lineno">  507</span>        <span class="keywordflow">return</span>;</div>
 <div class="line"><a id="l00508" name="l00508"></a><span class="lineno">  508</span> </div>
-<div class="line"><a id="l00509" name="l00509"></a><span class="lineno">  509</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> NUM_ROWS = mesh.vertexCount() + vertsToDuplicate.size();</div>
+<div class="line"><a id="l00509" name="l00509"></a><span class="lineno">  509</span>    requireVertexNormal(mesh);</div>
 <div class="line"><a id="l00510" name="l00510"></a><span class="lineno">  510</span> </div>
-<div class="line"><a id="l00511" name="l00511"></a><span class="lineno">  511</span>    <span class="keywordflow">for</span> (<a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> i = mesh.vertexCount(); <span class="keyword">const</span> <span class="keyword">auto</span>&amp; v : vertsToDuplicate) {</div>
-<div class="line"><a id="l00512" name="l00512"></a><span class="lineno">  512</span>        <span class="keyword">auto</span> normal = mesh.vertex(v).normal();</div>
-<div class="line"><a id="l00513" name="l00513"></a><span class="lineno">  513</span>        <span class="keywordflow">if</span> (normalize)</div>
-<div class="line"><a id="l00514" name="l00514"></a><span class="lineno">  514</span>            normal.normalize();</div>
-<div class="line"><a id="l00515" name="l00515"></a><span class="lineno">  515</span>        at(buffer, i, 0, NUM_ROWS, 3, storage) = normal.x();</div>
-<div class="line"><a id="l00516" name="l00516"></a><span class="lineno">  516</span>        at(buffer, i, 1, NUM_ROWS, 3, storage) = normal.y();</div>
-<div class="line"><a id="l00517" name="l00517"></a><span class="lineno">  517</span>        at(buffer, i, 2, NUM_ROWS, 3, storage) = normal.z();</div>
-<div class="line"><a id="l00518" name="l00518"></a><span class="lineno">  518</span> </div>
-<div class="line"><a id="l00519" name="l00519"></a><span class="lineno">  519</span>        ++i;</div>
-<div class="line"><a id="l00520" name="l00520"></a><span class="lineno">  520</span>    }</div>
-<div class="line"><a id="l00521" name="l00521"></a><span class="lineno">  521</span>}</div>
+<div class="line"><a id="l00511" name="l00511"></a><span class="lineno">  511</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> NUM_ROWS = mesh.vertexCount() + vertsToDuplicate.size();</div>
+<div class="line"><a id="l00512" name="l00512"></a><span class="lineno">  512</span> </div>
+<div class="line"><a id="l00513" name="l00513"></a><span class="lineno">  513</span>    <span class="keywordflow">for</span> (<a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> i = mesh.vertexCount(); <span class="keyword">const</span> <span class="keyword">auto</span>&amp; v : vertsToDuplicate) {</div>
+<div class="line"><a id="l00514" name="l00514"></a><span class="lineno">  514</span>        <span class="keyword">auto</span> normal = mesh.vertex(v).normal();</div>
+<div class="line"><a id="l00515" name="l00515"></a><span class="lineno">  515</span>        <span class="keywordflow">if</span> (normalize)</div>
+<div class="line"><a id="l00516" name="l00516"></a><span class="lineno">  516</span>            normal.normalize();</div>
+<div class="line"><a id="l00517" name="l00517"></a><span class="lineno">  517</span>        at(buffer, i, 0, NUM_ROWS, 3, storage) = normal.x();</div>
+<div class="line"><a id="l00518" name="l00518"></a><span class="lineno">  518</span>        at(buffer, i, 1, NUM_ROWS, 3, storage) = normal.y();</div>
+<div class="line"><a id="l00519" name="l00519"></a><span class="lineno">  519</span>        at(buffer, i, 2, NUM_ROWS, 3, storage) = normal.z();</div>
+<div class="line"><a id="l00520" name="l00520"></a><span class="lineno">  520</span> </div>
+<div class="line"><a id="l00521" name="l00521"></a><span class="lineno">  521</span>        ++i;</div>
+<div class="line"><a id="l00522" name="l00522"></a><span class="lineno">  522</span>    }</div>
+<div class="line"><a id="l00523" name="l00523"></a><span class="lineno">  523</span>}</div>
 </div>
-<div class="line"><a id="l00522" name="l00522"></a><span class="lineno">  522</span></div>
-<div class="line"><a id="l00562" name="l00562"></a><span class="lineno">  562</span><span class="keyword">template</span>&lt;MeshConcept MeshType&gt;</div>
-<div class="foldopen" id="foldopen00563" data-start="{" data-end="}">
-<div class="line"><a id="l00563" name="l00563"></a><span class="lineno"><a class="line" href="group__append__replace__to__buffer.html#ga4e0668cda44b728f0ecfd17d59ba3a3e">  563</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="group__append__replace__to__buffer.html#ga4e0668cda44b728f0ecfd17d59ba3a3e">appendDuplicateVertexColorsToBuffer</a>(</div>
-<div class="line"><a id="l00564" name="l00564"></a><span class="lineno">  564</span>    <span class="keyword">const</span> MeshType&amp;                       mesh,</div>
-<div class="line"><a id="l00565" name="l00565"></a><span class="lineno">  565</span>    <span class="keyword">const</span> std::list&lt;<a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType&lt;MeshType&gt;</a>&gt;&amp; vertsToDuplicate,</div>
-<div class="line"><a id="l00566" name="l00566"></a><span class="lineno">  566</span>    <span class="keyword">auto</span>*                                 buffer,</div>
-<div class="line"><a id="l00567" name="l00567"></a><span class="lineno">  567</span>    <a class="code hl_enumeration" href="classvcl_1_1Color.html#a59da32385451a205500eea4432cc151d">Color::Representation</a> representation = Color::Representation::INT_0_255,</div>
-<div class="line"><a id="l00568" name="l00568"></a><span class="lineno">  568</span>    <a class="code hl_enumeration" href="group__base.html#ga16a1bfbea022f6766d2f3ebbf69a3b52">MatrixStorageType</a>     storage        = MatrixStorageType::ROW_MAJOR)</div>
-<div class="line"><a id="l00569" name="l00569"></a><span class="lineno">  569</span>{</div>
-<div class="line"><a id="l00570" name="l00570"></a><span class="lineno">  570</span>    <span class="keyword">using namespace </span>detail;</div>
-<div class="line"><a id="l00571" name="l00571"></a><span class="lineno">  571</span>    <span class="keyword">using </span><a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> = <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType&lt;MeshType&gt;</a>;</div>
-<div class="line"><a id="l00572" name="l00572"></a><span class="lineno">  572</span> </div>
-<div class="line"><a id="l00573" name="l00573"></a><span class="lineno">  573</span>    <span class="comment">// no vertices to duplicate, do nothing</span></div>
-<div class="line"><a id="l00574" name="l00574"></a><span class="lineno">  574</span>    <span class="keywordflow">if</span> (vertsToDuplicate.empty())</div>
-<div class="line"><a id="l00575" name="l00575"></a><span class="lineno">  575</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00576" name="l00576"></a><span class="lineno">  576</span> </div>
-<div class="line"><a id="l00577" name="l00577"></a><span class="lineno">  577</span>    requireVertexColor(mesh);</div>
+<div class="line"><a id="l00524" name="l00524"></a><span class="lineno">  524</span></div>
+<div class="line"><a id="l00564" name="l00564"></a><span class="lineno">  564</span><span class="keyword">template</span>&lt;MeshConcept MeshType&gt;</div>
+<div class="foldopen" id="foldopen00565" data-start="{" data-end="}">
+<div class="line"><a id="l00565" name="l00565"></a><span class="lineno"><a class="line" href="group__append__replace__to__buffer.html#ga4e0668cda44b728f0ecfd17d59ba3a3e">  565</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="group__append__replace__to__buffer.html#ga4e0668cda44b728f0ecfd17d59ba3a3e">appendDuplicateVertexColorsToBuffer</a>(</div>
+<div class="line"><a id="l00566" name="l00566"></a><span class="lineno">  566</span>    <span class="keyword">const</span> MeshType&amp;                       mesh,</div>
+<div class="line"><a id="l00567" name="l00567"></a><span class="lineno">  567</span>    <span class="keyword">const</span> std::list&lt;<a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType&lt;MeshType&gt;</a>&gt;&amp; vertsToDuplicate,</div>
+<div class="line"><a id="l00568" name="l00568"></a><span class="lineno">  568</span>    <span class="keyword">auto</span>*                                 buffer,</div>
+<div class="line"><a id="l00569" name="l00569"></a><span class="lineno">  569</span>    <a class="code hl_enumeration" href="classvcl_1_1Color.html#a59da32385451a205500eea4432cc151d">Color::Representation</a> representation = Color::Representation::INT_0_255,</div>
+<div class="line"><a id="l00570" name="l00570"></a><span class="lineno">  570</span>    <a class="code hl_enumeration" href="group__base.html#ga16a1bfbea022f6766d2f3ebbf69a3b52">MatrixStorageType</a>     storage        = MatrixStorageType::ROW_MAJOR)</div>
+<div class="line"><a id="l00571" name="l00571"></a><span class="lineno">  571</span>{</div>
+<div class="line"><a id="l00572" name="l00572"></a><span class="lineno">  572</span>    <span class="keyword">using namespace </span>detail;</div>
+<div class="line"><a id="l00573" name="l00573"></a><span class="lineno">  573</span>    <span class="keyword">using </span><a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> = <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType&lt;MeshType&gt;</a>;</div>
+<div class="line"><a id="l00574" name="l00574"></a><span class="lineno">  574</span> </div>
+<div class="line"><a id="l00575" name="l00575"></a><span class="lineno">  575</span>    <span class="comment">// no vertices to duplicate, do nothing</span></div>
+<div class="line"><a id="l00576" name="l00576"></a><span class="lineno">  576</span>    <span class="keywordflow">if</span> (vertsToDuplicate.empty())</div>
+<div class="line"><a id="l00577" name="l00577"></a><span class="lineno">  577</span>        <span class="keywordflow">return</span>;</div>
 <div class="line"><a id="l00578" name="l00578"></a><span class="lineno">  578</span> </div>
-<div class="line"><a id="l00579" name="l00579"></a><span class="lineno">  579</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span>      R_INT = representation == Color::Representation::INT_0_255;</div>
-<div class="line"><a id="l00580" name="l00580"></a><span class="lineno">  580</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> NUM_ROWS = mesh.vertexCount() + vertsToDuplicate.size();</div>
-<div class="line"><a id="l00581" name="l00581"></a><span class="lineno">  581</span> </div>
-<div class="line"><a id="l00582" name="l00582"></a><span class="lineno">  582</span>    <span class="keywordflow">for</span> (<a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> i = mesh.vertexCount(); <span class="keyword">const</span> <span class="keyword">auto</span>&amp; v : vertsToDuplicate) {</div>
-<div class="line"><a id="l00583" name="l00583"></a><span class="lineno">  583</span>        <span class="keyword">const</span> <span class="keyword">auto</span>&amp; c                          = mesh.vertex(v).color();</div>
-<div class="line"><a id="l00584" name="l00584"></a><span class="lineno">  584</span>        at(buffer, i, 0, NUM_ROWS, 4, storage) = R_INT ? c.red() : c.redF();</div>
-<div class="line"><a id="l00585" name="l00585"></a><span class="lineno">  585</span>        at(buffer, i, 1, NUM_ROWS, 4, storage) = R_INT ? c.green() : c.greenF();</div>
-<div class="line"><a id="l00586" name="l00586"></a><span class="lineno">  586</span>        at(buffer, i, 2, NUM_ROWS, 4, storage) = R_INT ? c.blue() : c.blueF();</div>
-<div class="line"><a id="l00587" name="l00587"></a><span class="lineno">  587</span>        at(buffer, i, 3, NUM_ROWS, 4, storage) = R_INT ? c.alpha() : c.alphaF();</div>
-<div class="line"><a id="l00588" name="l00588"></a><span class="lineno">  588</span> </div>
-<div class="line"><a id="l00589" name="l00589"></a><span class="lineno">  589</span>        ++i;</div>
-<div class="line"><a id="l00590" name="l00590"></a><span class="lineno">  590</span>    }</div>
-<div class="line"><a id="l00591" name="l00591"></a><span class="lineno">  591</span>}</div>
+<div class="line"><a id="l00579" name="l00579"></a><span class="lineno">  579</span>    requireVertexColor(mesh);</div>
+<div class="line"><a id="l00580" name="l00580"></a><span class="lineno">  580</span> </div>
+<div class="line"><a id="l00581" name="l00581"></a><span class="lineno">  581</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span>      R_INT = representation == Color::Representation::INT_0_255;</div>
+<div class="line"><a id="l00582" name="l00582"></a><span class="lineno">  582</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> NUM_ROWS = mesh.vertexCount() + vertsToDuplicate.size();</div>
+<div class="line"><a id="l00583" name="l00583"></a><span class="lineno">  583</span> </div>
+<div class="line"><a id="l00584" name="l00584"></a><span class="lineno">  584</span>    <span class="keywordflow">for</span> (<a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> i = mesh.vertexCount(); <span class="keyword">const</span> <span class="keyword">auto</span>&amp; v : vertsToDuplicate) {</div>
+<div class="line"><a id="l00585" name="l00585"></a><span class="lineno">  585</span>        <span class="keyword">const</span> <span class="keyword">auto</span>&amp; c                          = mesh.vertex(v).color();</div>
+<div class="line"><a id="l00586" name="l00586"></a><span class="lineno">  586</span>        at(buffer, i, 0, NUM_ROWS, 4, storage) = R_INT ? c.red() : c.redF();</div>
+<div class="line"><a id="l00587" name="l00587"></a><span class="lineno">  587</span>        at(buffer, i, 1, NUM_ROWS, 4, storage) = R_INT ? c.green() : c.greenF();</div>
+<div class="line"><a id="l00588" name="l00588"></a><span class="lineno">  588</span>        at(buffer, i, 2, NUM_ROWS, 4, storage) = R_INT ? c.blue() : c.blueF();</div>
+<div class="line"><a id="l00589" name="l00589"></a><span class="lineno">  589</span>        at(buffer, i, 3, NUM_ROWS, 4, storage) = R_INT ? c.alpha() : c.alphaF();</div>
+<div class="line"><a id="l00590" name="l00590"></a><span class="lineno">  590</span> </div>
+<div class="line"><a id="l00591" name="l00591"></a><span class="lineno">  591</span>        ++i;</div>
+<div class="line"><a id="l00592" name="l00592"></a><span class="lineno">  592</span>    }</div>
+<div class="line"><a id="l00593" name="l00593"></a><span class="lineno">  593</span>}</div>
 </div>
-<div class="line"><a id="l00592" name="l00592"></a><span class="lineno">  592</span></div>
-<div class="line"><a id="l00633" name="l00633"></a><span class="lineno">  633</span><span class="keyword">template</span>&lt;MeshConcept MeshType&gt;</div>
-<div class="foldopen" id="foldopen00634" data-start="{" data-end="}">
-<div class="line"><a id="l00634" name="l00634"></a><span class="lineno"><a class="line" href="group__append__replace__to__buffer.html#gaf95e0b479bf8e5e336933481e5a4a1c6">  634</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="group__append__replace__to__buffer.html#ga4e0668cda44b728f0ecfd17d59ba3a3e">appendDuplicateVertexColorsToBuffer</a>(</div>
-<div class="line"><a id="l00635" name="l00635"></a><span class="lineno">  635</span>    <span class="keyword">const</span> MeshType&amp;                       mesh,</div>
-<div class="line"><a id="l00636" name="l00636"></a><span class="lineno">  636</span>    <span class="keyword">const</span> std::list&lt;<a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType&lt;MeshType&gt;</a>&gt;&amp; vertsToDuplicate,</div>
-<div class="line"><a id="l00637" name="l00637"></a><span class="lineno">  637</span>    <span class="keyword">auto</span>*                                 buffer,</div>
-<div class="line"><a id="l00638" name="l00638"></a><span class="lineno">  638</span>    <a class="code hl_enumeration" href="classvcl_1_1Color.html#a51d1c2a5b8ce06d43362026194a14523">Color::Format</a>                         colorFormat)</div>
-<div class="line"><a id="l00639" name="l00639"></a><span class="lineno">  639</span>{</div>
-<div class="line"><a id="l00640" name="l00640"></a><span class="lineno">  640</span>    <span class="keyword">using </span><a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> = <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType&lt;MeshType&gt;</a>;</div>
-<div class="line"><a id="l00641" name="l00641"></a><span class="lineno">  641</span> </div>
-<div class="line"><a id="l00642" name="l00642"></a><span class="lineno">  642</span>    <span class="comment">// no vertices to duplicate, do nothing</span></div>
-<div class="line"><a id="l00643" name="l00643"></a><span class="lineno">  643</span>    <span class="keywordflow">if</span> (vertsToDuplicate.empty())</div>
-<div class="line"><a id="l00644" name="l00644"></a><span class="lineno">  644</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00645" name="l00645"></a><span class="lineno">  645</span> </div>
-<div class="line"><a id="l00646" name="l00646"></a><span class="lineno">  646</span>    requireVertexColor(mesh);</div>
+<div class="line"><a id="l00594" name="l00594"></a><span class="lineno">  594</span></div>
+<div class="line"><a id="l00635" name="l00635"></a><span class="lineno">  635</span><span class="keyword">template</span>&lt;MeshConcept MeshType&gt;</div>
+<div class="foldopen" id="foldopen00636" data-start="{" data-end="}">
+<div class="line"><a id="l00636" name="l00636"></a><span class="lineno"><a class="line" href="group__append__replace__to__buffer.html#gaf95e0b479bf8e5e336933481e5a4a1c6">  636</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="group__append__replace__to__buffer.html#ga4e0668cda44b728f0ecfd17d59ba3a3e">appendDuplicateVertexColorsToBuffer</a>(</div>
+<div class="line"><a id="l00637" name="l00637"></a><span class="lineno">  637</span>    <span class="keyword">const</span> MeshType&amp;                       mesh,</div>
+<div class="line"><a id="l00638" name="l00638"></a><span class="lineno">  638</span>    <span class="keyword">const</span> std::list&lt;<a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType&lt;MeshType&gt;</a>&gt;&amp; vertsToDuplicate,</div>
+<div class="line"><a id="l00639" name="l00639"></a><span class="lineno">  639</span>    <span class="keyword">auto</span>*                                 buffer,</div>
+<div class="line"><a id="l00640" name="l00640"></a><span class="lineno">  640</span>    <a class="code hl_enumeration" href="classvcl_1_1Color.html#a51d1c2a5b8ce06d43362026194a14523">Color::Format</a>                         colorFormat)</div>
+<div class="line"><a id="l00641" name="l00641"></a><span class="lineno">  641</span>{</div>
+<div class="line"><a id="l00642" name="l00642"></a><span class="lineno">  642</span>    <span class="keyword">using </span><a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> = <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType&lt;MeshType&gt;</a>;</div>
+<div class="line"><a id="l00643" name="l00643"></a><span class="lineno">  643</span> </div>
+<div class="line"><a id="l00644" name="l00644"></a><span class="lineno">  644</span>    <span class="comment">// no vertices to duplicate, do nothing</span></div>
+<div class="line"><a id="l00645" name="l00645"></a><span class="lineno">  645</span>    <span class="keywordflow">if</span> (vertsToDuplicate.empty())</div>
+<div class="line"><a id="l00646" name="l00646"></a><span class="lineno">  646</span>        <span class="keywordflow">return</span>;</div>
 <div class="line"><a id="l00647" name="l00647"></a><span class="lineno">  647</span> </div>
-<div class="line"><a id="l00648" name="l00648"></a><span class="lineno">  648</span>    <span class="keywordflow">for</span> (<a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> i = mesh.vertexCount(); <span class="keyword">const</span> <span class="keyword">auto</span>&amp; v : vertsToDuplicate) {</div>
-<div class="line"><a id="l00649" name="l00649"></a><span class="lineno">  649</span>        <span class="keyword">const</span> <span class="keyword">auto</span>&amp; c = mesh.vertex(v).color();</div>
-<div class="line"><a id="l00650" name="l00650"></a><span class="lineno">  650</span>        <span class="keywordflow">switch</span> (colorFormat) {</div>
-<div class="line"><a id="l00651" name="l00651"></a><span class="lineno">  651</span>            <span class="keyword">using </span>enum <a class="code hl_enumeration" href="classvcl_1_1Color.html#a51d1c2a5b8ce06d43362026194a14523">Color::Format</a>;</div>
-<div class="line"><a id="l00652" name="l00652"></a><span class="lineno">  652</span>        <span class="keywordflow">case</span> ABGR: buffer[i] = c.abgr(); <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00653" name="l00653"></a><span class="lineno">  653</span>        <span class="keywordflow">case</span> ARGB: buffer[i] = c.argb(); <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00654" name="l00654"></a><span class="lineno">  654</span>        <span class="keywordflow">case</span> RGBA: buffer[i] = c.rgba(); <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00655" name="l00655"></a><span class="lineno">  655</span>        <span class="keywordflow">case</span> BGRA: buffer[i] = c.bgra(); <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00656" name="l00656"></a><span class="lineno">  656</span>        }</div>
-<div class="line"><a id="l00657" name="l00657"></a><span class="lineno">  657</span>        ++i;</div>
-<div class="line"><a id="l00658" name="l00658"></a><span class="lineno">  658</span>    }</div>
-<div class="line"><a id="l00659" name="l00659"></a><span class="lineno">  659</span>}</div>
+<div class="line"><a id="l00648" name="l00648"></a><span class="lineno">  648</span>    requireVertexColor(mesh);</div>
+<div class="line"><a id="l00649" name="l00649"></a><span class="lineno">  649</span> </div>
+<div class="line"><a id="l00650" name="l00650"></a><span class="lineno">  650</span>    <span class="keywordflow">for</span> (<a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> i = mesh.vertexCount(); <span class="keyword">const</span> <span class="keyword">auto</span>&amp; v : vertsToDuplicate) {</div>
+<div class="line"><a id="l00651" name="l00651"></a><span class="lineno">  651</span>        <span class="keyword">const</span> <span class="keyword">auto</span>&amp; c = mesh.vertex(v).color();</div>
+<div class="line"><a id="l00652" name="l00652"></a><span class="lineno">  652</span>        <span class="keywordflow">switch</span> (colorFormat) {</div>
+<div class="line"><a id="l00653" name="l00653"></a><span class="lineno">  653</span>            <span class="keyword">using </span>enum <a class="code hl_enumeration" href="classvcl_1_1Color.html#a51d1c2a5b8ce06d43362026194a14523">Color::Format</a>;</div>
+<div class="line"><a id="l00654" name="l00654"></a><span class="lineno">  654</span>        <span class="keywordflow">case</span> ABGR: buffer[i] = c.abgr(); <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00655" name="l00655"></a><span class="lineno">  655</span>        <span class="keywordflow">case</span> ARGB: buffer[i] = c.argb(); <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00656" name="l00656"></a><span class="lineno">  656</span>        <span class="keywordflow">case</span> RGBA: buffer[i] = c.rgba(); <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00657" name="l00657"></a><span class="lineno">  657</span>        <span class="keywordflow">case</span> BGRA: buffer[i] = c.bgra(); <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00658" name="l00658"></a><span class="lineno">  658</span>        }</div>
+<div class="line"><a id="l00659" name="l00659"></a><span class="lineno">  659</span>        ++i;</div>
+<div class="line"><a id="l00660" name="l00660"></a><span class="lineno">  660</span>    }</div>
+<div class="line"><a id="l00661" name="l00661"></a><span class="lineno">  661</span>}</div>
 </div>
-<div class="line"><a id="l00660" name="l00660"></a><span class="lineno">  660</span></div>
-<div class="line"><a id="l00698" name="l00698"></a><span class="lineno">  698</span><span class="keyword">template</span>&lt;MeshConcept MeshType&gt;</div>
-<div class="foldopen" id="foldopen00699" data-start="{" data-end="}">
-<div class="line"><a id="l00699" name="l00699"></a><span class="lineno"><a class="line" href="group__append__replace__to__buffer.html#ga8bd02c1614fc887c6595eef0793a0733">  699</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="group__append__replace__to__buffer.html#ga8bd02c1614fc887c6595eef0793a0733">appendDuplicateVertexQualityToBuffer</a>(</div>
-<div class="line"><a id="l00700" name="l00700"></a><span class="lineno">  700</span>    <span class="keyword">const</span> MeshType&amp;                                mesh,</div>
-<div class="line"><a id="l00701" name="l00701"></a><span class="lineno">  701</span>    <span class="keyword">const</span> std::list&lt;typename MeshType::IndexType&gt;&amp; vertsToDuplicate,</div>
-<div class="line"><a id="l00702" name="l00702"></a><span class="lineno">  702</span>    <span class="keyword">auto</span>*                                          buffer)</div>
-<div class="line"><a id="l00703" name="l00703"></a><span class="lineno">  703</span>{</div>
-<div class="line"><a id="l00704" name="l00704"></a><span class="lineno">  704</span>    <span class="keyword">using </span><a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> = <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType&lt;MeshType&gt;</a>;</div>
-<div class="line"><a id="l00705" name="l00705"></a><span class="lineno">  705</span> </div>
-<div class="line"><a id="l00706" name="l00706"></a><span class="lineno">  706</span>    <span class="comment">// no vertices to duplicate, do nothing</span></div>
-<div class="line"><a id="l00707" name="l00707"></a><span class="lineno">  707</span>    <span class="keywordflow">if</span> (vertsToDuplicate.empty())</div>
-<div class="line"><a id="l00708" name="l00708"></a><span class="lineno">  708</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00709" name="l00709"></a><span class="lineno">  709</span> </div>
-<div class="line"><a id="l00710" name="l00710"></a><span class="lineno">  710</span>    requireVertexQuality(mesh);</div>
+<div class="line"><a id="l00662" name="l00662"></a><span class="lineno">  662</span></div>
+<div class="line"><a id="l00700" name="l00700"></a><span class="lineno">  700</span><span class="keyword">template</span>&lt;MeshConcept MeshType&gt;</div>
+<div class="foldopen" id="foldopen00701" data-start="{" data-end="}">
+<div class="line"><a id="l00701" name="l00701"></a><span class="lineno"><a class="line" href="group__append__replace__to__buffer.html#ga8bd02c1614fc887c6595eef0793a0733">  701</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="group__append__replace__to__buffer.html#ga8bd02c1614fc887c6595eef0793a0733">appendDuplicateVertexQualityToBuffer</a>(</div>
+<div class="line"><a id="l00702" name="l00702"></a><span class="lineno">  702</span>    <span class="keyword">const</span> MeshType&amp;                                mesh,</div>
+<div class="line"><a id="l00703" name="l00703"></a><span class="lineno">  703</span>    <span class="keyword">const</span> std::list&lt;typename MeshType::IndexType&gt;&amp; vertsToDuplicate,</div>
+<div class="line"><a id="l00704" name="l00704"></a><span class="lineno">  704</span>    <span class="keyword">auto</span>*                                          buffer)</div>
+<div class="line"><a id="l00705" name="l00705"></a><span class="lineno">  705</span>{</div>
+<div class="line"><a id="l00706" name="l00706"></a><span class="lineno">  706</span>    <span class="keyword">using </span><a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> = <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType&lt;MeshType&gt;</a>;</div>
+<div class="line"><a id="l00707" name="l00707"></a><span class="lineno">  707</span> </div>
+<div class="line"><a id="l00708" name="l00708"></a><span class="lineno">  708</span>    <span class="comment">// no vertices to duplicate, do nothing</span></div>
+<div class="line"><a id="l00709" name="l00709"></a><span class="lineno">  709</span>    <span class="keywordflow">if</span> (vertsToDuplicate.empty())</div>
+<div class="line"><a id="l00710" name="l00710"></a><span class="lineno">  710</span>        <span class="keywordflow">return</span>;</div>
 <div class="line"><a id="l00711" name="l00711"></a><span class="lineno">  711</span> </div>
-<div class="line"><a id="l00712" name="l00712"></a><span class="lineno">  712</span>    <span class="keywordflow">for</span> (<a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> i = mesh.vertexCount(); <span class="keyword">const</span> <span class="keyword">auto</span>&amp; v : vertsToDuplicate) {</div>
-<div class="line"><a id="l00713" name="l00713"></a><span class="lineno">  713</span>        buffer[i] = mesh.vertex(v).quality();</div>
-<div class="line"><a id="l00714" name="l00714"></a><span class="lineno">  714</span>        ++i;</div>
-<div class="line"><a id="l00715" name="l00715"></a><span class="lineno">  715</span>    }</div>
-<div class="line"><a id="l00716" name="l00716"></a><span class="lineno">  716</span>}</div>
+<div class="line"><a id="l00712" name="l00712"></a><span class="lineno">  712</span>    requireVertexQuality(mesh);</div>
+<div class="line"><a id="l00713" name="l00713"></a><span class="lineno">  713</span> </div>
+<div class="line"><a id="l00714" name="l00714"></a><span class="lineno">  714</span>    <span class="keywordflow">for</span> (<a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> i = mesh.vertexCount(); <span class="keyword">const</span> <span class="keyword">auto</span>&amp; v : vertsToDuplicate) {</div>
+<div class="line"><a id="l00715" name="l00715"></a><span class="lineno">  715</span>        buffer[i] = mesh.vertex(v).quality();</div>
+<div class="line"><a id="l00716" name="l00716"></a><span class="lineno">  716</span>        ++i;</div>
+<div class="line"><a id="l00717" name="l00717"></a><span class="lineno">  717</span>    }</div>
+<div class="line"><a id="l00718" name="l00718"></a><span class="lineno">  718</span>}</div>
 </div>
-<div class="line"><a id="l00717" name="l00717"></a><span class="lineno">  717</span></div>
-<div class="line"><a id="l00760" name="l00760"></a><span class="lineno">  760</span><span class="keyword">template</span>&lt;MeshConcept MeshType&gt;</div>
-<div class="foldopen" id="foldopen00761" data-start="{" data-end="}">
-<div class="line"><a id="l00761" name="l00761"></a><span class="lineno"><a class="line" href="group__append__replace__to__buffer.html#ga0b12af31e4cc70d6ea25cc7b387365a4">  761</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="group__append__replace__to__buffer.html#ga0b12af31e4cc70d6ea25cc7b387365a4">appendDuplicateVertexTexCoordsToBuffer</a>(</div>
-<div class="line"><a id="l00762" name="l00762"></a><span class="lineno">  762</span>    <span class="keyword">const</span> MeshType&amp;                       mesh,</div>
-<div class="line"><a id="l00763" name="l00763"></a><span class="lineno">  763</span>    <span class="keyword">const</span> std::list&lt;<a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType&lt;MeshType&gt;</a>&gt;&amp; vertsToDuplicate,</div>
-<div class="line"><a id="l00764" name="l00764"></a><span class="lineno">  764</span>    <span class="keyword">auto</span>*                                 buffer,</div>
-<div class="line"><a id="l00765" name="l00765"></a><span class="lineno">  765</span>    <a class="code hl_enumeration" href="group__base.html#ga16a1bfbea022f6766d2f3ebbf69a3b52">MatrixStorageType</a> storage = MatrixStorageType::ROW_MAJOR)</div>
-<div class="line"><a id="l00766" name="l00766"></a><span class="lineno">  766</span>{</div>
-<div class="line"><a id="l00767" name="l00767"></a><span class="lineno">  767</span>    <span class="keyword">using namespace </span>detail;</div>
-<div class="line"><a id="l00768" name="l00768"></a><span class="lineno">  768</span>    <span class="keyword">using </span><a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> = <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType&lt;MeshType&gt;</a>;</div>
-<div class="line"><a id="l00769" name="l00769"></a><span class="lineno">  769</span> </div>
-<div class="line"><a id="l00770" name="l00770"></a><span class="lineno">  770</span>    <span class="comment">// no vertices to duplicate, do nothing</span></div>
-<div class="line"><a id="l00771" name="l00771"></a><span class="lineno">  771</span>    <span class="keywordflow">if</span> (vertsToDuplicate.empty())</div>
-<div class="line"><a id="l00772" name="l00772"></a><span class="lineno">  772</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00773" name="l00773"></a><span class="lineno">  773</span> </div>
-<div class="line"><a id="l00774" name="l00774"></a><span class="lineno">  774</span>    requireVertexTexCoord(mesh);</div>
+<div class="line"><a id="l00719" name="l00719"></a><span class="lineno">  719</span></div>
+<div class="line"><a id="l00762" name="l00762"></a><span class="lineno">  762</span><span class="keyword">template</span>&lt;MeshConcept MeshType&gt;</div>
+<div class="foldopen" id="foldopen00763" data-start="{" data-end="}">
+<div class="line"><a id="l00763" name="l00763"></a><span class="lineno"><a class="line" href="group__append__replace__to__buffer.html#ga0b12af31e4cc70d6ea25cc7b387365a4">  763</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="group__append__replace__to__buffer.html#ga0b12af31e4cc70d6ea25cc7b387365a4">appendDuplicateVertexTexCoordsToBuffer</a>(</div>
+<div class="line"><a id="l00764" name="l00764"></a><span class="lineno">  764</span>    <span class="keyword">const</span> MeshType&amp;                       mesh,</div>
+<div class="line"><a id="l00765" name="l00765"></a><span class="lineno">  765</span>    <span class="keyword">const</span> std::list&lt;<a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType&lt;MeshType&gt;</a>&gt;&amp; vertsToDuplicate,</div>
+<div class="line"><a id="l00766" name="l00766"></a><span class="lineno">  766</span>    <span class="keyword">auto</span>*                                 buffer,</div>
+<div class="line"><a id="l00767" name="l00767"></a><span class="lineno">  767</span>    <a class="code hl_enumeration" href="group__base.html#ga16a1bfbea022f6766d2f3ebbf69a3b52">MatrixStorageType</a> storage = MatrixStorageType::ROW_MAJOR)</div>
+<div class="line"><a id="l00768" name="l00768"></a><span class="lineno">  768</span>{</div>
+<div class="line"><a id="l00769" name="l00769"></a><span class="lineno">  769</span>    <span class="keyword">using namespace </span>detail;</div>
+<div class="line"><a id="l00770" name="l00770"></a><span class="lineno">  770</span>    <span class="keyword">using </span><a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> = <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType&lt;MeshType&gt;</a>;</div>
+<div class="line"><a id="l00771" name="l00771"></a><span class="lineno">  771</span> </div>
+<div class="line"><a id="l00772" name="l00772"></a><span class="lineno">  772</span>    <span class="comment">// no vertices to duplicate, do nothing</span></div>
+<div class="line"><a id="l00773" name="l00773"></a><span class="lineno">  773</span>    <span class="keywordflow">if</span> (vertsToDuplicate.empty())</div>
+<div class="line"><a id="l00774" name="l00774"></a><span class="lineno">  774</span>        <span class="keywordflow">return</span>;</div>
 <div class="line"><a id="l00775" name="l00775"></a><span class="lineno">  775</span> </div>
-<div class="line"><a id="l00776" name="l00776"></a><span class="lineno">  776</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> NUM_ROWS = mesh.vertexCount() + vertsToDuplicate.size();</div>
+<div class="line"><a id="l00776" name="l00776"></a><span class="lineno">  776</span>    requireVertexTexCoord(mesh);</div>
 <div class="line"><a id="l00777" name="l00777"></a><span class="lineno">  777</span> </div>
-<div class="line"><a id="l00778" name="l00778"></a><span class="lineno">  778</span>    <span class="keywordflow">for</span> (<a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> i = mesh.vertexCount(); <span class="keyword">const</span> <span class="keyword">auto</span>&amp; v : vertsToDuplicate) {</div>
-<div class="line"><a id="l00779" name="l00779"></a><span class="lineno">  779</span>        <span class="keyword">const</span> <span class="keyword">auto</span>&amp; t                          = mesh.vertex(v).texCoord();</div>
-<div class="line"><a id="l00780" name="l00780"></a><span class="lineno">  780</span>        at(buffer, i, 0, NUM_ROWS, 2, storage) = t.u();</div>
-<div class="line"><a id="l00781" name="l00781"></a><span class="lineno">  781</span>        at(buffer, i, 1, NUM_ROWS, 2, storage) = t.v();</div>
-<div class="line"><a id="l00782" name="l00782"></a><span class="lineno">  782</span> </div>
-<div class="line"><a id="l00783" name="l00783"></a><span class="lineno">  783</span>        ++i;</div>
-<div class="line"><a id="l00784" name="l00784"></a><span class="lineno">  784</span>    }</div>
-<div class="line"><a id="l00785" name="l00785"></a><span class="lineno">  785</span>}</div>
+<div class="line"><a id="l00778" name="l00778"></a><span class="lineno">  778</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> NUM_ROWS = mesh.vertexCount() + vertsToDuplicate.size();</div>
+<div class="line"><a id="l00779" name="l00779"></a><span class="lineno">  779</span> </div>
+<div class="line"><a id="l00780" name="l00780"></a><span class="lineno">  780</span>    <span class="keywordflow">for</span> (<a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> i = mesh.vertexCount(); <span class="keyword">const</span> <span class="keyword">auto</span>&amp; v : vertsToDuplicate) {</div>
+<div class="line"><a id="l00781" name="l00781"></a><span class="lineno">  781</span>        <span class="keyword">const</span> <span class="keyword">auto</span>&amp; t                          = mesh.vertex(v).texCoord();</div>
+<div class="line"><a id="l00782" name="l00782"></a><span class="lineno">  782</span>        at(buffer, i, 0, NUM_ROWS, 2, storage) = t.u();</div>
+<div class="line"><a id="l00783" name="l00783"></a><span class="lineno">  783</span>        at(buffer, i, 1, NUM_ROWS, 2, storage) = t.v();</div>
+<div class="line"><a id="l00784" name="l00784"></a><span class="lineno">  784</span> </div>
+<div class="line"><a id="l00785" name="l00785"></a><span class="lineno">  785</span>        ++i;</div>
+<div class="line"><a id="l00786" name="l00786"></a><span class="lineno">  786</span>    }</div>
+<div class="line"><a id="l00787" name="l00787"></a><span class="lineno">  787</span>}</div>
 </div>
-<div class="line"><a id="l00786" name="l00786"></a><span class="lineno">  786</span></div>
-<div class="line"><a id="l00835" name="l00835"></a><span class="lineno">  835</span><span class="keyword">template</span>&lt;MeshConcept MeshType&gt;</div>
-<div class="foldopen" id="foldopen00836" data-start="{" data-end="}">
-<div class="line"><a id="l00836" name="l00836"></a><span class="lineno"><a class="line" href="group__append__replace__to__buffer.html#gaa16fd3685717aca9d933a37309dbc334">  836</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="group__append__replace__to__buffer.html#gaa16fd3685717aca9d933a37309dbc334">appendDuplicateVertexTangentsToBuffer</a>(</div>
-<div class="line"><a id="l00837" name="l00837"></a><span class="lineno">  837</span>    <span class="keyword">const</span> MeshType&amp;                       mesh,</div>
-<div class="line"><a id="l00838" name="l00838"></a><span class="lineno">  838</span>    <span class="keyword">const</span> std::list&lt;<a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType&lt;MeshType&gt;</a>&gt;&amp; vertsToDuplicate,</div>
-<div class="line"><a id="l00839" name="l00839"></a><span class="lineno">  839</span>    <span class="keyword">auto</span>*                                 buffer,</div>
-<div class="line"><a id="l00840" name="l00840"></a><span class="lineno">  840</span>    <span class="keywordtype">bool</span>                                  storeHandednessAsW = <span class="keyword">true</span>,</div>
-<div class="line"><a id="l00841" name="l00841"></a><span class="lineno">  841</span>    <a class="code hl_enumeration" href="group__base.html#ga16a1bfbea022f6766d2f3ebbf69a3b52">MatrixStorageType</a> storage = MatrixStorageType::ROW_MAJOR)</div>
-<div class="line"><a id="l00842" name="l00842"></a><span class="lineno">  842</span>{</div>
-<div class="line"><a id="l00843" name="l00843"></a><span class="lineno">  843</span>    <span class="keyword">using namespace </span>detail;</div>
-<div class="line"><a id="l00844" name="l00844"></a><span class="lineno">  844</span>    <span class="keyword">using </span><a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> = <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType&lt;MeshType&gt;</a>;</div>
-<div class="line"><a id="l00845" name="l00845"></a><span class="lineno">  845</span> </div>
-<div class="line"><a id="l00846" name="l00846"></a><span class="lineno">  846</span>    <span class="comment">// no vertices to duplicate, do nothing</span></div>
-<div class="line"><a id="l00847" name="l00847"></a><span class="lineno">  847</span>    <span class="keywordflow">if</span> (vertsToDuplicate.empty())</div>
-<div class="line"><a id="l00848" name="l00848"></a><span class="lineno">  848</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00849" name="l00849"></a><span class="lineno">  849</span> </div>
-<div class="line"><a id="l00850" name="l00850"></a><span class="lineno">  850</span>    requireVertexTangent(mesh);</div>
+<div class="line"><a id="l00788" name="l00788"></a><span class="lineno">  788</span></div>
+<div class="line"><a id="l00837" name="l00837"></a><span class="lineno">  837</span><span class="keyword">template</span>&lt;MeshConcept MeshType&gt;</div>
+<div class="foldopen" id="foldopen00838" data-start="{" data-end="}">
+<div class="line"><a id="l00838" name="l00838"></a><span class="lineno"><a class="line" href="group__append__replace__to__buffer.html#gaa16fd3685717aca9d933a37309dbc334">  838</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="group__append__replace__to__buffer.html#gaa16fd3685717aca9d933a37309dbc334">appendDuplicateVertexTangentsToBuffer</a>(</div>
+<div class="line"><a id="l00839" name="l00839"></a><span class="lineno">  839</span>    <span class="keyword">const</span> MeshType&amp;                       mesh,</div>
+<div class="line"><a id="l00840" name="l00840"></a><span class="lineno">  840</span>    <span class="keyword">const</span> std::list&lt;<a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType&lt;MeshType&gt;</a>&gt;&amp; vertsToDuplicate,</div>
+<div class="line"><a id="l00841" name="l00841"></a><span class="lineno">  841</span>    <span class="keyword">auto</span>*                                 buffer,</div>
+<div class="line"><a id="l00842" name="l00842"></a><span class="lineno">  842</span>    <span class="keywordtype">bool</span>                                  storeHandednessAsW = <span class="keyword">true</span>,</div>
+<div class="line"><a id="l00843" name="l00843"></a><span class="lineno">  843</span>    <a class="code hl_enumeration" href="group__base.html#ga16a1bfbea022f6766d2f3ebbf69a3b52">MatrixStorageType</a> storage = MatrixStorageType::ROW_MAJOR)</div>
+<div class="line"><a id="l00844" name="l00844"></a><span class="lineno">  844</span>{</div>
+<div class="line"><a id="l00845" name="l00845"></a><span class="lineno">  845</span>    <span class="keyword">using namespace </span>detail;</div>
+<div class="line"><a id="l00846" name="l00846"></a><span class="lineno">  846</span>    <span class="keyword">using </span><a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> = <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType&lt;MeshType&gt;</a>;</div>
+<div class="line"><a id="l00847" name="l00847"></a><span class="lineno">  847</span> </div>
+<div class="line"><a id="l00848" name="l00848"></a><span class="lineno">  848</span>    <span class="comment">// no vertices to duplicate, do nothing</span></div>
+<div class="line"><a id="l00849" name="l00849"></a><span class="lineno">  849</span>    <span class="keywordflow">if</span> (vertsToDuplicate.empty())</div>
+<div class="line"><a id="l00850" name="l00850"></a><span class="lineno">  850</span>        <span class="keywordflow">return</span>;</div>
 <div class="line"><a id="l00851" name="l00851"></a><span class="lineno">  851</span> </div>
-<div class="line"><a id="l00852" name="l00852"></a><span class="lineno">  852</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> NUM_ROWS = mesh.vertexCount() + vertsToDuplicate.size();</div>
-<div class="line"><a id="l00853" name="l00853"></a><span class="lineno">  853</span>    <span class="keyword">const</span> uint      NUM_COLS = storeHandednessAsW ? 4 : 3;</div>
-<div class="line"><a id="l00854" name="l00854"></a><span class="lineno">  854</span> </div>
-<div class="line"><a id="l00855" name="l00855"></a><span class="lineno">  855</span>    <span class="keywordflow">for</span> (<a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> i = mesh.vertexCount(); <span class="keyword">const</span> <span class="keyword">auto</span>&amp; v : vertsToDuplicate) {</div>
-<div class="line"><a id="l00856" name="l00856"></a><span class="lineno">  856</span>        <span class="keyword">const</span> <span class="keyword">auto</span>&amp; t = mesh.vertex(v).tangent();</div>
-<div class="line"><a id="l00857" name="l00857"></a><span class="lineno">  857</span> </div>
-<div class="line"><a id="l00858" name="l00858"></a><span class="lineno">  858</span>        at(buffer, i, 0, NUM_ROWS, NUM_COLS, storage) = t.x();</div>
-<div class="line"><a id="l00859" name="l00859"></a><span class="lineno">  859</span>        at(buffer, i, 1, NUM_ROWS, NUM_COLS, storage) = t.y();</div>
-<div class="line"><a id="l00860" name="l00860"></a><span class="lineno">  860</span>        at(buffer, i, 2, NUM_ROWS, NUM_COLS, storage) = t.z();</div>
-<div class="line"><a id="l00861" name="l00861"></a><span class="lineno">  861</span>        <span class="keywordflow">if</span> (storeHandednessAsW) {</div>
-<div class="line"><a id="l00862" name="l00862"></a><span class="lineno">  862</span>            at(buffer, i, 3, NUM_ROWS, NUM_COLS, storage) =</div>
-<div class="line"><a id="l00863" name="l00863"></a><span class="lineno">  863</span>                mesh.vertex(v).tangentRightHanded() ? 1.0 : -1.0;</div>
-<div class="line"><a id="l00864" name="l00864"></a><span class="lineno">  864</span>        }</div>
-<div class="line"><a id="l00865" name="l00865"></a><span class="lineno">  865</span> </div>
-<div class="line"><a id="l00866" name="l00866"></a><span class="lineno">  866</span>        ++i;</div>
-<div class="line"><a id="l00867" name="l00867"></a><span class="lineno">  867</span>    }</div>
-<div class="line"><a id="l00868" name="l00868"></a><span class="lineno">  868</span>}</div>
+<div class="line"><a id="l00852" name="l00852"></a><span class="lineno">  852</span>    requireVertexTangent(mesh);</div>
+<div class="line"><a id="l00853" name="l00853"></a><span class="lineno">  853</span> </div>
+<div class="line"><a id="l00854" name="l00854"></a><span class="lineno">  854</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> NUM_ROWS = mesh.vertexCount() + vertsToDuplicate.size();</div>
+<div class="line"><a id="l00855" name="l00855"></a><span class="lineno">  855</span>    <span class="keyword">const</span> uint      NUM_COLS = storeHandednessAsW ? 4 : 3;</div>
+<div class="line"><a id="l00856" name="l00856"></a><span class="lineno">  856</span> </div>
+<div class="line"><a id="l00857" name="l00857"></a><span class="lineno">  857</span>    <span class="keywordflow">for</span> (<a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> i = mesh.vertexCount(); <span class="keyword">const</span> <span class="keyword">auto</span>&amp; v : vertsToDuplicate) {</div>
+<div class="line"><a id="l00858" name="l00858"></a><span class="lineno">  858</span>        <span class="keyword">const</span> <span class="keyword">auto</span>&amp; t = mesh.vertex(v).tangent();</div>
+<div class="line"><a id="l00859" name="l00859"></a><span class="lineno">  859</span> </div>
+<div class="line"><a id="l00860" name="l00860"></a><span class="lineno">  860</span>        at(buffer, i, 0, NUM_ROWS, NUM_COLS, storage) = t.x();</div>
+<div class="line"><a id="l00861" name="l00861"></a><span class="lineno">  861</span>        at(buffer, i, 1, NUM_ROWS, NUM_COLS, storage) = t.y();</div>
+<div class="line"><a id="l00862" name="l00862"></a><span class="lineno">  862</span>        at(buffer, i, 2, NUM_ROWS, NUM_COLS, storage) = t.z();</div>
+<div class="line"><a id="l00863" name="l00863"></a><span class="lineno">  863</span>        <span class="keywordflow">if</span> (storeHandednessAsW) {</div>
+<div class="line"><a id="l00864" name="l00864"></a><span class="lineno">  864</span>            at(buffer, i, 3, NUM_ROWS, NUM_COLS, storage) =</div>
+<div class="line"><a id="l00865" name="l00865"></a><span class="lineno">  865</span>                mesh.vertex(v).tangentRightHanded() ? 1.0 : -1.0;</div>
+<div class="line"><a id="l00866" name="l00866"></a><span class="lineno">  866</span>        }</div>
+<div class="line"><a id="l00867" name="l00867"></a><span class="lineno">  867</span> </div>
+<div class="line"><a id="l00868" name="l00868"></a><span class="lineno">  868</span>        ++i;</div>
+<div class="line"><a id="l00869" name="l00869"></a><span class="lineno">  869</span>    }</div>
+<div class="line"><a id="l00870" name="l00870"></a><span class="lineno">  870</span>}</div>
 </div>
-<div class="line"><a id="l00869" name="l00869"></a><span class="lineno">  869</span></div>
-<div class="line"><a id="l00910" name="l00910"></a><span class="lineno">  910</span><span class="keyword">template</span>&lt;MeshConcept MeshType&gt;</div>
-<div class="foldopen" id="foldopen00911" data-start="{" data-end="}">
-<div class="line"><a id="l00911" name="l00911"></a><span class="lineno"><a class="line" href="group__append__replace__to__buffer.html#ga125b46951aadbf331fb213e10bf8415f">  911</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="group__append__replace__to__buffer.html#ga125b46951aadbf331fb213e10bf8415f">appendDuplicateVertexMaterialIndicesToBuffer</a>(</div>
-<div class="line"><a id="l00912" name="l00912"></a><span class="lineno">  912</span>    <span class="keyword">const</span> MeshType&amp;                       mesh,</div>
-<div class="line"><a id="l00913" name="l00913"></a><span class="lineno">  913</span>    <span class="keyword">const</span> std::list&lt;<a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType&lt;MeshType&gt;</a>&gt;&amp; vertsToDuplicate,</div>
-<div class="line"><a id="l00914" name="l00914"></a><span class="lineno">  914</span>    <span class="keyword">auto</span>*                                 buffer)</div>
-<div class="line"><a id="l00915" name="l00915"></a><span class="lineno">  915</span>{</div>
-<div class="line"><a id="l00916" name="l00916"></a><span class="lineno">  916</span>    <span class="keyword">using </span><a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> = <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType&lt;MeshType&gt;</a>;</div>
-<div class="line"><a id="l00917" name="l00917"></a><span class="lineno">  917</span> </div>
-<div class="line"><a id="l00918" name="l00918"></a><span class="lineno">  918</span>    <span class="comment">// no vertices to duplicate, do nothing</span></div>
-<div class="line"><a id="l00919" name="l00919"></a><span class="lineno">  919</span>    <span class="keywordflow">if</span> (vertsToDuplicate.empty())</div>
-<div class="line"><a id="l00920" name="l00920"></a><span class="lineno">  920</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00921" name="l00921"></a><span class="lineno">  921</span> </div>
-<div class="line"><a id="l00922" name="l00922"></a><span class="lineno">  922</span>    requireVertexMaterialIndex(mesh);</div>
+<div class="line"><a id="l00871" name="l00871"></a><span class="lineno">  871</span></div>
+<div class="line"><a id="l00912" name="l00912"></a><span class="lineno">  912</span><span class="keyword">template</span>&lt;MeshConcept MeshType&gt;</div>
+<div class="foldopen" id="foldopen00913" data-start="{" data-end="}">
+<div class="line"><a id="l00913" name="l00913"></a><span class="lineno"><a class="line" href="group__append__replace__to__buffer.html#ga125b46951aadbf331fb213e10bf8415f">  913</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="group__append__replace__to__buffer.html#ga125b46951aadbf331fb213e10bf8415f">appendDuplicateVertexMaterialIndicesToBuffer</a>(</div>
+<div class="line"><a id="l00914" name="l00914"></a><span class="lineno">  914</span>    <span class="keyword">const</span> MeshType&amp;                       mesh,</div>
+<div class="line"><a id="l00915" name="l00915"></a><span class="lineno">  915</span>    <span class="keyword">const</span> std::list&lt;<a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType&lt;MeshType&gt;</a>&gt;&amp; vertsToDuplicate,</div>
+<div class="line"><a id="l00916" name="l00916"></a><span class="lineno">  916</span>    <span class="keyword">auto</span>*                                 buffer)</div>
+<div class="line"><a id="l00917" name="l00917"></a><span class="lineno">  917</span>{</div>
+<div class="line"><a id="l00918" name="l00918"></a><span class="lineno">  918</span>    <span class="keyword">using </span><a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> = <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType&lt;MeshType&gt;</a>;</div>
+<div class="line"><a id="l00919" name="l00919"></a><span class="lineno">  919</span> </div>
+<div class="line"><a id="l00920" name="l00920"></a><span class="lineno">  920</span>    <span class="comment">// no vertices to duplicate, do nothing</span></div>
+<div class="line"><a id="l00921" name="l00921"></a><span class="lineno">  921</span>    <span class="keywordflow">if</span> (vertsToDuplicate.empty())</div>
+<div class="line"><a id="l00922" name="l00922"></a><span class="lineno">  922</span>        <span class="keywordflow">return</span>;</div>
 <div class="line"><a id="l00923" name="l00923"></a><span class="lineno">  923</span> </div>
-<div class="line"><a id="l00924" name="l00924"></a><span class="lineno">  924</span>    <span class="keywordflow">for</span> (<a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> i = mesh.vertexCount(); <span class="keyword">const</span> <span class="keyword">auto</span>&amp; v : vertsToDuplicate) {</div>
-<div class="line"><a id="l00925" name="l00925"></a><span class="lineno">  925</span>        buffer[i] = mesh.vertex(v).materialIndex();</div>
-<div class="line"><a id="l00926" name="l00926"></a><span class="lineno">  926</span>        ++i;</div>
-<div class="line"><a id="l00927" name="l00927"></a><span class="lineno">  927</span>    }</div>
-<div class="line"><a id="l00928" name="l00928"></a><span class="lineno">  928</span>}</div>
+<div class="line"><a id="l00924" name="l00924"></a><span class="lineno">  924</span>    requireVertexMaterialIndex(mesh);</div>
+<div class="line"><a id="l00925" name="l00925"></a><span class="lineno">  925</span> </div>
+<div class="line"><a id="l00926" name="l00926"></a><span class="lineno">  926</span>    <span class="keywordflow">for</span> (<a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> i = mesh.vertexCount(); <span class="keyword">const</span> <span class="keyword">auto</span>&amp; v : vertsToDuplicate) {</div>
+<div class="line"><a id="l00927" name="l00927"></a><span class="lineno">  927</span>        buffer[i] = mesh.vertex(v).materialIndex();</div>
+<div class="line"><a id="l00928" name="l00928"></a><span class="lineno">  928</span>        ++i;</div>
+<div class="line"><a id="l00929" name="l00929"></a><span class="lineno">  929</span>    }</div>
+<div class="line"><a id="l00930" name="l00930"></a><span class="lineno">  930</span>}</div>
 </div>
-<div class="line"><a id="l00929" name="l00929"></a><span class="lineno">  929</span> </div>
-<div class="line"><a id="l00930" name="l00930"></a><span class="lineno">  930</span>} <span class="comment">// namespace vcl</span></div>
 <div class="line"><a id="l00931" name="l00931"></a><span class="lineno">  931</span> </div>
-<div class="line"><a id="l00932" name="l00932"></a><span class="lineno">  932</span><span class="preprocessor">#endif </span><span class="comment">// VCL_ALGORITHMS_MESH_IMPORT_EXPORT_APPEND_REPLACE_TO_BUFFER_H</span></div>
+<div class="line"><a id="l00932" name="l00932"></a><span class="lineno">  932</span>} <span class="comment">// namespace vcl</span></div>
+<div class="line"><a id="l00933" name="l00933"></a><span class="lineno">  933</span> </div>
+<div class="line"><a id="l00934" name="l00934"></a><span class="lineno">  934</span><span class="preprocessor">#endif </span><span class="comment">// VCL_ALGORITHMS_MESH_IMPORT_EXPORT_APPEND_REPLACE_TO_BUFFER_H</span></div>
 <div class="ttc" id="aclassvcl_1_1Color_html_a51d1c2a5b8ce06d43362026194a14523"><div class="ttname"><a href="classvcl_1_1Color.html#a51d1c2a5b8ce06d43362026194a14523">vcl::Color::Format</a></div><div class="ttdeci">Format</div><div class="ttdoc">Color format enumeration.</div><div class="ttdef"><b>Definition</b> color.h:66</div></div>
 <div class="ttc" id="aclassvcl_1_1Color_html_a59da32385451a205500eea4432cc151d"><div class="ttname"><a href="classvcl_1_1Color.html#a59da32385451a205500eea4432cc151d">vcl::Color::Representation</a></div><div class="ttdeci">Representation</div><div class="ttdoc">Color representation enumeration.</div><div class="ttdef"><b>Definition</b> color.h:53</div></div>
 <div class="ttc" id="aclassvcl_1_1TriPolyIndexBiMap_html"><div class="ttname"><a href="classvcl_1_1TriPolyIndexBiMap.html">vcl::TriPolyIndexBiMap</a></div><div class="ttdoc">The TriPolyIndexBiMap class allows to store a bidirectional mapping between a Polygon Mesh and a Tria...</div><div class="ttdef"><b>Definition</b> tri_poly_index_bimap.h:35</div></div>
 <div class="ttc" id="aclassvcl_1_1TriPolyIndexBiMap_html_a9f575e40492b76d5abc79063b0e64885"><div class="ttname"><a href="classvcl_1_1TriPolyIndexBiMap.html#a9f575e40492b76d5abc79063b0e64885">vcl::TriPolyIndexBiMap::triangleCount</a></div><div class="ttdeci">std::size_t triangleCount(std::size_t polygonIndex) const</div><div class="ttdoc">Returns the number of (consecutive index) triangles mapped to a polygon.</div><div class="ttdef"><b>Definition</b> tri_poly_index_bimap.h:98</div></div>
 <div class="ttc" id="aclassvcl_1_1TriPolyIndexBiMap_html_ab7695eca101d5a788daf6caa0900131a"><div class="ttname"><a href="classvcl_1_1TriPolyIndexBiMap.html#ab7695eca101d5a788daf6caa0900131a">vcl::TriPolyIndexBiMap::triangleBegin</a></div><div class="ttdeci">std::size_t triangleBegin(std::size_t polygonIndex) const</div><div class="ttdoc">Returns the smallest index of set of triangles mapped to the polygon having the index given as input ...</div><div class="ttdef"><b>Definition</b> tri_poly_index_bimap.h:69</div></div>
 <div class="ttc" id="aclassvcl_1_1TriPolyIndexBiMap_html_ad4cf26786ba40eb67233efd6b616de96"><div class="ttname"><a href="classvcl_1_1TriPolyIndexBiMap.html#ad4cf26786ba40eb67233efd6b616de96">vcl::TriPolyIndexBiMap::polygonCount</a></div><div class="ttdeci">std::size_t polygonCount() const</div><div class="ttdoc">Returns the number of polygons stored in the BiMap.</div><div class="ttdef"><b>Definition</b> tri_poly_index_bimap.h:180</div></div>
-<div class="ttc" id="agroup__append__replace__to__buffer_html_ga0b12af31e4cc70d6ea25cc7b387365a4"><div class="ttname"><a href="group__append__replace__to__buffer.html#ga0b12af31e4cc70d6ea25cc7b387365a4">vcl::appendDuplicateVertexTexCoordsToBuffer</a></div><div class="ttdeci">void appendDuplicateVertexTexCoordsToBuffer(const MeshType &amp;mesh, const std::list&lt; IndexType&lt; MeshType &gt; &gt; &amp;vertsToDuplicate, auto *buffer, MatrixStorageType storage=MatrixStorageType::ROW_MAJOR)</div><div class="ttdoc">Append the texture coordinates of the duplicated vertices to the given buffer.</div><div class="ttdef"><b>Definition</b> append_replace_to_buffer.h:761</div></div>
-<div class="ttc" id="agroup__append__replace__to__buffer_html_ga125b46951aadbf331fb213e10bf8415f"><div class="ttname"><a href="group__append__replace__to__buffer.html#ga125b46951aadbf331fb213e10bf8415f">vcl::appendDuplicateVertexMaterialIndicesToBuffer</a></div><div class="ttdeci">void appendDuplicateVertexMaterialIndicesToBuffer(const MeshType &amp;mesh, const std::list&lt; IndexType&lt; MeshType &gt; &gt; &amp;vertsToDuplicate, auto *buffer)</div><div class="ttdoc">Append the material indices of the duplicated vertices to the given buffer.</div><div class="ttdef"><b>Definition</b> append_replace_to_buffer.h:911</div></div>
-<div class="ttc" id="agroup__append__replace__to__buffer_html_ga4e0668cda44b728f0ecfd17d59ba3a3e"><div class="ttname"><a href="group__append__replace__to__buffer.html#ga4e0668cda44b728f0ecfd17d59ba3a3e">vcl::appendDuplicateVertexColorsToBuffer</a></div><div class="ttdeci">void appendDuplicateVertexColorsToBuffer(const MeshType &amp;mesh, const std::list&lt; IndexType&lt; MeshType &gt; &gt; &amp;vertsToDuplicate, auto *buffer, Color::Representation representation=Color::Representation::INT_0_255, MatrixStorageType storage=MatrixStorageType::ROW_MAJOR)</div><div class="ttdoc">Append the colors of the duplicated vertices to the given buffer.</div><div class="ttdef"><b>Definition</b> append_replace_to_buffer.h:563</div></div>
-<div class="ttc" id="agroup__append__replace__to__buffer_html_ga8bd02c1614fc887c6595eef0793a0733"><div class="ttname"><a href="group__append__replace__to__buffer.html#ga8bd02c1614fc887c6595eef0793a0733">vcl::appendDuplicateVertexQualityToBuffer</a></div><div class="ttdeci">void appendDuplicateVertexQualityToBuffer(const MeshType &amp;mesh, const std::list&lt; typename MeshType::IndexType &gt; &amp;vertsToDuplicate, auto *buffer)</div><div class="ttdoc">Append the quality of the duplicated vertices to the given buffer.</div><div class="ttdef"><b>Definition</b> append_replace_to_buffer.h:699</div></div>
+<div class="ttc" id="agroup__append__replace__to__buffer_html_ga0b12af31e4cc70d6ea25cc7b387365a4"><div class="ttname"><a href="group__append__replace__to__buffer.html#ga0b12af31e4cc70d6ea25cc7b387365a4">vcl::appendDuplicateVertexTexCoordsToBuffer</a></div><div class="ttdeci">void appendDuplicateVertexTexCoordsToBuffer(const MeshType &amp;mesh, const std::list&lt; IndexType&lt; MeshType &gt; &gt; &amp;vertsToDuplicate, auto *buffer, MatrixStorageType storage=MatrixStorageType::ROW_MAJOR)</div><div class="ttdoc">Append the texture coordinates of the duplicated vertices to the given buffer.</div><div class="ttdef"><b>Definition</b> append_replace_to_buffer.h:763</div></div>
+<div class="ttc" id="agroup__append__replace__to__buffer_html_ga125b46951aadbf331fb213e10bf8415f"><div class="ttname"><a href="group__append__replace__to__buffer.html#ga125b46951aadbf331fb213e10bf8415f">vcl::appendDuplicateVertexMaterialIndicesToBuffer</a></div><div class="ttdeci">void appendDuplicateVertexMaterialIndicesToBuffer(const MeshType &amp;mesh, const std::list&lt; IndexType&lt; MeshType &gt; &gt; &amp;vertsToDuplicate, auto *buffer)</div><div class="ttdoc">Append the material indices of the duplicated vertices to the given buffer.</div><div class="ttdef"><b>Definition</b> append_replace_to_buffer.h:913</div></div>
+<div class="ttc" id="agroup__append__replace__to__buffer_html_ga4e0668cda44b728f0ecfd17d59ba3a3e"><div class="ttname"><a href="group__append__replace__to__buffer.html#ga4e0668cda44b728f0ecfd17d59ba3a3e">vcl::appendDuplicateVertexColorsToBuffer</a></div><div class="ttdeci">void appendDuplicateVertexColorsToBuffer(const MeshType &amp;mesh, const std::list&lt; IndexType&lt; MeshType &gt; &gt; &amp;vertsToDuplicate, auto *buffer, Color::Representation representation=Color::Representation::INT_0_255, MatrixStorageType storage=MatrixStorageType::ROW_MAJOR)</div><div class="ttdoc">Append the colors of the duplicated vertices to the given buffer.</div><div class="ttdef"><b>Definition</b> append_replace_to_buffer.h:565</div></div>
+<div class="ttc" id="agroup__append__replace__to__buffer_html_ga8bd02c1614fc887c6595eef0793a0733"><div class="ttname"><a href="group__append__replace__to__buffer.html#ga8bd02c1614fc887c6595eef0793a0733">vcl::appendDuplicateVertexQualityToBuffer</a></div><div class="ttdeci">void appendDuplicateVertexQualityToBuffer(const MeshType &amp;mesh, const std::list&lt; typename MeshType::IndexType &gt; &amp;vertsToDuplicate, auto *buffer)</div><div class="ttdoc">Append the quality of the duplicated vertices to the given buffer.</div><div class="ttdef"><b>Definition</b> append_replace_to_buffer.h:701</div></div>
 <div class="ttc" id="agroup__append__replace__to__buffer_html_ga9766ad8e9f04656d1981f10cadf49edc"><div class="ttname"><a href="group__append__replace__to__buffer.html#ga9766ad8e9f04656d1981f10cadf49edc">vcl::replaceTriangulatedFaceVertexIndicesByVertexDuplicationToBuffer</a></div><div class="ttdeci">void replaceTriangulatedFaceVertexIndicesByVertexDuplicationToBuffer(const MeshType &amp;mesh, const std::list&lt; IndexType&lt; MeshType &gt; &gt; &amp;vertsToDuplicate, const std::list&lt; std::list&lt; std::pair&lt; IndexType&lt; MeshType &gt;, uint &gt; &gt; &gt; &amp;facesToReassign, const TriPolyIndexBiMap &amp;indexMap, auto *buffer, MatrixStorageType storage=MatrixStorageType::ROW_MAJOR)</div><div class="ttdoc">Replace the triangulated face vertex indices in the given buffer with the new indices of the duplicat...</div><div class="ttdef"><b>Definition</b> append_replace_to_buffer.h:247</div></div>
-<div class="ttc" id="agroup__append__replace__to__buffer_html_gaa16fd3685717aca9d933a37309dbc334"><div class="ttname"><a href="group__append__replace__to__buffer.html#gaa16fd3685717aca9d933a37309dbc334">vcl::appendDuplicateVertexTangentsToBuffer</a></div><div class="ttdeci">void appendDuplicateVertexTangentsToBuffer(const MeshType &amp;mesh, const std::list&lt; IndexType&lt; MeshType &gt; &gt; &amp;vertsToDuplicate, auto *buffer, bool storeHandednessAsW=true, MatrixStorageType storage=MatrixStorageType::ROW_MAJOR)</div><div class="ttdoc">Append the tangent of the duplicated vertices to the given buffer.</div><div class="ttdef"><b>Definition</b> append_replace_to_buffer.h:836</div></div>
-<div class="ttc" id="agroup__append__replace__to__buffer_html_gaad259e3fe1173997112002e118016d25"><div class="ttname"><a href="group__append__replace__to__buffer.html#gaad259e3fe1173997112002e118016d25">vcl::appendDuplicateVertexSelectionToBuffer</a></div><div class="ttdeci">void appendDuplicateVertexSelectionToBuffer(const MeshType &amp;mesh, const std::list&lt; IndexType&lt; MeshType &gt; &gt; &amp;vertsToDuplicate, auto *buffer)</div><div class="ttdoc">Append the selection of the duplicated vertices to the given buffer.</div><div class="ttdef"><b>Definition</b> append_replace_to_buffer.h:435</div></div>
-<div class="ttc" id="agroup__append__replace__to__buffer_html_gaae2eb87ef708dfa355ef43b23fd11304"><div class="ttname"><a href="group__append__replace__to__buffer.html#gaae2eb87ef708dfa355ef43b23fd11304">vcl::appendDuplicateVertexNormalsToBuffer</a></div><div class="ttdeci">void appendDuplicateVertexNormalsToBuffer(const MeshType &amp;mesh, const std::list&lt; IndexType&lt; MeshType &gt; &gt; &amp;vertsToDuplicate, auto *buffer, bool normalize=false, MatrixStorageType storage=MatrixStorageType::ROW_MAJOR)</div><div class="ttdoc">Append the normals of the duplicated vertices to the given buffer.</div><div class="ttdef"><b>Definition</b> append_replace_to_buffer.h:493</div></div>
+<div class="ttc" id="agroup__append__replace__to__buffer_html_gaa16fd3685717aca9d933a37309dbc334"><div class="ttname"><a href="group__append__replace__to__buffer.html#gaa16fd3685717aca9d933a37309dbc334">vcl::appendDuplicateVertexTangentsToBuffer</a></div><div class="ttdeci">void appendDuplicateVertexTangentsToBuffer(const MeshType &amp;mesh, const std::list&lt; IndexType&lt; MeshType &gt; &gt; &amp;vertsToDuplicate, auto *buffer, bool storeHandednessAsW=true, MatrixStorageType storage=MatrixStorageType::ROW_MAJOR)</div><div class="ttdoc">Append the tangent of the duplicated vertices to the given buffer.</div><div class="ttdef"><b>Definition</b> append_replace_to_buffer.h:838</div></div>
+<div class="ttc" id="agroup__append__replace__to__buffer_html_gaad259e3fe1173997112002e118016d25"><div class="ttname"><a href="group__append__replace__to__buffer.html#gaad259e3fe1173997112002e118016d25">vcl::appendDuplicateVertexSelectionToBuffer</a></div><div class="ttdeci">void appendDuplicateVertexSelectionToBuffer(const MeshType &amp;mesh, const std::list&lt; IndexType&lt; MeshType &gt; &gt; &amp;vertsToDuplicate, auto *buffer)</div><div class="ttdoc">Append the selection of the duplicated vertices to the given buffer.</div><div class="ttdef"><b>Definition</b> append_replace_to_buffer.h:437</div></div>
+<div class="ttc" id="agroup__append__replace__to__buffer_html_gaae2eb87ef708dfa355ef43b23fd11304"><div class="ttname"><a href="group__append__replace__to__buffer.html#gaae2eb87ef708dfa355ef43b23fd11304">vcl::appendDuplicateVertexNormalsToBuffer</a></div><div class="ttdeci">void appendDuplicateVertexNormalsToBuffer(const MeshType &amp;mesh, const std::list&lt; IndexType&lt; MeshType &gt; &gt; &amp;vertsToDuplicate, auto *buffer, bool normalize=false, MatrixStorageType storage=MatrixStorageType::ROW_MAJOR)</div><div class="ttdoc">Append the normals of the duplicated vertices to the given buffer.</div><div class="ttdef"><b>Definition</b> append_replace_to_buffer.h:495</div></div>
 <div class="ttc" id="agroup__append__replace__to__buffer_html_gaca5387ea27d06a10c4363898795065a4"><div class="ttname"><a href="group__append__replace__to__buffer.html#gaca5387ea27d06a10c4363898795065a4">vcl::replaceFaceVertexIndicesByVertexDuplicationToBuffer</a></div><div class="ttdeci">void replaceFaceVertexIndicesByVertexDuplicationToBuffer(const MeshType &amp;mesh, const std::list&lt; IndexType&lt; MeshType &gt; &gt; &amp;vertsToDuplicate, const std::list&lt; std::list&lt; std::pair&lt; IndexType&lt; MeshType &gt;, uint &gt; &gt; &gt; &amp;facesToReassign, auto *buffer, uint largestFaceSize=3, MatrixStorageType storage=MatrixStorageType::ROW_MAJOR)</div><div class="ttdoc">Replace the face vertex indices in the given buffer with the new indices of the duplicated vertices.</div><div class="ttdef"><b>Definition</b> append_replace_to_buffer.h:165</div></div>
 <div class="ttc" id="agroup__append__replace__to__buffer_html_gaf21007dfbd5d2daad9fa84cfaa18f71d"><div class="ttname"><a href="group__append__replace__to__buffer.html#gaf21007dfbd5d2daad9fa84cfaa18f71d">vcl::appendDuplicateVertexPositionsToBuffer</a></div><div class="ttdeci">void appendDuplicateVertexPositionsToBuffer(const MeshType &amp;mesh, const std::list&lt; IndexType&lt; MeshType &gt; &gt; &amp;vertsToDuplicate, auto *buffer, MatrixStorageType storage=MatrixStorageType::ROW_MAJOR)</div><div class="ttdoc">Append the positions of the duplicated vertices to the given buffer.</div><div class="ttdef"><b>Definition</b> append_replace_to_buffer.h:92</div></div>
 <div class="ttc" id="agroup__base_html_ga16a1bfbea022f6766d2f3ebbf69a3b52"><div class="ttname"><a href="group__base.html#ga16a1bfbea022f6766d2f3ebbf69a3b52">vcl::MatrixStorageType</a></div><div class="ttdeci">MatrixStorageType</div><div class="ttdoc">A simple type that enumerates the main storage types for matrices (row or column major).</div><div class="ttdef"><b>Definition</b> base.h:91</div></div>
-<div class="ttc" id="agroup__mesh__stat_html_gad5656feacf649e99e4d3113855f20249"><div class="ttname"><a href="group__mesh__stat.html#gad5656feacf649e99e4d3113855f20249">vcl::largestFaceSize</a></div><div class="ttdeci">uint largestFaceSize(const FaceMeshConcept auto &amp;mesh)</div><div class="ttdoc">Returns the largest face size in the mesh.</div><div class="ttdef"><b>Definition</b> topology.h:207</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_ga2fdea29c6da94cfa9a0a76de3d1b361e"><div class="ttname"><a href="group__mesh__traits.html#ga2fdea29c6da94cfa9a0a76de3d1b361e">vcl::ConstFaceType</a></div><div class="ttdeci">typename detail::ConstFaceTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ConstFaceType</div><div class="ttdoc">Extracts the ConstFace proxy type from a FaceMesh, a Wedge, or a Face itself.</div><div class="ttdef"><b>Definition</b> traits.h:519</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_ga416a1ba7d13e66d631aa764f2491c057"><div class="ttname"><a href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">vcl::IndexType</a></div><div class="ttdeci">typename detail::IndexTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type IndexType</div><div class="ttdoc">Extracts the index type (e.g. uint, uint64_t) from an Element, Container, or Mesh.</div><div class="ttdef"><b>Definition</b> traits.h:555</div></div>
+<div class="ttc" id="agroup__mesh__stat_html_gad5656feacf649e99e4d3113855f20249"><div class="ttname"><a href="group__mesh__stat.html#gad5656feacf649e99e4d3113855f20249">vcl::largestFaceSize</a></div><div class="ttdeci">uint largestFaceSize(const FaceMeshConcept auto &amp;mesh)</div><div class="ttdoc">Returns the largest face size in the mesh.</div><div class="ttdef"><b>Definition</b> topology.h:206</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_ga2fdea29c6da94cfa9a0a76de3d1b361e"><div class="ttname"><a href="group__mesh__traits.html#ga2fdea29c6da94cfa9a0a76de3d1b361e">vcl::ConstFaceType</a></div><div class="ttdeci">typename detail::ConstFaceTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ConstFaceType</div><div class="ttdoc">Extracts the ConstFace proxy type from a FaceMesh, a Wedge, or a Face itself.</div><div class="ttdef"><b>Definition</b> traits.h:521</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_ga416a1ba7d13e66d631aa764f2491c057"><div class="ttname"><a href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">vcl::IndexType</a></div><div class="ttdeci">typename detail::IndexTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type IndexType</div><div class="ttdoc">Extracts the index type (e.g. uint, uint64_t) from an Element, Container, or Mesh.</div><div class="ttdef"><b>Definition</b> traits.h:557</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

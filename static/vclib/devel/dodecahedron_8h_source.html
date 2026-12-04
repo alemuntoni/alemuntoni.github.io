@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -266,8 +276,8 @@ $(function(){initNavTree('dodecahedron_8h_source.html','',''); });
 <div class="ttc" id="agroup__base_html_ga3377e3c875ec245e90ac5a395105ce99"><div class="ttname"><a href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">vcl::nullLogger</a></div><div class="ttdeci">NullLogger nullLogger</div><div class="ttdoc">The nullLogger object is an object of type NullLogger that is used as default argument in the functio...</div><div class="ttdef"><b>Definition</b> null_logger.h:94</div></div>
 <div class="ttc" id="agroup__core__polygon_html_ga5529ffbd22f80c7b3502d461b3f25fd2"><div class="ttname"><a href="group__core__polygon.html#ga5529ffbd22f80c7b3502d461b3f25fd2">vcl::earCut</a></div><div class="ttdeci">std::vector&lt; uint &gt; earCut(Iterator begin, Iterator end)</div><div class="ttdoc">Triangulates a simple polygon with no holes using the ear-cutting algorithm.</div><div class="ttdef"><b>Definition</b> ear_cut.h:75</div></div>
 <div class="ttc" id="agroup__create_html_gaed05ee87778462738625d7c0f6ac38e6"><div class="ttname"><a href="group__create.html#gaed05ee87778462738625d7c0f6ac38e6">vcl::createDodecahedron</a></div><div class="ttdeci">MeshType createDodecahedron(LogType &amp;log=nullLogger)</div><div class="ttdoc">Creates and returns a Polygon Mesh containing a Dodecahedron.</div><div class="ttdef"><b>Definition</b> dodecahedron.h:26</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_gad26f6190556c13ddced02796ffbb6d1e"><div class="ttname"><a href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">vcl::ScalarType</a></div><div class="ttdeci">typename detail::ScalarTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ScalarType</div><div class="ttdoc">Extracts the fundamental scalar type (e.g. float, double) from a Vertex position, a Mesh,...</div><div class="ttdef"><b>Definition</b> traits.h:585</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_gae532b224f9433f1f087dec64f772c989"><div class="ttname"><a href="group__mesh__traits.html#gae532b224f9433f1f087dec64f772c989">vcl::PositionType</a></div><div class="ttdeci">typename detail::PositionTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type PositionType</div><div class="ttdoc">Extracts the 3D position type (e.g. Point3f, Point3d) from a Vertex or a Mesh.</div><div class="ttdef"><b>Definition</b> traits.h:575</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_gad26f6190556c13ddced02796ffbb6d1e"><div class="ttname"><a href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">vcl::ScalarType</a></div><div class="ttdeci">typename detail::ScalarTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ScalarType</div><div class="ttdoc">Extracts the fundamental scalar type (e.g. float, double) from a Vertex position, a Mesh,...</div><div class="ttdef"><b>Definition</b> traits.h:587</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_gae532b224f9433f1f087dec64f772c989"><div class="ttname"><a href="group__mesh__traits.html#gae532b224f9433f1f087dec64f772c989">vcl::PositionType</a></div><div class="ttdeci">typename detail::PositionTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type PositionType</div><div class="ttdoc">Extracts the 3D position type (e.g. Point3f, Point3d) from a Vertex or a Mesh.</div><div class="ttdef"><b>Definition</b> traits.h:577</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

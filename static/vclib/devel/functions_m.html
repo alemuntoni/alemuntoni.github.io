@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -173,6 +183,7 @@ $(function(){initNavTree('functions_m.html','',''); });
 <li>maxDimensionsLevels()&#160;:&#160;<a class="el" href="classvcl_1_1NestedInitializerListsProcessor.html#ac3ff46fd699c828c66e865048a9a4a79">vcl::NestedInitializerListsProcessor&lt; T, L &gt;</a></li>
 <li>maxDir()&#160;:&#160;<a class="el" href="classvcl_1_1PrincipalCurvature.html#af0a88ea8a6c287dd981f3811f17c9045">vcl::PrincipalCurvature&lt; Scalar &gt;</a></li>
 <li>maxValue()&#160;:&#160;<a class="el" href="classvcl_1_1PrincipalCurvature.html#ab456ea8173942c261617314607add685">vcl::PrincipalCurvature&lt; Scalar &gt;</a></li>
+<li>mBaseFontMap&#160;:&#160;<a class="el" href="classvcl_1_1FontManager.html#a077e506969c4b1058a974072fd4f2d20">vcl::FontManager</a></li>
 <li>mCenter&#160;:&#160;<a class="el" href="classvcl_1_1Camera.html#a2edb13b2b6aae4650d7d73e4b0b921f4">vcl::Camera&lt; Scalar &gt;</a></li>
 <li>mCPrograms&#160;:&#160;<a class="el" href="classvcl_1_1ProgramManager.html#a262c295d7c0b1ae099c5526772145f70">vcl::ProgramManager</a></li>
 <li>mCustomComponents&#160;:&#160;<a class="el" href="classvcl_1_1mesh_1_1ElementContainer.html#a6f544ba7d532001a46c356d4cab2c906">vcl::mesh::ElementContainer&lt; ComponentList, ParentMesh, Index, Element &gt;</a></li>
@@ -195,8 +206,9 @@ $(function(){initNavTree('functions_m.html','',''); });
 <li>metallic()&#160;:&#160;<a class="el" href="classvcl_1_1Material.html#a980d75db434518c95e9df6a17c1fa05d">vcl::Material</a></li>
 <li>mEye&#160;:&#160;<a class="el" href="classvcl_1_1Camera.html#aeffdf7123827526791be547eabf812f4">vcl::Camera&lt; Scalar &gt;</a></li>
 <li>mFar&#160;:&#160;<a class="el" href="classvcl_1_1Camera.html#a3d212d9ad54be6517e409c11a68d58aa">vcl::Camera&lt; Scalar &gt;</a></li>
+<li>mFontLRU&#160;:&#160;<a class="el" href="classvcl_1_1FontManager.html#ad6044b428e8a577c58661aaceb4cd791">vcl::FontManager</a></li>
 <li>mFontManager&#160;:&#160;<a class="el" href="classvcl_1_1FontManager.html#a5619a3c3fd7f6cc008398e2bae5ae9e6">vcl::FontManager</a></li>
-<li>mFontMap&#160;:&#160;<a class="el" href="classvcl_1_1FontManager.html#a2b462217a4528876479d7c7fcadcd627">vcl::FontManager</a></li>
+<li>mFontMap&#160;:&#160;<a class="el" href="classvcl_1_1FontManager.html#ae227ec2793c72a809bed640f2c1dbc47">vcl::FontManager</a></li>
 <li>mFovDeg&#160;:&#160;<a class="el" href="classvcl_1_1Camera.html#a167ec39c1852c5c57c7f11235617c730">vcl::Camera&lt; Scalar &gt;</a></li>
 <li>min()&#160;:&#160;<a class="el" href="classvcl_1_1Box.html#a7a40bec29fcf5c1457b3f1f2563fff25">vcl::Box&lt; PointT &gt;</a>, <a class="el" href="classvcl_1_1Distribution.html#a12474e28b551d3d8522d0c6e6e95b5fd">vcl::Distribution&lt; Scalar &gt;</a>, <a class="el" href="classvcl_1_1Point.html#a2ef904b824c5314976e4f383fb66574c">vcl::Point&lt; Scalar, N &gt;</a>, <a class="el" href="classvcl_1_1RegularGrid.html#a7e37c764fcdd40323fbca8b4e2edfecb">vcl::RegularGrid&lt; Scalar, N &gt;</a></li>
 <li>minDim()&#160;:&#160;<a class="el" href="classvcl_1_1Box.html#a81701d19e891e05dac752015b2c29fad">vcl::Box&lt; PointT &gt;</a></li>
@@ -213,7 +225,7 @@ $(function(){initNavTree('functions_m.html','',''); });
 <li>mNear&#160;:&#160;<a class="el" href="classvcl_1_1Camera.html#a07a52a894a330e511eecac4d6d92b3c5">vcl::Camera&lt; Scalar &gt;</a></li>
 <li>mObjName&#160;:&#160;<a class="el" href="classvcl_1_1DrawableObject.html#a6e12c4405d5f17127b59fdc21c623bd0">vcl::DrawableObject</a></li>
 <li>mouseAtomicMap()&#160;:&#160;<a class="el" href="classvcl_1_1TrackBallEventDrawerT.html#ae1af9d289f68788b7f32047edb0b4003">vcl::TrackBallEventDrawerT&lt; Scalar, DerivedRenderApp &gt;</a></li>
-<li>mouseBindings&#160;:&#160;<a class="el" href="structvcl_1_1MeshSelectorEditorSettings.html#a6339d1c626deeca562b2d42dd7ed81bc">vcl::MeshSelectorEditorSettings</a></li>
+<li>mouseBindings&#160;:&#160;<a class="el" href="structvcl_1_1ObjectSelectorEditorSettings.html#ab7c99a16bd4d7f29c0de89e37716be2a">vcl::ObjectSelectorEditorSettings</a></li>
 <li>mouseDoubleClick()&#160;:&#160;<a class="el" href="classvcl_1_1RenderApp_1_1WM.html#a995802f0d019c93ec02a04f6b598663b">vcl::RenderApp&lt; WindowManagerT, CanvasT, Drawers &gt;::WM</a></li>
 <li>mouseMove()&#160;:&#160;<a class="el" href="classvcl_1_1RenderApp_1_1WM.html#aac99022d90d1245a14a102337b1b2dda">vcl::RenderApp&lt; WindowManagerT, CanvasT, Drawers &gt;::WM</a></li>
 <li>mousePress()&#160;:&#160;<a class="el" href="classvcl_1_1RenderApp_1_1WM.html#a453729589c81d858af6d79c85a9119b4">vcl::RenderApp&lt; WindowManagerT, CanvasT, Drawers &gt;::WM</a></li>

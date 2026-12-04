@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -240,9 +250,10 @@ requires (std::is_same_v&lt;typename Iterator::value_type, PointT&gt;)</td></tr>
 requires ( std::is_same_v&lt;typename Iterator::value_type, PointT&gt; &amp;&amp; PointT::DIM == 3)</td></tr>
 <tr class="memitem:a22b9402ef7c2ba7d45cca8129cf4a656 template"><td class="memItemLeft" align="right" valign="top">static PointT&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a22b9402ef7c2ba7d45cca8129cf4a656">normal</a> (<a class="el" href="#ac0ea7f48e105c69627c40d6f28a932af">Iterator</a> <a class="el" href="#acdca33790071b2a74bbfd21322fea4dc">begin</a>, <a class="el" href="#ac0ea7f48e105c69627c40d6f28a932af">Iterator</a> <a class="el" href="#ab5b9b737ffdc8048298b0aab0165379a">end</a>)</td></tr>
 <tr class="memdesc:a22b9402ef7c2ba7d45cca8129cf4a656"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the normal of a container of 3D points iterated between the iterators begin and end, listed in counterclockwise order, representing a polygon.  <br /></td></tr>
-<tr class="memitem:ae92e900f75dd1bd410c61b9c096cd16b" id="r_ae92e900f75dd1bd410c61b9c096cd16b"><td class="memTemplParams" colspan="2">template&lt;Range R&gt; </td></tr>
-<tr class="memitem:ae92e900f75dd1bd410c61b9c096cd16b template"><td class="memItemLeft" align="right" valign="top">static PointT&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae92e900f75dd1bd410c61b9c096cd16b">normal</a> (R &amp;&amp;range)</td></tr>
-<tr class="memdesc:ae92e900f75dd1bd410c61b9c096cd16b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the normal of a container of 3D points iterated between the iterators begin and end, listed in counterclockwise order, representing a polygon.     <br /></td></tr>
+<tr class="memitem:adc322f975955746080a21ccd29daf06d" id="r_adc322f975955746080a21ccd29daf06d"><td class="memTemplParams" colspan="2">template&lt;Range R&gt; <br />
+requires (PointT::DIM == 3)</td></tr>
+<tr class="memitem:adc322f975955746080a21ccd29daf06d template"><td class="memItemLeft" align="right" valign="top">static PointT&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adc322f975955746080a21ccd29daf06d">normal</a> (R &amp;&amp;range)</td></tr>
+<tr class="memdesc:adc322f975955746080a21ccd29daf06d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the normal of a container of 3D points iterated between the iterators begin and end, listed in counterclockwise order, representing a polygon.     <br /></td></tr>
 <tr class="memitem:abd33f3286b47237e1ca42da5eb07daa9" id="r_abd33f3286b47237e1ca42da5eb07daa9"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="#ac0ea7f48e105c69627c40d6f28a932af">Iterator</a>&gt; <br />
 requires (std::is_same_v&lt;typename Iterator::value_type, PointT&gt;)</td></tr>
 <tr class="memitem:abd33f3286b47237e1ca42da5eb07daa9 template"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="#a4245c311368314026faf3c717658dd0d">ScalarType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abd33f3286b47237e1ca42da5eb07daa9">perimeter</a> (<a class="el" href="#ac0ea7f48e105c69627c40d6f28a932af">Iterator</a> <a class="el" href="#acdca33790071b2a74bbfd21322fea4dc">begin</a>, <a class="el" href="#ac0ea7f48e105c69627c40d6f28a932af">Iterator</a> <a class="el" href="#ab5b9b737ffdc8048298b0aab0165379a">end</a>)</td></tr>
@@ -744,15 +755,16 @@ requires ( std::is_same_v&lt;typename Iterator::value_type, PointT&gt; &amp;&amp
 
 </div>
 </div>
-<a id="ae92e900f75dd1bd410c61b9c096cd16b" name="ae92e900f75dd1bd410c61b9c096cd16b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae92e900f75dd1bd410c61b9c096cd16b">&#9670;&#160;</a></span>normal() <span class="overload">[3/3]</span></h2>
+<a id="adc322f975955746080a21ccd29daf06d" name="adc322f975955746080a21ccd29daf06d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc322f975955746080a21ccd29daf06d">&#9670;&#160;</a></span>normal() <span class="overload">[3/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
 template&lt;PointConcept PointT&gt; </div>
 <div class="memtemplate">
-template&lt;Range R&gt; </div>
+template&lt;Range R&gt; <br />
+requires (PointT::DIM == 3)</div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">

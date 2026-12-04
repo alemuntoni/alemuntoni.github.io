@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -237,8 +247,8 @@ requires std::ranges::input_range&lt;R&gt;</td></tr>
 <tr class="memdesc:a85aa178c33e278f96be220b1156290ba inherit pub_methods_classvcl_1_1AbstractViewerDrawer"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pushes a new action onto the undo/redo stack.  <br /></td></tr>
 <tr class="memitem:a32ce61ac8e5cb9e3845f344dcd9de1aa inherit pub_methods_classvcl_1_1AbstractViewerDrawer" id="r_a32ce61ac8e5cb9e3845f344dcd9de1aa"><td class="memItemLeft" align="right" valign="top">
 void&#160;</td><td class="memItemRight" valign="bottom"><b>readDepthRequest</b> (double x, double y, bool homogeneousNDC=true)</td></tr>
-<tr class="memitem:aad1bac7bc596090ecaeaa126ba4aa4ac inherit pub_methods_classvcl_1_1AbstractViewerDrawer" id="r_aad1bac7bc596090ecaeaa126ba4aa4ac"><td class="memItemLeft" align="right" valign="top">
-void&#160;</td><td class="memItemRight" valign="bottom"><b>readIdRequest</b> (double x, double y, std::function&lt; void(uint)&gt; idCallback)</td></tr>
+<tr class="memitem:a5547fd07dca379b1d328f8fd2a18901f inherit pub_methods_classvcl_1_1AbstractViewerDrawer" id="r_a5547fd07dca379b1d328f8fd2a18901f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classvcl_1_1AbstractViewerDrawer.html#a5547fd07dca379b1d328f8fd2a18901f">readElementIdRequest</a> (double x, double y, std::function&lt; void(ushort, ushort, uint)&gt; idCallback, uint radius=0)</td></tr>
+<tr class="memdesc:a5547fd07dca379b1d328f8fd2a18901f inherit pub_methods_classvcl_1_1AbstractViewerDrawer"><td class="mdescLeft">&#160;</td><td class="mdescRight">Requests the canvas to read the Object ID, Custom ID, and Element ID at the given window coordinates.  <br /></td></tr>
 <tr class="memitem:a773086835a4c3c4d5d9d9f002986057d inherit pub_methods_classvcl_1_1AbstractViewerDrawer" id="r_a773086835a4c3c4d5d9d9f002986057d"><td class="memItemLeft" align="right" valign="top">
 void&#160;</td><td class="memItemRight" valign="bottom"><b>redo</b> ()</td></tr>
 <tr class="memdesc:a773086835a4c3c4d5d9d9f002986057d inherit pub_methods_classvcl_1_1AbstractViewerDrawer"><td class="mdescLeft">&#160;</td><td class="mdescRight">Redoes the last undone action in the undo/redo stack, if any. Triggers a viewer update if an action was redone. <br /></td></tr>
@@ -327,6 +337,9 @@ Matrix44&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>pr
 <tr class="memdesc:a8068e7caacadc721b6ca93c824df15cf inherit pub_methods_classvcl_1_1TrackBallEventDrawerT"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers a new atomic action or overwrites an existing one.  <br /></td></tr>
 <tr class="memitem:af78e8c44d1433e49e9bd6b3366fb8ae7 inherit pub_methods_classvcl_1_1TrackBallEventDrawerT" id="r_af78e8c44d1433e49e9bd6b3366fb8ae7"><td class="memItemLeft" align="right" valign="top">
 void&#160;</td><td class="memItemRight" valign="bottom"><b>reset</b> ()</td></tr>
+<tr class="memitem:a9d013c2432620d897e3068bd42da010c inherit pub_methods_classvcl_1_1TrackBallEventDrawerT" id="r_a9d013c2432620d897e3068bd42da010c"><td class="memItemLeft" align="right" valign="top">
+void&#160;</td><td class="memItemRight" valign="bottom"><b>resetDirectionalLight</b> ()</td></tr>
+<tr class="memdesc:a9d013c2432620d897e3068bd42da010c inherit pub_methods_classvcl_1_1TrackBallEventDrawerT"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resets the directional light to its default direction. <br /></td></tr>
 <tr class="memitem:a3c36087dd05ed3f4d6c44afb6d361b53 inherit pub_methods_classvcl_1_1TrackBallEventDrawerT" id="r_a3c36087dd05ed3f4d6c44afb6d361b53"><td class="memItemLeft" align="right" valign="top">
 ScrollAtomicMap &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>scrollAtomicMap</b> ()</td></tr>
 <tr class="memdesc:a3c36087dd05ed3f4d6c44afb6d361b53 inherit pub_methods_classvcl_1_1TrackBallEventDrawerT"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a reference to the ScrollAtomicMap to allow reading or modifying scroll bindings. <br /></td></tr>
@@ -334,6 +347,8 @@ ScrollAtomicMap &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>scro
 const ScrollAtomicMap &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>scrollAtomicMap</b> () const</td></tr>
 <tr class="memitem:a89b98d76df037ae4f9e490cdc9a4d440 inherit pub_methods_classvcl_1_1TrackBallEventDrawerT" id="r_a89b98d76df037ae4f9e490cdc9a4d440"><td class="memItemLeft" align="right" valign="top">
 void&#160;</td><td class="memItemRight" valign="bottom"><b>setCamera</b> (const <a class="el" href="classvcl_1_1Camera.html">Camera</a>&lt; float &gt; &amp;cam)</td></tr>
+<tr class="memitem:a014a1948154cc22ca969a80f0151a691 inherit pub_methods_classvcl_1_1TrackBallEventDrawerT" id="r_a014a1948154cc22ca969a80f0151a691"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classvcl_1_1TrackBallEventDrawerT.html#a014a1948154cc22ca969a80f0151a691">setLightDirection</a> (const PointType &amp;direction)</td></tr>
+<tr class="memdesc:a014a1948154cc22ca969a80f0151a691 inherit pub_methods_classvcl_1_1TrackBallEventDrawerT"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the directional light direction.  <br /></td></tr>
 <tr class="memitem:ac41e4cee136b2b68ab1873592733a4c9 inherit pub_methods_classvcl_1_1TrackBallEventDrawerT" id="r_ac41e4cee136b2b68ab1873592733a4c9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classvcl_1_1TrackBallEventDrawerT.html#ac41e4cee136b2b68ab1873592733a4c9">setShortcutToggleTrackballCallback</a> (std::function&lt; void(void)&gt; callback)</td></tr>
 <tr class="memdesc:ac41e4cee136b2b68ab1873592733a4c9 inherit pub_methods_classvcl_1_1TrackBallEventDrawerT"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the callback function that will be called when the user presses the shortcut to toggle the trackball visibility (by default, the shortcut is T).  <br /></td></tr>
 <tr class="memitem:ab4667443648f2f649aa69fbc159b470e inherit pub_methods_classvcl_1_1TrackBallEventDrawerT" id="r_ab4667443648f2f649aa69fbc159b470e"><td class="memItemLeft" align="right" valign="top">
@@ -347,6 +362,8 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>toggleTrackBallVisibi
 <tr class="memdesc:acc06b0093dc148369fb0b241d08aa318 inherit pub_methods_classvcl_1_1TrackBallEventDrawerT"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rolls the trackball around the camera view axis.  <br /></td></tr>
 <tr class="memitem:a31a15f0f7603420aed584d70c3997080 inherit pub_methods_classvcl_1_1TrackBallEventDrawerT" id="r_a31a15f0f7603420aed584d70c3997080"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classvcl_1_1TrackBallEventDrawerT.html#a31a15f0f7603420aed584d70c3997080">trackballRotate</a> (const PointType &amp;axis, ScalarType angleRad)</td></tr>
 <tr class="memdesc:a31a15f0f7603420aed584d70c3997080 inherit pub_methods_classvcl_1_1TrackBallEventDrawerT"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rotates the trackball around an arbitrary axis.  <br /></td></tr>
+<tr class="memitem:af6887524ca50bd1da0fc63280c3bb8a5 inherit pub_methods_classvcl_1_1TrackBallEventDrawerT" id="r_af6887524ca50bd1da0fc63280c3bb8a5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classvcl_1_1TrackBallEventDrawerT.html#af6887524ca50bd1da0fc63280c3bb8a5">trackballRotateLight</a> (const PointType &amp;axis, ScalarType angleRad)</td></tr>
+<tr class="memdesc:af6887524ca50bd1da0fc63280c3bb8a5 inherit pub_methods_classvcl_1_1TrackBallEventDrawerT"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rotates the directional light around an arbitrary axis.  <br /></td></tr>
 <tr class="memitem:a19da69f71e8d74335ca0cb69ed24d20d inherit pub_methods_classvcl_1_1TrackBallEventDrawerT" id="r_a19da69f71e8d74335ca0cb69ed24d20d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classvcl_1_1TrackBallEventDrawerT.html#a19da69f71e8d74335ca0cb69ed24d20d">trackballZoom</a> (ScalarType factor)</td></tr>
 <tr class="memdesc:a19da69f71e8d74335ca0cb69ed24d20d inherit pub_methods_classvcl_1_1TrackBallEventDrawerT"><td class="mdescLeft">&#160;</td><td class="mdescRight">Changes the current zoom (scale) of the trackball.  <br /></td></tr>
 <tr class="memitem:ae8798bf0ff6ce34056c8b34f6ee9ccff inherit pub_methods_classvcl_1_1TrackBallEventDrawerT" id="r_ae8798bf0ff6ce34056c8b34f6ee9ccff"><td class="memItemLeft" align="right" valign="top">
@@ -400,9 +417,6 @@ static constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><b>CAN_
 <tr class="inherit_header pro_types_classvcl_1_1PlainDrawer"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_types_classvcl_1_1PlainDrawer')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected Types inherited from <a class="el" href="classvcl_1_1PlainDrawer.html">vcl::PlainDrawer&lt; DerivedRenderApp &gt;</a></td></tr>
 <tr class="memitem:ae62f019d228d2c2b3021f509bd5a8cc8 inherit pro_types_classvcl_1_1PlainDrawer" id="r_ae62f019d228d2c2b3021f509bd5a8cc8"><td class="memItemLeft" align="right" valign="top">
 using&#160;</td><td class="memItemRight" valign="bottom"><b>DRA</b> = DerivedRenderApp</td></tr>
-<tr class="inherit_header pro_methods_classvcl_1_1AbstractViewerDrawer"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_methods_classvcl_1_1AbstractViewerDrawer')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected Member Functions inherited from <a class="el" href="classvcl_1_1AbstractViewerDrawer.html">vcl::AbstractViewerDrawer&lt; DerivedRenderApp &gt;</a></td></tr>
-<tr class="memitem:a0bf33d792692fd9eb13eb8d6fa048e2b inherit pro_methods_classvcl_1_1AbstractViewerDrawer" id="r_a0bf33d792692fd9eb13eb8d6fa048e2b"><td class="memItemLeft" align="right" valign="top">
-uint &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>id</b> ()</td></tr>
 <tr class="inherit_header pro_methods_classvcl_1_1TrackBallEventDrawerT"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_methods_classvcl_1_1TrackBallEventDrawerT')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected Member Functions inherited from <a class="el" href="classvcl_1_1TrackBallEventDrawerT.html">vcl::TrackBallEventDrawerT&lt; float, DerivedRenderApp &gt;</a></td></tr>
 <tr class="memitem:a89aa4c1efa1dd9baf53d82e20691b073 inherit pro_methods_classvcl_1_1TrackBallEventDrawerT" id="r_a89aa4c1efa1dd9baf53d82e20691b073"><td class="memItemLeft" align="right" valign="top">
 TrackballMotionType&#160;</td><td class="memItemRight" valign="bottom"><b>currentMotion</b> () const</td></tr>

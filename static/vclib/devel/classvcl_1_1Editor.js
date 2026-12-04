@@ -27,7 +27,7 @@ var classvcl_1_1Editor =
     [ "viewerCanvasSize", "classvcl_1_1Editor.html#ae02ffe3ea2522dab8cc6521a8a563136", null ],
     [ "viewerDpiScale", "classvcl_1_1Editor.html#aa2ffac2281ebccfe507ae49f5c18190a", null ],
     [ "viewerProjectionMatrix", "classvcl_1_1Editor.html#a0e484c4cf07b13631f8540bbd3bf1289", null ],
-    [ "viewerReadIdRequest", "classvcl_1_1Editor.html#aaaf97e5573abc139d16b49322cf52ab2", null ],
+    [ "viewerReadElementIdRequest", "classvcl_1_1Editor.html#a971b5aac4ff3c0280bc93a14f55a72d4", null ],
     [ "viewerRegisterGlobalAction", "classvcl_1_1Editor.html#acc7e2bd61a059cc4f3a962587305af00", null ],
     [ "viewerSetContinuousRedraw", "classvcl_1_1Editor.html#a4dd0f5810202574607f9d3ed88740a90", null ],
     [ "viewerUpdate", "classvcl_1_1Editor.html#a0d6e8ce4a28ce424d7a742aa93d49f93", null ],

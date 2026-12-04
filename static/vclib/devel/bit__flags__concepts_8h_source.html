@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -197,7 +207,7 @@ $(function(){initNavTree('bit__flags__concepts_8h_source.html','',''); });
 <div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span></div>
 <div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
 <div class="foldopen" id="foldopen00083" data-start="{" data-end="}">
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno"><a class="line" href="conceptvcl_1_1comp_1_1CanAdjustContainerElemCount.html">   83</a></span><span class="keyword">concept </span><a class="code hl_concept" href="conceptvcl_1_1comp_1_1CanAdjustContainerElemCount.html">CanAdjustContainerElemCount</a> = <span class="keyword">requires</span>(T&amp; elem, <span class="keywordtype">bool</span> b1, <span class="keywordtype">bool</span> b2) {</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno"><a class="line" href="conceptvcl_1_1comp_1_1CanAdjustContainerElemCount.html">   83</a></span><span class="keyword">concept </span><a class="code hl_concept" href="conceptvcl_1_1comp_1_1CanAdjustContainerElemCount.html">CanAdjustContainerElemCount</a> = <span class="keyword">requires</span> (T&amp; elem, <span class="keywordtype">bool</span> b1, <span class="keywordtype">bool</span> b2) {</div>
 <div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    elem.parentContainer().adjustElemCountOnDeletedChange(b1, b2);</div>
 <div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>};</div>
 </div>
@@ -210,7 +220,7 @@ $(function(){initNavTree('bit__flags__concepts_8h_source.html','',''); });
 <div class="ttc" id="aclassvcl_1_1comp_1_1TriangleBitFlags_html"><div class="ttname"><a href="classvcl_1_1comp_1_1TriangleBitFlags.html">vcl::comp::TriangleBitFlags</a></div><div class="ttdoc">The TriangleBitFlags class represents a collection of 32 bits that will be part of a Triangle of a Me...</div><div class="ttdef"><b>Definition</b> triangle_bit_flags.h:60</div></div>
 <div class="ttc" id="aconceptvcl_1_1comp_1_1CanAdjustContainerElemCount_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1CanAdjustContainerElemCount.html">vcl::comp::CanAdjustContainerElemCount</a></div><div class="ttdoc">Concept that checks whether an element type T has a parent container that can adjust its active eleme...</div><div class="ttdef"><b>Definition</b> bit_flags_concepts.h:83</div></div>
 <div class="ttc" id="aconceptvcl_1_1comp_1_1HasBitFlags_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasBitFlags.html">vcl::comp::HasBitFlags</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> bit_flags_concepts.h:41</div></div>
-<div class="ttc" id="aconceptvcl_1_1comp_1_1HasComponent_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasComponent.html">vcl::comp::HasComponent</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> component_predicates.h:119</div></div>
+<div class="ttc" id="aconceptvcl_1_1comp_1_1HasComponent_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasComponent.html">vcl::comp::HasComponent</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> component_predicates.h:137</div></div>
 <div class="ttc" id="aconceptvcl_1_1comp_1_1HasFaceBitFlags_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasFaceBitFlags.html">vcl::comp::HasFaceBitFlags</a></div><div class="ttdoc">Concept that checks whether a type T has either TriangleBitFlags or PolygonBitFlags.</div><div class="ttdef"><b>Definition</b> bit_flags_concepts.h:74</div></div>
 <div class="ttc" id="aconceptvcl_1_1comp_1_1HasPolygonBitFlags_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasPolygonBitFlags.html">vcl::comp::HasPolygonBitFlags</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> bit_flags_concepts.h:63</div></div>
 <div class="ttc" id="aconceptvcl_1_1comp_1_1HasTriangleBitFlags_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasTriangleBitFlags.html">vcl::comp::HasTriangleBitFlags</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> bit_flags_concepts.h:51</div></div>

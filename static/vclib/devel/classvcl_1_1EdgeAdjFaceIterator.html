@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -253,8 +263,8 @@ template&lt;FaceConcept FaceType, bool CNST = std::is_const_v&lt;FaceType&gt;&gt
 <div class="line">        IS_CONST,</div>
 <div class="line">        <a class="code hl_typedef" href="group__mesh__traits.html#ga2fdea29c6da94cfa9a0a76de3d1b361e">vcl::ConstFaceType&lt;FaceType&gt;</a>,</div>
 <div class="line">        <a class="code hl_typedef" href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">vcl::FaceType&lt;FaceType&gt;</a>&gt;</div>
-<div class="ttc" id="agroup__mesh__traits_html_ga2deeef46ec88fece56163d5c3fcdee49"><div class="ttname"><a href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">vcl::FaceType</a></div><div class="ttdeci">typename detail::FaceTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type FaceType</div><div class="ttdoc">Extracts the Face proxy type from a FaceMesh, a Wedge, or a Face itself.</div><div class="ttdef"><b>Definition</b> traits.h:510</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_ga2fdea29c6da94cfa9a0a76de3d1b361e"><div class="ttname"><a href="group__mesh__traits.html#ga2fdea29c6da94cfa9a0a76de3d1b361e">vcl::ConstFaceType</a></div><div class="ttdeci">typename detail::ConstFaceTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ConstFaceType</div><div class="ttdoc">Extracts the ConstFace proxy type from a FaceMesh, a Wedge, or a Face itself.</div><div class="ttdef"><b>Definition</b> traits.h:519</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_ga2deeef46ec88fece56163d5c3fcdee49"><div class="ttname"><a href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">vcl::FaceType</a></div><div class="ttdeci">typename detail::FaceTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type FaceType</div><div class="ttdoc">Extracts the Face proxy type from a FaceMesh, a Wedge, or a Face itself.</div><div class="ttdef"><b>Definition</b> traits.h:512</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_ga2fdea29c6da94cfa9a0a76de3d1b361e"><div class="ttname"><a href="group__mesh__traits.html#ga2fdea29c6da94cfa9a0a76de3d1b361e">vcl::ConstFaceType</a></div><div class="ttdeci">typename detail::ConstFaceTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ConstFaceType</div><div class="ttdoc">Extracts the ConstFace proxy type from a FaceMesh, a Wedge, or a Face itself.</div><div class="ttdef"><b>Definition</b> traits.h:521</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -275,8 +285,8 @@ template&lt;FaceConcept FaceType, bool CNST = std::is_const_v&lt;FaceType&gt;&gt
 <div class="line">        IS_CONST,</div>
 <div class="line">        <a class="code hl_typedef" href="group__mesh__traits.html#gabcc5ffc8bad6350fd7989097fc15eb6e">ConstVertexType&lt;FaceType&gt;</a>,</div>
 <div class="line">        <a class="code hl_typedef" href="group__mesh__traits.html#ga3e4d3910ffdfe614f2b11e797623d1a1">VertexType&lt;FaceType&gt;</a>&gt;</div>
-<div class="ttc" id="agroup__mesh__traits_html_ga3e4d3910ffdfe614f2b11e797623d1a1"><div class="ttname"><a href="group__mesh__traits.html#ga3e4d3910ffdfe614f2b11e797623d1a1">vcl::VertexType</a></div><div class="ttdeci">typename detail::VertexTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type VertexType</div><div class="ttdoc">Extracts the Vertex proxy type from a Mesh, a Face, an Edge, a Wedge, or a Vertex itself.</div><div class="ttdef"><b>Definition</b> traits.h:490</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_gabcc5ffc8bad6350fd7989097fc15eb6e"><div class="ttname"><a href="group__mesh__traits.html#gabcc5ffc8bad6350fd7989097fc15eb6e">vcl::ConstVertexType</a></div><div class="ttdeci">typename detail::ConstVertexTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ConstVertexType</div><div class="ttdoc">Extracts the ConstVertex proxy type from a Mesh, a Face, an Edge, a Wedge, or a Vertex itself.</div><div class="ttdef"><b>Definition</b> traits.h:500</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_ga3e4d3910ffdfe614f2b11e797623d1a1"><div class="ttname"><a href="group__mesh__traits.html#ga3e4d3910ffdfe614f2b11e797623d1a1">vcl::VertexType</a></div><div class="ttdeci">typename detail::VertexTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type VertexType</div><div class="ttdoc">Extracts the Vertex proxy type from a Mesh, a Face, an Edge, a Wedge, or a Vertex itself.</div><div class="ttdef"><b>Definition</b> traits.h:492</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_gabcc5ffc8bad6350fd7989097fc15eb6e"><div class="ttname"><a href="group__mesh__traits.html#gabcc5ffc8bad6350fd7989097fc15eb6e">vcl::ConstVertexType</a></div><div class="ttdeci">typename detail::ConstVertexTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ConstVertexType</div><div class="ttdoc">Extracts the ConstVertex proxy type from a Mesh, a Face, an Edge, a Wedge, or a Vertex itself.</div><div class="ttdef"><b>Definition</b> traits.h:502</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -344,8 +354,7 @@ template&lt;FaceConcept FaceType, bool CNST = std::is_const_v&lt;FaceType&gt;&gt
 </table>
 </div><div class="memdoc">
 <b>Initial value:</b><div class="fragment"><div class="line">=</div>
-<div class="line">        CNST ||</div>
-<div class="line">        std::is_const_v&lt;FaceType&gt; ||</div>
+<div class="line">        CNST || std::is_const_v&lt;FaceType&gt; ||</div>
 <div class="line">        std::is_const_v&lt;std::remove_reference_t&lt;</div>
 <div class="line">            <span class="keyword">decltype</span>(std::declval&lt;FaceType&gt;().parentContainer())&gt;&gt;</div>
 </div><!-- fragment -->

@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -327,10 +337,10 @@ $(function(){initNavTree('shuffle_8h_source.html','',''); });
 <div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>} <span class="comment">// namespace vcl</span></div>
 <div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span> </div>
 <div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span><span class="preprocessor">#endif </span><span class="comment">// VCL_ALGORITHMS_MESH_SHUFFLE_H</span></div>
-<div class="ttc" id="aconceptvcl_1_1HasContainerOf_html"><div class="ttname"><a href="conceptvcl_1_1HasContainerOf.html">vcl::HasContainerOf</a></div><div class="ttdoc">Concept that checks whether a Mesh has an ElementContainer of type ELEM_ID.</div><div class="ttdef"><b>Definition</b> base.h:38</div></div>
+<div class="ttc" id="aconceptvcl_1_1HasContainerOf_html"><div class="ttname"><a href="conceptvcl_1_1HasContainerOf.html">vcl::HasContainerOf</a></div><div class="ttdoc">Concept that checks whether a Mesh has an ElementContainer of type ELEM_ID.</div><div class="ttdef"><b>Definition</b> base.h:39</div></div>
 <div class="ttc" id="agroup__base_html_ga3ae98155672f71e0a623af3189f260cb"><div class="ttname"><a href="group__base.html#ga3ae98155672f71e0a623af3189f260cb">vcl::RandomConfig</a></div><div class="ttdeci">std::variant&lt; std::monostate, uint, std::reference_wrapper&lt; std::mt19937 &gt; &gt; RandomConfig</div><div class="ttdoc">Configuration type for random number generation behavior.</div><div class="ttdef"><b>Definition</b> random.h:48</div></div>
 <div class="ttc" id="agroup__base_html_ga6272c9a8fd236ce5b0a6288ff5fa9010"><div class="ttname"><a href="group__base.html#ga6272c9a8fd236ce5b0a6288ff5fa9010">vcl::shuffle</a></div><div class="ttdeci">void shuffle(R &amp;&amp;range, RandomConfig config=std::monostate())</div><div class="ttdoc">Shuffle the elements of a range.</div><div class="ttdef"><b>Definition</b> random.h:261</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_ga416a1ba7d13e66d631aa764f2491c057"><div class="ttname"><a href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">vcl::IndexType</a></div><div class="ttdeci">typename detail::IndexTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type IndexType</div><div class="ttdoc">Extracts the index type (e.g. uint, uint64_t) from an Element, Container, or Mesh.</div><div class="ttdef"><b>Definition</b> traits.h:555</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_ga416a1ba7d13e66d631aa764f2491c057"><div class="ttname"><a href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">vcl::IndexType</a></div><div class="ttdeci">typename detail::IndexTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type IndexType</div><div class="ttdoc">Extracts the index type (e.g. uint, uint64_t) from an Element, Container, or Mesh.</div><div class="ttdef"><b>Definition</b> traits.h:557</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

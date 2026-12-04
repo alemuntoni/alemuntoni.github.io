@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -152,8 +162,8 @@ $(function(){initNavTree('conceptvcl_1_1comp_1_1HasEdgeVertexReferences.html',''
 <div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="conceptvcl_1_1comp_1_1HasEdgeVertexReferences.html">vcl::comp::HasEdgeVertexReferences</a> = </div>
 <div class="line">    <a class="code hl_concept" href="conceptvcl_1_1comp_1_1HasComponent.html">HasComponent&lt;CompId::VERTEX_REFERENCES, T&gt;</a> &amp;&amp;</div>
 <div class="line">    (ComponentTypeT&lt;CompId::VERTEX_REFERENCES, T&gt;::VERTEX_COUNT == 2)</div>
-<div class="ttc" id="aconceptvcl_1_1comp_1_1HasComponent_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasComponent.html">vcl::comp::HasComponent</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> component_predicates.h:119</div></div>
-<div class="ttc" id="aconceptvcl_1_1comp_1_1HasEdgeVertexReferences_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasEdgeVertexReferences.html">vcl::comp::HasEdgeVertexReferences</a></div><div class="ttdef"><b>Definition</b> vertex_references.h:572</div></div>
+<div class="ttc" id="aconceptvcl_1_1comp_1_1HasComponent_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasComponent.html">vcl::comp::HasComponent</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> component_predicates.h:137</div></div>
+<div class="ttc" id="aconceptvcl_1_1comp_1_1HasEdgeVertexReferences_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasEdgeVertexReferences.html">vcl::comp::HasEdgeVertexReferences</a></div><div class="ttdef"><b>Definition</b> vertex_references.h:573</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

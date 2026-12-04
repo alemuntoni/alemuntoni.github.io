@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -340,77 +350,78 @@ $(function(){initNavTree('editor_8h_source.html','',''); });
 <div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>    }</div>
 </div>
 <div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span></div>
-<div class="foldopen" id="foldopen00374" data-start="{" data-end="}">
-<div class="line"><a id="l00374" name="l00374"></a><span class="lineno"><a class="line" href="classvcl_1_1Editor.html#aaaf97e5573abc139d16b49322cf52ab2">  374</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1Editor.html#aaaf97e5573abc139d16b49322cf52ab2">viewerReadIdRequest</a>(</div>
-<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span>        <span class="keywordtype">double</span>                    x,</div>
-<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span>        <span class="keywordtype">double</span>                    y,</div>
-<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span>        std::function&lt;<span class="keywordtype">void</span>(uint)&gt; idCallback)</div>
-<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span>    {</div>
-<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span>        assert(mViewer);</div>
-<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span>        mViewer-&gt;readIdRequest(x, y, std::move(idCallback));</div>
-<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span>    }</div>
+<div class="foldopen" id="foldopen00376" data-start="{" data-end="}">
+<div class="line"><a id="l00376" name="l00376"></a><span class="lineno"><a class="line" href="classvcl_1_1Editor.html#a971b5aac4ff3c0280bc93a14f55a72d4">  376</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1Editor.html#a971b5aac4ff3c0280bc93a14f55a72d4">viewerReadElementIdRequest</a>(</div>
+<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span>        <span class="keywordtype">double</span>                                    x,</div>
+<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span>        <span class="keywordtype">double</span>                                    y,</div>
+<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span>        std::function&lt;<span class="keywordtype">void</span>(ushort, ushort, uint)&gt; idCallback,</div>
+<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span>        uint                                      radius = 0)</div>
+<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span>    {</div>
+<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span>        assert(mViewer);</div>
+<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span>        mViewer-&gt;readElementIdRequest(x, y, std::move(idCallback), radius);</div>
+<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span>    }</div>
 </div>
-<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span></div>
-<div class="foldopen" id="foldopen00389" data-start="{" data-end="}">
-<div class="line"><a id="l00389" name="l00389"></a><span class="lineno"><a class="line" href="classvcl_1_1Editor.html#a0d6e8ce4a28ce424d7a742aa93d49f93">  389</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1Editor.html#a0d6e8ce4a28ce424d7a742aa93d49f93">viewerUpdate</a>()<span class="keyword"> const</span></div>
-<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span><span class="keyword">    </span>{</div>
-<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span>        assert(mViewer);</div>
-<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span>        mViewer-&gt;requestUpdate();</div>
-<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span>    }</div>
+<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span></div>
+<div class="foldopen" id="foldopen00392" data-start="{" data-end="}">
+<div class="line"><a id="l00392" name="l00392"></a><span class="lineno"><a class="line" href="classvcl_1_1Editor.html#a0d6e8ce4a28ce424d7a742aa93d49f93">  392</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1Editor.html#a0d6e8ce4a28ce424d7a742aa93d49f93">viewerUpdate</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span>        assert(mViewer);</div>
+<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span>        mViewer-&gt;requestUpdate();</div>
+<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span>    }</div>
 </div>
-<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span></div>
-<div class="foldopen" id="foldopen00398" data-start="{" data-end="}">
-<div class="line"><a id="l00398" name="l00398"></a><span class="lineno"><a class="line" href="classvcl_1_1Editor.html#a4dd0f5810202574607f9d3ed88740a90">  398</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1Editor.html#a4dd0f5810202574607f9d3ed88740a90">viewerSetContinuousRedraw</a>(<span class="keywordtype">bool</span> enabled)<span class="keyword"> const</span></div>
-<div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span><span class="keyword">    </span>{</div>
-<div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span>        assert(mViewer);</div>
-<div class="line"><a id="l00401" name="l00401"></a><span class="lineno">  401</span>        mViewer-&gt;setContinuousRedraw(enabled);</div>
-<div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span>    }</div>
+<div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span></div>
+<div class="foldopen" id="foldopen00401" data-start="{" data-end="}">
+<div class="line"><a id="l00401" name="l00401"></a><span class="lineno"><a class="line" href="classvcl_1_1Editor.html#a4dd0f5810202574607f9d3ed88740a90">  401</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1Editor.html#a4dd0f5810202574607f9d3ed88740a90">viewerSetContinuousRedraw</a>(<span class="keywordtype">bool</span> enabled)<span class="keyword"> const</span></div>
+<div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span>        assert(mViewer);</div>
+<div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span>        mViewer-&gt;setContinuousRedraw(enabled);</div>
+<div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span>    }</div>
 </div>
-<div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span></div>
-<div class="foldopen" id="foldopen00408" data-start="{" data-end="}">
-<div class="line"><a id="l00408" name="l00408"></a><span class="lineno"><a class="line" href="classvcl_1_1Editor.html#a197312ce3e4ea5df25f17231f58d9cd9">  408</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1Editor.html#a197312ce3e4ea5df25f17231f58d9cd9">pushUndoRedoAction</a>(std::unique_ptr&lt;UndoRedoAction&gt; action)</div>
-<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span>    {</div>
-<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span>        assert(mViewer);</div>
-<div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span>        mViewer-&gt;pushUndoRedoAction(std::move(action));</div>
-<div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span>    }</div>
+<div class="line"><a id="l00406" name="l00406"></a><span class="lineno">  406</span></div>
+<div class="foldopen" id="foldopen00411" data-start="{" data-end="}">
+<div class="line"><a id="l00411" name="l00411"></a><span class="lineno"><a class="line" href="classvcl_1_1Editor.html#a197312ce3e4ea5df25f17231f58d9cd9">  411</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1Editor.html#a197312ce3e4ea5df25f17231f58d9cd9">pushUndoRedoAction</a>(std::unique_ptr&lt;UndoRedoAction&gt; action)</div>
+<div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span>    {</div>
+<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span>        assert(mViewer);</div>
+<div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span>        mViewer-&gt;pushUndoRedoAction(std::move(action));</div>
+<div class="line"><a id="l00415" name="l00415"></a><span class="lineno">  415</span>    }</div>
 </div>
-<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span></div>
-<div class="foldopen" id="foldopen00423" data-start="{" data-end="}">
-<div class="line"><a id="l00423" name="l00423"></a><span class="lineno"><a class="line" href="classvcl_1_1Editor.html#acc7e2bd61a059cc4f3a962587305af00">  423</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1Editor.html#acc7e2bd61a059cc4f3a962587305af00">viewerRegisterGlobalAction</a>(</div>
-<div class="line"><a id="l00424" name="l00424"></a><span class="lineno">  424</span>        <span class="keyword">const</span> std::string&amp;                 <a class="code hl_function" href="classvcl_1_1Editor.html#a61cb5ba3113220515e3cf4ee5e49f79b">name</a>,</div>
-<div class="line"><a id="l00425" name="l00425"></a><span class="lineno">  425</span>        std::pair&lt;Key::Enum, KeyModifiers&gt; defaultShortcut,</div>
-<div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span>        std::function&lt;<span class="keywordtype">void</span>()&gt;              callback)</div>
-<div class="line"><a id="l00427" name="l00427"></a><span class="lineno">  427</span>    {</div>
-<div class="line"><a id="l00428" name="l00428"></a><span class="lineno">  428</span>        assert(mViewer);</div>
-<div class="line"><a id="l00429" name="l00429"></a><span class="lineno">  429</span>        mViewer-&gt;registerGlobalAction(</div>
-<div class="line"><a id="l00430" name="l00430"></a><span class="lineno">  430</span>            <a class="code hl_function" href="classvcl_1_1Editor.html#a61cb5ba3113220515e3cf4ee5e49f79b">name</a>, defaultShortcut, std::move(callback));</div>
-<div class="line"><a id="l00431" name="l00431"></a><span class="lineno">  431</span>    }</div>
+<div class="line"><a id="l00416" name="l00416"></a><span class="lineno">  416</span></div>
+<div class="foldopen" id="foldopen00426" data-start="{" data-end="}">
+<div class="line"><a id="l00426" name="l00426"></a><span class="lineno"><a class="line" href="classvcl_1_1Editor.html#acc7e2bd61a059cc4f3a962587305af00">  426</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1Editor.html#acc7e2bd61a059cc4f3a962587305af00">viewerRegisterGlobalAction</a>(</div>
+<div class="line"><a id="l00427" name="l00427"></a><span class="lineno">  427</span>        <span class="keyword">const</span> std::string&amp;                 <a class="code hl_function" href="classvcl_1_1Editor.html#a61cb5ba3113220515e3cf4ee5e49f79b">name</a>,</div>
+<div class="line"><a id="l00428" name="l00428"></a><span class="lineno">  428</span>        std::pair&lt;Key::Enum, KeyModifiers&gt; defaultShortcut,</div>
+<div class="line"><a id="l00429" name="l00429"></a><span class="lineno">  429</span>        std::function&lt;<span class="keywordtype">void</span>()&gt;              callback)</div>
+<div class="line"><a id="l00430" name="l00430"></a><span class="lineno">  430</span>    {</div>
+<div class="line"><a id="l00431" name="l00431"></a><span class="lineno">  431</span>        assert(mViewer);</div>
+<div class="line"><a id="l00432" name="l00432"></a><span class="lineno">  432</span>        mViewer-&gt;registerGlobalAction(</div>
+<div class="line"><a id="l00433" name="l00433"></a><span class="lineno">  433</span>            <a class="code hl_function" href="classvcl_1_1Editor.html#a61cb5ba3113220515e3cf4ee5e49f79b">name</a>, defaultShortcut, std::move(callback));</div>
+<div class="line"><a id="l00434" name="l00434"></a><span class="lineno">  434</span>    }</div>
 </div>
-<div class="line"><a id="l00432" name="l00432"></a><span class="lineno">  432</span> </div>
-<div class="line"><a id="l00433" name="l00433"></a><span class="lineno">  433</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00434" name="l00434"></a><span class="lineno">  434</span>    <span class="comment">// functions called by the (friend) viewer to set up the Editor</span></div>
-<div class="line"><a id="l00435" name="l00435"></a><span class="lineno">  435</span>    <span class="keywordtype">void</span> setViewer(ViewerDrawer* viewer) { mViewer = viewer; }</div>
-<div class="line"><a id="l00436" name="l00436"></a><span class="lineno">  436</span> </div>
-<div class="line"><a id="l00437" name="l00437"></a><span class="lineno">  437</span>    <span class="keywordtype">void</span> setDrawableObjectVector(<span class="keyword">const</span> std::shared_ptr&lt;DrawableObjectVector&gt;&amp; v)</div>
-<div class="line"><a id="l00438" name="l00438"></a><span class="lineno">  438</span>    {</div>
-<div class="line"><a id="l00439" name="l00439"></a><span class="lineno">  439</span>        mDrawList = v;</div>
-<div class="line"><a id="l00440" name="l00440"></a><span class="lineno">  440</span>        <a class="code hl_function" href="classvcl_1_1Editor.html#a90ca9868da31e9ddc43dd9f204784b81">refresh</a>();</div>
-<div class="line"><a id="l00441" name="l00441"></a><span class="lineno">  441</span>    }</div>
-<div class="line"><a id="l00442" name="l00442"></a><span class="lineno">  442</span>};</div>
+<div class="line"><a id="l00435" name="l00435"></a><span class="lineno">  435</span> </div>
+<div class="line"><a id="l00436" name="l00436"></a><span class="lineno">  436</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00437" name="l00437"></a><span class="lineno">  437</span>    <span class="comment">// functions called by the (friend) viewer to set up the Editor</span></div>
+<div class="line"><a id="l00438" name="l00438"></a><span class="lineno">  438</span>    <span class="keywordtype">void</span> setViewer(ViewerDrawer* viewer) { mViewer = viewer; }</div>
+<div class="line"><a id="l00439" name="l00439"></a><span class="lineno">  439</span> </div>
+<div class="line"><a id="l00440" name="l00440"></a><span class="lineno">  440</span>    <span class="keywordtype">void</span> setDrawableObjectVector(<span class="keyword">const</span> std::shared_ptr&lt;DrawableObjectVector&gt;&amp; v)</div>
+<div class="line"><a id="l00441" name="l00441"></a><span class="lineno">  441</span>    {</div>
+<div class="line"><a id="l00442" name="l00442"></a><span class="lineno">  442</span>        mDrawList = v;</div>
+<div class="line"><a id="l00443" name="l00443"></a><span class="lineno">  443</span>        <a class="code hl_function" href="classvcl_1_1Editor.html#a90ca9868da31e9ddc43dd9f204784b81">refresh</a>();</div>
+<div class="line"><a id="l00444" name="l00444"></a><span class="lineno">  444</span>    }</div>
+<div class="line"><a id="l00445" name="l00445"></a><span class="lineno">  445</span>};</div>
 </div>
-<div class="line"><a id="l00443" name="l00443"></a><span class="lineno">  443</span> </div>
-<div class="line"><a id="l00444" name="l00444"></a><span class="lineno">  444</span>} <span class="comment">// namespace vcl</span></div>
-<div class="line"><a id="l00445" name="l00445"></a><span class="lineno">  445</span> </div>
-<div class="line"><a id="l00446" name="l00446"></a><span class="lineno">  446</span><span class="preprocessor">#endif </span><span class="comment">// VCL_RENDER_EDITORS_EDITOR_H</span></div>
-<div class="ttc" id="aclassvcl_1_1Editor_html_a0d6e8ce4a28ce424d7a742aa93d49f93"><div class="ttname"><a href="classvcl_1_1Editor.html#a0d6e8ce4a28ce424d7a742aa93d49f93">vcl::Editor::viewerUpdate</a></div><div class="ttdeci">void viewerUpdate() const</div><div class="ttdoc">Requests the viewer to redraw the frame.</div><div class="ttdef"><b>Definition</b> editor.h:389</div></div>
+<div class="line"><a id="l00446" name="l00446"></a><span class="lineno">  446</span> </div>
+<div class="line"><a id="l00447" name="l00447"></a><span class="lineno">  447</span>} <span class="comment">// namespace vcl</span></div>
+<div class="line"><a id="l00448" name="l00448"></a><span class="lineno">  448</span> </div>
+<div class="line"><a id="l00449" name="l00449"></a><span class="lineno">  449</span><span class="preprocessor">#endif </span><span class="comment">// VCL_RENDER_EDITORS_EDITOR_H</span></div>
+<div class="ttc" id="aclassvcl_1_1Editor_html_a0d6e8ce4a28ce424d7a742aa93d49f93"><div class="ttname"><a href="classvcl_1_1Editor.html#a0d6e8ce4a28ce424d7a742aa93d49f93">vcl::Editor::viewerUpdate</a></div><div class="ttdeci">void viewerUpdate() const</div><div class="ttdoc">Requests the viewer to redraw the frame.</div><div class="ttdef"><b>Definition</b> editor.h:392</div></div>
 <div class="ttc" id="aclassvcl_1_1Editor_html_a0e484c4cf07b13631f8540bbd3bf1289"><div class="ttname"><a href="classvcl_1_1Editor.html#a0e484c4cf07b13631f8540bbd3bf1289">vcl::Editor::viewerProjectionMatrix</a></div><div class="ttdeci">auto viewerProjectionMatrix() const</div><div class="ttdoc">Returns the current projection matrix from the viewer.</div><div class="ttdef"><b>Definition</b> editor.h:357</div></div>
 <div class="ttc" id="aclassvcl_1_1Editor_html_a10f1446fe8d91851d250b2b7ca997c39"><div class="ttname"><a href="classvcl_1_1Editor.html#a10f1446fe8d91851d250b2b7ca997c39">vcl::Editor::onMousePress</a></div><div class="ttdeci">virtual bool onMousePress(vcl::MouseButton::Enum button, double x, double y, const vcl::KeyModifiers &amp;modifiers)</div><div class="ttdoc">Called when a mouse button is pressed.</div><div class="ttdef"><b>Definition</b> editor.h:222</div></div>
-<div class="ttc" id="aclassvcl_1_1Editor_html_a197312ce3e4ea5df25f17231f58d9cd9"><div class="ttname"><a href="classvcl_1_1Editor.html#a197312ce3e4ea5df25f17231f58d9cd9">vcl::Editor::pushUndoRedoAction</a></div><div class="ttdeci">void pushUndoRedoAction(std::unique_ptr&lt; UndoRedoAction &gt; action)</div><div class="ttdoc">Pushes an undo/redo action to the viewer&#39;s undo/redo stack.</div><div class="ttdef"><b>Definition</b> editor.h:408</div></div>
+<div class="ttc" id="aclassvcl_1_1Editor_html_a197312ce3e4ea5df25f17231f58d9cd9"><div class="ttname"><a href="classvcl_1_1Editor.html#a197312ce3e4ea5df25f17231f58d9cd9">vcl::Editor::pushUndoRedoAction</a></div><div class="ttdeci">void pushUndoRedoAction(std::unique_ptr&lt; UndoRedoAction &gt; action)</div><div class="ttdoc">Pushes an undo/redo action to the viewer&#39;s undo/redo stack.</div><div class="ttdef"><b>Definition</b> editor.h:411</div></div>
 <div class="ttc" id="aclassvcl_1_1Editor_html_a2ae38ca54910bc3c3865a997ab1f8c29"><div class="ttname"><a href="classvcl_1_1Editor.html#a2ae38ca54910bc3c3865a997ab1f8c29">vcl::Editor::loadSettings</a></div><div class="ttdeci">virtual void loadSettings(const nlohmann::json &amp;j)</div><div class="ttdoc">Loads the editor settings from a JSON object.</div><div class="ttdef"><b>Definition</b> editor.h:107</div></div>
 <div class="ttc" id="aclassvcl_1_1Editor_html_a42b4ef6cffecd09806eac39a7fdb07f9"><div class="ttname"><a href="classvcl_1_1Editor.html#a42b4ef6cffecd09806eac39a7fdb07f9">vcl::Editor::settings</a></div><div class="ttdeci">virtual const EditorSettings &amp; settings() const =0</div><div class="ttdoc">Returns the editor settings.</div></div>
 <div class="ttc" id="aclassvcl_1_1Editor_html_a4964e635b77f71ae2fe80277df8baca4"><div class="ttname"><a href="classvcl_1_1Editor.html#a4964e635b77f71ae2fe80277df8baca4">vcl::Editor::onMouseScroll</a></div><div class="ttdeci">virtual bool onMouseScroll(double x, double y, const KeyModifiers &amp;modifiers)</div><div class="ttdoc">Called when the mouse wheel is scrolled.</div><div class="ttdef"><b>Definition</b> editor.h:288</div></div>
 <div class="ttc" id="aclassvcl_1_1Editor_html_a4b7db62ee6a6f15ded6ffcfbbff73e95"><div class="ttname"><a href="classvcl_1_1Editor.html#a4b7db62ee6a6f15ded6ffcfbbff73e95">vcl::Editor::onViewerSet</a></div><div class="ttdeci">virtual void onViewerSet()</div><div class="ttdoc">Called by the viewer immediately after the viewer pointer is set.</div><div class="ttdef"><b>Definition</b> editor.h:137</div></div>
-<div class="ttc" id="aclassvcl_1_1Editor_html_a4dd0f5810202574607f9d3ed88740a90"><div class="ttname"><a href="classvcl_1_1Editor.html#a4dd0f5810202574607f9d3ed88740a90">vcl::Editor::viewerSetContinuousRedraw</a></div><div class="ttdeci">void viewerSetContinuousRedraw(bool enabled) const</div><div class="ttdoc">Requests the viewer to enable/disable continuous redraw.</div><div class="ttdef"><b>Definition</b> editor.h:398</div></div>
+<div class="ttc" id="aclassvcl_1_1Editor_html_a4dd0f5810202574607f9d3ed88740a90"><div class="ttname"><a href="classvcl_1_1Editor.html#a4dd0f5810202574607f9d3ed88740a90">vcl::Editor::viewerSetContinuousRedraw</a></div><div class="ttdeci">void viewerSetContinuousRedraw(bool enabled) const</div><div class="ttdoc">Requests the viewer to enable/disable continuous redraw.</div><div class="ttdef"><b>Definition</b> editor.h:401</div></div>
 <div class="ttc" id="aclassvcl_1_1Editor_html_a5a94f76e5a3b00dcd31469e8c7be7d88"><div class="ttname"><a href="classvcl_1_1Editor.html#a5a94f76e5a3b00dcd31469e8c7be7d88">vcl::Editor::settings</a></div><div class="ttdeci">virtual EditorSettings &amp; settings()=0</div><div class="ttdoc">Returns the editor settings.</div></div>
 <div class="ttc" id="aclassvcl_1_1Editor_html_a5b7a69801305fed1ffdbee980f3b9655"><div class="ttname"><a href="classvcl_1_1Editor.html#a5b7a69801305fed1ffdbee980f3b9655">vcl::Editor::refreshSettings</a></div><div class="ttdeci">virtual void refreshSettings()</div><div class="ttdoc">Called by the viewer when the editor settings change.</div><div class="ttdef"><b>Definition</b> editor.h:129</div></div>
 <div class="ttc" id="aclassvcl_1_1Editor_html_a61cb5ba3113220515e3cf4ee5e49f79b"><div class="ttname"><a href="classvcl_1_1Editor.html#a61cb5ba3113220515e3cf4ee5e49f79b">vcl::Editor::name</a></div><div class="ttdeci">virtual std::string name() const =0</div><div class="ttdoc">Returns the name of the editor, typically used in UI.</div></div>
@@ -425,13 +436,13 @@ $(function(){initNavTree('editor_8h_source.html','',''); });
 <div class="ttc" id="aclassvcl_1_1Editor_html_a90ca9868da31e9ddc43dd9f204784b81"><div class="ttname"><a href="classvcl_1_1Editor.html#a90ca9868da31e9ddc43dd9f204784b81">vcl::Editor::refresh</a></div><div class="ttdeci">virtual void refresh()</div><div class="ttdoc">Called by the viewer when the drawable object vector changes.</div><div class="ttdef"><b>Definition</b> editor.h:122</div></div>
 <div class="ttc" id="aclassvcl_1_1Editor_html_a92168980be94e40448aee18a2d2a0168"><div class="ttname"><a href="classvcl_1_1Editor.html#a92168980be94e40448aee18a2d2a0168">vcl::Editor::viewerViewMatrix</a></div><div class="ttdeci">auto viewerViewMatrix() const</div><div class="ttdoc">Returns the current view matrix from the viewer.</div><div class="ttdef"><b>Definition</b> editor.h:347</div></div>
 <div class="ttc" id="aclassvcl_1_1Editor_html_a961bc42e9f4a8d37d33273aa5bf5bd3c"><div class="ttname"><a href="classvcl_1_1Editor.html#a961bc42e9f4a8d37d33273aa5bf5bd3c">vcl::Editor::notifyStateUpdated</a></div><div class="ttdeci">void notifyStateUpdated() const</div><div class="ttdoc">Notifies listeners (e.g. GUI) that the internal state or settings of the editor have changed and need...</div><div class="ttdef"><b>Definition</b> editor.h:301</div></div>
+<div class="ttc" id="aclassvcl_1_1Editor_html_a971b5aac4ff3c0280bc93a14f55a72d4"><div class="ttname"><a href="classvcl_1_1Editor.html#a971b5aac4ff3c0280bc93a14f55a72d4">vcl::Editor::viewerReadElementIdRequest</a></div><div class="ttdeci">void viewerReadElementIdRequest(double x, double y, std::function&lt; void(ushort, ushort, uint)&gt; idCallback, uint radius=0)</div><div class="ttdoc">Requests the viewer to read the Object ID, custom ID, and Element ID of the object at the given scree...</div><div class="ttdef"><b>Definition</b> editor.h:376</div></div>
 <div class="ttc" id="aclassvcl_1_1Editor_html_aa0f62f7dddf3c40528a2ce6fcbb7bd7e"><div class="ttname"><a href="classvcl_1_1Editor.html#aa0f62f7dddf3c40528a2ce6fcbb7bd7e">vcl::Editor::onMouseRelease</a></div><div class="ttdeci">virtual bool onMouseRelease(MouseButton::Enum button, double x, double y, const KeyModifiers &amp;modifiers)</div><div class="ttdoc">Called when a mouse button is released.</div><div class="ttdef"><b>Definition</b> editor.h:244</div></div>
 <div class="ttc" id="aclassvcl_1_1Editor_html_aa2ffac2281ebccfe507ae49f5c18190a"><div class="ttname"><a href="classvcl_1_1Editor.html#aa2ffac2281ebccfe507ae49f5c18190a">vcl::Editor::viewerDpiScale</a></div><div class="ttdeci">auto viewerDpiScale() const</div><div class="ttdoc">Returns the DPI scale of the window from the viewer.</div><div class="ttdef"><b>Definition</b> editor.h:327</div></div>
-<div class="ttc" id="aclassvcl_1_1Editor_html_aaaf97e5573abc139d16b49322cf52ab2"><div class="ttname"><a href="classvcl_1_1Editor.html#aaaf97e5573abc139d16b49322cf52ab2">vcl::Editor::viewerReadIdRequest</a></div><div class="ttdeci">void viewerReadIdRequest(double x, double y, std::function&lt; void(uint)&gt; idCallback)</div><div class="ttdoc">Requests the viewer to read the ID of the object at the given screen coordinates.</div><div class="ttdef"><b>Definition</b> editor.h:374</div></div>
 <div class="ttc" id="aclassvcl_1_1Editor_html_abf366a7da6d52d9cbbbc97903a57c6f0"><div class="ttname"><a href="classvcl_1_1Editor.html#abf366a7da6d52d9cbbbc97903a57c6f0">vcl::Editor::draw</a></div><div class="ttdeci">virtual void draw(uint viewId)</div><div class="ttdoc">Draws the editor for the given view.</div><div class="ttdef"><b>Definition</b> editor.h:158</div></div>
 <div class="ttc" id="aclassvcl_1_1Editor_html_ac69faa68d4d249d8ca147622b298092f"><div class="ttname"><a href="classvcl_1_1Editor.html#ac69faa68d4d249d8ca147622b298092f">vcl::Editor::viewerCanvasFrameBuffer</a></div><div class="ttdeci">auto viewerCanvasFrameBuffer() const</div><div class="ttdoc">Returns the canvas frame buffer from the viewer.</div><div class="ttdef"><b>Definition</b> editor.h:337</div></div>
 <div class="ttc" id="aclassvcl_1_1Editor_html_ac9f572a9532e1badb65c0e8cfe3da956"><div class="ttname"><a href="classvcl_1_1Editor.html#ac9f572a9532e1badb65c0e8cfe3da956">vcl::Editor::onKeyRelease</a></div><div class="ttdeci">virtual bool onKeyRelease(Key::Enum key, const KeyModifiers &amp;modifiers)</div><div class="ttdoc">Called when a keyboard key is released.</div><div class="ttdef"><b>Definition</b> editor.h:187</div></div>
-<div class="ttc" id="aclassvcl_1_1Editor_html_acc7e2bd61a059cc4f3a962587305af00"><div class="ttname"><a href="classvcl_1_1Editor.html#acc7e2bd61a059cc4f3a962587305af00">vcl::Editor::viewerRegisterGlobalAction</a></div><div class="ttdeci">void viewerRegisterGlobalAction(const std::string &amp;name, std::pair&lt; Key::Enum, KeyModifiers &gt; defaultShortcut, std::function&lt; void()&gt; callback)</div><div class="ttdoc">Registers a global action in the viewer.</div><div class="ttdef"><b>Definition</b> editor.h:423</div></div>
+<div class="ttc" id="aclassvcl_1_1Editor_html_acc7e2bd61a059cc4f3a962587305af00"><div class="ttname"><a href="classvcl_1_1Editor.html#acc7e2bd61a059cc4f3a962587305af00">vcl::Editor::viewerRegisterGlobalAction</a></div><div class="ttdeci">void viewerRegisterGlobalAction(const std::string &amp;name, std::pair&lt; Key::Enum, KeyModifiers &gt; defaultShortcut, std::function&lt; void()&gt; callback)</div><div class="ttdoc">Registers a global action in the viewer.</div><div class="ttdef"><b>Definition</b> editor.h:426</div></div>
 <div class="ttc" id="aclassvcl_1_1Editor_html_ad6366b86a8ead2dd8b8303a314008cca"><div class="ttname"><a href="classvcl_1_1Editor.html#ad6366b86a8ead2dd8b8303a314008cca">vcl::Editor::saveSettings</a></div><div class="ttdeci">virtual void saveSettings(nlohmann::json &amp;j) const</div><div class="ttdoc">Saves the editor settings to a JSON object.</div><div class="ttdef"><b>Definition</b> editor.h:113</div></div>
 <div class="ttc" id="aclassvcl_1_1Editor_html_ae02ffe3ea2522dab8cc6521a8a563136"><div class="ttname"><a href="classvcl_1_1Editor.html#ae02ffe3ea2522dab8cc6521a8a563136">vcl::Editor::viewerCanvasSize</a></div><div class="ttdeci">auto viewerCanvasSize() const</div><div class="ttdoc">Returns the canvas size from the viewer.</div><div class="ttdef"><b>Definition</b> editor.h:317</div></div>
 <div class="ttc" id="astructvcl_1_1EditorSettings_html"><div class="ttname"><a href="structvcl_1_1EditorSettings.html">vcl::EditorSettings</a></div><div class="ttdef"><b>Definition</b> editor_settings.h:23</div></div>

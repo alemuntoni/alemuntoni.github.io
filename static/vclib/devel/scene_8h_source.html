@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -602,8 +612,8 @@ $(function(){initNavTree('scene_8h_source.html','',''); });
 <div class="ttc" id="agroup__base_html_ga9ad8104cd9ccfa9352d33bc7e6ba47e6"><div class="ttname"><a href="group__base.html#ga9ad8104cd9ccfa9352d33bc7e6ba47e6">vcl::UINT_NULL</a></div><div class="ttdeci">constexpr uint UINT_NULL</div><div class="ttdoc">The UINT_NULL value represent a null value of uint that is the maximum value that can be represented ...</div><div class="ttdef"><b>Definition</b> base.h:36</div></div>
 <div class="ttc" id="agroup__export__buffer_html_ga58495c254cd70a4c4f66cf30c8cf22d7"><div class="ttname"><a href="group__export__buffer.html#ga58495c254cd70a4c4f66cf30c8cf22d7">vcl::vertexPositionsToBuffer</a></div><div class="ttdeci">void vertexPositionsToBuffer(const MeshType &amp;mesh, auto *buffer, MatrixStorageType storage=MatrixStorageType::ROW_MAJOR, typename MeshType::IndexType numRows=MeshType::NULL_INDEX)</div><div class="ttdoc">Export the vertex positions of a mesh to a buffer.</div><div class="ttdef"><b>Definition</b> export_buffer.h:53</div></div>
 <div class="ttc" id="agroup__export__buffer_html_ga7904bc41b5972103868e2ee403d3c34e"><div class="ttname"><a href="group__export__buffer.html#ga7904bc41b5972103868e2ee403d3c34e">vcl::triangulatedFaceVertexIndicesToBuffer</a></div><div class="ttdeci">void triangulatedFaceVertexIndicesToBuffer(const MeshType &amp;mesh, auto *buffer, TriPolyIndexBiMap &amp;indexMap=detail::indexMap, MatrixStorageType storage=MatrixStorageType::ROW_MAJOR, typename MeshType::IndexType numTriangles=MeshType::NULL_INDEX, bool getIndicesAsIfContainerCompact=true)</div><div class="ttdoc">Export into a buffer the vertex indices for each triangle computed by triangulating the faces of a Me...</div><div class="ttdef"><b>Definition</b> export_buffer.h:371</div></div>
-<div class="ttc" id="agroup__mesh__stat_html_gabb5cff1757710ac1a900e322ad4b2d04"><div class="ttname"><a href="group__mesh__stat.html#gabb5cff1757710ac1a900e322ad4b2d04">vcl::triangulatedFaceCount</a></div><div class="ttdeci">auto triangulatedFaceCount(const FaceMeshConcept auto &amp;mesh)</div><div class="ttdoc">Counts the number of resulting triangles if the input mesh would be triangulated by splitting each fa...</div><div class="ttdef"><b>Definition</b> topology.h:235</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_gad26f6190556c13ddced02796ffbb6d1e"><div class="ttname"><a href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">vcl::ScalarType</a></div><div class="ttdeci">typename detail::ScalarTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ScalarType</div><div class="ttdoc">Extracts the fundamental scalar type (e.g. float, double) from a Vertex position, a Mesh,...</div><div class="ttdef"><b>Definition</b> traits.h:585</div></div>
+<div class="ttc" id="agroup__mesh__stat_html_gabb5cff1757710ac1a900e322ad4b2d04"><div class="ttname"><a href="group__mesh__stat.html#gabb5cff1757710ac1a900e322ad4b2d04">vcl::triangulatedFaceCount</a></div><div class="ttdeci">auto triangulatedFaceCount(const FaceMeshConcept auto &amp;mesh)</div><div class="ttdoc">Counts the number of resulting triangles if the input mesh would be triangulated by splitting each fa...</div><div class="ttdef"><b>Definition</b> topology.h:234</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_gad26f6190556c13ddced02796ffbb6d1e"><div class="ttname"><a href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">vcl::ScalarType</a></div><div class="ttdeci">typename detail::ScalarTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ScalarType</div><div class="ttdoc">Extracts the fundamental scalar type (e.g. float, double) from a Vertex position, a Mesh,...</div><div class="ttdef"><b>Definition</b> traits.h:587</div></div>
 <div class="ttc" id="agroup__space__core_html_ga00f4f7fa66273e0e1eba47c9ee3b4392"><div class="ttname"><a href="group__space__core.html#ga00f4f7fa66273e0e1eba47c9ee3b4392">vcl::Point3</a></div><div class="ttdeci">Point&lt; Scalar, 3 &gt; Point3</div><div class="ttdoc">A convenience alias for a 3-dimensional Point.</div><div class="ttdef"><b>Definition</b> point.h:738</div></div>
 <div class="ttc" id="agroup__space__core_html_ga7f7888a90d7d5cd08e78d6ed5068150d"><div class="ttname"><a href="group__space__core.html#ga7f7888a90d7d5cd08e78d6ed5068150d">vcl::Point3f</a></div><div class="ttdeci">Point3&lt; float &gt; Point3f</div><div class="ttdoc">A convenience alias for a 3-dimensional Point with floating-point components.</div><div class="ttdef"><b>Definition</b> point.h:761</div></div>
 </div><!-- fragment --></div><!-- contents -->

@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -167,7 +177,7 @@ $(function(){initNavTree('tangents_8h_source.html','',''); });
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
 <div class="foldopen" id="foldopen00020" data-start="{" data-end="}">
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="conceptvcl_1_1HasTangentMember.html">   20</a></span><span class="keyword">concept </span><a class="code hl_concept" href="conceptvcl_1_1HasTangentMember.html">HasTangentMember</a> = <span class="keyword">requires</span>(T&amp;&amp; t) {</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="conceptvcl_1_1HasTangentMember.html">   20</a></span><span class="keyword">concept </span><a class="code hl_concept" href="conceptvcl_1_1HasTangentMember.html">HasTangentMember</a> = <span class="keyword">requires</span> (T&amp;&amp; t) {</div>
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    { t.tangent() };</div>
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>};</div>
 </div>
@@ -199,20 +209,20 @@ $(function(){initNavTree('tangents_8h_source.html','',''); });
 <div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>} <span class="comment">// namespace detail</span></div>
 <div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span></div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="group__views.html#ga86c8b681b57aba01d8261fd9942d5e37">   59</a></span><span class="keyword">inline</span> <span class="keyword">constexpr</span> detail::TangentsView <a class="code hl_variable" href="group__views.html#ga86c8b681b57aba01d8261fd9942d5e37">tangents</a>;</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="keyword">inline</span> <span class="keyword">constexpr</span> <span class="keyword">auto</span> tangent = <a class="code hl_variable" href="group__views.html#ga86c8b681b57aba01d8261fd9942d5e37">tangents</a>;</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="keyword">template</span>&lt;&gt;</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span><span class="keyword">inline</span> <span class="keyword">constexpr</span> <span class="keyword">auto</span> component&lt;CompId::TANGENT&gt; = <a class="code hl_variable" href="group__views.html#ga86c8b681b57aba01d8261fd9942d5e37">tangents</a>;</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span> </div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>} <span class="comment">// namespace views</span></div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>} <span class="comment">// namespace vcl</span></div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="preprocessor">#endif </span><span class="comment">// VCL_MESH_VIEWS_COMPONENTS_TANGENTS_H</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="group__views.html#ga86c8b681b57aba01d8261fd9942d5e37">   61</a></span><span class="keyword">inline</span> <span class="keyword">constexpr</span> detail::TangentsView <a class="code hl_variable" href="group__views.html#ga86c8b681b57aba01d8261fd9942d5e37">tangents</a>;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="keyword">inline</span> <span class="keyword">constexpr</span> <span class="keyword">auto</span>                 tangent = <a class="code hl_variable" href="group__views.html#ga86c8b681b57aba01d8261fd9942d5e37">tangents</a>;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="keyword">template</span>&lt;&gt;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span><span class="keyword">inline</span> <span class="keyword">constexpr</span> <span class="keyword">auto</span> component&lt;CompId::TANGENT&gt; = <a class="code hl_variable" href="group__views.html#ga86c8b681b57aba01d8261fd9942d5e37">tangents</a>;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>} <span class="comment">// namespace views</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>} <span class="comment">// namespace vcl</span></div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span> </div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span><span class="preprocessor">#endif </span><span class="comment">// VCL_MESH_VIEWS_COMPONENTS_TANGENTS_H</span></div>
 <div class="ttc" id="aconceptvcl_1_1HasTangentMember_html"><div class="ttname"><a href="conceptvcl_1_1HasTangentMember.html">vcl::HasTangentMember</a></div><div class="ttdef"><b>Definition</b> tangents.h:20</div></div>
 <div class="ttc" id="aconceptvcl_1_1TangentRangeConcept_html"><div class="ttname"><a href="conceptvcl_1_1TangentRangeConcept.html">vcl::TangentRangeConcept</a></div><div class="ttdef"><b>Definition</b> tangents.h:30</div></div>
 <div class="ttc" id="aconceptvcl_1_1TangentsRangeConcept_html"><div class="ttname"><a href="conceptvcl_1_1TangentsRangeConcept.html">vcl::TangentsRangeConcept</a></div><div class="ttdef"><b>Definition</b> tangents.h:25</div></div>
-<div class="ttc" id="agroup__views_html_ga86c8b681b57aba01d8261fd9942d5e37"><div class="ttname"><a href="group__views.html#ga86c8b681b57aba01d8261fd9942d5e37">vcl::views::tangents</a></div><div class="ttdeci">constexpr detail::TangentsView tangents</div><div class="ttdoc">View adaptor that transforms a range of elements into a range of their tangents.</div><div class="ttdef"><b>Definition</b> tangents.h:59</div></div>
+<div class="ttc" id="agroup__views_html_ga86c8b681b57aba01d8261fd9942d5e37"><div class="ttname"><a href="group__views.html#ga86c8b681b57aba01d8261fd9942d5e37">vcl::views::tangents</a></div><div class="ttdeci">constexpr detail::TangentsView tangents</div><div class="ttdoc">View adaptor that transforms a range of elements into a range of their tangents.</div><div class="ttdef"><b>Definition</b> tangents.h:61</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

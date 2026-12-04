@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -262,9 +272,12 @@ requires FaceMeshConcept&lt;MeshType&gt;</td></tr>
 <tr class="memitem:ga543ba4669a7369f88d96b9d90b9059ae" id="r_ga543ba4669a7369f88d96b9d90b9059ae"><td class="memTemplParams" colspan="2">template&lt;MatrixConcept Matrix, FaceMeshConcept MeshType&gt; </td></tr>
 <tr class="memitem:ga543ba4669a7369f88d96b9d90b9059ae template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classvcl_1_1Matrix.html">Matrix</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga543ba4669a7369f88d96b9d90b9059ae">vcl::faceWedgeTexCoordsMatrix</a> (const MeshType &amp;mesh)</td></tr>
 <tr class="memdesc:ga543ba4669a7369f88d96b9d90b9059ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get a #F*(LFS*2) <a class="el" href="classvcl_1_1Matrix.html">Matrix</a> of scalars containing the wedge texcoords of the faces of a <a class="el" href="classvcl_1_1Mesh.html" title="The Mesh class represents a generic mesh composed of element containers (VertexContainer,...">Mesh</a>. The function is templated on the <a class="el" href="classvcl_1_1Matrix.html">Matrix</a> itself. LFS is the largest face size of the mesh (this number is variable only for polygonal meshes).  <br /></td></tr>
-<tr class="memitem:gad0f444f3697b5fcf66d8cf9b37f55760" id="r_gad0f444f3697b5fcf66d8cf9b37f55760"><td class="memTemplParams" colspan="2">template&lt;MatrixConcept Matrix, FaceMeshConcept MeshType&gt; </td></tr>
-<tr class="memitem:gad0f444f3697b5fcf66d8cf9b37f55760 template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classvcl_1_1Matrix.html">Matrix</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gad0f444f3697b5fcf66d8cf9b37f55760">vcl::triangulatedFaceVertexIndicesMatrix</a> (const MeshType &amp;mesh, <a class="el" href="classvcl_1_1TriPolyIndexBiMap.html">TriPolyIndexBiMap</a> &amp;indexMap=detail::indexMap)</td></tr>
-<tr class="memdesc:gad0f444f3697b5fcf66d8cf9b37f55760"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get a #T*3 <a class="el" href="classvcl_1_1Matrix.html">Matrix</a> of integers containing the vertex indices for each triangle obtained by the triangulation of the faces of a <a class="el" href="classvcl_1_1Mesh.html" title="The Mesh class represents a generic mesh composed of element containers (VertexContainer,...">Mesh</a>.  <br /></td></tr>
+<tr class="memitem:ga78f26b1800ce8cc4cdeb556689036cf4" id="r_ga78f26b1800ce8cc4cdeb556689036cf4"><td class="memTemplParams" colspan="2">template&lt;MatrixConcept Matrix, FaceMeshConcept MeshType&gt; </td></tr>
+<tr class="memitem:ga78f26b1800ce8cc4cdeb556689036cf4 template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classvcl_1_1Matrix.html">Matrix</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga78f26b1800ce8cc4cdeb556689036cf4">vcl::triangulatedFaceVertexIndicesMatrix</a> (const MeshType &amp;mesh)</td></tr>
+<tr class="memdesc:ga78f26b1800ce8cc4cdeb556689036cf4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get a #T*3 <a class="el" href="classvcl_1_1Matrix.html">Matrix</a> of integers containing the vertex indices for each triangle obtained by the triangulation of the faces of a <a class="el" href="classvcl_1_1Mesh.html" title="The Mesh class represents a generic mesh composed of element containers (VertexContainer,...">Mesh</a>.  <br /></td></tr>
+<tr class="memitem:ga8ba3d10bef533e847f28c0bf403b18a0" id="r_ga8ba3d10bef533e847f28c0bf403b18a0"><td class="memTemplParams" colspan="2">template&lt;MatrixConcept Matrix, FaceMeshConcept MeshType&gt; </td></tr>
+<tr class="memitem:ga8ba3d10bef533e847f28c0bf403b18a0 template"><td class="memItemLeft" align="right" valign="top">std::pair&lt; <a class="el" href="classvcl_1_1Matrix.html">Matrix</a>, <a class="el" href="classvcl_1_1TriPolyIndexBiMap.html">TriPolyIndexBiMap</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga8ba3d10bef533e847f28c0bf403b18a0">vcl::triangulatedFaceVertexIndicesMatrixWithIndexMap</a> (const MeshType &amp;mesh)</td></tr>
+<tr class="memdesc:ga8ba3d10bef533e847f28c0bf403b18a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get a #T*3 <a class="el" href="classvcl_1_1Matrix.html">Matrix</a> of integers containing the vertex indices for each triangle obtained by the triangulation of the faces of a <a class="el" href="classvcl_1_1Mesh.html" title="The Mesh class represents a generic mesh composed of element containers (VertexContainer,...">Mesh</a>, together with the <a class="el" href="classvcl_1_1TriPolyIndexBiMap.html" title="The TriPolyIndexBiMap class allows to store a bidirectional mapping between a Polygon Mesh and a Tria...">TriPolyIndexBiMap</a> mapping each triangle index to its originating face index.  <br /></td></tr>
 <tr class="memitem:ga615842fa4dba995bcdf00499be35f0bd" id="r_ga615842fa4dba995bcdf00499be35f0bd"><td class="memTemplParams" colspan="2">template&lt;MatrixConcept Matrix, EdgeMeshConcept MeshType&gt; </td></tr>
 <tr class="memitem:ga615842fa4dba995bcdf00499be35f0bd template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classvcl_1_1Matrix.html">Matrix</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga615842fa4dba995bcdf00499be35f0bd">vcl::vertexAdjacentEdgesMatrix</a> (const MeshType &amp;mesh)</td></tr>
 <tr class="memdesc:ga615842fa4dba995bcdf00499be35f0bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get a #V*LEA <a class="el" href="classvcl_1_1Matrix.html">Matrix</a> of integers containing the adjacent edge indices for each vertex of a <a class="el" href="classvcl_1_1Mesh.html" title="The Mesh class represents a generic mesh composed of element containers (VertexContainer,...">Mesh</a>. LEA is the largest edge adjacency size of the mesh. The unused values, as well as entries corresponding to boundary or missing adjacent edges, will be set to the sentinel value of the matrix scalar type (<span class="tt">static_cast&lt;Scalar&gt;(-1)</span>, which is <span class="tt">-1</span> for signed integer types, <span class="tt">-1.0</span> for floating-point types, or the maximum representable value for unsigned integer types).  <br /></td></tr>
@@ -334,7 +347,7 @@ template&lt;MatrixConcept Matrix, EdgeMeshConcept MeshType&gt; </div>
 <p>Usage example with Eigen <a class="el" href="classvcl_1_1Matrix.html">Matrix</a>:</p>
 <div class="fragment"><div class="line">Eigen::MatrixXi EA =</div>
 <div class="line">    <a class="code hl_function" href="#ga0c4d7ed3918d68c6fde2bb3f5466ed6d">vcl::edgeAdjacentEdgesMatrix&lt;Eigen::MatrixXi&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_ga0c4d7ed3918d68c6fde2bb3f5466ed6d"><div class="ttname"><a href="#ga0c4d7ed3918d68c6fde2bb3f5466ed6d">vcl::edgeAdjacentEdgesMatrix</a></div><div class="ttdeci">Matrix edgeAdjacentEdgesMatrix(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #E*LEA Matrix of integers containing the adjacent edge indices for each edge of a Mesh....</div><div class="ttdef"><b>Definition</b> export_matrix.h:2011</div></div>
+<div class="ttc" id="agroup__export__matrix_html_ga0c4d7ed3918d68c6fde2bb3f5466ed6d"><div class="ttname"><a href="#ga0c4d7ed3918d68c6fde2bb3f5466ed6d">vcl::edgeAdjacentEdgesMatrix</a></div><div class="ttdeci">Matrix edgeAdjacentEdgesMatrix(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #E*LEA Matrix of integers containing the adjacent edge indices for each edge of a Mesh....</div><div class="ttdef"><b>Definition</b> export_matrix.h:2048</div></div>
 </div><!-- fragment --><dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classvcl_1_1MissingCompactnessException.html" title="Exception thrown when the mesh is not compact.">vcl::MissingCompactnessException</a></td><td>if the edge container is not compact. </td></tr>
@@ -381,7 +394,7 @@ template&lt;template&lt; typename, typename... &gt; typename Container, typename
 <p>Usage example with std::vector:</p>
 <div class="fragment"><div class="line">std::vector&lt;std::vector&lt;vcl::uint&gt;&gt; =</div>
 <div class="line">    <a class="code hl_function" href="#ga03bd1982379025995e1106a0162dac92">vcl::edgeAdjacentEdgesVectors&lt;std::vector, vcl::uint&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_ga03bd1982379025995e1106a0162dac92"><div class="ttname"><a href="#ga03bd1982379025995e1106a0162dac92">vcl::edgeAdjacentEdgesVectors</a></div><div class="ttdeci">Container&lt; Container&lt; T &gt; &gt; edgeAdjacentEdgesVectors(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #E Container of Containers of integers (T) containing the adjacent edge indices for each edge o...</div><div class="ttdef"><b>Definition</b> export_matrix.h:1972</div></div>
+<div class="ttc" id="agroup__export__matrix_html_ga03bd1982379025995e1106a0162dac92"><div class="ttname"><a href="#ga03bd1982379025995e1106a0162dac92">vcl::edgeAdjacentEdgesVectors</a></div><div class="ttdeci">Container&lt; Container&lt; T &gt; &gt; edgeAdjacentEdgesVectors(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #E Container of Containers of integers (T) containing the adjacent edge indices for each edge o...</div><div class="ttdef"><b>Definition</b> export_matrix.h:2009</div></div>
 </div><!-- fragment --><dl class="section note"><dt>Note</dt><dd>The per-edge AdjacentEdges component must be computed before calling this function.</dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
@@ -431,7 +444,7 @@ requires EdgeMeshConcept&lt;MeshType&gt;</div>
 <p>Usage example with Eigen <a class="el" href="classvcl_1_1Matrix.html">Matrix</a>:</p>
 <div class="fragment"><div class="line">Eigen::MatrixXi FA =</div>
 <div class="line">    <a class="code hl_function" href="#gae47ac2ffea119596990200c1e63cb9cd">vcl::edgeAdjacentFacesMatrix&lt;Eigen::MatrixXi&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_gae47ac2ffea119596990200c1e63cb9cd"><div class="ttname"><a href="#gae47ac2ffea119596990200c1e63cb9cd">vcl::edgeAdjacentFacesMatrix</a></div><div class="ttdeci">Matrix edgeAdjacentFacesMatrix(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #E*LFA Matrix of integers containing the adjacent face indices for each edge of a Mesh....</div><div class="ttdef"><b>Definition</b> export_matrix.h:1627</div></div>
+<div class="ttc" id="agroup__export__matrix_html_gae47ac2ffea119596990200c1e63cb9cd"><div class="ttname"><a href="#gae47ac2ffea119596990200c1e63cb9cd">vcl::edgeAdjacentFacesMatrix</a></div><div class="ttdeci">Matrix edgeAdjacentFacesMatrix(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #E*LFA Matrix of integers containing the adjacent face indices for each edge of a Mesh....</div><div class="ttdef"><b>Definition</b> export_matrix.h:1664</div></div>
 </div><!-- fragment --><dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classvcl_1_1MissingCompactnessException.html" title="Exception thrown when the mesh is not compact.">vcl::MissingCompactnessException</a></td><td>if the face container is not compact. </td></tr>
@@ -480,7 +493,7 @@ requires EdgeMeshConcept&lt;MeshType&gt;</div>
 <p>Usage example with std::vector:</p>
 <div class="fragment"><div class="line">std::vector&lt;std::vector&lt;vcl::uint&gt;&gt; =</div>
 <div class="line">    <a class="code hl_function" href="#gac0373cbfb2e153d9a6f10f72f4371ee0">vcl::edgeAdjacentFacesVectors&lt;std::vector, vcl::uint&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_gac0373cbfb2e153d9a6f10f72f4371ee0"><div class="ttname"><a href="#gac0373cbfb2e153d9a6f10f72f4371ee0">vcl::edgeAdjacentFacesVectors</a></div><div class="ttdeci">Container&lt; Container&lt; T &gt; &gt; edgeAdjacentFacesVectors(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #E Container of Containers of integers (T) containing the adjacent face indices for each edge o...</div><div class="ttdef"><b>Definition</b> export_matrix.h:1582</div></div>
+<div class="ttc" id="agroup__export__matrix_html_gac0373cbfb2e153d9a6f10f72f4371ee0"><div class="ttname"><a href="#gac0373cbfb2e153d9a6f10f72f4371ee0">vcl::edgeAdjacentFacesVectors</a></div><div class="ttdeci">Container&lt; Container&lt; T &gt; &gt; edgeAdjacentFacesVectors(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #E Container of Containers of integers (T) containing the adjacent face indices for each edge o...</div><div class="ttdef"><b>Definition</b> export_matrix.h:1619</div></div>
 </div><!-- fragment --><dl class="section note"><dt>Note</dt><dd>The per-edge AdjacentFaces component must be computed before calling this function.</dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
@@ -529,7 +542,7 @@ template&lt;MatrixConcept Matrix, EdgeMeshConcept MeshType&gt; </div>
 <p>This function works with every <a class="el" href="classvcl_1_1Matrix.html">Matrix</a> type that satisfies the <a class="el" href="conceptvcl_1_1MatrixConcept.html" title="Concept for 2D arrays (matrices). It is satisfied when T is a matrix, no matter its sizes.">MatrixConcept</a>, and requires that the mesh has per-edge colors.</p>
 <p>Usage example with Eigen <a class="el" href="classvcl_1_1Matrix.html">Matrix</a>:</p>
 <div class="fragment"><div class="line">Eigen::MatrixX4i EC = <a class="code hl_function" href="#ga26852c99592e1c5229372ee63ab1285a">vcl::edgeColorsMatrix&lt;Eigen::MatrixX4i&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_ga26852c99592e1c5229372ee63ab1285a"><div class="ttname"><a href="#ga26852c99592e1c5229372ee63ab1285a">vcl::edgeColorsMatrix</a></div><div class="ttdeci">Matrix edgeColorsMatrix(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #E*4 Matrix of integers containing the colors of the edges of a Mesh. The function is templated...</div><div class="ttdef"><b>Definition</b> export_matrix.h:796</div></div>
+<div class="ttc" id="agroup__export__matrix_html_ga26852c99592e1c5229372ee63ab1285a"><div class="ttname"><a href="#ga26852c99592e1c5229372ee63ab1285a">vcl::edgeColorsMatrix</a></div><div class="ttdeci">Matrix edgeColorsMatrix(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #E*4 Matrix of integers containing the colors of the edges of a Mesh. The function is templated...</div><div class="ttdef"><b>Definition</b> export_matrix.h:833</div></div>
 </div><!-- fragment --><dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classvcl_1_1MissingComponentException.html" title="Exception thrown when a mesh/element component is missing (not enabled).">vcl::MissingComponentException</a></td><td>if the mesh does not have per-edge colors available.</td></tr>
@@ -574,7 +587,7 @@ template&lt;typename Vect, MeshConcept MeshType&gt; </div>
 <div class="fragment"><div class="line">Eigen::VectorXi EC =</div>
 <div class="line">    <a class="code hl_function" href="#gadc7562509e2feafbd1a0321b761076d9">vcl::edgeColorsVector&lt;Eigen::VectorXi&gt;</a>(</div>
 <div class="line">        myMesh, Color::Format::RGBA);</div>
-<div class="ttc" id="agroup__export__matrix_html_gadc7562509e2feafbd1a0321b761076d9"><div class="ttname"><a href="#gadc7562509e2feafbd1a0321b761076d9">vcl::edgeColorsVector</a></div><div class="ttdeci">Vect edgeColorsVector(const MeshType &amp;mesh, Color::Format colorFormat)</div><div class="ttdoc">Get a #E Vector of integers containing the colors of the edges of a Mesh. The function is templated o...</div><div class="ttdef"><b>Definition</b> export_matrix.h:832</div></div>
+<div class="ttc" id="agroup__export__matrix_html_gadc7562509e2feafbd1a0321b761076d9"><div class="ttname"><a href="#gadc7562509e2feafbd1a0321b761076d9">vcl::edgeColorsVector</a></div><div class="ttdeci">Vect edgeColorsVector(const MeshType &amp;mesh, Color::Format colorFormat)</div><div class="ttdoc">Get a #E Vector of integers containing the colors of the edges of a Mesh. The function is templated o...</div><div class="ttdef"><b>Definition</b> export_matrix.h:869</div></div>
 </div><!-- fragment --><dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classvcl_1_1MissingComponentException.html" title="Exception thrown when a mesh/element component is missing (not enabled).">vcl::MissingComponentException</a></td><td>if the mesh does not have per-edge colors available.</td></tr>
@@ -613,7 +626,7 @@ template&lt;typename Vect, EdgeMeshConcept MeshType&gt; </div>
 <p>This function works with every <a class="el" href="classvcl_1_1Vector.html" title="The Vector class is a generic container of objects of type T, that could have fixed or dynamic size,...">Vector</a> type that has a constructor with a size_t argument and an operator[uint], and requires that the mesh has per-edge quality.</p>
 <p>Usage example with Eigen <a class="el" href="classvcl_1_1Vector.html" title="The Vector class is a generic container of objects of type T, that could have fixed or dynamic size,...">Vector</a>:</p>
 <div class="fragment"><div class="line">Eigen::VectorXd EQ = <a class="code hl_function" href="#ga486594ecdd06f4d3ce3ea2c7cae40bd3">vcl::edgeQualityVector&lt;Eigen::VectorXd&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_ga486594ecdd06f4d3ce3ea2c7cae40bd3"><div class="ttname"><a href="#ga486594ecdd06f4d3ce3ea2c7cae40bd3">vcl::edgeQualityVector</a></div><div class="ttdeci">Vect edgeQualityVector(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #E Vector of scalars containing the quality of the edges of a Mesh. The function is templated o...</div><div class="ttdef"><b>Definition</b> export_matrix.h:971</div></div>
+<div class="ttc" id="agroup__export__matrix_html_ga486594ecdd06f4d3ce3ea2c7cae40bd3"><div class="ttname"><a href="#ga486594ecdd06f4d3ce3ea2c7cae40bd3">vcl::edgeQualityVector</a></div><div class="ttdeci">Vect edgeQualityVector(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #E Vector of scalars containing the quality of the edges of a Mesh. The function is templated o...</div><div class="ttdef"><b>Definition</b> export_matrix.h:1008</div></div>
 </div><!-- fragment --><dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classvcl_1_1MissingComponentException.html" title="Exception thrown when a mesh/element component is missing (not enabled).">vcl::MissingComponentException</a></td><td>if the mesh does not have per-edge quality available.</td></tr>
@@ -652,7 +665,7 @@ template&lt;typename Vect, EdgeMeshConcept MeshType&gt; </div>
 <p>This function works with every <a class="el" href="classvcl_1_1Vector.html" title="The Vector class is a generic container of objects of type T, that could have fixed or dynamic size,...">Vector</a> type that has a constructor with a size_t argument and an operator[uint].</p>
 <p>Usage example with Eigen <a class="el" href="classvcl_1_1Vector.html" title="The Vector class is a generic container of objects of type T, that could have fixed or dynamic size,...">Vector</a>:</p>
 <div class="fragment"><div class="line">Eigen::VectorXi S = <a class="code hl_function" href="#gad3e903afb1147ce6f404b10d39067fe4">vcl::edgeSelectionVector&lt;Eigen::VectorXi&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_gad3e903afb1147ce6f404b10d39067fe4"><div class="ttname"><a href="#gad3e903afb1147ce6f404b10d39067fe4">vcl::edgeSelectionVector</a></div><div class="ttdeci">Vect edgeSelectionVector(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #E Vector of booleans (or integers) containing the selection status of the edges of a Mesh....</div><div class="ttdef"><b>Definition</b> export_matrix.h:434</div></div>
+<div class="ttc" id="agroup__export__matrix_html_gad3e903afb1147ce6f404b10d39067fe4"><div class="ttname"><a href="#gad3e903afb1147ce6f404b10d39067fe4">vcl::edgeSelectionVector</a></div><div class="ttdeci">Vect edgeSelectionVector(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #E Vector of booleans (or integers) containing the selection status of the edges of a Mesh....</div><div class="ttdef"><b>Definition</b> export_matrix.h:471</div></div>
 </div><!-- fragment --><dl class="section note"><dt>Note</dt><dd>This function does not guarantee that the rows of the vector correspond to the edge indices of the mesh. This scenario is possible when the mesh has deleted edges. To be sure to have a direct correspondence, compact the edge container before calling this function.</dd></dl>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
@@ -692,7 +705,7 @@ template&lt;MatrixConcept Matrix, EdgeMeshConcept MeshType&gt; </div>
 <p>This function works with every <a class="el" href="classvcl_1_1Matrix.html">Matrix</a> type that satisfies the <a class="el" href="conceptvcl_1_1MatrixConcept.html" title="Concept for 2D arrays (matrices). It is satisfied when T is a matrix, no matter its sizes.">MatrixConcept</a>.</p>
 <p>Usage example with Eigen <a class="el" href="classvcl_1_1Matrix.html">Matrix</a>:</p>
 <div class="fragment"><div class="line">Eigen::MatrixXi E = <a class="code hl_function" href="#gabab2e7eb3d0a0106fd5849b0b9c63a88">vcl::edgeVertexIndicesMatrix&lt;Eigen::MatrixXi&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_gabab2e7eb3d0a0106fd5849b0b9c63a88"><div class="ttname"><a href="#gabab2e7eb3d0a0106fd5849b0b9c63a88">vcl::edgeVertexIndicesMatrix</a></div><div class="ttdeci">Matrix edgeVertexIndicesMatrix(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #E*2 Matrix of integers containing the indices of the vertices of the edges of a Mesh....</div><div class="ttdef"><b>Definition</b> export_matrix.h:287</div></div>
+<div class="ttc" id="agroup__export__matrix_html_gabab2e7eb3d0a0106fd5849b0b9c63a88"><div class="ttname"><a href="#gabab2e7eb3d0a0106fd5849b0b9c63a88">vcl::edgeVertexIndicesMatrix</a></div><div class="ttdeci">Matrix edgeVertexIndicesMatrix(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #E*2 Matrix of integers containing the indices of the vertices of the edges of a Mesh....</div><div class="ttdef"><b>Definition</b> export_matrix.h:324</div></div>
 </div><!-- fragment --><dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classvcl_1_1MissingCompactnessException.html" title="Exception thrown when the mesh is not compact.">vcl::MissingCompactnessException</a></td><td>if the vertex container is not compact.</td></tr>
@@ -739,7 +752,7 @@ template&lt;<a class="el" href="group__base.html#gaad3b8881d04e1f5089dfe33766882
 <p>Usage example with Eigen <a class="el" href="classvcl_1_1Matrix.html">Matrix</a>:</p>
 <div class="fragment"><div class="line">Eigen::MatrixXi EA =</div>
 <div class="line">    <a class="code hl_function" href="#ga1160b28f5b5688ac28b7c1b7af1c9ff7">vcl::elementAdjacentEdgesMatrix&lt;ElemId::VERTEX, Eigen::MatrixXi&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_ga1160b28f5b5688ac28b7c1b7af1c9ff7"><div class="ttname"><a href="#ga1160b28f5b5688ac28b7c1b7af1c9ff7">vcl::elementAdjacentEdgesMatrix</a></div><div class="ttdeci">Matrix elementAdjacentEdgesMatrix(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #E*LEA Matrix of integers containing the adjacent edge indices for each ELEM_ID element of a Me...</div><div class="ttdef"><b>Definition</b> export_matrix.h:1741</div></div>
+<div class="ttc" id="agroup__export__matrix_html_ga1160b28f5b5688ac28b7c1b7af1c9ff7"><div class="ttname"><a href="#ga1160b28f5b5688ac28b7c1b7af1c9ff7">vcl::elementAdjacentEdgesMatrix</a></div><div class="ttdeci">Matrix elementAdjacentEdgesMatrix(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #E*LEA Matrix of integers containing the adjacent edge indices for each ELEM_ID element of a Me...</div><div class="ttdef"><b>Definition</b> export_matrix.h:1778</div></div>
 </div><!-- fragment --><dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classvcl_1_1MissingCompactnessException.html" title="Exception thrown when the mesh is not compact.">vcl::MissingCompactnessException</a></td><td>if the edge container is not compact. </td></tr>
@@ -788,7 +801,7 @@ template&lt;<a class="el" href="group__base.html#gaad3b8881d04e1f5089dfe33766882
 <div class="fragment"><div class="line">std::vector&lt;std::vector&lt;vcl::uint&gt;&gt; =</div>
 <div class="line">    <a class="code hl_function" href="#gae0640c169d78b52116694cebef7d1fd6">vcl::elementAdjacentEdgesVectors</a>&lt;</div>
 <div class="line">        ElemID::VERTEX, std::vector, vcl::uint&gt;(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_gae0640c169d78b52116694cebef7d1fd6"><div class="ttname"><a href="#gae0640c169d78b52116694cebef7d1fd6">vcl::elementAdjacentEdgesVectors</a></div><div class="ttdeci">Container&lt; Container&lt; T &gt; &gt; elementAdjacentEdgesVectors(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #E Container of Containers of integers (T) containing the adjacent edge indices for each ELEM_I...</div><div class="ttdef"><b>Definition</b> export_matrix.h:1677</div></div>
+<div class="ttc" id="agroup__export__matrix_html_gae0640c169d78b52116694cebef7d1fd6"><div class="ttname"><a href="#gae0640c169d78b52116694cebef7d1fd6">vcl::elementAdjacentEdgesVectors</a></div><div class="ttdeci">Container&lt; Container&lt; T &gt; &gt; elementAdjacentEdgesVectors(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #E Container of Containers of integers (T) containing the adjacent edge indices for each ELEM_I...</div><div class="ttdef"><b>Definition</b> export_matrix.h:1714</div></div>
 </div><!-- fragment --><dl class="section note"><dt>Note</dt><dd>The per-element AdjacentEdges component must be computed before calling this function.</dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
@@ -838,7 +851,7 @@ template&lt;<a class="el" href="group__base.html#gaad3b8881d04e1f5089dfe33766882
 <p>Usage example with Eigen <a class="el" href="classvcl_1_1Matrix.html">Matrix</a>:</p>
 <div class="fragment"><div class="line">Eigen::MatrixXi FA =</div>
 <div class="line">    <a class="code hl_function" href="#ga3d1acc99cab54f134a89443824765dda">vcl::elementAdjacentFacesMatrix&lt;ElemId::VERTEX, Eigen::MatrixXi&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_ga3d1acc99cab54f134a89443824765dda"><div class="ttname"><a href="#ga3d1acc99cab54f134a89443824765dda">vcl::elementAdjacentFacesMatrix</a></div><div class="ttdeci">Matrix elementAdjacentFacesMatrix(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #E*LFA Matrix of integers containing the adjacent face indices for each ELEM_ID element of a Me...</div><div class="ttdef"><b>Definition</b> export_matrix.h:1358</div></div>
+<div class="ttc" id="agroup__export__matrix_html_ga3d1acc99cab54f134a89443824765dda"><div class="ttname"><a href="#ga3d1acc99cab54f134a89443824765dda">vcl::elementAdjacentFacesMatrix</a></div><div class="ttdeci">Matrix elementAdjacentFacesMatrix(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #E*LFA Matrix of integers containing the adjacent face indices for each ELEM_ID element of a Me...</div><div class="ttdef"><b>Definition</b> export_matrix.h:1395</div></div>
 </div><!-- fragment --><dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classvcl_1_1MissingCompactnessException.html" title="Exception thrown when the mesh is not compact.">vcl::MissingCompactnessException</a></td><td>if the face container is not compact. </td></tr>
@@ -887,7 +900,7 @@ template&lt;<a class="el" href="group__base.html#gaad3b8881d04e1f5089dfe33766882
 <div class="fragment"><div class="line">std::vector&lt;std::vector&lt;vcl::uint&gt;&gt; vec =</div>
 <div class="line">    <a class="code hl_function" href="#ga61644ed610c2851db592314d39d17099">vcl::elementAdjacentFacesVectors</a>&lt;</div>
 <div class="line">        ElemId::VERTEX, std::vector, vcl::uint&gt;(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_ga61644ed610c2851db592314d39d17099"><div class="ttname"><a href="#ga61644ed610c2851db592314d39d17099">vcl::elementAdjacentFacesVectors</a></div><div class="ttdeci">Container&lt; Container&lt; T &gt; &gt; elementAdjacentFacesVectors(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #E Container of Containers of integers (T) containing the adjacent face indices for each ELEM_I...</div><div class="ttdef"><b>Definition</b> export_matrix.h:1294</div></div>
+<div class="ttc" id="agroup__export__matrix_html_ga61644ed610c2851db592314d39d17099"><div class="ttname"><a href="#ga61644ed610c2851db592314d39d17099">vcl::elementAdjacentFacesVectors</a></div><div class="ttdeci">Container&lt; Container&lt; T &gt; &gt; elementAdjacentFacesVectors(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #E Container of Containers of integers (T) containing the adjacent face indices for each ELEM_I...</div><div class="ttdef"><b>Definition</b> export_matrix.h:1331</div></div>
 </div><!-- fragment --><dl class="section note"><dt>Note</dt><dd>The per-element AdjacentFaces component must be computed before calling this function.</dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
@@ -937,7 +950,7 @@ template&lt;<a class="el" href="group__base.html#gaad3b8881d04e1f5089dfe33766882
 <p>Usage example with Eigen <a class="el" href="classvcl_1_1Matrix.html">Matrix</a>:</p>
 <div class="fragment"><div class="line">Eigen::MatrixX4i EC =</div>
 <div class="line">    <a class="code hl_function" href="#gadd776c0c02e7ef2d7657fce701c437e7">vcl::elementColorsMatrix&lt;ElemId::VERTEX, Eigen::MatrixX4i&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_gadd776c0c02e7ef2d7657fce701c437e7"><div class="ttname"><a href="#gadd776c0c02e7ef2d7657fce701c437e7">vcl::elementColorsMatrix</a></div><div class="ttdeci">Matrix elementColorsMatrix(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #E*4 Matrix of integers containing the colors of the elements identified by ELEM_ID of a Mesh....</div><div class="ttdef"><b>Definition</b> export_matrix.h:580</div></div>
+<div class="ttc" id="agroup__export__matrix_html_gadd776c0c02e7ef2d7657fce701c437e7"><div class="ttname"><a href="#gadd776c0c02e7ef2d7657fce701c437e7">vcl::elementColorsMatrix</a></div><div class="ttdeci">Matrix elementColorsMatrix(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #E*4 Matrix of integers containing the colors of the elements identified by ELEM_ID of a Mesh....</div><div class="ttdef"><b>Definition</b> export_matrix.h:617</div></div>
 </div><!-- fragment --><dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classvcl_1_1MissingComponentException.html" title="Exception thrown when a mesh/element component is missing (not enabled).">vcl::MissingComponentException</a></td><td>if the mesh does not have per-element colors available.</td></tr>
@@ -988,7 +1001,7 @@ template&lt;<a class="el" href="group__base.html#gaad3b8881d04e1f5089dfe33766882
 <div class="fragment"><div class="line">Eigen::VectorXi EC =</div>
 <div class="line">    <a class="code hl_function" href="#gab107c808ed2cd7096e95a4ddbe1c4496">vcl::elementColorsVector&lt;ElemId::VERTEX, Eigen::VectorXi&gt;</a>(</div>
 <div class="line">        myMesh, Color::Format::RGBA);</div>
-<div class="ttc" id="agroup__export__matrix_html_gab107c808ed2cd7096e95a4ddbe1c4496"><div class="ttname"><a href="#gab107c808ed2cd7096e95a4ddbe1c4496">vcl::elementColorsVector</a></div><div class="ttdeci">Vect elementColorsVector(const MeshType &amp;mesh, Color::Format colorFormat)</div><div class="ttdoc">Get a #E Vector of integers containing the colors of the elements identified by ELEM_ID of a Mesh....</div><div class="ttdef"><b>Definition</b> export_matrix.h:624</div></div>
+<div class="ttc" id="agroup__export__matrix_html_gab107c808ed2cd7096e95a4ddbe1c4496"><div class="ttname"><a href="#gab107c808ed2cd7096e95a4ddbe1c4496">vcl::elementColorsVector</a></div><div class="ttdeci">Vect elementColorsVector(const MeshType &amp;mesh, Color::Format colorFormat)</div><div class="ttdoc">Get a #E Vector of integers containing the colors of the elements identified by ELEM_ID of a Mesh....</div><div class="ttdef"><b>Definition</b> export_matrix.h:661</div></div>
 </div><!-- fragment --><dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classvcl_1_1MissingComponentException.html" title="Exception thrown when a mesh/element component is missing (not enabled).">vcl::MissingComponentException</a></td><td>if the mesh does not have per-element colors available.</td></tr>
@@ -1038,7 +1051,7 @@ template&lt;<a class="el" href="group__base.html#gaad3b8881d04e1f5089dfe33766882
 <p>Usage example with Eigen <a class="el" href="classvcl_1_1Matrix.html">Matrix</a>:</p>
 <div class="fragment"><div class="line">Eigen::MatrixX3d VN =</div>
 <div class="line">    <a class="code hl_function" href="#ga0d36a27e42394dc4a8cf58aaf6259bd7">vcl::elementNormalsMatrix&lt;ElemId::VERTEX, Eigen::MatrixX3d&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_ga0d36a27e42394dc4a8cf58aaf6259bd7"><div class="ttname"><a href="#ga0d36a27e42394dc4a8cf58aaf6259bd7">vcl::elementNormalsMatrix</a></div><div class="ttdeci">Matrix elementNormalsMatrix(const MeshType &amp;mesh, bool normalize=false)</div><div class="ttdoc">Get a #E*3 Matrix of scalars containing the normals of the elements identified by ELEM_ID of a Mesh....</div><div class="ttdef"><b>Definition</b> export_matrix.h:471</div></div>
+<div class="ttc" id="agroup__export__matrix_html_ga0d36a27e42394dc4a8cf58aaf6259bd7"><div class="ttname"><a href="#ga0d36a27e42394dc4a8cf58aaf6259bd7">vcl::elementNormalsMatrix</a></div><div class="ttdeci">Matrix elementNormalsMatrix(const MeshType &amp;mesh, bool normalize=false)</div><div class="ttdoc">Get a #E*3 Matrix of scalars containing the normals of the elements identified by ELEM_ID of a Mesh....</div><div class="ttdef"><b>Definition</b> export_matrix.h:508</div></div>
 </div><!-- fragment --><dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classvcl_1_1MissingComponentException.html" title="Exception thrown when a mesh/element component is missing (not enabled).">vcl::MissingComponentException</a></td><td>if the mesh does not have per-element normals available.</td></tr>
@@ -1085,7 +1098,7 @@ template&lt;<a class="el" href="group__base.html#gaad3b8881d04e1f5089dfe33766882
 <p>Usage example with Eigen <a class="el" href="classvcl_1_1Vector.html" title="The Vector class is a generic container of objects of type T, that could have fixed or dynamic size,...">Vector</a>:</p>
 <div class="fragment"><div class="line">Eigen::VectorXd EQ =</div>
 <div class="line">    <a class="code hl_function" href="#ga8e07fcb626e0c670f8f92e930d0b2c46">vcl::elementQualityVector&lt;ElemId::VERTEX, Eigen::VectorXd&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_ga8e07fcb626e0c670f8f92e930d0b2c46"><div class="ttname"><a href="#ga8e07fcb626e0c670f8f92e930d0b2c46">vcl::elementQualityVector</a></div><div class="ttdeci">Vect elementQualityVector(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #E Vector of scalars containing the quality of the elements identified by ELEM_ID of a Mesh....</div><div class="ttdef"><b>Definition</b> export_matrix.h:868</div></div>
+<div class="ttc" id="agroup__export__matrix_html_ga8e07fcb626e0c670f8f92e930d0b2c46"><div class="ttname"><a href="#ga8e07fcb626e0c670f8f92e930d0b2c46">vcl::elementQualityVector</a></div><div class="ttdeci">Vect elementQualityVector(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #E Vector of scalars containing the quality of the elements identified by ELEM_ID of a Mesh....</div><div class="ttdef"><b>Definition</b> export_matrix.h:905</div></div>
 </div><!-- fragment --><dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classvcl_1_1MissingComponentException.html" title="Exception thrown when a mesh/element component is missing (not enabled).">vcl::MissingComponentException</a></td><td>if the mesh does not have per-element quality available.</td></tr>
@@ -1131,7 +1144,7 @@ template&lt;<a class="el" href="group__base.html#gaad3b8881d04e1f5089dfe33766882
 <p>Usage example with Eigen <a class="el" href="classvcl_1_1Vector.html" title="The Vector class is a generic container of objects of type T, that could have fixed or dynamic size,...">Vector</a>:</p>
 <div class="fragment"><div class="line">Eigen::VectorXi S =</div>
 <div class="line">    <a class="code hl_function" href="#ga403475f4181d27d96608ae20c801795b">vcl::elementSelectionVector&lt;ElemId::VERTEX, Eigen::VectorXi&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_ga403475f4181d27d96608ae20c801795b"><div class="ttname"><a href="#ga403475f4181d27d96608ae20c801795b">vcl::elementSelectionVector</a></div><div class="ttdeci">Vect elementSelectionVector(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #E Vector of booleans (or integers) containing the selection status of the elements identified ...</div><div class="ttdef"><b>Definition</b> export_matrix.h:330</div></div>
+<div class="ttc" id="agroup__export__matrix_html_ga403475f4181d27d96608ae20c801795b"><div class="ttname"><a href="#ga403475f4181d27d96608ae20c801795b">vcl::elementSelectionVector</a></div><div class="ttdeci">Vect elementSelectionVector(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #E Vector of booleans (or integers) containing the selection status of the elements identified ...</div><div class="ttdef"><b>Definition</b> export_matrix.h:367</div></div>
 </div><!-- fragment --><dl class="section note"><dt>Note</dt><dd>This function does not guarantee that the rows of the vector correspond to the element indices of the mesh. This scenario is possible when the mesh has deleted elements. To be sure to have a direct correspondence, compact the element container before calling this function.</dd></dl>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
@@ -1174,7 +1187,7 @@ requires FaceMeshConcept&lt;MeshType&gt;</div>
 <p>Usage example with Eigen <a class="el" href="classvcl_1_1Matrix.html">Matrix</a>:</p>
 <div class="fragment"><div class="line">Eigen::MatrixXi EA =</div>
 <div class="line">    <a class="code hl_function" href="#ga71bd070351bf92a24b249d1204c09538">vcl::faceAdjacentEdgesMatrix&lt;Eigen::MatrixXi&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_ga71bd070351bf92a24b249d1204c09538"><div class="ttname"><a href="#ga71bd070351bf92a24b249d1204c09538">vcl::faceAdjacentEdgesMatrix</a></div><div class="ttdeci">Matrix faceAdjacentEdgesMatrix(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #F*LEA Matrix of integers containing the adjacent edge indices for each face of a Mesh....</div><div class="ttdef"><b>Definition</b> export_matrix.h:1930</div></div>
+<div class="ttc" id="agroup__export__matrix_html_ga71bd070351bf92a24b249d1204c09538"><div class="ttname"><a href="#ga71bd070351bf92a24b249d1204c09538">vcl::faceAdjacentEdgesMatrix</a></div><div class="ttdeci">Matrix faceAdjacentEdgesMatrix(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #F*LEA Matrix of integers containing the adjacent edge indices for each face of a Mesh....</div><div class="ttdef"><b>Definition</b> export_matrix.h:1967</div></div>
 </div><!-- fragment --><dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classvcl_1_1MissingCompactnessException.html" title="Exception thrown when the mesh is not compact.">vcl::MissingCompactnessException</a></td><td>if the edge container is not compact. </td></tr>
@@ -1223,7 +1236,7 @@ requires FaceMeshConcept&lt;MeshType&gt;</div>
 <p>Usage example with std::vector:</p>
 <div class="fragment"><div class="line">std::vector&lt;std::vector&lt;vcl::uint&gt;&gt; =</div>
 <div class="line">    <a class="code hl_function" href="#ga630ffc877c831584cef4c7729c94358d">vcl::faceAdjacentEdgesVectors&lt;std::vector, vcl::uint&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_ga630ffc877c831584cef4c7729c94358d"><div class="ttname"><a href="#ga630ffc877c831584cef4c7729c94358d">vcl::faceAdjacentEdgesVectors</a></div><div class="ttdeci">Container&lt; Container&lt; T &gt; &gt; faceAdjacentEdgesVectors(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #F Container of Containers of integers (T) containing the adjacent edge indices for each face o...</div><div class="ttdef"><b>Definition</b> export_matrix.h:1885</div></div>
+<div class="ttc" id="agroup__export__matrix_html_ga630ffc877c831584cef4c7729c94358d"><div class="ttname"><a href="#ga630ffc877c831584cef4c7729c94358d">vcl::faceAdjacentEdgesVectors</a></div><div class="ttdeci">Container&lt; Container&lt; T &gt; &gt; faceAdjacentEdgesVectors(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #F Container of Containers of integers (T) containing the adjacent edge indices for each face o...</div><div class="ttdef"><b>Definition</b> export_matrix.h:1922</div></div>
 </div><!-- fragment --><dl class="section note"><dt>Note</dt><dd>The per-face AdjacentEdges component must be computed before calling this function.</dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
@@ -1273,7 +1286,7 @@ template&lt;MatrixConcept Matrix, FaceMeshConcept MeshType&gt; </div>
 <p>Usage example with Eigen <a class="el" href="classvcl_1_1Matrix.html">Matrix</a>:</p>
 <div class="fragment"><div class="line">Eigen::MatrixXi FA =</div>
 <div class="line">    <a class="code hl_function" href="#ga6c172236390c44a026c999a694c64546">vcl::faceAdjacentFacesMatrix&lt;Eigen::MatrixXi&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_ga6c172236390c44a026c999a694c64546"><div class="ttname"><a href="#ga6c172236390c44a026c999a694c64546">vcl::faceAdjacentFacesMatrix</a></div><div class="ttdeci">Matrix faceAdjacentFacesMatrix(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #F*LFA Matrix of integers containing the adjacent face indices for each face of a Mesh....</div><div class="ttdef"><b>Definition</b> export_matrix.h:1536</div></div>
+<div class="ttc" id="agroup__export__matrix_html_ga6c172236390c44a026c999a694c64546"><div class="ttname"><a href="#ga6c172236390c44a026c999a694c64546">vcl::faceAdjacentFacesMatrix</a></div><div class="ttdeci">Matrix faceAdjacentFacesMatrix(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #F*LFA Matrix of integers containing the adjacent face indices for each face of a Mesh....</div><div class="ttdef"><b>Definition</b> export_matrix.h:1573</div></div>
 </div><!-- fragment --><dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classvcl_1_1MissingCompactnessException.html" title="Exception thrown when the mesh is not compact.">vcl::MissingCompactnessException</a></td><td>if the face container is not compact. </td></tr>
@@ -1320,7 +1333,7 @@ template&lt;template&lt; typename, typename... &gt; typename Container, typename
 <p>Usage example with std::vector:</p>
 <div class="fragment"><div class="line">std::vector&lt;std::vector&lt;vcl::uint&gt;&gt; =</div>
 <div class="line">    <a class="code hl_function" href="#ga0f6e21f03b278cedce683c16050474af">vcl::faceAdjacentFacesVectors&lt;std::vector, vcl::uint&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_ga0f6e21f03b278cedce683c16050474af"><div class="ttname"><a href="#ga0f6e21f03b278cedce683c16050474af">vcl::faceAdjacentFacesVectors</a></div><div class="ttdeci">Container&lt; Container&lt; T &gt; &gt; faceAdjacentFacesVectors(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #F Container of Containers of integers (T) containing the adjacent face indices for each face o...</div><div class="ttdef"><b>Definition</b> export_matrix.h:1497</div></div>
+<div class="ttc" id="agroup__export__matrix_html_ga0f6e21f03b278cedce683c16050474af"><div class="ttname"><a href="#ga0f6e21f03b278cedce683c16050474af">vcl::faceAdjacentFacesVectors</a></div><div class="ttdeci">Container&lt; Container&lt; T &gt; &gt; faceAdjacentFacesVectors(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #F Container of Containers of integers (T) containing the adjacent face indices for each face o...</div><div class="ttdef"><b>Definition</b> export_matrix.h:1534</div></div>
 </div><!-- fragment --><dl class="section note"><dt>Note</dt><dd>The per-face AdjacentFaces component must be computed before calling this function.</dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
@@ -1368,7 +1381,7 @@ template&lt;MatrixConcept Matrix, FaceMeshConcept MeshType&gt; </div>
 <p>This function works with every <a class="el" href="classvcl_1_1Matrix.html">Matrix</a> type that satisfies the <a class="el" href="conceptvcl_1_1MatrixConcept.html" title="Concept for 2D arrays (matrices). It is satisfied when T is a matrix, no matter its sizes.">MatrixConcept</a>, and requires that the mesh has per-face colors.</p>
 <p>Usage example with Eigen <a class="el" href="classvcl_1_1Matrix.html">Matrix</a>:</p>
 <div class="fragment"><div class="line">Eigen::MatrixX4i FC = <a class="code hl_function" href="#ga480cf1413039e05d9065485c52076ce9">vcl::faceColorsMatrix&lt;Eigen::MatrixX4i&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_ga480cf1413039e05d9065485c52076ce9"><div class="ttname"><a href="#ga480cf1413039e05d9065485c52076ce9">vcl::faceColorsMatrix</a></div><div class="ttdeci">Matrix faceColorsMatrix(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #F*4 Matrix of integers containing the colors of the faces of a Mesh. The function is templated...</div><div class="ttdef"><b>Definition</b> export_matrix.h:728</div></div>
+<div class="ttc" id="agroup__export__matrix_html_ga480cf1413039e05d9065485c52076ce9"><div class="ttname"><a href="#ga480cf1413039e05d9065485c52076ce9">vcl::faceColorsMatrix</a></div><div class="ttdeci">Matrix faceColorsMatrix(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #F*4 Matrix of integers containing the colors of the faces of a Mesh. The function is templated...</div><div class="ttdef"><b>Definition</b> export_matrix.h:765</div></div>
 </div><!-- fragment --><dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classvcl_1_1MissingComponentException.html" title="Exception thrown when a mesh/element component is missing (not enabled).">vcl::MissingComponentException</a></td><td>if the mesh does not have per-face colors available.</td></tr>
@@ -1413,7 +1426,7 @@ template&lt;typename Vect, MeshConcept MeshType&gt; </div>
 <div class="fragment"><div class="line">Eigen::VectorXi FC =</div>
 <div class="line">    <a class="code hl_function" href="#gaf27b75ea1f14a088de88c200552296f4">vcl::faceColorsVector&lt;Eigen::VectorXi&gt;</a>(</div>
 <div class="line">        myMesh, Color::Format::RGBA);</div>
-<div class="ttc" id="agroup__export__matrix_html_gaf27b75ea1f14a088de88c200552296f4"><div class="ttname"><a href="#gaf27b75ea1f14a088de88c200552296f4">vcl::faceColorsVector</a></div><div class="ttdeci">Vect faceColorsVector(const MeshType &amp;mesh, Color::Format colorFormat)</div><div class="ttdoc">Get a #F Vector of integers containing the colors of the faces of a Mesh. The function is templated o...</div><div class="ttdef"><b>Definition</b> export_matrix.h:764</div></div>
+<div class="ttc" id="agroup__export__matrix_html_gaf27b75ea1f14a088de88c200552296f4"><div class="ttname"><a href="#gaf27b75ea1f14a088de88c200552296f4">vcl::faceColorsVector</a></div><div class="ttdeci">Vect faceColorsVector(const MeshType &amp;mesh, Color::Format colorFormat)</div><div class="ttdoc">Get a #F Vector of integers containing the colors of the faces of a Mesh. The function is templated o...</div><div class="ttdef"><b>Definition</b> export_matrix.h:801</div></div>
 </div><!-- fragment --><dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classvcl_1_1MissingComponentException.html" title="Exception thrown when a mesh/element component is missing (not enabled).">vcl::MissingComponentException</a></td><td>if the mesh does not have per-face colors available.</td></tr>
@@ -1496,7 +1509,7 @@ template&lt;MatrixConcept Matrix, FaceMeshConcept MeshType&gt; </div>
 <p>This function works with every <a class="el" href="classvcl_1_1Matrix.html">Matrix</a> type that satisfies the <a class="el" href="conceptvcl_1_1MatrixConcept.html" title="Concept for 2D arrays (matrices). It is satisfied when T is a matrix, no matter its sizes.">MatrixConcept</a>, and requires that the mesh has per-face normals.</p>
 <p>Usage example with Eigen <a class="el" href="classvcl_1_1Matrix.html">Matrix</a>:</p>
 <div class="fragment"><div class="line">Eigen::MatrixX3d FN = <a class="code hl_function" href="#gacfb14846259ec4f0ef9ce5a74dfc39aa">vcl::faceNormalsMatrix&lt;Eigen::MatrixX3d&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_gacfb14846259ec4f0ef9ce5a74dfc39aa"><div class="ttname"><a href="#gacfb14846259ec4f0ef9ce5a74dfc39aa">vcl::faceNormalsMatrix</a></div><div class="ttdeci">Matrix faceNormalsMatrix(const MeshType &amp;mesh, bool normalize=false)</div><div class="ttdoc">Get a #F*3 Matrix of scalars containing the normals of the faces of a Mesh. The function is templated...</div><div class="ttdef"><b>Definition</b> export_matrix.h:545</div></div>
+<div class="ttc" id="agroup__export__matrix_html_gacfb14846259ec4f0ef9ce5a74dfc39aa"><div class="ttname"><a href="#gacfb14846259ec4f0ef9ce5a74dfc39aa">vcl::faceNormalsMatrix</a></div><div class="ttdeci">Matrix faceNormalsMatrix(const MeshType &amp;mesh, bool normalize=false)</div><div class="ttdoc">Get a #F*3 Matrix of scalars containing the normals of the faces of a Mesh. The function is templated...</div><div class="ttdef"><b>Definition</b> export_matrix.h:582</div></div>
 </div><!-- fragment --><dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classvcl_1_1MissingComponentException.html" title="Exception thrown when a mesh/element component is missing (not enabled).">vcl::MissingComponentException</a></td><td>if the mesh does not have per-face normals available.</td></tr>
@@ -1536,7 +1549,7 @@ template&lt;typename Vect, FaceMeshConcept MeshType&gt; </div>
 <p>This function works with every <a class="el" href="classvcl_1_1Vector.html" title="The Vector class is a generic container of objects of type T, that could have fixed or dynamic size,...">Vector</a> type that has a constructor with a size_t argument and an operator[uint], and requires that the mesh has per-face quality.</p>
 <p>Usage example with Eigen <a class="el" href="classvcl_1_1Vector.html" title="The Vector class is a generic container of objects of type T, that could have fixed or dynamic size,...">Vector</a>:</p>
 <div class="fragment"><div class="line">Eigen::VectorXd FQ = <a class="code hl_function" href="#ga7afddefac9fc869e5cb82367856f19e9">vcl::faceQualityVector&lt;Eigen::VectorXd&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_ga7afddefac9fc869e5cb82367856f19e9"><div class="ttname"><a href="#ga7afddefac9fc869e5cb82367856f19e9">vcl::faceQualityVector</a></div><div class="ttdeci">Vect faceQualityVector(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #F Vector of scalars containing the quality of the faces of a Mesh. The function is templated o...</div><div class="ttdef"><b>Definition</b> export_matrix.h:938</div></div>
+<div class="ttc" id="agroup__export__matrix_html_ga7afddefac9fc869e5cb82367856f19e9"><div class="ttname"><a href="#ga7afddefac9fc869e5cb82367856f19e9">vcl::faceQualityVector</a></div><div class="ttdeci">Vect faceQualityVector(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #F Vector of scalars containing the quality of the faces of a Mesh. The function is templated o...</div><div class="ttdef"><b>Definition</b> export_matrix.h:975</div></div>
 </div><!-- fragment --><dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classvcl_1_1MissingComponentException.html" title="Exception thrown when a mesh/element component is missing (not enabled).">vcl::MissingComponentException</a></td><td>if the mesh does not have per-face quality available.</td></tr>
@@ -1575,7 +1588,7 @@ template&lt;typename Vect, FaceMeshConcept MeshType&gt; </div>
 <p>This function works with every <a class="el" href="classvcl_1_1Vector.html" title="The Vector class is a generic container of objects of type T, that could have fixed or dynamic size,...">Vector</a> type that has a constructor with a size_t argument and an operator[uint].</p>
 <p>Usage example with Eigen <a class="el" href="classvcl_1_1Vector.html" title="The Vector class is a generic container of objects of type T, that could have fixed or dynamic size,...">Vector</a>:</p>
 <div class="fragment"><div class="line">Eigen::VectorXi S = <a class="code hl_function" href="#ga5a0a80c177ab5971e554575d648a2f48">vcl::faceSelectionVector&lt;Eigen::VectorXi&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_ga5a0a80c177ab5971e554575d648a2f48"><div class="ttname"><a href="#ga5a0a80c177ab5971e554575d648a2f48">vcl::faceSelectionVector</a></div><div class="ttdeci">Vect faceSelectionVector(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #F Vector of booleans (or integers) containing the selection status of the faces of a Mesh....</div><div class="ttdef"><b>Definition</b> export_matrix.h:400</div></div>
+<div class="ttc" id="agroup__export__matrix_html_ga5a0a80c177ab5971e554575d648a2f48"><div class="ttname"><a href="#ga5a0a80c177ab5971e554575d648a2f48">vcl::faceSelectionVector</a></div><div class="ttdeci">Vect faceSelectionVector(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #F Vector of booleans (or integers) containing the selection status of the faces of a Mesh....</div><div class="ttdef"><b>Definition</b> export_matrix.h:437</div></div>
 </div><!-- fragment --><dl class="section note"><dt>Note</dt><dd>This function does not guarantee that the rows of the vector correspond to the face indices of the mesh. This scenario is possible when the mesh has deleted faces. To be sure to have a direct correspondence, compact the face container before calling this function.</dd></dl>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
@@ -1616,7 +1629,7 @@ template&lt;typename Vect, FaceMeshConcept MeshType&gt; </div>
 <p>This function works with every <a class="el" href="classvcl_1_1Vector.html" title="The Vector class is a generic container of objects of type T, that could have fixed or dynamic size,...">Vector</a> type that has a constructor with a size_t argument and an operator[uint].</p>
 <p>Usage example with Eigen <a class="el" href="classvcl_1_1Vector.html" title="The Vector class is a generic container of objects of type T, that could have fixed or dynamic size,...">Vector</a>:</p>
 <div class="fragment"><div class="line">Eigen::VectorXi F = <a class="code hl_function" href="#ga539841670e9ad1514549dc14017b9ce1">vcl::faceSizesVector&lt;Eigen::VectorXi&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_ga539841670e9ad1514549dc14017b9ce1"><div class="ttname"><a href="#ga539841670e9ad1514549dc14017b9ce1">vcl::faceSizesVector</a></div><div class="ttdeci">Vect faceSizesVector(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #F Vector of integers containing the sizes of the faces of a Mesh.</div><div class="ttdef"><b>Definition</b> export_matrix.h:101</div></div>
+<div class="ttc" id="agroup__export__matrix_html_ga539841670e9ad1514549dc14017b9ce1"><div class="ttname"><a href="#ga539841670e9ad1514549dc14017b9ce1">vcl::faceSizesVector</a></div><div class="ttdeci">Vect faceSizesVector(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #F Vector of integers containing the sizes of the faces of a Mesh.</div><div class="ttdef"><b>Definition</b> export_matrix.h:103</div></div>
 </div><!-- fragment --><dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classvcl_1_1MissingCompactnessException.html" title="Exception thrown when the mesh is not compact.">vcl::MissingCompactnessException</a></td><td>if the vertex container is not compact.</td></tr>
@@ -1663,7 +1676,7 @@ template&lt;MatrixConcept Matrix, FaceMeshConcept MeshType&gt; </div>
 <p>This function works with every <a class="el" href="classvcl_1_1Matrix.html">Matrix</a> type that satisfies the <a class="el" href="conceptvcl_1_1MatrixConcept.html" title="Concept for 2D arrays (matrices). It is satisfied when T is a matrix, no matter its sizes.">MatrixConcept</a>.</p>
 <p>Usage example with Eigen <a class="el" href="classvcl_1_1Matrix.html">Matrix</a>:</p>
 <div class="fragment"><div class="line">Eigen::MatrixXi F = <a class="code hl_function" href="#ga92da5ef4b441933190b5e533dd7992d8">vcl::faceVertexIndicesMatrix&lt;Eigen::MatrixXi&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_ga92da5ef4b441933190b5e533dd7992d8"><div class="ttname"><a href="#ga92da5ef4b441933190b5e533dd7992d8">vcl::faceVertexIndicesMatrix</a></div><div class="ttdeci">Matrix faceVertexIndicesMatrix(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #F*LFS Matrix of integers containing the vertex indices for each face of a Mesh....</div><div class="ttdef"><b>Definition</b> export_matrix.h:195</div></div>
+<div class="ttc" id="agroup__export__matrix_html_ga92da5ef4b441933190b5e533dd7992d8"><div class="ttname"><a href="#ga92da5ef4b441933190b5e533dd7992d8">vcl::faceVertexIndicesMatrix</a></div><div class="ttdeci">Matrix faceVertexIndicesMatrix(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #F*LFS Matrix of integers containing the vertex indices for each face of a Mesh....</div><div class="ttdef"><b>Definition</b> export_matrix.h:197</div></div>
 </div><!-- fragment --><dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classvcl_1_1MissingCompactnessException.html" title="Exception thrown when the mesh is not compact.">vcl::MissingCompactnessException</a></td><td>if the vertex container is not compact.</td></tr>
@@ -1720,7 +1733,7 @@ template&lt;typename Vect, FaceMeshConcept MeshType&gt; </div>
 <div class="line">    }</div>
 <div class="line">    offset += size;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__export__matrix_html_gaa2214bafcf5ba2d39d5930a89d485e27"><div class="ttname"><a href="#gaa2214bafcf5ba2d39d5930a89d485e27">vcl::faceVertexIndicesVector</a></div><div class="ttdeci">Vect faceVertexIndicesVector(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #(sum of face sizes) Vector of integers containing the vertex indices for each face of a Mesh.</div><div class="ttdef"><b>Definition</b> export_matrix.h:144</div></div>
+<div class="ttc" id="agroup__export__matrix_html_gaa2214bafcf5ba2d39d5930a89d485e27"><div class="ttname"><a href="#gaa2214bafcf5ba2d39d5930a89d485e27">vcl::faceVertexIndicesVector</a></div><div class="ttdeci">Vect faceVertexIndicesVector(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #(sum of face sizes) Vector of integers containing the vertex indices for each face of a Mesh.</div><div class="ttdef"><b>Definition</b> export_matrix.h:146</div></div>
 </div><!-- fragment --><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">mesh</td><td>input mesh </td></tr>
@@ -1752,7 +1765,7 @@ template&lt;MatrixConcept Matrix, FaceMeshConcept MeshType&gt; </div>
 <p>This function works with every <a class="el" href="classvcl_1_1Matrix.html">Matrix</a> type that satisfies the <a class="el" href="conceptvcl_1_1MatrixConcept.html" title="Concept for 2D arrays (matrices). It is satisfied when T is a matrix, no matter its sizes.">MatrixConcept</a>, and requires that the mesh has per-face wedge texcoords.</p>
 <p>Usage example with Eigen <a class="el" href="classvcl_1_1Matrix.html">Matrix</a>:</p>
 <div class="fragment"><div class="line">Eigen::MatrixXd FWT = <a class="code hl_function" href="#ga543ba4669a7369f88d96b9d90b9059ae">vcl::faceWedgeTexCoordsMatrix&lt;Eigen::MatrixXd&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_ga543ba4669a7369f88d96b9d90b9059ae"><div class="ttname"><a href="#ga543ba4669a7369f88d96b9d90b9059ae">vcl::faceWedgeTexCoordsMatrix</a></div><div class="ttdeci">Matrix faceWedgeTexCoordsMatrix(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #F*(LFS*2) Matrix of scalars containing the wedge texcoords of the faces of a Mesh....</div><div class="ttdef"><b>Definition</b> export_matrix.h:1087</div></div>
+<div class="ttc" id="agroup__export__matrix_html_ga543ba4669a7369f88d96b9d90b9059ae"><div class="ttname"><a href="#ga543ba4669a7369f88d96b9d90b9059ae">vcl::faceWedgeTexCoordsMatrix</a></div><div class="ttdeci">Matrix faceWedgeTexCoordsMatrix(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #F*(LFS*2) Matrix of scalars containing the wedge texcoords of the faces of a Mesh....</div><div class="ttdef"><b>Definition</b> export_matrix.h:1124</div></div>
 </div><!-- fragment --><dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classvcl_1_1MissingComponentException.html" title="Exception thrown when a mesh/element component is missing (not enabled).">vcl::MissingComponentException</a></td><td>if the mesh does not have per-face wedge texcoords available.</td></tr>
@@ -1770,8 +1783,8 @@ template&lt;MatrixConcept Matrix, FaceMeshConcept MeshType&gt; </div>
 
 </div>
 </div>
-<a id="gad0f444f3697b5fcf66d8cf9b37f55760" name="gad0f444f3697b5fcf66d8cf9b37f55760"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gad0f444f3697b5fcf66d8cf9b37f55760">&#9670;&#160;</a></span>triangulatedFaceVertexIndicesMatrix()</h2>
+<a id="ga78f26b1800ce8cc4cdeb556689036cf4" name="ga78f26b1800ce8cc4cdeb556689036cf4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga78f26b1800ce8cc4cdeb556689036cf4">&#9670;&#160;</a></span>triangulatedFaceVertexIndicesMatrix()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1781,12 +1794,8 @@ template&lt;MatrixConcept Matrix, FaceMeshConcept MeshType&gt; </div>
         <tr>
           <td class="memname"><a class="el" href="classvcl_1_1Matrix.html">Matrix</a> vcl::triangulatedFaceVertexIndicesMatrix </td>
           <td>(</td>
-          <td class="paramtype">const MeshType &amp;</td>          <td class="paramname"><span class="paramname"><em>mesh</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
+          <td class="paramtype">const MeshType &amp;</td>          <td class="paramname"><span class="paramname"><em>mesh</em></span></td><td>)</td>
           <td></td>
-          <td class="paramtype"><a class="el" href="classvcl_1_1TriPolyIndexBiMap.html">TriPolyIndexBiMap</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>indexMap</em></span><span class="paramdefsep"> = </span><span class="paramdefval">detail::indexMap</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1795,8 +1804,8 @@ template&lt;MatrixConcept Matrix, FaceMeshConcept MeshType&gt; </div>
 <p>This function works with every <a class="el" href="classvcl_1_1Matrix.html">Matrix</a> type that satisfies the <a class="el" href="conceptvcl_1_1MatrixConcept.html" title="Concept for 2D arrays (matrices). It is satisfied when T is a matrix, no matter its sizes.">MatrixConcept</a>.</p>
 <p>Usage example with Eigen <a class="el" href="classvcl_1_1Matrix.html">Matrix</a>:</p>
 <div class="fragment"><div class="line">Eigen::MatrixXi F =</div>
-<div class="line">    <a class="code hl_function" href="#gad0f444f3697b5fcf66d8cf9b37f55760">vcl::triangulatedFaceVertexIndicesMatrix&lt;Eigen::MatrixXi&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_gad0f444f3697b5fcf66d8cf9b37f55760"><div class="ttname"><a href="#gad0f444f3697b5fcf66d8cf9b37f55760">vcl::triangulatedFaceVertexIndicesMatrix</a></div><div class="ttdeci">Matrix triangulatedFaceVertexIndicesMatrix(const MeshType &amp;mesh, TriPolyIndexBiMap &amp;indexMap=detail::indexMap)</div><div class="ttdoc">Get a #T*3 Matrix of integers containing the vertex indices for each triangle obtained by the triangu...</div><div class="ttdef"><b>Definition</b> export_matrix.h:238</div></div>
+<div class="line">    <a class="code hl_function" href="#ga78f26b1800ce8cc4cdeb556689036cf4">vcl::triangulatedFaceVertexIndicesMatrix&lt;Eigen::MatrixXi&gt;</a>(myMesh);</div>
+<div class="ttc" id="agroup__export__matrix_html_ga78f26b1800ce8cc4cdeb556689036cf4"><div class="ttname"><a href="#ga78f26b1800ce8cc4cdeb556689036cf4">vcl::triangulatedFaceVertexIndicesMatrix</a></div><div class="ttdeci">Matrix triangulatedFaceVertexIndicesMatrix(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #T*3 Matrix of integers containing the vertex indices for each triangle obtained by the triangu...</div><div class="ttdef"><b>Definition</b> export_matrix.h:288</div></div>
 </div><!-- fragment --><dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classvcl_1_1MissingCompactnessException.html" title="Exception thrown when the mesh is not compact.">vcl::MissingCompactnessException</a></td><td>if the vertex container is not compact.</td></tr>
@@ -1813,11 +1822,57 @@ template&lt;MatrixConcept Matrix, FaceMeshConcept MeshType&gt; </div>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">mesh</td><td>input mesh </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">indexMap</td><td>map from triangle index to face index </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>#T*3 matrix of vertex indices </dd></dl>
+
+</div>
+</div>
+<a id="ga8ba3d10bef533e847f28c0bf403b18a0" name="ga8ba3d10bef533e847f28c0bf403b18a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8ba3d10bef533e847f28c0bf403b18a0">&#9670;&#160;</a></span>triangulatedFaceVertexIndicesMatrixWithIndexMap()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;MatrixConcept Matrix, FaceMeshConcept MeshType&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::pair&lt; <a class="el" href="classvcl_1_1Matrix.html">Matrix</a>, <a class="el" href="classvcl_1_1TriPolyIndexBiMap.html">TriPolyIndexBiMap</a> &gt; vcl::triangulatedFaceVertexIndicesMatrixWithIndexMap </td>
+          <td>(</td>
+          <td class="paramtype">const MeshType &amp;</td>          <td class="paramname"><span class="paramname"><em>mesh</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get a #T*3 <a class="el" href="classvcl_1_1Matrix.html">Matrix</a> of integers containing the vertex indices for each triangle obtained by the triangulation of the faces of a <a class="el" href="classvcl_1_1Mesh.html" title="The Mesh class represents a generic mesh composed of element containers (VertexContainer,...">Mesh</a>, together with the <a class="el" href="classvcl_1_1TriPolyIndexBiMap.html" title="The TriPolyIndexBiMap class allows to store a bidirectional mapping between a Polygon Mesh and a Tria...">TriPolyIndexBiMap</a> mapping each triangle index to its originating face index. </p>
+<p>This function works with every <a class="el" href="classvcl_1_1Matrix.html">Matrix</a> type that satisfies the <a class="el" href="conceptvcl_1_1MatrixConcept.html" title="Concept for 2D arrays (matrices). It is satisfied when T is a matrix, no matter its sizes.">MatrixConcept</a>.</p>
+<p>Usage example with Eigen <a class="el" href="classvcl_1_1Matrix.html">Matrix</a>:</p>
+<div class="fragment"><div class="line"><span class="keyword">auto</span> [F, indexMap] =</div>
+<div class="line">    <a class="code hl_function" href="#ga8ba3d10bef533e847f28c0bf403b18a0">vcl::triangulatedFaceVertexIndicesMatrixWithIndexMap&lt;Eigen::MatrixXi&gt;</a>(</div>
+<div class="line">        myMesh);</div>
+<div class="ttc" id="agroup__export__matrix_html_ga8ba3d10bef533e847f28c0bf403b18a0"><div class="ttname"><a href="#ga8ba3d10bef533e847f28c0bf403b18a0">vcl::triangulatedFaceVertexIndicesMatrixWithIndexMap</a></div><div class="ttdeci">std::pair&lt; Matrix, TriPolyIndexBiMap &gt; triangulatedFaceVertexIndicesMatrixWithIndexMap(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #T*3 Matrix of integers containing the vertex indices for each triangle obtained by the triangu...</div><div class="ttdef"><b>Definition</b> export_matrix.h:244</div></div>
+</div><!-- fragment --><dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classvcl_1_1MissingCompactnessException.html" title="Exception thrown when the mesh is not compact.">vcl::MissingCompactnessException</a></td><td>if the vertex container is not compact.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname"><a class="el" href="classvcl_1_1Matrix.html">Matrix</a></td><td>type of the matrix to be returned, it must satisfy the <a class="el" href="conceptvcl_1_1MatrixConcept.html" title="Concept for 2D arrays (matrices). It is satisfied when T is a matrix, no matter its sizes.">MatrixConcept</a>. </td></tr>
+    <tr><td class="paramname">MeshType</td><td>type of the input mesh, it must satisfy the <a class="el" href="conceptvcl_1_1FaceMeshConcept.html" title="Concept that checks whether a type is a Mesh with faces.">FaceMeshConcept</a>.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">mesh</td><td>input mesh </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>a pair containing the #T*3 matrix of vertex indices and the <a class="el" href="classvcl_1_1TriPolyIndexBiMap.html" title="The TriPolyIndexBiMap class allows to store a bidirectional mapping between a Polygon Mesh and a Tria...">TriPolyIndexBiMap</a> from triangle index to face index </dd></dl>
 
 </div>
 </div>
@@ -1843,7 +1898,7 @@ template&lt;MatrixConcept Matrix, EdgeMeshConcept MeshType&gt; </div>
 <p>Usage example with Eigen <a class="el" href="classvcl_1_1Matrix.html">Matrix</a>:</p>
 <div class="fragment"><div class="line">Eigen::MatrixXi EA =</div>
 <div class="line">    <a class="code hl_function" href="#ga615842fa4dba995bcdf00499be35f0bd">vcl::vertexAdjacentEdgesMatrix&lt;Eigen::MatrixXi&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_ga615842fa4dba995bcdf00499be35f0bd"><div class="ttname"><a href="#ga615842fa4dba995bcdf00499be35f0bd">vcl::vertexAdjacentEdgesMatrix</a></div><div class="ttdeci">Matrix vertexAdjacentEdgesMatrix(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #V*LEA Matrix of integers containing the adjacent edge indices for each vertex of a Mesh....</div><div class="ttdef"><b>Definition</b> export_matrix.h:1839</div></div>
+<div class="ttc" id="agroup__export__matrix_html_ga615842fa4dba995bcdf00499be35f0bd"><div class="ttname"><a href="#ga615842fa4dba995bcdf00499be35f0bd">vcl::vertexAdjacentEdgesMatrix</a></div><div class="ttdeci">Matrix vertexAdjacentEdgesMatrix(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #V*LEA Matrix of integers containing the adjacent edge indices for each vertex of a Mesh....</div><div class="ttdef"><b>Definition</b> export_matrix.h:1876</div></div>
 </div><!-- fragment --><dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classvcl_1_1MissingCompactnessException.html" title="Exception thrown when the mesh is not compact.">vcl::MissingCompactnessException</a></td><td>if the edge container is not compact. </td></tr>
@@ -1891,7 +1946,7 @@ template&lt;template&lt; typename, typename... &gt; typename Container, typename
 <p>Usage example with std::vector:</p>
 <div class="fragment"><div class="line">std::vector&lt;std::vector&lt;vcl::uint&gt;&gt; =</div>
 <div class="line">    <a class="code hl_function" href="#ga32cfe14f52bde283f43b0dcce99cc168">vcl::vertexAdjacentEdgesVectors&lt;std::vector, vcl::uint&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_ga32cfe14f52bde283f43b0dcce99cc168"><div class="ttname"><a href="#ga32cfe14f52bde283f43b0dcce99cc168">vcl::vertexAdjacentEdgesVectors</a></div><div class="ttdeci">Container&lt; Container&lt; T &gt; &gt; vertexAdjacentEdgesVectors(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #V Container of Containers of integers (T) containing the adjacent edge indices for each vertex...</div><div class="ttdef"><b>Definition</b> export_matrix.h:1795</div></div>
+<div class="ttc" id="agroup__export__matrix_html_ga32cfe14f52bde283f43b0dcce99cc168"><div class="ttname"><a href="#ga32cfe14f52bde283f43b0dcce99cc168">vcl::vertexAdjacentEdgesVectors</a></div><div class="ttdeci">Container&lt; Container&lt; T &gt; &gt; vertexAdjacentEdgesVectors(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #V Container of Containers of integers (T) containing the adjacent edge indices for each vertex...</div><div class="ttdef"><b>Definition</b> export_matrix.h:1832</div></div>
 </div><!-- fragment --><dl class="section note"><dt>Note</dt><dd>The per-vertex AdjacentEdges component must be computed before calling this function.</dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
@@ -1941,7 +1996,7 @@ template&lt;MatrixConcept Matrix, FaceMeshConcept MeshType&gt; </div>
 <p>Usage example with Eigen <a class="el" href="classvcl_1_1Matrix.html">Matrix</a>:</p>
 <div class="fragment"><div class="line">Eigen::MatrixXi FA =</div>
 <div class="line">    <a class="code hl_function" href="#ga35f60163268bdcf02cb64995006137da">vcl::vertexAdjacentFacesMatrix&lt;Eigen::MatrixXi&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_ga35f60163268bdcf02cb64995006137da"><div class="ttname"><a href="#ga35f60163268bdcf02cb64995006137da">vcl::vertexAdjacentFacesMatrix</a></div><div class="ttdeci">Matrix vertexAdjacentFacesMatrix(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #V*LFA Matrix of integers containing the adjacent face indices for each vertex of a Mesh....</div><div class="ttdef"><b>Definition</b> export_matrix.h:1456</div></div>
+<div class="ttc" id="agroup__export__matrix_html_ga35f60163268bdcf02cb64995006137da"><div class="ttname"><a href="#ga35f60163268bdcf02cb64995006137da">vcl::vertexAdjacentFacesMatrix</a></div><div class="ttdeci">Matrix vertexAdjacentFacesMatrix(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #V*LFA Matrix of integers containing the adjacent face indices for each vertex of a Mesh....</div><div class="ttdef"><b>Definition</b> export_matrix.h:1493</div></div>
 </div><!-- fragment --><dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classvcl_1_1MissingCompactnessException.html" title="Exception thrown when the mesh is not compact.">vcl::MissingCompactnessException</a></td><td>if the face container is not compact. </td></tr>
@@ -1989,7 +2044,7 @@ template&lt;template&lt; typename, typename... &gt; typename Container, typename
 <p>Usage example with std::vector:</p>
 <div class="fragment"><div class="line">std::vector&lt;std::vector&lt;vcl::uint&gt;&gt; =</div>
 <div class="line">    <a class="code hl_function" href="#ga8d8f53d602a306633826b209ee89e07c">vcl::vertexAdjacentFacesVectors&lt;std::vector, vcl::uint&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_ga8d8f53d602a306633826b209ee89e07c"><div class="ttname"><a href="#ga8d8f53d602a306633826b209ee89e07c">vcl::vertexAdjacentFacesVectors</a></div><div class="ttdeci">Container&lt; Container&lt; T &gt; &gt; vertexAdjacentFacesVectors(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #V Container of Containers of integers (T) containing the adjacent face indices for each vertex...</div><div class="ttdef"><b>Definition</b> export_matrix.h:1412</div></div>
+<div class="ttc" id="agroup__export__matrix_html_ga8d8f53d602a306633826b209ee89e07c"><div class="ttname"><a href="#ga8d8f53d602a306633826b209ee89e07c">vcl::vertexAdjacentFacesVectors</a></div><div class="ttdeci">Container&lt; Container&lt; T &gt; &gt; vertexAdjacentFacesVectors(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #V Container of Containers of integers (T) containing the adjacent face indices for each vertex...</div><div class="ttdef"><b>Definition</b> export_matrix.h:1449</div></div>
 </div><!-- fragment --><dl class="section note"><dt>Note</dt><dd>The per-vertex AdjacentFaces component must be computed before calling this function.</dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
@@ -2039,7 +2094,7 @@ template&lt;MatrixConcept Matrix, MeshConcept MeshType&gt; </div>
 <p>Usage example with Eigen <a class="el" href="classvcl_1_1Matrix.html">Matrix</a>:</p>
 <div class="fragment"><div class="line">Eigen::MatrixXi VA =</div>
 <div class="line">    <a class="code hl_function" href="#ga663c106ef6868cafe1ec526b026e3d9e">vcl::vertexAdjacentVerticesMatrix&lt;Eigen::MatrixXi&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_ga663c106ef6868cafe1ec526b026e3d9e"><div class="ttname"><a href="#ga663c106ef6868cafe1ec526b026e3d9e">vcl::vertexAdjacentVerticesMatrix</a></div><div class="ttdeci">Matrix vertexAdjacentVerticesMatrix(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #V*LVA Matrix of integers containing the adjacent vertex indices for each vertex of a Mesh....</div><div class="ttdef"><b>Definition</b> export_matrix.h:1237</div></div>
+<div class="ttc" id="agroup__export__matrix_html_ga663c106ef6868cafe1ec526b026e3d9e"><div class="ttname"><a href="#ga663c106ef6868cafe1ec526b026e3d9e">vcl::vertexAdjacentVerticesMatrix</a></div><div class="ttdeci">Matrix vertexAdjacentVerticesMatrix(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #V*LVA Matrix of integers containing the adjacent vertex indices for each vertex of a Mesh....</div><div class="ttdef"><b>Definition</b> export_matrix.h:1274</div></div>
 </div><!-- fragment --><dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classvcl_1_1MissingCompactnessException.html" title="Exception thrown when the mesh is not compact.">vcl::MissingCompactnessException</a></td><td>if the vertex container is not compact. </td></tr>
@@ -2086,7 +2141,7 @@ template&lt;template&lt; typename, typename... &gt; typename Container, typename
 <p>Usage example with std::vector:</p>
 <div class="fragment"><div class="line">std::vector&lt;std::vector&lt;vcl::uint&gt;&gt; =</div>
 <div class="line">    <a class="code hl_function" href="#ga9746825060b160e158516f5d382f2c7e">vcl::vertexAdjacentVerticesVectors&lt;std::vector, vcl::uint&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_ga9746825060b160e158516f5d382f2c7e"><div class="ttname"><a href="#ga9746825060b160e158516f5d382f2c7e">vcl::vertexAdjacentVerticesVectors</a></div><div class="ttdeci">Container&lt; Container&lt; T &gt; &gt; vertexAdjacentVerticesVectors(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #V Container of Containers of integers (T) containing the adjacent vertex indices for each vert...</div><div class="ttdef"><b>Definition</b> export_matrix.h:1179</div></div>
+<div class="ttc" id="agroup__export__matrix_html_ga9746825060b160e158516f5d382f2c7e"><div class="ttname"><a href="#ga9746825060b160e158516f5d382f2c7e">vcl::vertexAdjacentVerticesVectors</a></div><div class="ttdeci">Container&lt; Container&lt; T &gt; &gt; vertexAdjacentVerticesVectors(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #V Container of Containers of integers (T) containing the adjacent vertex indices for each vert...</div><div class="ttdef"><b>Definition</b> export_matrix.h:1216</div></div>
 </div><!-- fragment --><dl class="section note"><dt>Note</dt><dd>The per-vertex AdjacentVertices component must be computed before calling this function.</dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
@@ -2134,7 +2189,7 @@ template&lt;MatrixConcept Matrix, MeshConcept MeshType&gt; </div>
 <p>This function works with every <a class="el" href="classvcl_1_1Matrix.html">Matrix</a> type that satisfies the <a class="el" href="conceptvcl_1_1MatrixConcept.html" title="Concept for 2D arrays (matrices). It is satisfied when T is a matrix, no matter its sizes.">MatrixConcept</a>, and requires that the mesh has per-vertex colors.</p>
 <p>Usage example with Eigen <a class="el" href="classvcl_1_1Matrix.html">Matrix</a>:</p>
 <div class="fragment"><div class="line">Eigen::MatrixX4i VC = <a class="code hl_function" href="#ga01810ffdfe2df3aa87e9de9c783a32a6">vcl::vertexColorsMatrix&lt;Eigen::MatrixX4i&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_ga01810ffdfe2df3aa87e9de9c783a32a6"><div class="ttname"><a href="#ga01810ffdfe2df3aa87e9de9c783a32a6">vcl::vertexColorsMatrix</a></div><div class="ttdeci">Matrix vertexColorsMatrix(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #V*4 Matrix of integers containing the colors of the vertices of a Mesh. The function is templa...</div><div class="ttdef"><b>Definition</b> export_matrix.h:660</div></div>
+<div class="ttc" id="agroup__export__matrix_html_ga01810ffdfe2df3aa87e9de9c783a32a6"><div class="ttname"><a href="#ga01810ffdfe2df3aa87e9de9c783a32a6">vcl::vertexColorsMatrix</a></div><div class="ttdeci">Matrix vertexColorsMatrix(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #V*4 Matrix of integers containing the colors of the vertices of a Mesh. The function is templa...</div><div class="ttdef"><b>Definition</b> export_matrix.h:697</div></div>
 </div><!-- fragment --><dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classvcl_1_1MissingComponentException.html" title="Exception thrown when a mesh/element component is missing (not enabled).">vcl::MissingComponentException</a></td><td>if the mesh does not have per-vertex colors available.</td></tr>
@@ -2179,7 +2234,7 @@ template&lt;typename Vect, MeshConcept MeshType&gt; </div>
 <div class="fragment"><div class="line">Eigen::VectorXi VC =</div>
 <div class="line">    <a class="code hl_function" href="#ga22784c31db9993ca111a35f4894d2b85">vcl::vertexColorsVector&lt;Eigen::VectorXi&gt;</a>(</div>
 <div class="line">        myMesh, Color::Format::RGBA);</div>
-<div class="ttc" id="agroup__export__matrix_html_ga22784c31db9993ca111a35f4894d2b85"><div class="ttname"><a href="#ga22784c31db9993ca111a35f4894d2b85">vcl::vertexColorsVector</a></div><div class="ttdeci">Vect vertexColorsVector(const MeshType &amp;mesh, Color::Format colorFormat)</div><div class="ttdoc">Get a #V Vector of integers containing the colors of the vertices of a Mesh. The function is template...</div><div class="ttdef"><b>Definition</b> export_matrix.h:696</div></div>
+<div class="ttc" id="agroup__export__matrix_html_ga22784c31db9993ca111a35f4894d2b85"><div class="ttname"><a href="#ga22784c31db9993ca111a35f4894d2b85">vcl::vertexColorsVector</a></div><div class="ttdeci">Vect vertexColorsVector(const MeshType &amp;mesh, Color::Format colorFormat)</div><div class="ttdoc">Get a #V Vector of integers containing the colors of the vertices of a Mesh. The function is template...</div><div class="ttdef"><b>Definition</b> export_matrix.h:733</div></div>
 </div><!-- fragment --><dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classvcl_1_1MissingComponentException.html" title="Exception thrown when a mesh/element component is missing (not enabled).">vcl::MissingComponentException</a></td><td>if the mesh does not have per-vertex colors available.</td></tr>
@@ -2219,7 +2274,7 @@ template&lt;typename Vect, MeshConcept MeshType&gt; </div>
 <p>Usage example with Eigen <a class="el" href="classvcl_1_1Vector.html" title="The Vector class is a generic container of objects of type T, that could have fixed or dynamic size,...">Vector</a>:</p>
 <div class="fragment"><div class="line">Eigen::VectorXd VTI =</div>
 <div class="line">    <a class="code hl_function" href="#ga5b783f48137ababfa589dfca123fdbb1">vcl::vertexMaterialIndicesVector&lt;Eigen::VectorXd&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_ga5b783f48137ababfa589dfca123fdbb1"><div class="ttname"><a href="#ga5b783f48137ababfa589dfca123fdbb1">vcl::vertexMaterialIndicesVector</a></div><div class="ttdeci">Vect vertexMaterialIndicesVector(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #V vector of scalars containing the material indices of the vertices of a Mesh....</div><div class="ttdef"><b>Definition</b> export_matrix.h:1049</div></div>
+<div class="ttc" id="agroup__export__matrix_html_ga5b783f48137ababfa589dfca123fdbb1"><div class="ttname"><a href="#ga5b783f48137ababfa589dfca123fdbb1">vcl::vertexMaterialIndicesVector</a></div><div class="ttdeci">Vect vertexMaterialIndicesVector(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #V vector of scalars containing the material indices of the vertices of a Mesh....</div><div class="ttdef"><b>Definition</b> export_matrix.h:1086</div></div>
 </div><!-- fragment --><dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classvcl_1_1MissingComponentException.html" title="Exception thrown when a mesh/element component is missing (not enabled).">vcl::MissingComponentException</a></td><td>if the mesh does not have per-vertex material indices available.</td></tr>
@@ -2263,7 +2318,7 @@ template&lt;MatrixConcept Matrix, MeshConcept MeshType&gt; </div>
 <p>This function works with every <a class="el" href="classvcl_1_1Matrix.html">Matrix</a> type that satisfies the <a class="el" href="conceptvcl_1_1MatrixConcept.html" title="Concept for 2D arrays (matrices). It is satisfied when T is a matrix, no matter its sizes.">MatrixConcept</a>, and requires that the mesh has per-vertex normals.</p>
 <p>Usage example with Eigen <a class="el" href="classvcl_1_1Matrix.html">Matrix</a>:</p>
 <div class="fragment"><div class="line">Eigen::MatrixX3d VN = <a class="code hl_function" href="#ga0aed26b0045c00236d6088466492a0b7">vcl::vertexNormalsMatrix&lt;Eigen::MatrixX3d&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_ga0aed26b0045c00236d6088466492a0b7"><div class="ttname"><a href="#ga0aed26b0045c00236d6088466492a0b7">vcl::vertexNormalsMatrix</a></div><div class="ttdeci">Matrix vertexNormalsMatrix(const MeshType &amp;mesh, bool normalize=false)</div><div class="ttdoc">Get a #V*3 Matrix of scalars containing the normals of the vertices of a Mesh. The function is templa...</div><div class="ttdef"><b>Definition</b> export_matrix.h:511</div></div>
+<div class="ttc" id="agroup__export__matrix_html_ga0aed26b0045c00236d6088466492a0b7"><div class="ttname"><a href="#ga0aed26b0045c00236d6088466492a0b7">vcl::vertexNormalsMatrix</a></div><div class="ttdeci">Matrix vertexNormalsMatrix(const MeshType &amp;mesh, bool normalize=false)</div><div class="ttdoc">Get a #V*3 Matrix of scalars containing the normals of the vertices of a Mesh. The function is templa...</div><div class="ttdef"><b>Definition</b> export_matrix.h:548</div></div>
 </div><!-- fragment --><dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classvcl_1_1MissingComponentException.html" title="Exception thrown when a mesh/element component is missing (not enabled).">vcl::MissingComponentException</a></td><td>if the mesh does not have per-vertex normals available.</td></tr>
@@ -2303,7 +2358,7 @@ template&lt;MatrixConcept Matrix, MeshConcept MeshType&gt; </div>
 <p>This function works with every <a class="el" href="classvcl_1_1Matrix.html">Matrix</a> type that satisfies the <a class="el" href="conceptvcl_1_1MatrixConcept.html" title="Concept for 2D arrays (matrices). It is satisfied when T is a matrix, no matter its sizes.">MatrixConcept</a>.</p>
 <p>Usage example with an Eigen <a class="el" href="classvcl_1_1Matrix.html">Matrix</a>:</p>
 <div class="fragment"><div class="line">Eigen::MatrixX3d V = <a class="code hl_function" href="#gaec4f0285920b1e834935dbbb0f3d6532">vcl::vertexPositionsMatrix&lt;Eigen::MatrixX3d&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_gaec4f0285920b1e834935dbbb0f3d6532"><div class="ttname"><a href="#gaec4f0285920b1e834935dbbb0f3d6532">vcl::vertexPositionsMatrix</a></div><div class="ttdeci">Matrix vertexPositionsMatrix(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #V*3 Matrix of scalars containing the positions of the vertices of a Mesh. The function is temp...</div><div class="ttdef"><b>Definition</b> export_matrix.h:57</div></div>
+<div class="ttc" id="agroup__export__matrix_html_gaec4f0285920b1e834935dbbb0f3d6532"><div class="ttname"><a href="#gaec4f0285920b1e834935dbbb0f3d6532">vcl::vertexPositionsMatrix</a></div><div class="ttdeci">Matrix vertexPositionsMatrix(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #V*3 Matrix of scalars containing the positions of the vertices of a Mesh. The function is temp...</div><div class="ttdef"><b>Definition</b> export_matrix.h:59</div></div>
 </div><!-- fragment --><dl class="section note"><dt>Note</dt><dd>This function does not guarantee that the rows of the matrix correspond to the vertex indices of the mesh. This scenario is possible when the mesh has deleted vertices. To be sure to have a direct correspondence, compact the vertex container before calling this function.</dd></dl>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
@@ -2343,7 +2398,7 @@ template&lt;typename Vect, MeshConcept MeshType&gt; </div>
 <p>This function works with every <a class="el" href="classvcl_1_1Vector.html" title="The Vector class is a generic container of objects of type T, that could have fixed or dynamic size,...">Vector</a> type that has a constructor with a size_t argument and an operator[uint], and requires that the mesh has per-vertex quality.</p>
 <p>Usage example with Eigen <a class="el" href="classvcl_1_1Vector.html" title="The Vector class is a generic container of objects of type T, that could have fixed or dynamic size,...">Vector</a>:</p>
 <div class="fragment"><div class="line">Eigen::VectorXd VQ = <a class="code hl_function" href="#ga04201da836f3c6bc6eb9444319f7b492">vcl::vertexQualityVector&lt;Eigen::VectorXd&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_ga04201da836f3c6bc6eb9444319f7b492"><div class="ttname"><a href="#ga04201da836f3c6bc6eb9444319f7b492">vcl::vertexQualityVector</a></div><div class="ttdeci">Vect vertexQualityVector(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #V Vector of scalars containing the quality of the vertices of a Mesh. The function is template...</div><div class="ttdef"><b>Definition</b> export_matrix.h:905</div></div>
+<div class="ttc" id="agroup__export__matrix_html_ga04201da836f3c6bc6eb9444319f7b492"><div class="ttname"><a href="#ga04201da836f3c6bc6eb9444319f7b492">vcl::vertexQualityVector</a></div><div class="ttdeci">Vect vertexQualityVector(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #V Vector of scalars containing the quality of the vertices of a Mesh. The function is template...</div><div class="ttdef"><b>Definition</b> export_matrix.h:942</div></div>
 </div><!-- fragment --><dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classvcl_1_1MissingComponentException.html" title="Exception thrown when a mesh/element component is missing (not enabled).">vcl::MissingComponentException</a></td><td>if the mesh does not have per-vertex quality available.</td></tr>
@@ -2382,7 +2437,7 @@ template&lt;typename Vect, MeshConcept MeshType&gt; </div>
 <p>This function works with every <a class="el" href="classvcl_1_1Vector.html" title="The Vector class is a generic container of objects of type T, that could have fixed or dynamic size,...">Vector</a> type that has a constructor with a size_t argument and an operator[uint].</p>
 <p>Usage example with Eigen <a class="el" href="classvcl_1_1Vector.html" title="The Vector class is a generic container of objects of type T, that could have fixed or dynamic size,...">Vector</a>:</p>
 <div class="fragment"><div class="line">Eigen::VectorXi S = <a class="code hl_function" href="#gae8fbda1d42cc1bdcb6749599cec34055">vcl::vertexSelectionVector&lt;Eigen::VectorXi&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_gae8fbda1d42cc1bdcb6749599cec34055"><div class="ttname"><a href="#gae8fbda1d42cc1bdcb6749599cec34055">vcl::vertexSelectionVector</a></div><div class="ttdeci">Vect vertexSelectionVector(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #V Vector of booleans (or integers) containing the selection status of the vertices of a Mesh....</div><div class="ttdef"><b>Definition</b> export_matrix.h:366</div></div>
+<div class="ttc" id="agroup__export__matrix_html_gae8fbda1d42cc1bdcb6749599cec34055"><div class="ttname"><a href="#gae8fbda1d42cc1bdcb6749599cec34055">vcl::vertexSelectionVector</a></div><div class="ttdeci">Vect vertexSelectionVector(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #V Vector of booleans (or integers) containing the selection status of the vertices of a Mesh....</div><div class="ttdef"><b>Definition</b> export_matrix.h:403</div></div>
 </div><!-- fragment --><dl class="section note"><dt>Note</dt><dd>This function does not guarantee that the rows of the vector correspond to the vertex indices of the mesh. This scenario is possible when the mesh has deleted vertices. To be sure to have a direct correspondence, compact the vertex container before calling this function.</dd></dl>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
@@ -2422,7 +2477,7 @@ template&lt;MatrixConcept Matrix, MeshConcept MeshType&gt; </div>
 <p>This function works with every <a class="el" href="classvcl_1_1Matrix.html">Matrix</a> type that satisfies the <a class="el" href="conceptvcl_1_1MatrixConcept.html" title="Concept for 2D arrays (matrices). It is satisfied when T is a matrix, no matter its sizes.">MatrixConcept</a>, and requires that the mesh has per-vertex texcoords.</p>
 <p>Usage example with Eigen <a class="el" href="classvcl_1_1Matrix.html">Matrix</a>:</p>
 <div class="fragment"><div class="line">Eigen::MatrixX2d VT = <a class="code hl_function" href="#ga12ceb2931fa79d8e876105d8698231ed">vcl::vertexTexCoordsMatrix&lt;Eigen::MatrixX2d&gt;</a>(myMesh);</div>
-<div class="ttc" id="agroup__export__matrix_html_ga12ceb2931fa79d8e876105d8698231ed"><div class="ttname"><a href="#ga12ceb2931fa79d8e876105d8698231ed">vcl::vertexTexCoordsMatrix</a></div><div class="ttdeci">Matrix vertexTexCoordsMatrix(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #V*2 Matrix of scalars containing the texcoords of the vertices of a Mesh. The function is temp...</div><div class="ttdef"><b>Definition</b> export_matrix.h:1003</div></div>
+<div class="ttc" id="agroup__export__matrix_html_ga12ceb2931fa79d8e876105d8698231ed"><div class="ttname"><a href="#ga12ceb2931fa79d8e876105d8698231ed">vcl::vertexTexCoordsMatrix</a></div><div class="ttdeci">Matrix vertexTexCoordsMatrix(const MeshType &amp;mesh)</div><div class="ttdoc">Get a #V*2 Matrix of scalars containing the texcoords of the vertices of a Mesh. The function is temp...</div><div class="ttdef"><b>Definition</b> export_matrix.h:1040</div></div>
 </div><!-- fragment --><dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classvcl_1_1MissingComponentException.html" title="Exception thrown when a mesh/element component is missing (not enabled).">vcl::MissingComponentException</a></td><td>if the mesh does not have per-vertex texcoords available.</td></tr>

@@ -6,5 +6,6 @@ var classvcl_1_1DrawableMeshBGFX =
     [ "init", "classvcl_1_1DrawableMeshBGFX.html#aeeeac785e1052481ff21439dd04bfaad", null ],
     [ "name", "classvcl_1_1DrawableMeshBGFX.html#a5543158a54a41d8e01d4fc18fee4cf24", null ],
     [ "name", "classvcl_1_1DrawableMeshBGFX.html#a7b043c2aa079a252cbdbb1f4b20c7d0d", null ],
+    [ "surfaceIdProgramSelector", "classvcl_1_1DrawableMeshBGFX.html#a0cbf2228c2737152e6a6f8bda2af895b", null ],
     [ "updateAndBindMaterialUniforms", "classvcl_1_1DrawableMeshBGFX.html#a15a7f76c3764d7e8a05a8739abca3d39", null ]
 ];

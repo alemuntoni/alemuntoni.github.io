@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -970,7 +980,7 @@ $(function(){initNavTree('abstract__grid_8h_source.html','',''); });
 <div class="ttc" id="aclassvcl_1_1Sphere_html_a1f655486c76c91903d6e932c5aa684ad"><div class="ttname"><a href="classvcl_1_1Sphere.html#a1f655486c76c91903d6e932c5aa684ad">vcl::Sphere::center</a></div><div class="ttdeci">decltype(auto) center(this auto &amp;&amp;self)</div><div class="ttdoc">Returns a reference to the center point of the sphere.</div><div class="ttdef"><b>Definition</b> sphere.h:48</div></div>
 <div class="ttc" id="aclassvcl_1_1Sphere_html_a86b24fdc36594b95c95f571e4f24dcaf"><div class="ttname"><a href="classvcl_1_1Sphere.html#a86b24fdc36594b95c95f571e4f24dcaf">vcl::Sphere::radius</a></div><div class="ttdeci">decltype(auto) radius(this auto &amp;&amp;self)</div><div class="ttdoc">Returns a reference to the radius of the sphere.</div><div class="ttdef"><b>Definition</b> sphere.h:55</div></div>
 <div class="ttc" id="aclassvcl_1_1Sphere_html_af2f084fe6ff3f46b8b8a7281ddcd4532"><div class="ttname"><a href="classvcl_1_1Sphere.html#af2f084fe6ff3f46b8b8a7281ddcd4532">vcl::Sphere::intersects</a></div><div class="ttdeci">bool intersects(const Box3&lt; Scalar &gt; &amp;b) const</div><div class="ttdoc">Checks if a sphere intersects with a Box.</div><div class="ttdef"><b>Definition</b> sphere.h:120</div></div>
-<div class="ttc" id="aconceptvcl_1_1ElementConcept_html"><div class="ttname"><a href="conceptvcl_1_1ElementConcept.html">vcl::ElementConcept</a></div><div class="ttdoc">Concept that checks whether a type T is an Element proxy.</div><div class="ttdef"><b>Definition</b> element_proxy.h:373</div></div>
+<div class="ttc" id="aconceptvcl_1_1ElementConcept_html"><div class="ttname"><a href="conceptvcl_1_1ElementConcept.html">vcl::ElementConcept</a></div><div class="ttdoc">Concept that checks whether a type T is an Element proxy.</div><div class="ttdef"><b>Definition</b> element_proxy.h:371</div></div>
 <div class="ttc" id="aconceptvcl_1_1PointConcept_html"><div class="ttname"><a href="conceptvcl_1_1PointConcept.html">vcl::PointConcept</a></div><div class="ttdoc">A concept representing a Point.</div><div class="ttdef"><b>Definition</b> point.h:837</div></div>
 <div class="ttc" id="aconceptvcl_1_1VertexConcept_html"><div class="ttname"><a href="conceptvcl_1_1VertexConcept.html">vcl::VertexConcept</a></div><div class="ttdoc">Concept that checks whether a type T is a Vertex element.</div><div class="ttdef"><b>Definition</b> vertex.h:130</div></div>
 <div class="ttc" id="agroup__base_html_ga45d99c06ee2cb1cd9434fd0e86a1a413"><div class="ttname"><a href="group__base.html#ga45d99c06ee2cb1cd9434fd0e86a1a413">vcl::max</a></div><div class="ttdeci">constexpr auto max(const T &amp;p1, const T &amp;p2)</div><div class="ttdoc">Returns the maximum between the two parameters.</div><div class="ttdef"><b>Definition</b> min_max.h:66</div></div>
@@ -981,7 +991,7 @@ $(function(){initNavTree('abstract__grid_8h_source.html','',''); });
 <div class="ttc" id="agroup__core__bounding__box_html_ga1ad883eeb58e2a302d15ce6ba179752f"><div class="ttname"><a href="group__core__bounding__box.html#ga1ad883eeb58e2a302d15ce6ba179752f">vcl::boundingBox</a></div><div class="ttdeci">auto boundingBox(const PointType &amp;p)</div><div class="ttdoc">Compute the bounding box of a single point.</div><div class="ttdef"><b>Definition</b> bounding_box.h:44</div></div>
 <div class="ttc" id="agroup__core__distance_html_ga1b9b1898fbdb7ba13f1e1adaf832ba4d"><div class="ttname"><a href="group__core__distance.html#ga1b9b1898fbdb7ba13f1e1adaf832ba4d">vcl::boundedDistFunction</a></div><div class="ttdeci">auto boundedDistFunction()</div><div class="ttdoc">Return a proper bounded distance function between a Obj1 object and an Obj2 object.</div><div class="ttdef"><b>Definition</b> functions.h:83</div></div>
 <div class="ttc" id="agroup__core__distance_html_ga63f7958bed5f73548d28f436c7eb7b35"><div class="ttname"><a href="group__core__distance.html#ga63f7958bed5f73548d28f436c7eb7b35">vcl::distFunction</a></div><div class="ttdeci">auto distFunction()</div><div class="ttdoc">Return a proper dist function between a Obj1 object and an Obj2 object.</div><div class="ttdef"><b>Definition</b> functions.h:50</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_gad26f6190556c13ddced02796ffbb6d1e"><div class="ttname"><a href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">vcl::ScalarType</a></div><div class="ttdeci">typename detail::ScalarTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ScalarType</div><div class="ttdoc">Extracts the fundamental scalar type (e.g. float, double) from a Vertex position, a Mesh,...</div><div class="ttdef"><b>Definition</b> traits.h:585</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_gad26f6190556c13ddced02796ffbb6d1e"><div class="ttname"><a href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">vcl::ScalarType</a></div><div class="ttdeci">typename detail::ScalarTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ScalarType</div><div class="ttdoc">Extracts the fundamental scalar type (e.g. float, double) from a Vertex position, a Mesh,...</div><div class="ttdef"><b>Definition</b> traits.h:587</div></div>
 <div class="ttc" id="astructvcl_1_1AbstractGrid_1_1DistIterPairComparator_html"><div class="ttname"><a href="structvcl_1_1AbstractGrid_1_1DistIterPairComparator.html">vcl::AbstractGrid::DistIterPairComparator</a></div><div class="ttdef"><b>Definition</b> abstract_grid.h:806</div></div>
 <div class="ttc" id="astructvcl_1_1AbstractGrid_1_1IterComparator_html"><div class="ttname"><a href="structvcl_1_1AbstractGrid_1_1IterComparator.html">vcl::AbstractGrid::IterComparator</a></div><div class="ttdef"><b>Definition</b> abstract_grid.h:797</div></div>
 </div><!-- fragment --></div><!-- contents -->

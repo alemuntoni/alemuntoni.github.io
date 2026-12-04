@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -321,7 +331,7 @@ $(function(){initNavTree('qt_2mesh__viewer_8h_source.html','',''); });
 <div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span> </div>
 <div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (std::is_same_v&lt;</div>
 <div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>                          EditorT&lt;ViewerType&gt;,</div>
-<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>                          vcl::MeshSelectorEditor&lt;ViewerType&gt;&gt;) {</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>                          vcl::ObjectSelectorEditor&lt;ViewerType&gt;&gt;) {</div>
 <div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>            editor-&gt;setOnObjectSelectedFunction([<span class="keyword">this</span>](uint <span class="keywordtype">id</span>) {</div>
 <div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>                drawableObjectVectorTree().setSelectedItem(<span class="keywordtype">id</span>);</div>
 <div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>            });</div>

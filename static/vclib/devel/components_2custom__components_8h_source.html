@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -153,57 +163,56 @@ $(function(){initNavTree('components_2custom__components_8h_source.html','','');
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">// This Source Code Form is subject to the terms of the Mozilla Public License,</span></div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment">// v. 2.0. If a copy of the MPL was not distributed with this file, You can</span></div>
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment">// obtain one at https://mozilla.org/MPL/2.0/.</span></div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment">//</span></div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#ifndef VCL_MESH_COMPONENTS_CUSTOM_COMPONENTS_H</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#define VCL_MESH_COMPONENTS_CUSTOM_COMPONENTS_H</span></div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;base/component.h&quot;</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;base/component_predicates.h&quot;</span></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;string&gt;</span></div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;typeindex&gt;</span></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="keyword">namespace </span>vcl::comp {</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span></div>
-<div class="foldopen" id="foldopen00044" data-start="{" data-end="};">
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="classvcl_1_1comp_1_1CustomComponents.html">   44</a></span><span class="keyword">class </span><a class="code hl_function" href="classvcl_1_1comp_1_1CustomComponents.html#a2e945be21f58aeb38405238bd1719404">CustomComponents</a> : <span class="keyword">public</span> <a class="code hl_class" href="classvcl_1_1comp_1_1Component.html">Component</a>&lt;CompId::CUSTOM_COMPONENTS, void&gt;</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>{</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="comment">/* Constructors */</span></div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span></div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="classvcl_1_1comp_1_1CustomComponents.html#a2e945be21f58aeb38405238bd1719404">   52</a></span>    <a class="code hl_function" href="classvcl_1_1comp_1_1CustomComponents.html#a2e945be21f58aeb38405238bd1719404">CustomComponents</a>() = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="comment">/* Member functions */</span></div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span></div>
-<div class="foldopen" id="foldopen00064" data-start="{" data-end="}">
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="classvcl_1_1comp_1_1CustomComponents.html#a2ed2af411b8f84d576676a54f111d4b1">   64</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classvcl_1_1comp_1_1CustomComponents.html#a2ed2af411b8f84d576676a54f111d4b1">hasCustomComponent</a>(<span class="keyword">this</span> <span class="keyword">const</span> <span class="keyword">auto</span>&amp; self, <span class="keyword">const</span> std::string&amp; compName)</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    {</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        <span class="keywordflow">return</span> self.parentContainer().hasElemCustomComponent(compName);</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    }</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#ifndef VCL_MESH_COMPONENTS_CUSTOM_COMPONENTS_H</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#define VCL_MESH_COMPONENTS_CUSTOM_COMPONENTS_H</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;base/component.h&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;base/component_predicates.h&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;typeindex&gt;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">namespace </span>vcl::comp {</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span></div>
+<div class="foldopen" id="foldopen00043" data-start="{" data-end="};">
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="classvcl_1_1comp_1_1CustomComponents.html">   43</a></span><span class="keyword">class </span><a class="code hl_function" href="classvcl_1_1comp_1_1CustomComponents.html#a2e945be21f58aeb38405238bd1719404">CustomComponents</a> : <span class="keyword">public</span> <a class="code hl_class" href="classvcl_1_1comp_1_1Component.html">Component</a>&lt;CompId::CUSTOM_COMPONENTS, void&gt;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>{</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="comment">/* Constructors */</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="classvcl_1_1comp_1_1CustomComponents.html#a2e945be21f58aeb38405238bd1719404">   51</a></span>    <a class="code hl_function" href="classvcl_1_1comp_1_1CustomComponents.html#a2e945be21f58aeb38405238bd1719404">CustomComponents</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="comment">/* Member functions */</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span></div>
+<div class="foldopen" id="foldopen00063" data-start="{" data-end="}">
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="classvcl_1_1comp_1_1CustomComponents.html#a2ed2af411b8f84d576676a54f111d4b1">   63</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classvcl_1_1comp_1_1CustomComponents.html#a2ed2af411b8f84d576676a54f111d4b1">hasCustomComponent</a>(<span class="keyword">this</span> <span class="keyword">const</span> <span class="keyword">auto</span>&amp; self, <span class="keyword">const</span> std::string&amp; compName)</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    {</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        <span class="keywordflow">return</span> self.parentContainer().hasElemCustomComponent(compName);</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    }</div>
 </div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span></div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> CompType&gt;</div>
-<div class="foldopen" id="foldopen00079" data-start="{" data-end="}">
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno"><a class="line" href="classvcl_1_1comp_1_1CustomComponents.html#ae0294ba11a6b9d865b0ad2bcfbd7b478">   79</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classvcl_1_1comp_1_1CustomComponents.html#ae0294ba11a6b9d865b0ad2bcfbd7b478">isCustomComponentOfType</a>(</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>        <span class="keyword">this</span> <span class="keyword">const</span> <span class="keyword">auto</span>&amp;   self,</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        <span class="keyword">const</span> std::string&amp; compName)</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    {</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        <span class="keywordflow">return</span> self.parentContainer().template isElemCustomComponentOfType&lt;CompType&gt;(</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>            compName);</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    }</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> CompType&gt;</div>
+<div class="foldopen" id="foldopen00078" data-start="{" data-end="}">
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="classvcl_1_1comp_1_1CustomComponents.html#ae0294ba11a6b9d865b0ad2bcfbd7b478">   78</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classvcl_1_1comp_1_1CustomComponents.html#ae0294ba11a6b9d865b0ad2bcfbd7b478">isCustomComponentOfType</a>(</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>        <span class="keyword">this</span> <span class="keyword">const</span> <span class="keyword">auto</span>&amp;   self,</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>        <span class="keyword">const</span> std::string&amp; compName)</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    {</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        <span class="keywordflow">return</span> self.parentContainer()</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>            .template isElemCustomComponentOfType&lt;CompType&gt;(compName);</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    }</div>
 </div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span></div>
-<div class="foldopen" id="foldopen00094" data-start="{" data-end="}">
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno"><a class="line" href="classvcl_1_1comp_1_1CustomComponents.html#a4e236b224c042737a909a2bd284e982b">   94</a></span>    std::type_index <a class="code hl_function" href="classvcl_1_1comp_1_1CustomComponents.html#a4e236b224c042737a909a2bd284e982b">customComponentType</a>(</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>        <span class="keyword">this</span> <span class="keyword">const</span> <span class="keyword">auto</span>&amp;   self,</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        <span class="keyword">const</span> std::string&amp; compName)</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    {</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        <span class="keywordflow">return</span> self.parentContainer().elemCustomComponentType(compName);</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    }</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span></div>
+<div class="foldopen" id="foldopen00093" data-start="{" data-end="}">
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno"><a class="line" href="classvcl_1_1comp_1_1CustomComponents.html#a4e236b224c042737a909a2bd284e982b">   93</a></span>    std::type_index <a class="code hl_function" href="classvcl_1_1comp_1_1CustomComponents.html#a4e236b224c042737a909a2bd284e982b">customComponentType</a>(</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        <span class="keyword">this</span> <span class="keyword">const</span> <span class="keyword">auto</span>&amp;   self,</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>        <span class="keyword">const</span> std::string&amp; compName)</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    {</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        <span class="keywordflow">return</span> self.parentContainer().elemCustomComponentType(compName);</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    }</div>
 </div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span></div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span></div>
 <div class="foldopen" id="foldopen00107" data-start="{" data-end="}">
 <div class="line"><a id="l00107" name="l00107"></a><span class="lineno"><a class="line" href="classvcl_1_1comp_1_1CustomComponents.html#a88f75f6ddb2cf959154670a4f552bc1b">  107</a></span>    std::vector&lt;std::string&gt; <a class="code hl_function" href="classvcl_1_1comp_1_1CustomComponents.html#a88f75f6ddb2cf959154670a4f552bc1b">customComponentNames</a>(<span class="keyword">this</span> <span class="keyword">const</span> <span class="keyword">auto</span>&amp; self)</div>
 <div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    {</div>
@@ -265,13 +274,13 @@ $(function(){initNavTree('components_2custom__components_8h_source.html','','');
 <div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span><span class="preprocessor">#endif </span><span class="comment">// VCL_MESH_COMPONENTS_CUSTOM_COMPONENTS_H</span></div>
 <div class="ttc" id="aclassvcl_1_1comp_1_1Component_html"><div class="ttname"><a href="classvcl_1_1comp_1_1Component.html">vcl::comp::Component</a></div><div class="ttdoc">Base class for all components. It exposes the DataType (used by the container to build the tuple) and...</div><div class="ttdef"><b>Definition</b> component.h:40</div></div>
 <div class="ttc" id="aclassvcl_1_1comp_1_1CustomComponents_html_a2e945be21f58aeb38405238bd1719404"><div class="ttname"><a href="classvcl_1_1comp_1_1CustomComponents.html#a2e945be21f58aeb38405238bd1719404">vcl::comp::CustomComponents::CustomComponents</a></div><div class="ttdeci">CustomComponents()=default</div><div class="ttdoc">Initializes the CustomComponents component.</div></div>
-<div class="ttc" id="aclassvcl_1_1comp_1_1CustomComponents_html_a2ed2af411b8f84d576676a54f111d4b1"><div class="ttname"><a href="classvcl_1_1comp_1_1CustomComponents.html#a2ed2af411b8f84d576676a54f111d4b1">vcl::comp::CustomComponents::hasCustomComponent</a></div><div class="ttdeci">bool hasCustomComponent(this const auto &amp;self, const std::string &amp;compName)</div><div class="ttdoc">Returns true if the element has a custom component with the given name, false otherwise....</div><div class="ttdef"><b>Definition</b> custom_components.h:64</div></div>
+<div class="ttc" id="aclassvcl_1_1comp_1_1CustomComponents_html_a2ed2af411b8f84d576676a54f111d4b1"><div class="ttname"><a href="classvcl_1_1comp_1_1CustomComponents.html#a2ed2af411b8f84d576676a54f111d4b1">vcl::comp::CustomComponents::hasCustomComponent</a></div><div class="ttdeci">bool hasCustomComponent(this const auto &amp;self, const std::string &amp;compName)</div><div class="ttdoc">Returns true if the element has a custom component with the given name, false otherwise....</div><div class="ttdef"><b>Definition</b> custom_components.h:63</div></div>
 <div class="ttc" id="aclassvcl_1_1comp_1_1CustomComponents_html_a3ae1d66e79f2a0a3cbe1146a504d4470"><div class="ttname"><a href="classvcl_1_1comp_1_1CustomComponents.html#a3ae1d66e79f2a0a3cbe1146a504d4470">vcl::comp::CustomComponents::customComponent</a></div><div class="ttdeci">decltype(auto) customComponent(this auto &amp;&amp;self, const std::string &amp;compName)</div><div class="ttdoc">Returns a reference to the custom component of the given name having the type given as template argum...</div><div class="ttdef"><b>Definition</b> custom_components.h:141</div></div>
-<div class="ttc" id="aclassvcl_1_1comp_1_1CustomComponents_html_a4e236b224c042737a909a2bd284e982b"><div class="ttname"><a href="classvcl_1_1comp_1_1CustomComponents.html#a4e236b224c042737a909a2bd284e982b">vcl::comp::CustomComponents::customComponentType</a></div><div class="ttdeci">std::type_index customComponentType(this const auto &amp;self, const std::string &amp;compName)</div><div class="ttdoc">Returns the std::type_index of the custom component of the given name.</div><div class="ttdef"><b>Definition</b> custom_components.h:94</div></div>
+<div class="ttc" id="aclassvcl_1_1comp_1_1CustomComponents_html_a4e236b224c042737a909a2bd284e982b"><div class="ttname"><a href="classvcl_1_1comp_1_1CustomComponents.html#a4e236b224c042737a909a2bd284e982b">vcl::comp::CustomComponents::customComponentType</a></div><div class="ttdeci">std::type_index customComponentType(this const auto &amp;self, const std::string &amp;compName)</div><div class="ttdoc">Returns the std::type_index of the custom component of the given name.</div><div class="ttdef"><b>Definition</b> custom_components.h:93</div></div>
 <div class="ttc" id="aclassvcl_1_1comp_1_1CustomComponents_html_a88f75f6ddb2cf959154670a4f552bc1b"><div class="ttname"><a href="classvcl_1_1comp_1_1CustomComponents.html#a88f75f6ddb2cf959154670a4f552bc1b">vcl::comp::CustomComponents::customComponentNames</a></div><div class="ttdeci">std::vector&lt; std::string &gt; customComponentNames(this const auto &amp;self)</div><div class="ttdoc">Returns a vector of strings containing the names of all the custom components associated to the eleme...</div><div class="ttdef"><b>Definition</b> custom_components.h:107</div></div>
 <div class="ttc" id="aclassvcl_1_1comp_1_1CustomComponents_html_ab62b6b78d7564b5c971510e4c04a9b91"><div class="ttname"><a href="classvcl_1_1comp_1_1CustomComponents.html#ab62b6b78d7564b5c971510e4c04a9b91">vcl::comp::CustomComponents::customComponentNamesOfType</a></div><div class="ttdeci">std::vector&lt; std::string &gt; customComponentNamesOfType(this const auto &amp;self)</div><div class="ttdoc">Returns a vector of strings containing the names of the custom components of the type given as templa...</div><div class="ttdef"><b>Definition</b> custom_components.h:121</div></div>
-<div class="ttc" id="aclassvcl_1_1comp_1_1CustomComponents_html_ae0294ba11a6b9d865b0ad2bcfbd7b478"><div class="ttname"><a href="classvcl_1_1comp_1_1CustomComponents.html#ae0294ba11a6b9d865b0ad2bcfbd7b478">vcl::comp::CustomComponents::isCustomComponentOfType</a></div><div class="ttdeci">bool isCustomComponentOfType(this const auto &amp;self, const std::string &amp;compName)</div><div class="ttdoc">Returns true if the custom component of the given name is of the type given as template argument,...</div><div class="ttdef"><b>Definition</b> custom_components.h:79</div></div>
-<div class="ttc" id="aconceptvcl_1_1comp_1_1HasComponent_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasComponent.html">vcl::comp::HasComponent</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> component_predicates.h:119</div></div>
+<div class="ttc" id="aclassvcl_1_1comp_1_1CustomComponents_html_ae0294ba11a6b9d865b0ad2bcfbd7b478"><div class="ttname"><a href="classvcl_1_1comp_1_1CustomComponents.html#ae0294ba11a6b9d865b0ad2bcfbd7b478">vcl::comp::CustomComponents::isCustomComponentOfType</a></div><div class="ttdeci">bool isCustomComponentOfType(this const auto &amp;self, const std::string &amp;compName)</div><div class="ttdoc">Returns true if the custom component of the given name is of the type given as template argument,...</div><div class="ttdef"><b>Definition</b> custom_components.h:78</div></div>
+<div class="ttc" id="aconceptvcl_1_1comp_1_1HasComponent_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasComponent.html">vcl::comp::HasComponent</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> component_predicates.h:137</div></div>
 <div class="ttc" id="aconceptvcl_1_1comp_1_1HasCustomComponents_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasCustomComponents.html">vcl::comp::HasCustomComponents</a></div><div class="ttdoc">A concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> custom_components.h:166</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

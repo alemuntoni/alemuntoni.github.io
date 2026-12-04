@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -280,9 +290,9 @@ $(function(){initNavTree('axis_8h_source.html','',''); });
 <div class="ttc" id="agroup__create_html_ga0f4b6331e878f45af45422f5b703e77d"><div class="ttname"><a href="group__create.html#ga0f4b6331e878f45af45422f5b703e77d">vcl::createCylinder</a></div><div class="ttdeci">MeshType createCylinder(const PointType &amp;p1, const PointType &amp;p2, auto radius, const uint subdivisions=36)</div><div class="ttdoc">Creates and returns a cylinder between two points.</div><div class="ttdef"><b>Definition</b> cone.h:183</div></div>
 <div class="ttc" id="agroup__create_html_ga292cd02a7040eb387c5d2f6c23dea7ae"><div class="ttname"><a href="group__create.html#ga292cd02a7040eb387c5d2f6c23dea7ae">vcl::createCone</a></div><div class="ttdeci">MeshType createCone(const PointType &amp;p1, const PointType &amp;p2, auto radiusBottom, auto radiusTop, const uint subdivisions=36)</div><div class="ttdoc">Creates and returns a cone or a frustum of a cone between two points.</div><div class="ttdef"><b>Definition</b> cone.h:35</div></div>
 <div class="ttc" id="agroup__create_html_ga455a7abda2f207c424dd5946c30c48c6"><div class="ttname"><a href="group__create.html#ga455a7abda2f207c424dd5946c30c48c6">vcl::createSphere</a></div><div class="ttdeci">MeshType createSphere()</div><div class="ttdoc">Creates a Sphere Mesh using the UV mode (https://github.com/caosdoar/spheres), centered in (0,...</div><div class="ttdef"><b>Definition</b> sphere.h:447</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_gad26f6190556c13ddced02796ffbb6d1e"><div class="ttname"><a href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">vcl::ScalarType</a></div><div class="ttdeci">typename detail::ScalarTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ScalarType</div><div class="ttdoc">Extracts the fundamental scalar type (e.g. float, double) from a Vertex position, a Mesh,...</div><div class="ttdef"><b>Definition</b> traits.h:585</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_gad26f6190556c13ddced02796ffbb6d1e"><div class="ttname"><a href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">vcl::ScalarType</a></div><div class="ttdeci">typename detail::ScalarTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ScalarType</div><div class="ttdoc">Extracts the fundamental scalar type (e.g. float, double) from a Vertex position, a Mesh,...</div><div class="ttdef"><b>Definition</b> traits.h:587</div></div>
 <div class="ttc" id="agroup__space__core_html_ga00f4f7fa66273e0e1eba47c9ee3b4392"><div class="ttname"><a href="group__space__core.html#ga00f4f7fa66273e0e1eba47c9ee3b4392">vcl::Point3</a></div><div class="ttdeci">Point&lt; Scalar, 3 &gt; Point3</div><div class="ttdoc">A convenience alias for a 3-dimensional Point.</div><div class="ttdef"><b>Definition</b> point.h:738</div></div>
-<div class="ttc" id="agroup__update_html_ga7c4a60eeed3ddead3611508975cb6045"><div class="ttname"><a href="group__update.html#ga7c4a60eeed3ddead3611508975cb6045">vcl::translate</a></div><div class="ttdeci">void translate(MeshType &amp;mesh, const PointType &amp;t)</div><div class="ttdoc">Translates the vertex positions of the mesh by a displacement vector.</div><div class="ttdef"><b>Definition</b> transform.h:140</div></div>
+<div class="ttc" id="agroup__update_html_ga7c4a60eeed3ddead3611508975cb6045"><div class="ttname"><a href="group__update.html#ga7c4a60eeed3ddead3611508975cb6045">vcl::translate</a></div><div class="ttdeci">void translate(MeshType &amp;mesh, const PointType &amp;t)</div><div class="ttdoc">Translates the vertex positions of the mesh by a displacement vector.</div><div class="ttdef"><b>Definition</b> transform.h:142</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

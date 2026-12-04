@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -196,8 +206,8 @@ Protected Member Functions</h2></td></tr>
 Private Types</h2></td></tr>
 <tr class="memitem:a6a0783311f36cf66014f4c4ccdf17af4" id="r_a6a0783311f36cf66014f4c4ccdf17af4"><td class="memItemLeft" align="right" valign="top"><a id="a6a0783311f36cf66014f4c4ccdf17af4" name="a6a0783311f36cf66014f4c4ccdf17af4"></a>
 using&#160;</td><td class="memItemRight" valign="bottom"><b>Base</b> = <a class="el" href="classvcl_1_1ElementProxy.html">ElementProxy</a>&lt;ElemId::FACE, ContainerType&gt;</td></tr>
-<tr class="memitem:ad91f7c7a47fed170cd6f451372886bdf" id="r_ad91f7c7a47fed170cd6f451372886bdf"><td class="memTemplParams" colspan="2">template&lt;typename Self&gt; </td></tr>
-<tr class="memitem:ad91f7c7a47fed170cd6f451372886bdf template"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad91f7c7a47fed170cd6f451372886bdf">ResolvedFace</a></td></tr>
+<tr class="memitem:a632756e0bd7c442d9a310e691d4e5edc" id="r_a632756e0bd7c442d9a310e691d4e5edc"><td class="memTemplParams" colspan="2">template&lt;typename Self&gt; </td></tr>
+<tr class="memitem:a632756e0bd7c442d9a310e691d4e5edc template"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a632756e0bd7c442d9a310e691d4e5edc">ResolvedFace</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
 Friends</h2></td></tr>
@@ -223,8 +233,8 @@ class vcl::Face&lt; ContainerType &gt;</div><p>The <a class="el" href="classvcl_
   </dd>
 </dl>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
-<a id="ad91f7c7a47fed170cd6f451372886bdf" name="ad91f7c7a47fed170cd6f451372886bdf"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad91f7c7a47fed170cd6f451372886bdf">&#9670;&#160;</a></span>ResolvedFace</h2>
+<a id="a632756e0bd7c442d9a310e691d4e5edc" name="a632756e0bd7c442d9a310e691d4e5edc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a632756e0bd7c442d9a310e691d4e5edc">&#9670;&#160;</a></span>ResolvedFace</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -248,7 +258,7 @@ template&lt;typename Self&gt; </div>
 </div><div class="memdoc">
 <b>Initial value:</b><div class="fragment"><div class="line"> std::conditional_t&lt;</div>
 <div class="line">        std::is_const_v&lt;std::remove_reference_t&lt;Self&gt;&gt; ||</div>
-<div class="line">        std::is_const_v&lt;ContainerType&gt;,</div>
+<div class="line">            std::is_const_v&lt;ContainerType&gt;,</div>
 <div class="line">        Face&lt;const std::remove_const_t&lt;ContainerType&gt;&gt;,</div>
 <div class="line">        Face&lt;ContainerType&gt;&gt;</div>
 </div><!-- fragment -->

@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -919,7 +929,7 @@ $(function(){initNavTree('mesh__selection__buffers_8h_source.html','',''); });
 <div class="ttc" id="aclassvcl_1_1VertexBuffer_html"><div class="ttname"><a href="classvcl_1_1VertexBuffer.html">vcl::VertexBuffer</a></div><div class="ttdoc">The VertexBuffer manages the lifetime of a bgfx::VertexBufferHandle.</div><div class="ttdef"><b>Definition</b> vertex_buffer.h:28</div></div>
 <div class="ttc" id="aclassvcl_1_1VertexBuffer_html_a0d79ffe94597a7b4ed49fcb0cb25d787"><div class="ttname"><a href="classvcl_1_1VertexBuffer.html#a0d79ffe94597a7b4ed49fcb0cb25d787">vcl::VertexBuffer::bindCompute</a></div><div class="ttdeci">void bindCompute(uint stage, bgfx::Access::Enum access=bgfx::Access::Read) const</div><div class="ttdoc">Bind the vertex buffer to the compute shader.</div><div class="ttdef"><b>Definition</b> vertex_buffer.h:233</div></div>
 <div class="ttc" id="aclassvcl_1_1VertexBuffer_html_a6d3c65eb87cb9586fe35a7a1037668a2"><div class="ttname"><a href="classvcl_1_1VertexBuffer.html#a6d3c65eb87cb9586fe35a7a1037668a2">vcl::VertexBuffer::bind</a></div><div class="ttdeci">void bind(uint stream) const</div><div class="ttdoc">Bind the vertex buffer to the rendering pipeline.</div><div class="ttdef"><b>Definition</b> vertex_buffer.h:214</div></div>
-<div class="ttc" id="aconceptvcl_1_1HasFaces_html"><div class="ttname"><a href="conceptvcl_1_1HasFaces.html">vcl::HasFaces</a></div><div class="ttdoc">Concept that checks whether a Mesh has a FaceContainer.</div><div class="ttdef"><b>Definition</b> base.h:47</div></div>
+<div class="ttc" id="aconceptvcl_1_1HasFaces_html"><div class="ttname"><a href="conceptvcl_1_1HasFaces.html">vcl::HasFaces</a></div><div class="ttdoc">Concept that checks whether a Mesh has a FaceContainer.</div><div class="ttdef"><b>Definition</b> base.h:48</div></div>
 <div class="ttc" id="agroup__base_html_ga9ad8104cd9ccfa9352d33bc7e6ba47e6"><div class="ttname"><a href="group__base.html#ga9ad8104cd9ccfa9352d33bc7e6ba47e6">vcl::UINT_NULL</a></div><div class="ttdeci">constexpr uint UINT_NULL</div><div class="ttdoc">The UINT_NULL value represent a null value of uint that is the maximum value that can be represented ...</div><div class="ttdef"><b>Definition</b> base.h:36</div></div>
 <div class="ttc" id="astructvcl_1_1SelectionParameters_html"><div class="ttname"><a href="structvcl_1_1SelectionParameters.html">vcl::SelectionParameters</a></div><div class="ttdef"><b>Definition</b> selection_parameters_bgfx.h:20</div></div>
 </div><!-- fragment --></div><!-- contents -->

@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -150,6 +160,8 @@ $(function(){initNavTree('classvcl_1_1FontManager.html','',''); });
 
 <p>This is the complete list of members for <a class="el" href="classvcl_1_1FontManager.html">vcl::FontManager</a>, including all inherited members.</p>
 <table class="directory">
+  <tr bgcolor="#f0f0f0" class="even"><td class="entry"><b>BASE_SDF_FONT_SIZE</b> (defined in <a class="el" href="classvcl_1_1FontManager.html">vcl::FontManager</a>)</td><td class="entry"><a class="el" href="classvcl_1_1FontManager.html">vcl::FontManager</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">private</span><span class="mlabel">static</span></td></tr>
+  <tr bgcolor="#f0f0f0" class="odd"><td class="entry"><b>FontKey</b> typedef (defined in <a class="el" href="classvcl_1_1FontManager.html">vcl::FontManager</a>)</td><td class="entry"><a class="el" href="classvcl_1_1FontManager.html">vcl::FontManager</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classvcl_1_1FontManager.html#aec4e6c3d89c9f9fbdd66531d47bfbc5c">FontManager</a>()</td><td class="entry"><a class="el" href="classvcl_1_1FontManager.html">vcl::FontManager</a></td><td class="entry"></td></tr>
   <tr bgcolor="#f0f0f0" class="odd"><td class="entry"><b>FontManager</b>(const FontManager &amp;)=delete (defined in <a class="el" href="classvcl_1_1FontManager.html">vcl::FontManager</a>)</td><td class="entry"><a class="el" href="classvcl_1_1FontManager.html">vcl::FontManager</a></td><td class="entry"></td></tr>
   <tr bgcolor="#f0f0f0" class="even"><td class="entry"><b>FontManager</b>(FontManager &amp;&amp;)=delete (defined in <a class="el" href="classvcl_1_1FontManager.html">vcl::FontManager</a>)</td><td class="entry"><a class="el" href="classvcl_1_1FontManager.html">vcl::FontManager</a></td><td class="entry"></td></tr>
@@ -161,11 +173,15 @@ $(function(){initNavTree('classvcl_1_1FontManager.html','',''); });
   <tr class="even"><td class="entry"><a class="el" href="classvcl_1_1FontManager.html#a09c35aaebb0dfad70b443ce9db96bce0">loadFont</a>(const std::string &amp;filePath, const std::string &amp;fontName)</td><td class="entry"><a class="el" href="classvcl_1_1FontManager.html">vcl::FontManager</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classvcl_1_1FontManager.html#a86e859c6ddd6f8db10d70cae6c8ba00b">loadTtf</a>(bgfx::FontManager &amp;fontManager, const char *filePath)</td><td class="entry"><a class="el" href="classvcl_1_1FontManager.html">vcl::FontManager</a></td><td class="entry"><span class="mlabel">private</span><span class="mlabel">static</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classvcl_1_1FontManager.html#ab38534b29d3bc643dfee43449cf2e4b2">loadTtf</a>(bgfx::FontManager &amp;fontManager, const uint8_t *data, std::size_t size)</td><td class="entry"><a class="el" href="classvcl_1_1FontManager.html">vcl::FontManager</a></td><td class="entry"><span class="mlabel">private</span><span class="mlabel">static</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classvcl_1_1FontManager.html#a5619a3c3fd7f6cc008398e2bae5ae9e6">mFontManager</a></td><td class="entry"><a class="el" href="classvcl_1_1FontManager.html">vcl::FontManager</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classvcl_1_1FontManager.html#a2b462217a4528876479d7c7fcadcd627">mFontMap</a></td><td class="entry"><a class="el" href="classvcl_1_1FontManager.html">vcl::FontManager</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classvcl_1_1FontManager.html#a85948977b61e82b6bd7efd06a0decd12">mTTMap</a></td><td class="entry"><a class="el" href="classvcl_1_1FontManager.html">vcl::FontManager</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
-  <tr bgcolor="#f0f0f0" class="even"><td class="entry"><b>operator=</b>(const FontManager &amp;)=delete (defined in <a class="el" href="classvcl_1_1FontManager.html">vcl::FontManager</a>)</td><td class="entry"><a class="el" href="classvcl_1_1FontManager.html">vcl::FontManager</a></td><td class="entry"></td></tr>
-  <tr bgcolor="#f0f0f0" class="odd"><td class="entry"><b>operator=</b>(FontManager &amp;&amp;)=delete (defined in <a class="el" href="classvcl_1_1FontManager.html">vcl::FontManager</a>)</td><td class="entry"><a class="el" href="classvcl_1_1FontManager.html">vcl::FontManager</a></td><td class="entry"></td></tr>
+  <tr bgcolor="#f0f0f0" class="odd"><td class="entry"><b>MAX_CACHED_SCALED_FONTS</b> (defined in <a class="el" href="classvcl_1_1FontManager.html">vcl::FontManager</a>)</td><td class="entry"><a class="el" href="classvcl_1_1FontManager.html">vcl::FontManager</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">private</span><span class="mlabel">static</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classvcl_1_1FontManager.html#a077e506969c4b1058a974072fd4f2d20">mBaseFontMap</a></td><td class="entry"><a class="el" href="classvcl_1_1FontManager.html">vcl::FontManager</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classvcl_1_1FontManager.html#ad6044b428e8a577c58661aaceb4cd791">mFontLRU</a></td><td class="entry"><a class="el" href="classvcl_1_1FontManager.html">vcl::FontManager</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classvcl_1_1FontManager.html#a5619a3c3fd7f6cc008398e2bae5ae9e6">mFontManager</a></td><td class="entry"><a class="el" href="classvcl_1_1FontManager.html">vcl::FontManager</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classvcl_1_1FontManager.html#ae227ec2793c72a809bed640f2c1dbc47">mFontMap</a></td><td class="entry"><a class="el" href="classvcl_1_1FontManager.html">vcl::FontManager</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classvcl_1_1FontManager.html#a85948977b61e82b6bd7efd06a0decd12">mTTMap</a></td><td class="entry"><a class="el" href="classvcl_1_1FontManager.html">vcl::FontManager</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
+  <tr bgcolor="#f0f0f0" class="odd"><td class="entry"><b>operator=</b>(const FontManager &amp;)=delete (defined in <a class="el" href="classvcl_1_1FontManager.html">vcl::FontManager</a>)</td><td class="entry"><a class="el" href="classvcl_1_1FontManager.html">vcl::FontManager</a></td><td class="entry"></td></tr>
+  <tr bgcolor="#f0f0f0" class="even"><td class="entry"><b>operator=</b>(FontManager &amp;&amp;)=delete (defined in <a class="el" href="classvcl_1_1FontManager.html">vcl::FontManager</a>)</td><td class="entry"><a class="el" href="classvcl_1_1FontManager.html">vcl::FontManager</a></td><td class="entry"></td></tr>
+  <tr bgcolor="#f0f0f0" class="odd"><td class="entry"><b>SDF_GLYPH_PADDING</b> (defined in <a class="el" href="classvcl_1_1FontManager.html">vcl::FontManager</a>)</td><td class="entry"><a class="el" href="classvcl_1_1FontManager.html">vcl::FontManager</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">private</span><span class="mlabel">static</span></td></tr>
   <tr bgcolor="#f0f0f0" class="even"><td class="entry"><b>TextManager</b> (defined in <a class="el" href="classvcl_1_1FontManager.html">vcl::FontManager</a>)</td><td class="entry"><a class="el" href="classvcl_1_1FontManager.html">vcl::FontManager</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classvcl_1_1FontManager.html#a1ba78804865ce6de7d9924dad3bb002b">~FontManager</a>()</td><td class="entry"><a class="el" href="classvcl_1_1FontManager.html">vcl::FontManager</a></td><td class="entry"></td></tr>
 </table></div><!-- contents -->

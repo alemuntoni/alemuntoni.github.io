@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -392,8 +402,8 @@ $(function(){initNavTree('io_2mesh_2ply_2detail_2edge_8h_source.html','',''); })
 <div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>} <span class="comment">// namespace vcl::detail</span></div>
 <div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span> </div>
 <div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span><span class="preprocessor">#endif </span><span class="comment">// VCL_IO_MESH_PLY_DETAIL_EDGE_H</span></div>
-<div class="ttc" id="agroup__mesh__traits_html_gabe682100bed234c848ac6f1ef3990bf6"><div class="ttname"><a href="group__mesh__traits.html#gabe682100bed234c848ac6f1ef3990bf6">vcl::ConstEdgeType</a></div><div class="ttdeci">typename detail::ConstEdgeTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ConstEdgeType</div><div class="ttdoc">Extracts the ConstEdge proxy type from an EdgeMesh or an Edge itself.</div><div class="ttdef"><b>Definition</b> traits.h:536</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_gaf8027ed74f93575744ad88b237ba0331"><div class="ttname"><a href="group__mesh__traits.html#gaf8027ed74f93575744ad88b237ba0331">vcl::EdgeType</a></div><div class="ttdeci">typename detail::EdgeTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type EdgeType</div><div class="ttdoc">Extracts the Edge proxy type from an EdgeMesh or an Edge itself.</div><div class="ttdef"><b>Definition</b> traits.h:528</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_gabe682100bed234c848ac6f1ef3990bf6"><div class="ttname"><a href="group__mesh__traits.html#gabe682100bed234c848ac6f1ef3990bf6">vcl::ConstEdgeType</a></div><div class="ttdeci">typename detail::ConstEdgeTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ConstEdgeType</div><div class="ttdoc">Extracts the ConstEdge proxy type from an EdgeMesh or an Edge itself.</div><div class="ttdef"><b>Definition</b> traits.h:538</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_gaf8027ed74f93575744ad88b237ba0331"><div class="ttname"><a href="group__mesh__traits.html#gaf8027ed74f93575744ad88b237ba0331">vcl::EdgeType</a></div><div class="ttdeci">typename detail::EdgeTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type EdgeType</div><div class="ttdoc">Extracts the Edge proxy type from an EdgeMesh or an Edge itself.</div><div class="ttdef"><b>Definition</b> traits.h:530</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

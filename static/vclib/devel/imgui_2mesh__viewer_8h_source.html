@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -333,7 +343,7 @@ $(function(){initNavTree('imgui_2mesh__viewer_8h_source.html','',''); });
 <div class="ttc" id="aclassvcl_1_1RenderApp_html"><div class="ttname"><a href="classvcl_1_1RenderApp.html">vcl::RenderApp</a></div><div class="ttdoc">The RenderApp class is a template class that combines a canvas, a window manager, and a set of drawer...</div><div class="ttdef"><b>Definition</b> render_app.h:49</div></div>
 <div class="ttc" id="aclassvcl_1_1glfw_1_1WindowManager_html"><div class="ttname"><a href="classvcl_1_1glfw_1_1WindowManager.html">vcl::glfw::WindowManager</a></div><div class="ttdef"><b>Definition</b> window_manager.h:35</div></div>
 <div class="ttc" id="aclassvcl_1_1imgui_1_1ImGuiDrawer_html"><div class="ttname"><a href="classvcl_1_1imgui_1_1ImGuiDrawer.html">vcl::imgui::ImGuiDrawer</a></div><div class="ttdef"><b>Definition</b> imgui_drawer.h:34</div></div>
-<div class="ttc" id="aclassvcl_1_1imgui_1_1MeshViewerDrawerImgui_html"><div class="ttname"><a href="classvcl_1_1imgui_1_1MeshViewerDrawerImgui.html">vcl::imgui::MeshViewerDrawerImgui</a></div><div class="ttdef"><b>Definition</b> mesh_viewer_imgui_drawer.h:34</div></div>
+<div class="ttc" id="aclassvcl_1_1imgui_1_1MeshViewerDrawerImgui_html"><div class="ttname"><a href="classvcl_1_1imgui_1_1MeshViewerDrawerImgui.html">vcl::imgui::MeshViewerDrawerImgui</a></div><div class="ttdef"><b>Definition</b> mesh_viewer_imgui_drawer.h:35</div></div>
 <div class="ttc" id="aclassvcl_1_1imgui_1_1MeshViewer_html_a00e8111c94cf1ad65c549d60f1188af3"><div class="ttname"><a href="classvcl_1_1imgui_1_1MeshViewer.html#a00e8111c94cf1ad65c549d60f1188af3">vcl::imgui::MeshViewer::pushDrawableObject</a></div><div class="ttdeci">uint pushDrawableObject(std::shared_ptr&lt; vcl::DrawableObject &gt; obj)</div><div class="ttdoc">Adds a shared_ptr to a drawable object to the end of the scene.</div><div class="ttdef"><b>Definition</b> mesh_viewer.h:107</div></div>
 <div class="ttc" id="aclassvcl_1_1imgui_1_1MeshViewer_html_a07d127ca60f985b737839bf1decb28c0"><div class="ttname"><a href="classvcl_1_1imgui_1_1MeshViewer.html#a07d127ca60f985b737839bf1decb28c0">vcl::imgui::MeshViewer::pushDrawableObject</a></div><div class="ttdeci">uint pushDrawableObject(ObjType &amp;&amp;obj)</div><div class="ttdoc">Adds a drawable object to the end of the scene.</div><div class="ttdef"><b>Definition</b> mesh_viewer.h:97</div></div>
 <div class="ttc" id="aclassvcl_1_1imgui_1_1MeshViewer_html_a1a151fd6ae10624336ba619aa9d30ded"><div class="ttname"><a href="classvcl_1_1imgui_1_1MeshViewer.html#a1a151fd6ae10624336ba619aa9d30ded">vcl::imgui::MeshViewer::trackballRoll</a></div><div class="ttdeci">void trackballRoll(float angleRad)</div><div class="ttdoc">Rolls the trackball around the camera view axis.</div><div class="ttdef"><b>Definition</b> mesh_viewer.h:228</div></div>

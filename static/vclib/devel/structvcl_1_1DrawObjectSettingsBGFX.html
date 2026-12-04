@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -159,8 +169,8 @@ Public Attributes</h2></td></tr>
 const <a class="el" href="classvcl_1_1DrawableEnvironment.html">DrawableEnvironment</a> *&#160;</td><td class="memItemRight" valign="bottom"><b>environment</b> = nullptr</td></tr>
 <tr class="memitem:aee87dde12b1250955133f21efd5347e5" id="r_aee87dde12b1250955133f21efd5347e5"><td class="memItemLeft" align="right" valign="top"><a id="aee87dde12b1250955133f21efd5347e5" name="aee87dde12b1250955133f21efd5347e5"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>imageBasedLighting</b> = false</td></tr>
-<tr class="memitem:a839ef1775cab34aea41cd547565062e8" id="r_a839ef1775cab34aea41cd547565062e8"><td class="memItemLeft" align="right" valign="top">uint&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a839ef1775cab34aea41cd547565062e8">objectId</a> = 0</td></tr>
-<tr class="memdesc:a839ef1775cab34aea41cd547565062e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">The object ID to assign to the object.  <br /></td></tr>
+<tr class="memitem:a1fd01ccbecc4d0cf60abc09297b94432" id="r_a1fd01ccbecc4d0cf60abc09297b94432"><td class="memItemLeft" align="right" valign="top">ushort&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1fd01ccbecc4d0cf60abc09297b94432">objectId</a> = 0</td></tr>
+<tr class="memdesc:a1fd01ccbecc4d0cf60abc09297b94432"><td class="mdescLeft">&#160;</td><td class="mdescRight">The object ID to assign to the object.  <br /></td></tr>
 <tr class="memitem:a16589e2e31c276602a6027f54356be4a" id="r_a16589e2e31c276602a6027f54356be4a"><td class="memItemLeft" align="right" valign="top"><a id="a16589e2e31c276602a6027f54356be4a" name="a16589e2e31c276602a6027f54356be4a"></a>
 RenderMode&#160;</td><td class="memItemRight" valign="bottom"><b>renderMode</b> = RenderMode::CLASSIC</td></tr>
 <tr class="memitem:acdbc9a01e4375d317f0b2fc815a5eace" id="r_acdbc9a01e4375d317f0b2fc815a5eace"><td class="memItemLeft" align="right" valign="top"><a id="acdbc9a01e4375d317f0b2fc815a5eace" name="acdbc9a01e4375d317f0b2fc815a5eace"></a>
@@ -169,14 +179,14 @@ uint&#160;</td><td class="memItemRight" valign="bottom"><b>viewId</b> = 0</td></
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A simple struct containing the settings to draw a drawable object in a bgfx canvas. </p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
-<a id="a839ef1775cab34aea41cd547565062e8" name="a839ef1775cab34aea41cd547565062e8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a839ef1775cab34aea41cd547565062e8">&#9670;&#160;</a></span>objectId</h2>
+<a id="a1fd01ccbecc4d0cf60abc09297b94432" name="a1fd01ccbecc4d0cf60abc09297b94432"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1fd01ccbecc4d0cf60abc09297b94432">&#9670;&#160;</a></span>objectId</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">uint vcl::DrawObjectSettingsBGFX::objectId = 0</td>
+          <td class="memname">ushort vcl::DrawObjectSettingsBGFX::objectId = 0</td>
         </tr>
       </table>
 </div><div class="memdoc">

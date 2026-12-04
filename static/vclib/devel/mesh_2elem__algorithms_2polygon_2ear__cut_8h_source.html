@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -178,7 +188,7 @@ $(function(){initNavTree('mesh_2elem__algorithms_2polygon_2ear__cut_8h_source.ht
 <div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="preprocessor">#endif </span><span class="comment">// VCL_MESH_ELEM_ALGORITHMS_POLYGON_EAR_CUT_H</span></div>
 <div class="ttc" id="aconceptvcl_1_1FaceConcept_html"><div class="ttname"><a href="conceptvcl_1_1FaceConcept.html">vcl::FaceConcept</a></div><div class="ttdoc">Concept that checks whether a type T is a Face element.</div><div class="ttdef"><b>Definition</b> face.h:189</div></div>
 <div class="ttc" id="agroup__core__polygon_html_ga5529ffbd22f80c7b3502d461b3f25fd2"><div class="ttname"><a href="group__core__polygon.html#ga5529ffbd22f80c7b3502d461b3f25fd2">vcl::earCut</a></div><div class="ttdeci">std::vector&lt; uint &gt; earCut(Iterator begin, Iterator end)</div><div class="ttdoc">Triangulates a simple polygon with no holes using the ear-cutting algorithm.</div><div class="ttdef"><b>Definition</b> ear_cut.h:75</div></div>
-<div class="ttc" id="agroup__views_html_ga024277ee104462559734e7c52ed99b71"><div class="ttname"><a href="group__views.html#ga024277ee104462559734e7c52ed99b71">vcl::views::positions</a></div><div class="ttdeci">constexpr detail::PositionsView positions</div><div class="ttdoc">View adaptor that transforms a range of elements into a range of their positions.</div><div class="ttdef"><b>Definition</b> positions.h:70</div></div>
+<div class="ttc" id="agroup__views_html_ga024277ee104462559734e7c52ed99b71"><div class="ttname"><a href="group__views.html#ga024277ee104462559734e7c52ed99b71">vcl::views::positions</a></div><div class="ttdeci">constexpr detail::PositionsView positions</div><div class="ttdoc">View adaptor that transforms a range of elements into a range of their positions.</div><div class="ttdef"><b>Definition</b> positions.h:72</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -389,56 +399,51 @@ $(function(){initNavTree('algorithms_2core_2distance_2distance_8h_source.html','
 <div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>}</div>
 </div>
 <div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span></div>
-<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span><span class="keyword">template</span>&lt;</div>
-<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>    Point3Concept    PointType,</div>
-<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>    Triangle3Concept TriangleType,</div>
-<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>    <span class="keyword">typename</span> <a class="code hl_typedef" href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">ScalarType</a>&gt;</div>
-<div class="foldopen" id="foldopen00359" data-start="{" data-end="}">
-<div class="line"><a id="l00359" name="l00359"></a><span class="lineno"><a class="line" href="group__core__distance.html#gad748be949ade97e1467f04464c653efe">  359</a></span><span class="keyword">auto</span> <a class="code hl_function" href="group__core__distance.html#ga3ab7db4e1073112e5de09a8be722dc93">distance</a>(</div>
-<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>    <span class="keyword">const</span> PointType&amp;    p,</div>
-<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>    <span class="keyword">const</span> TriangleType&amp; triangle,</div>
-<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>    PointType&amp;          closest,</div>
-<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>    <span class="keywordtype">bool</span>                signedDist = <span class="keyword">false</span>)</div>
-<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>{</div>
-<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>    <a class="code hl_typedef" href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">ScalarType</a> maxDist = std::numeric_limits&lt;ScalarType&gt;::max();</div>
-<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="group__core__distance.html#ga1e0dc8f2c661213d08babd63a52e4540">boundedDistance</a>(p, triangle, maxDist, closest, signedDist);</div>
-<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>}</div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span><span class="keyword">template</span>&lt;Po<span class="keywordtype">int</span>3Concept Po<span class="keywordtype">int</span>Type, Triangle3Concept TriangleType&gt;</div>
+<div class="foldopen" id="foldopen00356" data-start="{" data-end="}">
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno"><a class="line" href="group__core__distance.html#ga34ef9d4904fccc0ef41026c35e671d58">  356</a></span><span class="keyword">auto</span> <a class="code hl_function" href="group__core__distance.html#ga3ab7db4e1073112e5de09a8be722dc93">distance</a>(</div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>    <span class="keyword">const</span> PointType&amp;    p,</div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>    <span class="keyword">const</span> TriangleType&amp; triangle,</div>
+<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>    PointType&amp;          closest,</div>
+<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>    <span class="keywordtype">bool</span>                signedDist = <span class="keyword">false</span>)</div>
+<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>{</div>
+<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>    <span class="keyword">using </span><a class="code hl_typedef" href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">ScalarType</a> = PointType::ScalarType;</div>
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span> </div>
+<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>    <a class="code hl_typedef" href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">ScalarType</a> maxDist = std::numeric_limits&lt;ScalarType&gt;::max();</div>
+<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="group__core__distance.html#ga1e0dc8f2c661213d08babd63a52e4540">boundedDistance</a>(p, triangle, maxDist, closest, signedDist);</div>
+<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>}</div>
 </div>
-<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span></div>
-<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span><span class="keyword">template</span>&lt;</div>
-<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span>    Point3Concept    PointType,</div>
-<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span>    Triangle3Concept TriangleType,</div>
-<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span>    <span class="keyword">typename</span> <a class="code hl_typedef" href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">ScalarType</a>&gt;</div>
-<div class="foldopen" id="foldopen00387" data-start="{" data-end="}">
-<div class="line"><a id="l00387" name="l00387"></a><span class="lineno"><a class="line" href="group__core__distance.html#gab4962867da9daaca5272b2a722b32236">  387</a></span><span class="keyword">auto</span> <a class="code hl_function" href="group__core__distance.html#ga3ab7db4e1073112e5de09a8be722dc93">distance</a>(</div>
-<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span>    <span class="keyword">const</span> PointType&amp;    p,</div>
-<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span>    <span class="keyword">const</span> TriangleType&amp; triangle,</div>
-<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span>    <span class="keywordtype">bool</span>                signedDist = <span class="keyword">false</span>)</div>
-<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span>{</div>
-<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span>    PointType closest;</div>
-<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span> </div>
-<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span>    <a class="code hl_typedef" href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">ScalarType</a> maxDist = std::numeric_limits&lt;ScalarType&gt;::max();</div>
-<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="group__core__distance.html#ga1e0dc8f2c661213d08babd63a52e4540">boundedDistance</a>(p, triangle, maxDist, closest, signedDist);</div>
-<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span>}</div>
+<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span></div>
+<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span><span class="keyword">template</span>&lt;Po<span class="keywordtype">int</span>3Concept Po<span class="keywordtype">int</span>Type, Triangle3Concept TriangleType&gt;</div>
+<div class="foldopen" id="foldopen00383" data-start="{" data-end="}">
+<div class="line"><a id="l00383" name="l00383"></a><span class="lineno"><a class="line" href="group__core__distance.html#gae918458db840aeee790cf99bfd7369dd">  383</a></span><span class="keyword">auto</span> <a class="code hl_function" href="group__core__distance.html#ga3ab7db4e1073112e5de09a8be722dc93">distance</a>(</div>
+<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span>    <span class="keyword">const</span> PointType&amp;    p,</div>
+<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span>    <span class="keyword">const</span> TriangleType&amp; triangle,</div>
+<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span>    <span class="keywordtype">bool</span>                signedDist = <span class="keyword">false</span>)</div>
+<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span>{</div>
+<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span>    <span class="keyword">using </span><a class="code hl_typedef" href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">ScalarType</a> = PointType::ScalarType;</div>
+<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span> </div>
+<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span>    PointType closest;</div>
+<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span> </div>
+<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span>    <a class="code hl_typedef" href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">ScalarType</a> maxDist = std::numeric_limits&lt;ScalarType&gt;::max();</div>
+<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="group__core__distance.html#ga1e0dc8f2c661213d08babd63a52e4540">boundedDistance</a>(p, triangle, maxDist, closest, signedDist);</div>
+<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span>}</div>
 </div>
-<div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span></div>
-<div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span><span class="keyword">template</span>&lt;</div>
-<div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span>    Triangle3Concept TriangleType,</div>
-<div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span>    Point3Concept    PointType,</div>
-<div class="line"><a id="l00406" name="l00406"></a><span class="lineno">  406</span>    <span class="keyword">typename</span> <a class="code hl_typedef" href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">ScalarType</a>&gt;</div>
-<div class="foldopen" id="foldopen00407" data-start="{" data-end="}">
-<div class="line"><a id="l00407" name="l00407"></a><span class="lineno"><a class="line" href="group__core__distance.html#ga8f6ecdaa205f035dfc10e822982ddc80">  407</a></span><span class="keyword">auto</span> <a class="code hl_function" href="group__core__distance.html#ga3ab7db4e1073112e5de09a8be722dc93">distance</a>(</div>
-<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span>    <span class="keyword">const</span> TriangleType&amp; triangle,</div>
-<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span>    <span class="keyword">const</span> PointType&amp;    p,</div>
-<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span>    <span class="keywordtype">bool</span>                signedDist = <span class="keyword">false</span>)</div>
-<div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span>{</div>
-<div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="group__core__distance.html#ga3ab7db4e1073112e5de09a8be722dc93">distance</a>(p, triangle, signedDist);</div>
-<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span>}</div>
+<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span></div>
+<div class="line"><a id="l00401" name="l00401"></a><span class="lineno">  401</span><span class="keyword">template</span>&lt;Triangle3Concept TriangleType, Po<span class="keywordtype">int</span>3Concept Po<span class="keywordtype">int</span>Type&gt;</div>
+<div class="foldopen" id="foldopen00402" data-start="{" data-end="}">
+<div class="line"><a id="l00402" name="l00402"></a><span class="lineno"><a class="line" href="group__core__distance.html#gaa75ef81548b386293ae050218bd07088">  402</a></span><span class="keyword">auto</span> <a class="code hl_function" href="group__core__distance.html#ga3ab7db4e1073112e5de09a8be722dc93">distance</a>(</div>
+<div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span>    <span class="keyword">const</span> TriangleType&amp; triangle,</div>
+<div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span>    <span class="keyword">const</span> PointType&amp;    p,</div>
+<div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span>    <span class="keywordtype">bool</span>                signedDist = <span class="keyword">false</span>)</div>
+<div class="line"><a id="l00406" name="l00406"></a><span class="lineno">  406</span>{</div>
+<div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="group__core__distance.html#ga3ab7db4e1073112e5de09a8be722dc93">distance</a>(p, triangle, signedDist);</div>
+<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span>}</div>
 </div>
-<div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span> </div>
-<div class="line"><a id="l00415" name="l00415"></a><span class="lineno">  415</span>} <span class="comment">// namespace vcl</span></div>
-<div class="line"><a id="l00416" name="l00416"></a><span class="lineno">  416</span> </div>
-<div class="line"><a id="l00417" name="l00417"></a><span class="lineno">  417</span><span class="preprocessor">#endif </span><span class="comment">// VCL_ALGORITHMS_CORE_DISTANCE_DISTANCE_H</span></div>
+<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span> </div>
+<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span>} <span class="comment">// namespace vcl</span></div>
+<div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span> </div>
+<div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span><span class="preprocessor">#endif </span><span class="comment">// VCL_ALGORITHMS_CORE_DISTANCE_DISTANCE_H</span></div>
 <div class="ttc" id="aclassvcl_1_1Box_html_a09c83043394aa6b144b6a76fdc6b9c93"><div class="ttname"><a href="classvcl_1_1Box.html#a09c83043394aa6b144b6a76fdc6b9c93">vcl::Box::diagonal</a></div><div class="ttdeci">auto diagonal() const</div><div class="ttdoc">Calculates the diagonal length of the box.</div><div class="ttdef"><b>Definition</b> box.h:243</div></div>
 <div class="ttc" id="aclassvcl_1_1Box_html_a5231adcffaadc49040e8a2bbae78593f"><div class="ttname"><a href="classvcl_1_1Box.html#a5231adcffaadc49040e8a2bbae78593f">vcl::Box::max</a></div><div class="ttdeci">decltype(auto) max(this auto &amp;&amp;self)</div><div class="ttdoc">Returns a reference to the maximum point of the box.</div><div class="ttdef"><b>Definition</b> box.h:87</div></div>
 <div class="ttc" id="aclassvcl_1_1Box_html_a7a40bec29fcf5c1457b3f1f2563fff25"><div class="ttname"><a href="classvcl_1_1Box.html#a7a40bec29fcf5c1457b3f1f2563fff25">vcl::Box::min</a></div><div class="ttdeci">decltype(auto) min(this auto &amp;&amp;self)</div><div class="ttdoc">Returns a reference to the minimum point of the box.</div><div class="ttdef"><b>Definition</b> box.h:80</div></div>
@@ -448,7 +453,7 @@ $(function(){initNavTree('algorithms_2core_2distance_2distance_8h_source.html','
 <div class="ttc" id="agroup__core__bounding__box_html_ga1ad883eeb58e2a302d15ce6ba179752f"><div class="ttname"><a href="group__core__bounding__box.html#ga1ad883eeb58e2a302d15ce6ba179752f">vcl::boundingBox</a></div><div class="ttdeci">auto boundingBox(const PointType &amp;p)</div><div class="ttdoc">Compute the bounding box of a single point.</div><div class="ttdef"><b>Definition</b> bounding_box.h:44</div></div>
 <div class="ttc" id="agroup__core__distance_html_ga1e0dc8f2c661213d08babd63a52e4540"><div class="ttname"><a href="group__core__distance.html#ga1e0dc8f2c661213d08babd63a52e4540">vcl::boundedDistance</a></div><div class="ttdeci">auto boundedDistance(const PointType &amp;p, const TriangleType &amp;triangle, ScalarType maxDist, PointType &amp;closest, bool signedDist=false)</div><div class="ttdoc">Compute the bounded distance between a 3D point and a 3D triangle.</div><div class="ttdef"><b>Definition</b> distance.h:188</div></div>
 <div class="ttc" id="agroup__core__distance_html_ga3ab7db4e1073112e5de09a8be722dc93"><div class="ttname"><a href="group__core__distance.html#ga3ab7db4e1073112e5de09a8be722dc93">vcl::distance</a></div><div class="ttdeci">auto distance(const PointType &amp;point0, const PointType &amp;point1)</div><div class="ttdoc">Compute the distance between two Points of any dimension.</div><div class="ttdef"><b>Definition</b> distance.h:30</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_gad26f6190556c13ddced02796ffbb6d1e"><div class="ttname"><a href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">vcl::ScalarType</a></div><div class="ttdeci">typename detail::ScalarTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ScalarType</div><div class="ttdoc">Extracts the fundamental scalar type (e.g. float, double) from a Vertex position, a Mesh,...</div><div class="ttdef"><b>Definition</b> traits.h:585</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_gad26f6190556c13ddced02796ffbb6d1e"><div class="ttname"><a href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">vcl::ScalarType</a></div><div class="ttdeci">typename detail::ScalarTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ScalarType</div><div class="ttdoc">Extracts the fundamental scalar type (e.g. float, double) from a Vertex position, a Mesh,...</div><div class="ttdef"><b>Definition</b> traits.h:587</div></div>
 <div class="ttc" id="agroup__space__core_html_ga00f4f7fa66273e0e1eba47c9ee3b4392"><div class="ttname"><a href="group__space__core.html#ga00f4f7fa66273e0e1eba47c9ee3b4392">vcl::Point3</a></div><div class="ttdeci">Point&lt; Scalar, 3 &gt; Point3</div><div class="ttdoc">A convenience alias for a 3-dimensional Point.</div><div class="ttdef"><b>Definition</b> point.h:738</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

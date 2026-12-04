@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -905,7 +915,7 @@ $(function(){initNavTree('intersect_8h_source.html','',''); });
 <div class="ttc" id="agroup__base_html_gae6c5f005182de34972bb2430132acb8f"><div class="ttname"><a href="group__base.html#gae6c5f005182de34972bb2430132acb8f">vcl::min</a></div><div class="ttdeci">constexpr auto min(const T &amp;p1, const T &amp;p2)</div><div class="ttdoc">Returns the minimum between the two parameters.</div><div class="ttdef"><b>Definition</b> min_max.h:25</div></div>
 <div class="ttc" id="agroup__core__intersection_html_ga96a9fcaca279cd7327556634aa931a47"><div class="ttname"><a href="group__core__intersection.html#ga96a9fcaca279cd7327556634aa931a47">vcl::intersect</a></div><div class="ttdeci">bool intersect(const PlaneType &amp;plane, const BoxType &amp;box)</div><div class="ttdoc">Checks if a plane intersects with a box.</div><div class="ttdef"><b>Definition</b> intersect.h:243</div></div>
 <div class="ttc" id="agroup__core__intersection_html_gaba60df4752cc6a0ad3deb049beb2a289"><div class="ttname"><a href="group__core__intersection.html#gaba60df4752cc6a0ad3deb049beb2a289">vcl::intersection</a></div><div class="ttdeci">std::optional&lt; typename SegmentType::PointType &gt; intersection(const PlaneType &amp;plane, const SegmentType &amp;segment)</div><div class="ttdoc">Returns the intersection point between a plane and a segment, if it exists.</div><div class="ttdef"><b>Definition</b> intersect.h:349</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_gad26f6190556c13ddced02796ffbb6d1e"><div class="ttname"><a href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">vcl::ScalarType</a></div><div class="ttdeci">typename detail::ScalarTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ScalarType</div><div class="ttdoc">Extracts the fundamental scalar type (e.g. float, double) from a Vertex position, a Mesh,...</div><div class="ttdef"><b>Definition</b> traits.h:585</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_gad26f6190556c13ddced02796ffbb6d1e"><div class="ttname"><a href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">vcl::ScalarType</a></div><div class="ttdeci">typename detail::ScalarTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ScalarType</div><div class="ttdoc">Extracts the fundamental scalar type (e.g. float, double) from a Vertex position, a Mesh,...</div><div class="ttdef"><b>Definition</b> traits.h:587</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -335,39 +345,39 @@ $(function(){initNavTree('update_2topology_8h_source.html','',''); });
 <div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>            <span class="keyword">auto</span> i = base;</div>
 <div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>            <span class="keyword">auto</span> j = i + 1;</div>
 <div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>            <span class="keywordflow">if</span> (j == vec.end() || *i != *j) {</div>
-<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>                <span class="comment">// case of cluster composed of one element. adj of i is NULL_INDEX</span></div>
-<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>                mesh.face(i-&gt;f).setAdjFace(i-&gt;e, MeshType::NULL_INDEX);</div>
-<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>            }</div>
-<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>            <span class="keywordflow">else</span> { <span class="comment">// at least two edges in the cluster</span></div>
-<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>                <span class="keywordflow">while</span> (j != vec.end() &amp;&amp; *i == *j) {</div>
-<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>                    mesh.face(i-&gt;f).setAdjFace(i-&gt;e, j-&gt;f);</div>
-<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>                    ++i;</div>
-<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>                    ++j;</div>
-<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>                }</div>
-<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>                <span class="comment">// i now is the last element that was equal to first</span></div>
-<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>                mesh.face(i-&gt;f).setAdjFace(i-&gt;e, first-&gt;f);</div>
-<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>            }</div>
-<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span> </div>
-<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>            <span class="comment">// j is the first different edge from first (or it is vec.end()!)</span></div>
-<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>            base = j;</div>
-<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>        }</div>
-<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>    }</div>
-<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>}</div>
-<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span></div>
-<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span><span class="keyword">template</span>&lt;FaceMeshConcept MeshType&gt;</div>
-<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span><span class="keywordtype">void</span> clearFaceAdjacentEdges(MeshType&amp; mesh) <span class="keyword">requires</span> <a class="code hl_concept" href="conceptvcl_1_1EdgeMeshConcept.html">EdgeMeshConcept&lt;MeshType&gt;</a></div>
-<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span>{</div>
-<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span>    clearElementAdjacentEdges&lt;ElemId::FACE&gt;(mesh);</div>
-<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span>}</div>
-<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span></div>
-<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span><span class="keyword">template</span>&lt;FaceMeshConcept MeshType&gt;</div>
-<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span><span class="keywordtype">void</span> updateFaceAdjacentEdges(MeshType&amp; mesh) <span class="keyword">requires</span> <a class="code hl_concept" href="conceptvcl_1_1EdgeMeshConcept.html">EdgeMeshConcept&lt;MeshType&gt;</a></div>
-<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span>{</div>
-<div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span>    <span class="keyword">using </span><a class="code hl_typedef" href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">FaceType</a> = <a class="code hl_typedef" href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">FaceType&lt;MeshType&gt;</a>;</div>
-<div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span> </div>
-<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span>    <span class="keyword">using </span>AdjacentEdgesType = comp::ComponentTypeT&lt;</div>
-<div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span>        CompId::ADJACENT_EDGES,</div>
-<div class="line"><a id="l00415" name="l00415"></a><span class="lineno">  415</span>        <span class="keyword">typename</span> FaceType::Components&gt;;</div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>                <span class="comment">// case of cluster composed of one element. adj of i is</span></div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>                <span class="comment">// NULL_INDEX</span></div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>                mesh.face(i-&gt;f).setAdjFace(i-&gt;e, MeshType::NULL_INDEX);</div>
+<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>            }</div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>            <span class="keywordflow">else</span> { <span class="comment">// at least two edges in the cluster</span></div>
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>                <span class="keywordflow">while</span> (j != vec.end() &amp;&amp; *i == *j) {</div>
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>                    mesh.face(i-&gt;f).setAdjFace(i-&gt;e, j-&gt;f);</div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>                    ++i;</div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>                    ++j;</div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>                }</div>
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>                <span class="comment">// i now is the last element that was equal to first</span></div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>                mesh.face(i-&gt;f).setAdjFace(i-&gt;e, first-&gt;f);</div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>            }</div>
+<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span> </div>
+<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>            <span class="comment">// j is the first different edge from first (or it is vec.end()!)</span></div>
+<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>            base = j;</div>
+<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>        }</div>
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>    }</div>
+<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>}</div>
+<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span></div>
+<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span><span class="keyword">template</span>&lt;FaceMeshConcept MeshType&gt;</div>
+<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span><span class="keywordtype">void</span> clearFaceAdjacentEdges(MeshType&amp; mesh) <span class="keyword">requires</span> <a class="code hl_concept" href="conceptvcl_1_1EdgeMeshConcept.html">EdgeMeshConcept&lt;MeshType&gt;</a></div>
+<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span>{</div>
+<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span>    clearElementAdjacentEdges&lt;ElemId::FACE&gt;(mesh);</div>
+<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span>}</div>
+<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span></div>
+<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span><span class="keyword">template</span>&lt;FaceMeshConcept MeshType&gt;</div>
+<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span><span class="keywordtype">void</span> updateFaceAdjacentEdges(MeshType&amp; mesh) <span class="keyword">requires</span> <a class="code hl_concept" href="conceptvcl_1_1EdgeMeshConcept.html">EdgeMeshConcept&lt;MeshType&gt;</a></div>
+<div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span>{</div>
+<div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span>    <span class="keyword">using </span><a class="code hl_typedef" href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">FaceType</a> = <a class="code hl_typedef" href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">FaceType&lt;MeshType&gt;</a>;</div>
+<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span> </div>
+<div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span>    <span class="keyword">using </span>AdjacentEdgesType = comp::</div>
+<div class="line"><a id="l00415" name="l00415"></a><span class="lineno">  415</span>        ComponentTypeT&lt;CompId::ADJACENT_EDGES, typename FaceType::Components&gt;;</div>
 <div class="line"><a id="l00416" name="l00416"></a><span class="lineno">  416</span> </div>
 <div class="line"><a id="l00417" name="l00417"></a><span class="lineno">  417</span>    clearFaceAdjacentEdges(mesh);</div>
 <div class="line"><a id="l00418" name="l00418"></a><span class="lineno">  418</span> </div>
@@ -459,14 +469,14 @@ $(function(){initNavTree('update_2topology_8h_source.html','',''); });
 <div class="line"><a id="l00544" name="l00544"></a><span class="lineno">  544</span> </div>
 <div class="line"><a id="l00545" name="l00545"></a><span class="lineno">  545</span><span class="preprocessor">#endif </span><span class="comment">// VCL_ALGORITHMS_MESH_UPDATE_TOPOLOGY_H</span></div>
 <div class="ttc" id="aclassvcl_1_1MeshEdgeUtil_html"><div class="ttname"><a href="classvcl_1_1MeshEdgeUtil.html">vcl::MeshEdgeUtil</a></div><div class="ttdoc">Utility class that represents an edge in a Mesh having Vertices and Faces.</div><div class="ttdef"><b>Definition</b> mesh_edge_util.h:35</div></div>
-<div class="ttc" id="aconceptvcl_1_1EdgeMeshConcept_html"><div class="ttname"><a href="conceptvcl_1_1EdgeMeshConcept.html">vcl::EdgeMeshConcept</a></div><div class="ttdoc">Concept that checks whether a type is a Mesh with edges.</div><div class="ttdef"><b>Definition</b> base.h:68</div></div>
-<div class="ttc" id="aconceptvcl_1_1FaceMeshConcept_html"><div class="ttname"><a href="conceptvcl_1_1FaceMeshConcept.html">vcl::FaceMeshConcept</a></div><div class="ttdoc">Concept that checks whether a type is a Mesh with faces.</div><div class="ttdef"><b>Definition</b> base.h:61</div></div>
-<div class="ttc" id="aconceptvcl_1_1comp_1_1IsTiedToVertexCount_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1IsTiedToVertexCount.html">vcl::comp::IsTiedToVertexCount</a></div><div class="ttdoc">Concept that checks whether a component Comp is tied to the vertex count (has static constexpr bool T...</div><div class="ttdef"><b>Definition</b> component_predicates.h:154</div></div>
-<div class="ttc" id="agroup__mesh__contracts_html_gade9201426eb47f109b13b9f20b8edee3"><div class="ttname"><a href="group__mesh__contracts.html#gade9201426eb47f109b13b9f20b8edee3">vcl::requireElementComponent</a></div><div class="ttdeci">void requireElementComponent(const MeshType &amp;m)</div><div class="ttdoc">Asserts that the mesh has the element ELEM_ID with component COMP_ID, and that it is available (enabl...</div><div class="ttdef"><b>Definition</b> contracts.h:222</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_ga2deeef46ec88fece56163d5c3fcdee49"><div class="ttname"><a href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">vcl::FaceType</a></div><div class="ttdeci">typename detail::FaceTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type FaceType</div><div class="ttdoc">Extracts the Face proxy type from a FaceMesh, a Wedge, or a Face itself.</div><div class="ttdef"><b>Definition</b> traits.h:510</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_ga416a1ba7d13e66d631aa764f2491c057"><div class="ttname"><a href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">vcl::IndexType</a></div><div class="ttdeci">typename detail::IndexTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type IndexType</div><div class="ttdoc">Extracts the index type (e.g. uint, uint64_t) from an Element, Container, or Mesh.</div><div class="ttdef"><b>Definition</b> traits.h:555</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_gaf8027ed74f93575744ad88b237ba0331"><div class="ttname"><a href="group__mesh__traits.html#gaf8027ed74f93575744ad88b237ba0331">vcl::EdgeType</a></div><div class="ttdeci">typename detail::EdgeTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type EdgeType</div><div class="ttdoc">Extracts the Edge proxy type from an EdgeMesh or an Edge itself.</div><div class="ttdef"><b>Definition</b> traits.h:528</div></div>
-<div class="ttc" id="agroup__views_html_ga852cfc37ce46ac50c568fa887771a696"><div class="ttname"><a href="group__views.html#ga852cfc37ce46ac50c568fa887771a696">vcl::views::edges</a></div><div class="ttdeci">constexpr detail::EdgesView edges</div><div class="ttdoc">A view adaptor that allows to iterate over the Edge elements of an object.</div><div class="ttdef"><b>Definition</b> edge.h:65</div></div>
+<div class="ttc" id="aconceptvcl_1_1EdgeMeshConcept_html"><div class="ttname"><a href="conceptvcl_1_1EdgeMeshConcept.html">vcl::EdgeMeshConcept</a></div><div class="ttdoc">Concept that checks whether a type is a Mesh with edges.</div><div class="ttdef"><b>Definition</b> base.h:69</div></div>
+<div class="ttc" id="aconceptvcl_1_1FaceMeshConcept_html"><div class="ttname"><a href="conceptvcl_1_1FaceMeshConcept.html">vcl::FaceMeshConcept</a></div><div class="ttdoc">Concept that checks whether a type is a Mesh with faces.</div><div class="ttdef"><b>Definition</b> base.h:62</div></div>
+<div class="ttc" id="aconceptvcl_1_1comp_1_1IsTiedToVertexCount_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1IsTiedToVertexCount.html">vcl::comp::IsTiedToVertexCount</a></div><div class="ttdoc">Concept that checks whether a component Comp is tied to the vertex count (has static constexpr bool T...</div><div class="ttdef"><b>Definition</b> component_predicates.h:172</div></div>
+<div class="ttc" id="agroup__mesh__contracts_html_gade9201426eb47f109b13b9f20b8edee3"><div class="ttname"><a href="group__mesh__contracts.html#gade9201426eb47f109b13b9f20b8edee3">vcl::requireElementComponent</a></div><div class="ttdeci">void requireElementComponent(const MeshType &amp;m)</div><div class="ttdoc">Asserts that the mesh has the element ELEM_ID with component COMP_ID, and that it is available (enabl...</div><div class="ttdef"><b>Definition</b> contracts.h:225</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_ga2deeef46ec88fece56163d5c3fcdee49"><div class="ttname"><a href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">vcl::FaceType</a></div><div class="ttdeci">typename detail::FaceTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type FaceType</div><div class="ttdoc">Extracts the Face proxy type from a FaceMesh, a Wedge, or a Face itself.</div><div class="ttdef"><b>Definition</b> traits.h:512</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_ga416a1ba7d13e66d631aa764f2491c057"><div class="ttname"><a href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">vcl::IndexType</a></div><div class="ttdeci">typename detail::IndexTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type IndexType</div><div class="ttdoc">Extracts the index type (e.g. uint, uint64_t) from an Element, Container, or Mesh.</div><div class="ttdef"><b>Definition</b> traits.h:557</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_gaf8027ed74f93575744ad88b237ba0331"><div class="ttname"><a href="group__mesh__traits.html#gaf8027ed74f93575744ad88b237ba0331">vcl::EdgeType</a></div><div class="ttdeci">typename detail::EdgeTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type EdgeType</div><div class="ttdoc">Extracts the Edge proxy type from an EdgeMesh or an Edge itself.</div><div class="ttdef"><b>Definition</b> traits.h:530</div></div>
+<div class="ttc" id="agroup__views_html_ga852cfc37ce46ac50c568fa887771a696"><div class="ttname"><a href="group__views.html#ga852cfc37ce46ac50c568fa887771a696">vcl::views::edges</a></div><div class="ttdeci">constexpr detail::EdgesView edges</div><div class="ttdoc">A view adaptor that allows to iterate over the Edge elements of an object.</div><div class="ttdef"><b>Definition</b> edge.h:69</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

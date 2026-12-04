@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -222,8 +232,8 @@ $(function(){initNavTree('static__uniform_8h_source.html','',''); });
 <div class="ttc" id="aclassvcl_1_1StaticUniform_html_aa0ff080bbed3b1d2b0bd7911636e22ea"><div class="ttname"><a href="classvcl_1_1StaticUniform.html#aa0ff080bbed3b1d2b0bd7911636e22ea">vcl::StaticUniform::isValid</a></div><div class="ttdeci">bool isValid() const</div><div class="ttdoc">Checks if the underlying uniform has been initialized.</div><div class="ttdef"><b>Definition</b> static_uniform.h:75</div></div>
 <div class="ttc" id="aclassvcl_1_1StaticUniform_html_ab2f7798b290428f7481422afc7870a4a"><div class="ttname"><a href="classvcl_1_1StaticUniform.html#ab2f7798b290428f7481422afc7870a4a">vcl::StaticUniform::bind</a></div><div class="ttdeci">void bind(const void *data)</div><div class="ttdoc">Sets the uniform data for the current shader program.</div><div class="ttdef"><b>Definition</b> static_uniform.h:81</div></div>
 <div class="ttc" id="aclassvcl_1_1StaticUniform_html_aff3ac9516dc7bafc0b9e65bd7cc66d5f"><div class="ttname"><a href="classvcl_1_1StaticUniform.html#aff3ac9516dc7bafc0b9e65bd7cc66d5f">vcl::StaticUniform::StaticUniform</a></div><div class="ttdeci">StaticUniform(std::string name, bgfx::UniformType::Enum type, uint16_t size=1)</div><div class="ttdoc">Creates a static uniform wrapper.</div><div class="ttdef"><b>Definition</b> static_uniform.h:46</div></div>
-<div class="ttc" id="aclassvcl_1_1Uniform_html"><div class="ttname"><a href="classvcl_1_1Uniform.html">vcl::Uniform</a></div><div class="ttdoc">The Uniform class wraps a bgfx::UniformHandle and provides a simple interface to set the uniform data...</div><div class="ttdef"><b>Definition</b> uniform.h:28</div></div>
-<div class="ttc" id="aclassvcl_1_1Uniform_html_ab1d14306850384a68af4bf097475ce29"><div class="ttname"><a href="classvcl_1_1Uniform.html#ab1d14306850384a68af4bf097475ce29">vcl::Uniform::bind</a></div><div class="ttdeci">void bind(const void *data) const</div><div class="ttdoc">Sets the uniform data for the current shader program.</div><div class="ttdef"><b>Definition</b> uniform.h:162</div></div>
+<div class="ttc" id="aclassvcl_1_1Uniform_html"><div class="ttname"><a href="classvcl_1_1Uniform.html">vcl::Uniform</a></div><div class="ttdoc">The Uniform class wraps a bgfx::UniformHandle and provides a simple interface to set the uniform data...</div><div class="ttdef"><b>Definition</b> uniform.h:29</div></div>
+<div class="ttc" id="aclassvcl_1_1Uniform_html_ab1d14306850384a68af4bf097475ce29"><div class="ttname"><a href="classvcl_1_1Uniform.html#ab1d14306850384a68af4bf097475ce29">vcl::Uniform::bind</a></div><div class="ttdeci">void bind(const void *data) const</div><div class="ttdoc">Sets the uniform data for the current shader program.</div><div class="ttdef"><b>Definition</b> uniform.h:160</div></div>
 <div class="ttc" id="astructvcl_1_1FilterTypesByCondition_html"><div class="ttname"><a href="structvcl_1_1FilterTypesByCondition.html">vcl::type</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

@@ -7,7 +7,8 @@ var hierarchy =
       [ "vcl::TrackballGizmoOpenGL2", "classvcl_1_1TrackballGizmoOpenGL2.html", null ]
     ] ],
     [ "vcl::AbstractInputActionMap", "classvcl_1_1AbstractInputActionMap.html", [
-      [ "vcl::InputActionMap< MouseInput, MeshSelectorAction >", "classvcl_1_1InputActionMap.html", null ],
+      [ "vcl::InputActionMap< MouseInput, InfoEditorAction >", "classvcl_1_1InputActionMap.html", null ],
+      [ "vcl::InputActionMap< MouseInput, ObjectSelectorAction >", "classvcl_1_1InputActionMap.html", null ],
       [ "vcl::InputActionMap< MouseInput, SelectionDragAction >", "classvcl_1_1InputActionMap.html", null ],
       [ "vcl::InputActionMap< MouseInput, TrackballMotionType >", "classvcl_1_1InputActionMap.html", null ],
       [ "vcl::InputActionMap< Input, ActionID >", "classvcl_1_1InputActionMap.html", null ]
@@ -271,12 +272,14 @@ var hierarchy =
     [ "vcl::EdgeAdjFaceIterator&lt; FaceType, CNST &gt;", "classvcl_1_1EdgeAdjFaceIterator.html", null ],
     [ "vcl::Editor&lt; ViewerDrawer &gt;", "classvcl_1_1Editor.html", [
       [ "vcl::BoundingBoxEditorBGFX< ViewerDrawer >", "classvcl_1_1BoundingBoxEditorBGFX.html", null ],
-      [ "vcl::MeshSelectorEditor< ViewerDrawer >", "classvcl_1_1MeshSelectorEditor.html", null ],
+      [ "vcl::InfoEditorBGFX< ViewerDrawer >", "classvcl_1_1InfoEditorBGFX.html", null ],
+      [ "vcl::ObjectSelectorEditor< ViewerDrawer >", "classvcl_1_1ObjectSelectorEditor.html", null ],
       [ "vcl::SelectionEditorBGFX< ViewerDrawer >", "classvcl_1_1SelectionEditorBGFX.html", null ],
       [ "vcl::ShowNormalsEditorBGFX< ViewerDrawer >", "classvcl_1_1ShowNormalsEditorBGFX.html", null ]
     ] ],
     [ "vcl::imgui::EditorFrameImgui", "classvcl_1_1imgui_1_1EditorFrameImgui.html", [
       [ "vcl::imgui::BoundingBoxEditorFrameImgui< ViewerType >", "classvcl_1_1imgui_1_1BoundingBoxEditorFrameImgui.html", null ],
+      [ "vcl::imgui::InfoEditorFrameImgui< ViewerType >", "classvcl_1_1imgui_1_1InfoEditorFrameImgui.html", null ],
       [ "vcl::imgui::SelectionEditorFrameImgui< ViewerType >", "classvcl_1_1imgui_1_1SelectionEditorFrameImgui.html", null ],
       [ "vcl::imgui::ShowNormalsEditorFrameImgui< ViewerType >", "classvcl_1_1imgui_1_1ShowNormalsEditorFrameImgui.html", null ]
     ] ],
@@ -284,13 +287,16 @@ var hierarchy =
     [ "vcl::qt::EditorFrameTraits&lt; EditorT, ViewerType &gt;", "structvcl_1_1qt_1_1EditorFrameTraits.html", null ],
     [ "vcl::imgui::EditorFrameTraits&lt; vcl::BoundingBoxEditor, ViewerType &gt;", "structvcl_1_1imgui_1_1EditorFrameTraits_3_01vcl_1_1BoundingBoxEditor_00_01ViewerType_01_4.html", null ],
     [ "vcl::qt::EditorFrameTraits&lt; vcl::BoundingBoxEditor, ViewerType &gt;", "structvcl_1_1qt_1_1EditorFrameTraits_3_01vcl_1_1BoundingBoxEditor_00_01ViewerType_01_4.html", null ],
+    [ "vcl::imgui::EditorFrameTraits&lt; vcl::InfoEditor, ViewerType &gt;", "structvcl_1_1imgui_1_1EditorFrameTraits_3_01vcl_1_1InfoEditor_00_01ViewerType_01_4.html", null ],
+    [ "vcl::qt::EditorFrameTraits&lt; vcl::InfoEditor, ViewerType &gt;", "structvcl_1_1qt_1_1EditorFrameTraits_3_01vcl_1_1InfoEditor_00_01ViewerType_01_4.html", null ],
     [ "vcl::imgui::EditorFrameTraits&lt; vcl::SelectionEditor, ViewerType &gt;", "structvcl_1_1imgui_1_1EditorFrameTraits_3_01vcl_1_1SelectionEditor_00_01ViewerType_01_4.html", null ],
     [ "vcl::qt::EditorFrameTraits&lt; vcl::SelectionEditor, ViewerType &gt;", "structvcl_1_1qt_1_1EditorFrameTraits_3_01vcl_1_1SelectionEditor_00_01ViewerType_01_4.html", null ],
     [ "vcl::imgui::EditorFrameTraits&lt; vcl::ShowNormalsEditor, ViewerType &gt;", "structvcl_1_1imgui_1_1EditorFrameTraits_3_01vcl_1_1ShowNormalsEditor_00_01ViewerType_01_4.html", null ],
     [ "vcl::qt::EditorFrameTraits&lt; vcl::ShowNormalsEditor, ViewerType &gt;", "structvcl_1_1qt_1_1EditorFrameTraits_3_01vcl_1_1ShowNormalsEditor_00_01ViewerType_01_4.html", null ],
     [ "vcl::EditorSettings", "structvcl_1_1EditorSettings.html", [
       [ "vcl::BoundingBoxEditorSettings", "structvcl_1_1BoundingBoxEditorSettings.html", null ],
-      [ "vcl::MeshSelectorEditorSettings", "structvcl_1_1MeshSelectorEditorSettings.html", null ],
+      [ "vcl::InfoEditorSettings", "structvcl_1_1InfoEditorSettings.html", null ],
+      [ "vcl::ObjectSelectorEditorSettings", "structvcl_1_1ObjectSelectorEditorSettings.html", null ],
       [ "vcl::SelectionEditorSettings", "structvcl_1_1SelectionEditorSettings.html", null ],
       [ "vcl::ShowNormalsEditorSettings", "structvcl_1_1ShowNormalsEditorSettings.html", null ]
     ] ],
@@ -525,6 +531,7 @@ var hierarchy =
       [ "vcl::qt::GenericEditorFrame", "classvcl_1_1qt_1_1GenericEditorFrame.html", [
         [ "vcl::qt::AxisFrame< ViewerType >", "classvcl_1_1qt_1_1AxisFrame.html", null ],
         [ "vcl::qt::BoundingBoxEditorFrame< ViewerType >", "classvcl_1_1qt_1_1BoundingBoxEditorFrame.html", null ],
+        [ "vcl::qt::InfoEditorFrame< ViewerType >", "classvcl_1_1qt_1_1InfoEditorFrame.html", null ],
         [ "vcl::qt::NotEditingFrame< ViewerType >", "classvcl_1_1qt_1_1NotEditingFrame.html", null ],
         [ "vcl::qt::SelectionEditorFrame< ViewerType >", "classvcl_1_1qt_1_1SelectionEditorFrame.html", null ],
         [ "vcl::qt::ShowNormalsEditorFrame< ViewerType >", "classvcl_1_1qt_1_1ShowNormalsEditorFrame.html", null ],
@@ -536,6 +543,7 @@ var hierarchy =
         [ "vcl::qt::SurfaceFrame", "classvcl_1_1qt_1_1SurfaceFrame.html", null ],
         [ "vcl::qt::WireframeFrame", "classvcl_1_1qt_1_1WireframeFrame.html", null ]
       ] ],
+      [ "vcl::qt::InfoEditorSettingsFrame", "classvcl_1_1qt_1_1InfoEditorSettingsFrame.html", null ],
       [ "vcl::qt::MeshRenderSettingsFrame", "classvcl_1_1qt_1_1MeshRenderSettingsFrame.html", null ],
       [ "vcl::qt::SelectionEditorSettingsFrame", "classvcl_1_1qt_1_1SelectionEditorSettingsFrame.html", null ],
       [ "vcl::qt::ShowNormalsEditorSettingsFrame", "classvcl_1_1qt_1_1ShowNormalsEditorSettingsFrame.html", null ],

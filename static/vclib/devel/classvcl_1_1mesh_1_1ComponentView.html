@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -175,7 +185,7 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>const_reference</b> 
 using&#160;</td><td class="memItemRight" valign="bottom"><b>ConstIterator</b> = <a class="el" href="classvcl_1_1mesh_1_1ComponentIterator.html">ComponentIterator</a>&lt;COMP_ID, const Container&gt;</td></tr>
 <tr class="memitem:a4ec1f2068ab8574872cedacb2c50d8be" id="r_a4ec1f2068ab8574872cedacb2c50d8be"><td class="memItemLeft" align="right" valign="top"><a id="a4ec1f2068ab8574872cedacb2c50d8be" name="a4ec1f2068ab8574872cedacb2c50d8be"></a>
 using&#160;</td><td class="memItemRight" valign="bottom"><b>ContainerType</b> = std::remove_cv_t&lt;Container&gt;</td></tr>
-<tr class="memitem:a8c8c06aa5174c60b6487223aeb4cc22a" id="r_a8c8c06aa5174c60b6487223aeb4cc22a"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8c8c06aa5174c60b6487223aeb4cc22a">DataType</a></td></tr>
+<tr class="memitem:a2ea48f6c0091d22ca8f9a31ab9fe701b" id="r_a2ea48f6c0091d22ca8f9a31ab9fe701b"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2ea48f6c0091d22ca8f9a31ab9fe701b">DataType</a></td></tr>
 <tr class="memitem:aaec46b3df235dad16af2504032ab1d9b" id="r_aaec46b3df235dad16af2504032ab1d9b"><td class="memItemLeft" align="right" valign="top"><a id="aaec46b3df235dad16af2504032ab1d9b" name="aaec46b3df235dad16af2504032ab1d9b"></a>
 using&#160;</td><td class="memItemRight" valign="bottom"><b>IndexType</b> = ContainerType::IndexType</td></tr>
 <tr class="memitem:a0afac311f1769ef0a1133184aeb35c2a" id="r_a0afac311f1769ef0a1133184aeb35c2a"><td class="memItemLeft" align="right" valign="top"><a id="a0afac311f1769ef0a1133184aeb35c2a" name="a0afac311f1769ef0a1133184aeb35c2a"></a>
@@ -240,8 +250,8 @@ class vcl::mesh::ComponentView&lt; COMP_ID, Container &gt;</div><p>A view over a
   </dd>
 </dl>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
-<a id="a8c8c06aa5174c60b6487223aeb4cc22a" name="a8c8c06aa5174c60b6487223aeb4cc22a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8c8c06aa5174c60b6487223aeb4cc22a">&#9670;&#160;</a></span>DataType</h2>
+<a id="a2ea48f6c0091d22ca8f9a31ab9fe701b" name="a2ea48f6c0091d22ca8f9a31ab9fe701b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2ea48f6c0091d22ca8f9a31ab9fe701b">&#9670;&#160;</a></span>DataType</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -254,9 +264,9 @@ template&lt;<a class="el" href="group__base.html#ga2ccdc01c2b1b9d73bc34b9cf0aac4
       </table>
 </div><div class="memdoc">
 <b>Initial value:</b><div class="fragment"><div class="line"> std::conditional_t&lt;</div>
-<div class="line">        std::is_const_v&lt;Container&gt;,</div>
-<div class="line">        <span class="keyword">const</span> RawDataType,</div>
-<div class="line">        RawDataType&gt;</div>
+<div class="line">             std::is_const_v&lt;Container&gt;,</div>
+<div class="line">             <span class="keyword">const</span> RawDataType,</div>
+<div class="line">             RawDataType&gt;</div>
 </div><!-- fragment -->
 </div>
 </div>

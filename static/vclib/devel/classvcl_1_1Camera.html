@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -169,6 +179,9 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>ScalarType</b> = Sca
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a072850418561722e0918b043363106c2" id="r_a072850418561722e0918b043363106c2"><td class="memItemLeft" align="right" valign="top">decltype(auto)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a072850418561722e0918b043363106c2">aspectRatio</a> (this auto &amp;&amp;self)</td></tr>
 <tr class="memdesc:a072850418561722e0918b043363106c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a reference to the aspect ratio (width / height).  <br /></td></tr>
+<tr class="memitem:a92af51a099d0ad777489a21861124d65" id="r_a92af51a099d0ad777489a21861124d65"><td class="memTemplParams" colspan="2">template&lt;typename S&gt; </td></tr>
+<tr class="memitem:a92af51a099d0ad777489a21861124d65 template"><td class="memItemLeft" align="right" valign="top">auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a92af51a099d0ad777489a21861124d65">cast</a> () const</td></tr>
+<tr class="memdesc:a92af51a099d0ad777489a21861124d65"><td class="mdescLeft">&#160;</td><td class="mdescRight">Casts the <a class="el" href="classvcl_1_1Camera.html" title="A Pinhole camera model.">Camera</a> object to a different scalar type.  <br /></td></tr>
 <tr class="memitem:ac49c4ead9ac64b78210b1348ee118088" id="r_ac49c4ead9ac64b78210b1348ee118088"><td class="memItemLeft" align="right" valign="top">decltype(auto)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac49c4ead9ac64b78210b1348ee118088">center</a> (this auto &amp;&amp;self)</td></tr>
 <tr class="memdesc:ac49c4ead9ac64b78210b1348ee118088"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a reference to the camera center (look-at target point).  <br /></td></tr>
 <tr class="memitem:a30f4f8681fc715c13be1a2a10731898a" id="r_a30f4f8681fc715c13be1a2a10731898a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a30f4f8681fc715c13be1a2a10731898a">deserialize</a> (std::istream &amp;is)</td></tr>
@@ -260,6 +273,44 @@ template&lt;typename Scalar&gt; </div>
 
 <p>Returns a reference to the aspect ratio (width / height). </p>
 <dl class="section return"><dt>Returns</dt><dd>Reference to the aspect ratio. </dd></dl>
+
+</div>
+</div>
+<a id="a92af51a099d0ad777489a21861124d65" name="a92af51a099d0ad777489a21861124d65"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92af51a099d0ad777489a21861124d65">&#9670;&#160;</a></span>cast()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Scalar&gt; </div>
+<div class="memtemplate">
+template&lt;typename S&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto <a class="el" href="classvcl_1_1Camera.html">vcl::Camera</a>&lt; Scalar &gt;::cast </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Casts the <a class="el" href="classvcl_1_1Camera.html" title="A Pinhole camera model.">Camera</a> object to a different scalar type. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">S</td><td>The scalar type to cast to. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A new <a class="el" href="classvcl_1_1Camera.html" title="A Pinhole camera model.">Camera</a> object with all parameters cast to the requested scalar type. </dd></dl>
 
 </div>
 </div>

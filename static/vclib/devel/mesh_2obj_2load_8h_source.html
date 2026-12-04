@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -774,100 +784,101 @@ $(function(){initNavTree('mesh_2obj_2load_8h_source.html','',''); });
 <div class="line"><a id="l00644" name="l00644"></a><span class="lineno">  644</span>                }</div>
 <div class="line"><a id="l00645" name="l00645"></a><span class="lineno">  645</span> </div>
 <div class="line"><a id="l00646" name="l00646"></a><span class="lineno">  646</span>                <span class="comment">// material index</span></div>
-<div class="line"><a id="l00647" name="l00647"></a><span class="lineno">  647</span>                <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (HasMaterials&lt;MeshType&gt; &amp;&amp;</div>
-<div class="line"><a id="l00648" name="l00648"></a><span class="lineno">  648</span>                              HasVertexMaterialIndex&lt;MeshType&gt;) {</div>
-<div class="line"><a id="l00649" name="l00649"></a><span class="lineno">  649</span>                    <span class="keywordflow">if</span> (m.materialCount() &gt; 0) {</div>
-<div class="line"><a id="l00650" name="l00650"></a><span class="lineno">  650</span>                        <span class="keywordflow">if</span> (settings.enableOptionalComponents) {</div>
-<div class="line"><a id="l00651" name="l00651"></a><span class="lineno">  651</span>                            enableIfVertexMaterialIndexOptional(m);</div>
-<div class="line"><a id="l00652" name="l00652"></a><span class="lineno">  652</span>                            loadedInfo.setVertexMaterialIndex();</div>
-<div class="line"><a id="l00653" name="l00653"></a><span class="lineno">  653</span>                        }</div>
-<div class="line"><a id="l00654" name="l00654"></a><span class="lineno">  654</span>                        <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00655" name="l00655"></a><span class="lineno">  655</span>                            <span class="keywordflow">if</span> (m.isVertexMaterialIndexAvailable())</div>
-<div class="line"><a id="l00656" name="l00656"></a><span class="lineno">  656</span>                                loadedInfo.setVertexMaterialIndex();</div>
-<div class="line"><a id="l00657" name="l00657"></a><span class="lineno">  657</span>                        }</div>
-<div class="line"><a id="l00658" name="l00658"></a><span class="lineno">  658</span>                        <span class="keywordflow">if</span> (loadedInfo.hasVertexMaterialIndex()) {</div>
-<div class="line"><a id="l00659" name="l00659"></a><span class="lineno">  659</span>                            <span class="keywordflow">for</span> (uint i = 0; i &lt; m.vertexCount(); ++i) {</div>
-<div class="line"><a id="l00660" name="l00660"></a><span class="lineno">  660</span>                                <span class="comment">// assign the first material to all vertices</span></div>
-<div class="line"><a id="l00661" name="l00661"></a><span class="lineno">  661</span>                                m.vertex(i).materialIndex() = 0;</div>
-<div class="line"><a id="l00662" name="l00662"></a><span class="lineno">  662</span>                            }</div>
-<div class="line"><a id="l00663" name="l00663"></a><span class="lineno">  663</span>                        }</div>
-<div class="line"><a id="l00664" name="l00664"></a><span class="lineno">  664</span>                    }</div>
-<div class="line"><a id="l00665" name="l00665"></a><span class="lineno">  665</span>                }</div>
-<div class="line"><a id="l00666" name="l00666"></a><span class="lineno">  666</span>            }</div>
-<div class="line"><a id="l00667" name="l00667"></a><span class="lineno">  667</span>        }</div>
-<div class="line"><a id="l00668" name="l00668"></a><span class="lineno">  668</span>    }</div>
-<div class="line"><a id="l00669" name="l00669"></a><span class="lineno">  669</span> </div>
-<div class="line"><a id="l00670" name="l00670"></a><span class="lineno">  670</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (HasMaterials&lt;MeshType&gt;) {</div>
-<div class="line"><a id="l00671" name="l00671"></a><span class="lineno">  671</span>        <span class="keywordflow">if</span> (settings.loadTextureImages) {</div>
-<div class="line"><a id="l00672" name="l00672"></a><span class="lineno">  672</span>            <span class="keyword">using </span>enum <a class="code hl_enumeration" href="classvcl_1_1Material.html#a12db78645943e2a62e14e6e6a350c622">Material::TextureType</a>;</div>
-<div class="line"><a id="l00673" name="l00673"></a><span class="lineno">  673</span>            loadTextureImages(m, m.meshBasePath(), {BASE_COLOR, EMISSIVE}, log);</div>
-<div class="line"><a id="l00674" name="l00674"></a><span class="lineno">  674</span>        }</div>
-<div class="line"><a id="l00675" name="l00675"></a><span class="lineno">  675</span>    }</div>
-<div class="line"><a id="l00676" name="l00676"></a><span class="lineno">  676</span> </div>
-<div class="line"><a id="l00677" name="l00677"></a><span class="lineno">  677</span>    log.endProgress();</div>
-<div class="line"><a id="l00678" name="l00678"></a><span class="lineno">  678</span>}</div>
-<div class="line"><a id="l00679" name="l00679"></a><span class="lineno">  679</span> </div>
-<div class="line"><a id="l00680" name="l00680"></a><span class="lineno">  680</span>} <span class="comment">// namespace detail</span></div>
-<div class="line"><a id="l00681" name="l00681"></a><span class="lineno">  681</span></div>
-<div class="line"><a id="l00710" name="l00710"></a><span class="lineno">  710</span><span class="keyword">template</span>&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt;</div>
-<div class="foldopen" id="foldopen00711" data-start="{" data-end="}">
-<div class="line"><a id="l00711" name="l00711"></a><span class="lineno"><a class="line" href="group__load__mesh.html#ga21b0e84221ba3f932ffcdd0fbec03bde">  711</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="group__load__mesh.html#ga21b0e84221ba3f932ffcdd0fbec03bde">loadObj</a>(</div>
-<div class="line"><a id="l00712" name="l00712"></a><span class="lineno">  712</span>    MeshType&amp;                         m,</div>
-<div class="line"><a id="l00713" name="l00713"></a><span class="lineno">  713</span>    std::istream&amp;                     inputObjStream,</div>
-<div class="line"><a id="l00714" name="l00714"></a><span class="lineno">  714</span>    <span class="keyword">const</span> std::vector&lt;std::istream*&gt;&amp; inputMtlStreams,</div>
-<div class="line"><a id="l00715" name="l00715"></a><span class="lineno">  715</span>    <a class="code hl_class" href="classvcl_1_1MeshInfo.html">MeshInfo</a>&amp;                         loadedInfo,</div>
-<div class="line"><a id="l00716" name="l00716"></a><span class="lineno">  716</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structvcl_1_1LoadSettings.html">LoadSettings</a>&amp;               settings = <a class="code hl_struct" href="structvcl_1_1LoadSettings.html">LoadSettings</a>(),</div>
-<div class="line"><a id="l00717" name="l00717"></a><span class="lineno">  717</span>    LogType&amp;                          log      = <a class="code hl_variable" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a>)</div>
-<div class="line"><a id="l00718" name="l00718"></a><span class="lineno">  718</span>{</div>
-<div class="line"><a id="l00719" name="l00719"></a><span class="lineno">  719</span>    detail::loadObj(</div>
-<div class="line"><a id="l00720" name="l00720"></a><span class="lineno">  720</span>        m,</div>
-<div class="line"><a id="l00721" name="l00721"></a><span class="lineno">  721</span>        inputObjStream,</div>
-<div class="line"><a id="l00722" name="l00722"></a><span class="lineno">  722</span>        inputMtlStreams,</div>
-<div class="line"><a id="l00723" name="l00723"></a><span class="lineno">  723</span>        loadedInfo,</div>
-<div class="line"><a id="l00724" name="l00724"></a><span class="lineno">  724</span>        <span class="stringliteral">&quot;&quot;</span>,</div>
-<div class="line"><a id="l00725" name="l00725"></a><span class="lineno">  725</span>        <span class="keyword">true</span>,</div>
-<div class="line"><a id="l00726" name="l00726"></a><span class="lineno">  726</span>        settings,</div>
-<div class="line"><a id="l00727" name="l00727"></a><span class="lineno">  727</span>        log);</div>
-<div class="line"><a id="l00728" name="l00728"></a><span class="lineno">  728</span>}</div>
+<div class="line"><a id="l00647" name="l00647"></a><span class="lineno">  647</span>                <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (</div>
+<div class="line"><a id="l00648" name="l00648"></a><span class="lineno">  648</span>                    HasMaterials&lt;MeshType&gt; &amp;&amp;</div>
+<div class="line"><a id="l00649" name="l00649"></a><span class="lineno">  649</span>                    HasVertexMaterialIndex&lt;MeshType&gt;) {</div>
+<div class="line"><a id="l00650" name="l00650"></a><span class="lineno">  650</span>                    <span class="keywordflow">if</span> (m.materialCount() &gt; 0) {</div>
+<div class="line"><a id="l00651" name="l00651"></a><span class="lineno">  651</span>                        <span class="keywordflow">if</span> (settings.enableOptionalComponents) {</div>
+<div class="line"><a id="l00652" name="l00652"></a><span class="lineno">  652</span>                            enableIfVertexMaterialIndexOptional(m);</div>
+<div class="line"><a id="l00653" name="l00653"></a><span class="lineno">  653</span>                            loadedInfo.setVertexMaterialIndex();</div>
+<div class="line"><a id="l00654" name="l00654"></a><span class="lineno">  654</span>                        }</div>
+<div class="line"><a id="l00655" name="l00655"></a><span class="lineno">  655</span>                        <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00656" name="l00656"></a><span class="lineno">  656</span>                            <span class="keywordflow">if</span> (m.isVertexMaterialIndexAvailable())</div>
+<div class="line"><a id="l00657" name="l00657"></a><span class="lineno">  657</span>                                loadedInfo.setVertexMaterialIndex();</div>
+<div class="line"><a id="l00658" name="l00658"></a><span class="lineno">  658</span>                        }</div>
+<div class="line"><a id="l00659" name="l00659"></a><span class="lineno">  659</span>                        <span class="keywordflow">if</span> (loadedInfo.hasVertexMaterialIndex()) {</div>
+<div class="line"><a id="l00660" name="l00660"></a><span class="lineno">  660</span>                            <span class="keywordflow">for</span> (uint i = 0; i &lt; m.vertexCount(); ++i) {</div>
+<div class="line"><a id="l00661" name="l00661"></a><span class="lineno">  661</span>                                <span class="comment">// assign the first material to all vertices</span></div>
+<div class="line"><a id="l00662" name="l00662"></a><span class="lineno">  662</span>                                m.vertex(i).materialIndex() = 0;</div>
+<div class="line"><a id="l00663" name="l00663"></a><span class="lineno">  663</span>                            }</div>
+<div class="line"><a id="l00664" name="l00664"></a><span class="lineno">  664</span>                        }</div>
+<div class="line"><a id="l00665" name="l00665"></a><span class="lineno">  665</span>                    }</div>
+<div class="line"><a id="l00666" name="l00666"></a><span class="lineno">  666</span>                }</div>
+<div class="line"><a id="l00667" name="l00667"></a><span class="lineno">  667</span>            }</div>
+<div class="line"><a id="l00668" name="l00668"></a><span class="lineno">  668</span>        }</div>
+<div class="line"><a id="l00669" name="l00669"></a><span class="lineno">  669</span>    }</div>
+<div class="line"><a id="l00670" name="l00670"></a><span class="lineno">  670</span> </div>
+<div class="line"><a id="l00671" name="l00671"></a><span class="lineno">  671</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (HasMaterials&lt;MeshType&gt;) {</div>
+<div class="line"><a id="l00672" name="l00672"></a><span class="lineno">  672</span>        <span class="keywordflow">if</span> (settings.loadTextureImages) {</div>
+<div class="line"><a id="l00673" name="l00673"></a><span class="lineno">  673</span>            <span class="keyword">using </span>enum <a class="code hl_enumeration" href="classvcl_1_1Material.html#a12db78645943e2a62e14e6e6a350c622">Material::TextureType</a>;</div>
+<div class="line"><a id="l00674" name="l00674"></a><span class="lineno">  674</span>            loadTextureImages(m, m.meshBasePath(), {BASE_COLOR, EMISSIVE}, log);</div>
+<div class="line"><a id="l00675" name="l00675"></a><span class="lineno">  675</span>        }</div>
+<div class="line"><a id="l00676" name="l00676"></a><span class="lineno">  676</span>    }</div>
+<div class="line"><a id="l00677" name="l00677"></a><span class="lineno">  677</span> </div>
+<div class="line"><a id="l00678" name="l00678"></a><span class="lineno">  678</span>    log.endProgress();</div>
+<div class="line"><a id="l00679" name="l00679"></a><span class="lineno">  679</span>}</div>
+<div class="line"><a id="l00680" name="l00680"></a><span class="lineno">  680</span> </div>
+<div class="line"><a id="l00681" name="l00681"></a><span class="lineno">  681</span>} <span class="comment">// namespace detail</span></div>
+<div class="line"><a id="l00682" name="l00682"></a><span class="lineno">  682</span></div>
+<div class="line"><a id="l00711" name="l00711"></a><span class="lineno">  711</span><span class="keyword">template</span>&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt;</div>
+<div class="foldopen" id="foldopen00712" data-start="{" data-end="}">
+<div class="line"><a id="l00712" name="l00712"></a><span class="lineno"><a class="line" href="group__load__mesh.html#ga21b0e84221ba3f932ffcdd0fbec03bde">  712</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="group__load__mesh.html#ga21b0e84221ba3f932ffcdd0fbec03bde">loadObj</a>(</div>
+<div class="line"><a id="l00713" name="l00713"></a><span class="lineno">  713</span>    MeshType&amp;                         m,</div>
+<div class="line"><a id="l00714" name="l00714"></a><span class="lineno">  714</span>    std::istream&amp;                     inputObjStream,</div>
+<div class="line"><a id="l00715" name="l00715"></a><span class="lineno">  715</span>    <span class="keyword">const</span> std::vector&lt;std::istream*&gt;&amp; inputMtlStreams,</div>
+<div class="line"><a id="l00716" name="l00716"></a><span class="lineno">  716</span>    <a class="code hl_class" href="classvcl_1_1MeshInfo.html">MeshInfo</a>&amp;                         loadedInfo,</div>
+<div class="line"><a id="l00717" name="l00717"></a><span class="lineno">  717</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structvcl_1_1LoadSettings.html">LoadSettings</a>&amp;               settings = <a class="code hl_struct" href="structvcl_1_1LoadSettings.html">LoadSettings</a>(),</div>
+<div class="line"><a id="l00718" name="l00718"></a><span class="lineno">  718</span>    LogType&amp;                          log      = <a class="code hl_variable" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a>)</div>
+<div class="line"><a id="l00719" name="l00719"></a><span class="lineno">  719</span>{</div>
+<div class="line"><a id="l00720" name="l00720"></a><span class="lineno">  720</span>    detail::loadObj(</div>
+<div class="line"><a id="l00721" name="l00721"></a><span class="lineno">  721</span>        m,</div>
+<div class="line"><a id="l00722" name="l00722"></a><span class="lineno">  722</span>        inputObjStream,</div>
+<div class="line"><a id="l00723" name="l00723"></a><span class="lineno">  723</span>        inputMtlStreams,</div>
+<div class="line"><a id="l00724" name="l00724"></a><span class="lineno">  724</span>        loadedInfo,</div>
+<div class="line"><a id="l00725" name="l00725"></a><span class="lineno">  725</span>        <span class="stringliteral">&quot;&quot;</span>,</div>
+<div class="line"><a id="l00726" name="l00726"></a><span class="lineno">  726</span>        <span class="keyword">true</span>,</div>
+<div class="line"><a id="l00727" name="l00727"></a><span class="lineno">  727</span>        settings,</div>
+<div class="line"><a id="l00728" name="l00728"></a><span class="lineno">  728</span>        log);</div>
+<div class="line"><a id="l00729" name="l00729"></a><span class="lineno">  729</span>}</div>
 </div>
-<div class="line"><a id="l00729" name="l00729"></a><span class="lineno">  729</span></div>
-<div class="line"><a id="l00757" name="l00757"></a><span class="lineno">  757</span><span class="keyword">template</span>&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt;</div>
-<div class="foldopen" id="foldopen00758" data-start="{" data-end="}">
-<div class="line"><a id="l00758" name="l00758"></a><span class="lineno"><a class="line" href="group__load__mesh.html#ga50de9bdc1377f0e237c225e72f8d9152">  758</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="group__load__mesh.html#ga21b0e84221ba3f932ffcdd0fbec03bde">loadObj</a>(</div>
-<div class="line"><a id="l00759" name="l00759"></a><span class="lineno">  759</span>    MeshType&amp;           m,</div>
-<div class="line"><a id="l00760" name="l00760"></a><span class="lineno">  760</span>    <span class="keyword">const</span> std::string&amp;  filename,</div>
-<div class="line"><a id="l00761" name="l00761"></a><span class="lineno">  761</span>    <a class="code hl_class" href="classvcl_1_1MeshInfo.html">MeshInfo</a>&amp;           loadedInfo,</div>
-<div class="line"><a id="l00762" name="l00762"></a><span class="lineno">  762</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structvcl_1_1LoadSettings.html">LoadSettings</a>&amp; settings = <a class="code hl_struct" href="structvcl_1_1LoadSettings.html">LoadSettings</a>(),</div>
-<div class="line"><a id="l00763" name="l00763"></a><span class="lineno">  763</span>    LogType&amp;            log      = <a class="code hl_variable" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a>)</div>
-<div class="line"><a id="l00764" name="l00764"></a><span class="lineno">  764</span>{</div>
-<div class="line"><a id="l00765" name="l00765"></a><span class="lineno">  765</span>    std::ifstream file = openInputFileStream(filename);</div>
-<div class="line"><a id="l00766" name="l00766"></a><span class="lineno">  766</span> </div>
-<div class="line"><a id="l00767" name="l00767"></a><span class="lineno">  767</span>    <span class="comment">// some obj files do not declare the material file name with mtllib, but</span></div>
-<div class="line"><a id="l00768" name="l00768"></a><span class="lineno">  768</span>    <span class="comment">// they assume that material file has the same name of the obj file.</span></div>
-<div class="line"><a id="l00769" name="l00769"></a><span class="lineno">  769</span>    <span class="comment">// Therefore, we first load this file if it exists.</span></div>
-<div class="line"><a id="l00770" name="l00770"></a><span class="lineno">  770</span>    std::string stdmtlfile = <a class="code hl_function" href="classvcl_1_1FileInfo.html#adc809fa8f7602e71e6eb59efaaba890f">FileInfo::pathWithoutFileName</a>(filename) +</div>
-<div class="line"><a id="l00771" name="l00771"></a><span class="lineno">  771</span>                             <a class="code hl_function" href="classvcl_1_1FileInfo.html#a5ab66e247bf6f47354cf6fd869e1920a">FileInfo::fileNameWithoutExtension</a>(filename) +</div>
-<div class="line"><a id="l00772" name="l00772"></a><span class="lineno">  772</span>                             <span class="stringliteral">&quot;.mtl&quot;</span>;</div>
-<div class="line"><a id="l00773" name="l00773"></a><span class="lineno">  773</span> </div>
-<div class="line"><a id="l00774" name="l00774"></a><span class="lineno">  774</span>    std::ifstream              f;</div>
-<div class="line"><a id="l00775" name="l00775"></a><span class="lineno">  775</span>    std::vector&lt;std::istream*&gt; mtlStreams;</div>
-<div class="line"><a id="l00776" name="l00776"></a><span class="lineno">  776</span>    <span class="keywordflow">try</span> {</div>
-<div class="line"><a id="l00777" name="l00777"></a><span class="lineno">  777</span>        f = openInputFileStream(stdmtlfile);</div>
-<div class="line"><a id="l00778" name="l00778"></a><span class="lineno">  778</span>        mtlStreams.push_back(&amp;f);</div>
-<div class="line"><a id="l00779" name="l00779"></a><span class="lineno">  779</span>    }</div>
-<div class="line"><a id="l00780" name="l00780"></a><span class="lineno">  780</span>    <span class="keywordflow">catch</span> (<a class="code hl_class" href="classvcl_1_1CannotOpenFileException.html">CannotOpenFileException</a>) {</div>
-<div class="line"><a id="l00781" name="l00781"></a><span class="lineno">  781</span>        <span class="comment">// nothing to do, this file was missing, but this was a fallback for</span></div>
-<div class="line"><a id="l00782" name="l00782"></a><span class="lineno">  782</span>        <span class="comment">// some type of files...</span></div>
-<div class="line"><a id="l00783" name="l00783"></a><span class="lineno">  783</span>    }</div>
-<div class="line"><a id="l00784" name="l00784"></a><span class="lineno">  784</span> </div>
-<div class="line"><a id="l00785" name="l00785"></a><span class="lineno">  785</span>    detail::loadObj(</div>
-<div class="line"><a id="l00786" name="l00786"></a><span class="lineno">  786</span>        m, file, mtlStreams, loadedInfo, filename, <span class="keyword">false</span>, settings, log);</div>
-<div class="line"><a id="l00787" name="l00787"></a><span class="lineno">  787</span>}</div>
+<div class="line"><a id="l00730" name="l00730"></a><span class="lineno">  730</span></div>
+<div class="line"><a id="l00758" name="l00758"></a><span class="lineno">  758</span><span class="keyword">template</span>&lt;MeshConcept MeshType, LoggerConcept LogType = NullLogger&gt;</div>
+<div class="foldopen" id="foldopen00759" data-start="{" data-end="}">
+<div class="line"><a id="l00759" name="l00759"></a><span class="lineno"><a class="line" href="group__load__mesh.html#ga50de9bdc1377f0e237c225e72f8d9152">  759</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="group__load__mesh.html#ga21b0e84221ba3f932ffcdd0fbec03bde">loadObj</a>(</div>
+<div class="line"><a id="l00760" name="l00760"></a><span class="lineno">  760</span>    MeshType&amp;           m,</div>
+<div class="line"><a id="l00761" name="l00761"></a><span class="lineno">  761</span>    <span class="keyword">const</span> std::string&amp;  filename,</div>
+<div class="line"><a id="l00762" name="l00762"></a><span class="lineno">  762</span>    <a class="code hl_class" href="classvcl_1_1MeshInfo.html">MeshInfo</a>&amp;           loadedInfo,</div>
+<div class="line"><a id="l00763" name="l00763"></a><span class="lineno">  763</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structvcl_1_1LoadSettings.html">LoadSettings</a>&amp; settings = <a class="code hl_struct" href="structvcl_1_1LoadSettings.html">LoadSettings</a>(),</div>
+<div class="line"><a id="l00764" name="l00764"></a><span class="lineno">  764</span>    LogType&amp;            log      = <a class="code hl_variable" href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">nullLogger</a>)</div>
+<div class="line"><a id="l00765" name="l00765"></a><span class="lineno">  765</span>{</div>
+<div class="line"><a id="l00766" name="l00766"></a><span class="lineno">  766</span>    std::ifstream file = openInputFileStream(filename);</div>
+<div class="line"><a id="l00767" name="l00767"></a><span class="lineno">  767</span> </div>
+<div class="line"><a id="l00768" name="l00768"></a><span class="lineno">  768</span>    <span class="comment">// some obj files do not declare the material file name with mtllib, but</span></div>
+<div class="line"><a id="l00769" name="l00769"></a><span class="lineno">  769</span>    <span class="comment">// they assume that material file has the same name of the obj file.</span></div>
+<div class="line"><a id="l00770" name="l00770"></a><span class="lineno">  770</span>    <span class="comment">// Therefore, we first load this file if it exists.</span></div>
+<div class="line"><a id="l00771" name="l00771"></a><span class="lineno">  771</span>    std::string stdmtlfile = <a class="code hl_function" href="classvcl_1_1FileInfo.html#adc809fa8f7602e71e6eb59efaaba890f">FileInfo::pathWithoutFileName</a>(filename) +</div>
+<div class="line"><a id="l00772" name="l00772"></a><span class="lineno">  772</span>                             <a class="code hl_function" href="classvcl_1_1FileInfo.html#a5ab66e247bf6f47354cf6fd869e1920a">FileInfo::fileNameWithoutExtension</a>(filename) +</div>
+<div class="line"><a id="l00773" name="l00773"></a><span class="lineno">  773</span>                             <span class="stringliteral">&quot;.mtl&quot;</span>;</div>
+<div class="line"><a id="l00774" name="l00774"></a><span class="lineno">  774</span> </div>
+<div class="line"><a id="l00775" name="l00775"></a><span class="lineno">  775</span>    std::ifstream              f;</div>
+<div class="line"><a id="l00776" name="l00776"></a><span class="lineno">  776</span>    std::vector&lt;std::istream*&gt; mtlStreams;</div>
+<div class="line"><a id="l00777" name="l00777"></a><span class="lineno">  777</span>    <span class="keywordflow">try</span> {</div>
+<div class="line"><a id="l00778" name="l00778"></a><span class="lineno">  778</span>        f = openInputFileStream(stdmtlfile);</div>
+<div class="line"><a id="l00779" name="l00779"></a><span class="lineno">  779</span>        mtlStreams.push_back(&amp;f);</div>
+<div class="line"><a id="l00780" name="l00780"></a><span class="lineno">  780</span>    }</div>
+<div class="line"><a id="l00781" name="l00781"></a><span class="lineno">  781</span>    <span class="keywordflow">catch</span> (<a class="code hl_class" href="classvcl_1_1CannotOpenFileException.html">CannotOpenFileException</a>) {</div>
+<div class="line"><a id="l00782" name="l00782"></a><span class="lineno">  782</span>        <span class="comment">// nothing to do, this file was missing, but this was a fallback for</span></div>
+<div class="line"><a id="l00783" name="l00783"></a><span class="lineno">  783</span>        <span class="comment">// some type of files...</span></div>
+<div class="line"><a id="l00784" name="l00784"></a><span class="lineno">  784</span>    }</div>
+<div class="line"><a id="l00785" name="l00785"></a><span class="lineno">  785</span> </div>
+<div class="line"><a id="l00786" name="l00786"></a><span class="lineno">  786</span>    detail::loadObj(</div>
+<div class="line"><a id="l00787" name="l00787"></a><span class="lineno">  787</span>        m, file, mtlStreams, loadedInfo, filename, <span class="keyword">false</span>, settings, log);</div>
+<div class="line"><a id="l00788" name="l00788"></a><span class="lineno">  788</span>}</div>
 </div>
-<div class="line"><a id="l00788" name="l00788"></a><span class="lineno">  788</span> </div>
-<div class="line"><a id="l00789" name="l00789"></a><span class="lineno">  789</span>} <span class="comment">// namespace vcl</span></div>
-<div class="line"><a id="l00790" name="l00790"></a><span class="lineno">  790</span> </div>
-<div class="line"><a id="l00791" name="l00791"></a><span class="lineno">  791</span><span class="preprocessor">#endif </span><span class="comment">// VCL_IO_MESH_OBJ_LOAD_H</span></div>
+<div class="line"><a id="l00789" name="l00789"></a><span class="lineno">  789</span> </div>
+<div class="line"><a id="l00790" name="l00790"></a><span class="lineno">  790</span>} <span class="comment">// namespace vcl</span></div>
+<div class="line"><a id="l00791" name="l00791"></a><span class="lineno">  791</span> </div>
+<div class="line"><a id="l00792" name="l00792"></a><span class="lineno">  792</span><span class="preprocessor">#endif </span><span class="comment">// VCL_IO_MESH_OBJ_LOAD_H</span></div>
 <div class="ttc" id="aclassvcl_1_1CannotOpenFileException_html"><div class="ttname"><a href="classvcl_1_1CannotOpenFileException.html">vcl::CannotOpenFileException</a></div><div class="ttdoc">Exception thrown when the file cannot be opened.</div><div class="ttdef"><b>Definition</b> exceptions.h:43</div></div>
 <div class="ttc" id="aclassvcl_1_1FileInfo_html_a5ab66e247bf6f47354cf6fd869e1920a"><div class="ttname"><a href="classvcl_1_1FileInfo.html#a5ab66e247bf6f47354cf6fd869e1920a">vcl::FileInfo::fileNameWithoutExtension</a></div><div class="ttdeci">static std::string fileNameWithoutExtension(const std::string &amp;fullpath)</div><div class="ttdoc">Get the file name without extension of a file.</div><div class="ttdef"><b>Definition</b> file_info.h:205</div></div>
 <div class="ttc" id="aclassvcl_1_1FileInfo_html_adc809fa8f7602e71e6eb59efaaba890f"><div class="ttname"><a href="classvcl_1_1FileInfo.html#adc809fa8f7602e71e6eb59efaaba890f">vcl::FileInfo::pathWithoutFileName</a></div><div class="ttdeci">static std::string pathWithoutFileName(const std::string &amp;fullpath)</div><div class="ttdoc">Get the path of a file.</div><div class="ttdef"><b>Definition</b> file_info.h:185</div></div>
@@ -875,15 +886,15 @@ $(function(){initNavTree('mesh_2obj_2load_8h_source.html','',''); });
 <div class="ttc" id="aclassvcl_1_1MeshInfo_html"><div class="ttname"><a href="classvcl_1_1MeshInfo.html">vcl::MeshInfo</a></div><div class="ttdoc">A simple class that allows to store which elements and their components have been imported/loaded or ...</div><div class="ttdef"><b>Definition</b> mesh_info.h:61</div></div>
 <div class="ttc" id="agroup__base_html_ga3377e3c875ec245e90ac5a395105ce99"><div class="ttname"><a href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">vcl::nullLogger</a></div><div class="ttdeci">NullLogger nullLogger</div><div class="ttdoc">The nullLogger object is an object of type NullLogger that is used as default argument in the functio...</div><div class="ttdef"><b>Definition</b> null_logger.h:94</div></div>
 <div class="ttc" id="agroup__base_html_ga5022a360a9cf84260ef3b3d86920cb94"><div class="ttname"><a href="group__base.html#ga5022a360a9cf84260ef3b3d86920cb94">vcl::USHORT_NULL</a></div><div class="ttdeci">constexpr ushort USHORT_NULL</div><div class="ttdoc">The USHORT_NULL value represent a null value of ushort that is the maximum value that can be represen...</div><div class="ttdef"><b>Definition</b> base.h:48</div></div>
-<div class="ttc" id="agroup__components_html_ga0b19f3183b8e1474c6b1f3b37769d5ce"><div class="ttname"><a href="group__components.html#ga0b19f3183b8e1474c6b1f3b37769d5ce">vcl::comp::TexCoordd</a></div><div class="ttdeci">TexCoord&lt; double, OPT &gt; TexCoordd</div><div class="ttdef"><b>Definition</b> tex_coord.h:134</div></div>
-<div class="ttc" id="agroup__load__mesh_html_ga21b0e84221ba3f932ffcdd0fbec03bde"><div class="ttname"><a href="group__load__mesh.html#ga21b0e84221ba3f932ffcdd0fbec03bde">vcl::loadObj</a></div><div class="ttdeci">void loadObj(MeshType &amp;m, std::istream &amp;inputObjStream, const std::vector&lt; std::istream * &gt; &amp;inputMtlStreams, MeshInfo &amp;loadedInfo, const LoadSettings &amp;settings=LoadSettings(), LogType &amp;log=nullLogger)</div><div class="ttdoc">Loads from the given input obj stream and puts the content into the mesh m.</div><div class="ttdef"><b>Definition</b> load.h:711</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_ga2deeef46ec88fece56163d5c3fcdee49"><div class="ttname"><a href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">vcl::FaceType</a></div><div class="ttdeci">typename detail::FaceTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type FaceType</div><div class="ttdoc">Extracts the Face proxy type from a FaceMesh, a Wedge, or a Face itself.</div><div class="ttdef"><b>Definition</b> traits.h:510</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_ga4ed5d19dcb3d2cba902177c3d59f35c9"><div class="ttname"><a href="group__mesh__traits.html#ga4ed5d19dcb3d2cba902177c3d59f35c9">vcl::NormalType</a></div><div class="ttdeci">typename detail::NormalTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type NormalType</div><div class="ttdoc">Extracts the normal vector type from a Vertex, a Face with face normal, or a Wedge proxy....</div><div class="ttdef"><b>Definition</b> traits.h:598</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_ga66329a8a9de2acd7eae3f86d9213138c"><div class="ttname"><a href="group__mesh__traits.html#ga66329a8a9de2acd7eae3f86d9213138c">vcl::TexCoordType</a></div><div class="ttdeci">typename detail::TexCoordTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type TexCoordType</div><div class="ttdoc">Extracts the texture coordinates type from a Vertex or a Wedge proxy. Not available on Face or Mesh t...</div><div class="ttdef"><b>Definition</b> traits.h:611</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_gad26f6190556c13ddced02796ffbb6d1e"><div class="ttname"><a href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">vcl::ScalarType</a></div><div class="ttdeci">typename detail::ScalarTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ScalarType</div><div class="ttdoc">Extracts the fundamental scalar type (e.g. float, double) from a Vertex position, a Mesh,...</div><div class="ttdef"><b>Definition</b> traits.h:585</div></div>
+<div class="ttc" id="agroup__components_html_ga0b19f3183b8e1474c6b1f3b37769d5ce"><div class="ttname"><a href="group__components.html#ga0b19f3183b8e1474c6b1f3b37769d5ce">vcl::comp::TexCoordd</a></div><div class="ttdeci">TexCoord&lt; double, OPT &gt; TexCoordd</div><div class="ttdef"><b>Definition</b> tex_coord.h:135</div></div>
+<div class="ttc" id="agroup__load__mesh_html_ga21b0e84221ba3f932ffcdd0fbec03bde"><div class="ttname"><a href="group__load__mesh.html#ga21b0e84221ba3f932ffcdd0fbec03bde">vcl::loadObj</a></div><div class="ttdeci">void loadObj(MeshType &amp;m, std::istream &amp;inputObjStream, const std::vector&lt; std::istream * &gt; &amp;inputMtlStreams, MeshInfo &amp;loadedInfo, const LoadSettings &amp;settings=LoadSettings(), LogType &amp;log=nullLogger)</div><div class="ttdoc">Loads from the given input obj stream and puts the content into the mesh m.</div><div class="ttdef"><b>Definition</b> load.h:712</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_ga2deeef46ec88fece56163d5c3fcdee49"><div class="ttname"><a href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">vcl::FaceType</a></div><div class="ttdeci">typename detail::FaceTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type FaceType</div><div class="ttdoc">Extracts the Face proxy type from a FaceMesh, a Wedge, or a Face itself.</div><div class="ttdef"><b>Definition</b> traits.h:512</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_ga4ed5d19dcb3d2cba902177c3d59f35c9"><div class="ttname"><a href="group__mesh__traits.html#ga4ed5d19dcb3d2cba902177c3d59f35c9">vcl::NormalType</a></div><div class="ttdeci">typename detail::NormalTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type NormalType</div><div class="ttdoc">Extracts the normal vector type from a Vertex, a Face with face normal, or a Wedge proxy....</div><div class="ttdef"><b>Definition</b> traits.h:600</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_ga66329a8a9de2acd7eae3f86d9213138c"><div class="ttname"><a href="group__mesh__traits.html#ga66329a8a9de2acd7eae3f86d9213138c">vcl::TexCoordType</a></div><div class="ttdeci">typename detail::TexCoordTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type TexCoordType</div><div class="ttdoc">Extracts the texture coordinates type from a Vertex or a Wedge proxy. Not available on Face or Mesh t...</div><div class="ttdef"><b>Definition</b> traits.h:613</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_gad26f6190556c13ddced02796ffbb6d1e"><div class="ttname"><a href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">vcl::ScalarType</a></div><div class="ttdeci">typename detail::ScalarTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ScalarType</div><div class="ttdoc">Extracts the fundamental scalar type (e.g. float, double) from a Vertex position, a Mesh,...</div><div class="ttdef"><b>Definition</b> traits.h:587</div></div>
 <div class="ttc" id="agroup__space__core_html_gab73d65ed74ce258e7e1429a90b0ad2eb"><div class="ttname"><a href="group__space__core.html#gab73d65ed74ce258e7e1429a90b0ad2eb">vcl::Point3d</a></div><div class="ttdeci">Point3&lt; double &gt; Point3d</div><div class="ttdoc">A convenience alias for a 3-dimensional Point with double-precision floating-point components.</div><div class="ttdef"><b>Definition</b> point.h:773</div></div>
-<div class="ttc" id="agroup__views_html_ga4d6a23dc026174e9415a8a15088801ba"><div class="ttname"><a href="group__views.html#ga4d6a23dc026174e9415a8a15088801ba">vcl::views::normals</a></div><div class="ttdeci">constexpr detail::NormalsView normals</div><div class="ttdoc">View adaptor that transforms a range of elements into a range of their normals.</div><div class="ttdef"><b>Definition</b> normals.h:71</div></div>
-<div class="ttc" id="agroup__views_html_gac7587a6cd2948f792442e83a26fb7276"><div class="ttname"><a href="group__views.html#gac7587a6cd2948f792442e83a26fb7276">vcl::views::texCoords</a></div><div class="ttdeci">constexpr detail::TexCoordsView texCoords</div><div class="ttdoc">View adaptor that gives access to the texture coordinates.</div><div class="ttdef"><b>Definition</b> tex_coords.h:76</div></div>
+<div class="ttc" id="agroup__views_html_ga4d6a23dc026174e9415a8a15088801ba"><div class="ttname"><a href="group__views.html#ga4d6a23dc026174e9415a8a15088801ba">vcl::views::normals</a></div><div class="ttdeci">constexpr detail::NormalsView normals</div><div class="ttdoc">View adaptor that transforms a range of elements into a range of their normals.</div><div class="ttdef"><b>Definition</b> normals.h:72</div></div>
+<div class="ttc" id="agroup__views_html_gac7587a6cd2948f792442e83a26fb7276"><div class="ttname"><a href="group__views.html#gac7587a6cd2948f792442e83a26fb7276">vcl::views::texCoords</a></div><div class="ttdeci">constexpr detail::TexCoordsView texCoords</div><div class="ttdoc">View adaptor that gives access to the texture coordinates.</div><div class="ttdef"><b>Definition</b> tex_coords.h:75</div></div>
 <div class="ttc" id="astructvcl_1_1LoadSettings_html"><div class="ttname"><a href="structvcl_1_1LoadSettings.html">vcl::LoadSettings</a></div><div class="ttdoc">The LoadSettings structure contains the settings that can be used to load a mesh from a stream/file.</div><div class="ttdef"><b>Definition</b> settings.h:20</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

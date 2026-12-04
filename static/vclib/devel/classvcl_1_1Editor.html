@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -157,15 +167,17 @@ Inheritance diagram for vcl::Editor&lt; ViewerDrawer &gt;:</div>
 <div class="dyncontent">
 <div class="center"><img src="classvcl_1_1Editor__inherit__graph.png" border="0" usemap="#avcl_1_1Editor_3_01ViewerDrawer_01_4_inherit__map" loading="lazy" alt="Inheritance graph"/></div>
 <map name="avcl_1_1Editor_3_01ViewerDrawer_01_4_inherit__map" id="avcl_1_1Editor_3_01ViewerDrawer_01_4_inherit__map">
-<area shape="rect" title="The Editor abstract class is a base class for all the editors of the VCLib Render module." alt="" coords="5,118,214,146"/>
+<area shape="rect" title="The Editor abstract class is a base class for all the editors of the VCLib Render module." alt="" coords="5,152,214,180"/>
 <area shape="rect" href="classvcl_1_1BoundingBoxEditorBGFX.html" title=" " alt="" coords="264,5,472,50"/>
-<area shape="poly" title=" " alt="" coords="152,108,261,60,296,49,292,52,263,65,154,113"/>
-<area shape="rect" href="classvcl_1_1MeshSelectorEditor.html" title=" " alt="" coords="281,75,455,119"/>
-<area shape="poly" title=" " alt="" coords="228,113,283,108,278,110,230,118"/>
-<area shape="rect" href="classvcl_1_1SelectionEditorBGFX.html" title=" " alt="" coords="277,144,459,189"/>
-<area shape="poly" title=" " alt="" coords="229,145,279,153,273,155,229,150"/>
-<area shape="rect" href="classvcl_1_1ShowNormalsEditorBGFX.html" title="Editor that draws the normals of the visible objects using BGFX." alt="" coords="262,213,474,258"/>
-<area shape="poly" title=" " alt="" coords="154,150,263,199,297,213,291,213,261,203,153,155"/>
+<area shape="poly" title=" " alt="" coords="138,141,193,100,260,60,291,49,287,52,263,65,196,105,141,145"/>
+<area shape="rect" href="classvcl_1_1InfoEditorBGFX.html" title="The InfoEditorBGFX class provides an editor for displaying information about clicked mesh elements (v..." alt="" coords="294,75,442,119"/>
+<area shape="poly" title=" " alt="" coords="177,146,296,115,292,119,180,150"/>
+<area shape="rect" href="classvcl_1_1ObjectSelectorEditor.html" title=" " alt="" coords="277,144,458,189"/>
+<area shape="poly" title=" " alt="" coords="229,164,279,165,274,167,230,169"/>
+<area shape="rect" href="classvcl_1_1SelectionEditorBGFX.html" title=" " alt="" coords="277,213,459,258"/>
+<area shape="poly" title=" " alt="" coords="178,182,284,212,280,214,178,187"/>
+<area shape="rect" href="classvcl_1_1ShowNormalsEditorBGFX.html" title="Editor that draws the normals of the visible objects using BGFX." alt="" coords="262,283,474,327"/>
+<area shape="poly" title=" " alt="" coords="140,187,196,228,263,268,291,282,286,282,260,273,193,233,139,193"/>
 </map>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
@@ -234,8 +246,8 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>notifyStateUpdated</b
 <tr class="memdesc:aa2ffac2281ebccfe507ae49f5c18190a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the DPI scale of the window from the viewer.  <br /></td></tr>
 <tr class="memitem:a0e484c4cf07b13631f8540bbd3bf1289" id="r_a0e484c4cf07b13631f8540bbd3bf1289"><td class="memItemLeft" align="right" valign="top">auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0e484c4cf07b13631f8540bbd3bf1289">viewerProjectionMatrix</a> () const</td></tr>
 <tr class="memdesc:a0e484c4cf07b13631f8540bbd3bf1289"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the current projection matrix from the viewer.  <br /></td></tr>
-<tr class="memitem:aaaf97e5573abc139d16b49322cf52ab2" id="r_aaaf97e5573abc139d16b49322cf52ab2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaaf97e5573abc139d16b49322cf52ab2">viewerReadIdRequest</a> (double x, double y, std::function&lt; void(uint)&gt; idCallback)</td></tr>
-<tr class="memdesc:aaaf97e5573abc139d16b49322cf52ab2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Requests the viewer to read the ID of the object at the given screen coordinates.  <br /></td></tr>
+<tr class="memitem:a971b5aac4ff3c0280bc93a14f55a72d4" id="r_a971b5aac4ff3c0280bc93a14f55a72d4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a971b5aac4ff3c0280bc93a14f55a72d4">viewerReadElementIdRequest</a> (double x, double y, std::function&lt; void(ushort, ushort, uint)&gt; idCallback, uint radius=0)</td></tr>
+<tr class="memdesc:a971b5aac4ff3c0280bc93a14f55a72d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Requests the viewer to read the Object ID, custom ID, and Element ID of the object at the given screen coordinates.  <br /></td></tr>
 <tr class="memitem:acc7e2bd61a059cc4f3a962587305af00" id="r_acc7e2bd61a059cc4f3a962587305af00"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acc7e2bd61a059cc4f3a962587305af00">viewerRegisterGlobalAction</a> (const std::string &amp;<a class="el" href="#a61cb5ba3113220515e3cf4ee5e49f79b">name</a>, std::pair&lt; Key::Enum, KeyModifiers &gt; defaultShortcut, std::function&lt; void()&gt; callback)</td></tr>
 <tr class="memdesc:acc7e2bd61a059cc4f3a962587305af00"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers a global action in the viewer.  <br /></td></tr>
 <tr class="memitem:a4dd0f5810202574607f9d3ed88740a90" id="r_a4dd0f5810202574607f9d3ed88740a90"><td class="memItemLeft" align="right" valign="top"><a id="a4dd0f5810202574607f9d3ed88740a90" name="a4dd0f5810202574607f9d3ed88740a90"></a>
@@ -305,7 +317,7 @@ template&lt;typename ViewerDrawer&gt; </div>
   </dd>
 </dl>
 
-<p>Reimplemented in <a class="el" href="classvcl_1_1MeshSelectorEditor.html#ac27deab987d6c3c8eaa41ed5f434add0">vcl::MeshSelectorEditor&lt; ViewerDrawer &gt;</a>, and <a class="el" href="classvcl_1_1SelectionEditorBGFX.html#a44905e481791f601ccb3ba8c98d6f29a">vcl::SelectionEditorBGFX&lt; ViewerDrawer &gt;</a>.</p>
+<p>Reimplemented in <a class="el" href="classvcl_1_1ObjectSelectorEditor.html#a2d420ed3605b627d9c3a5fef6018e02e">vcl::ObjectSelectorEditor&lt; ViewerDrawer &gt;</a>, and <a class="el" href="classvcl_1_1SelectionEditorBGFX.html#a44905e481791f601ccb3ba8c98d6f29a">vcl::SelectionEditorBGFX&lt; ViewerDrawer &gt;</a>.</p>
 
 </div>
 </div>
@@ -343,7 +355,7 @@ template&lt;typename ViewerDrawer&gt; </div>
   </dd>
 </dl>
 
-<p>Reimplemented in <a class="el" href="classvcl_1_1BoundingBoxEditorBGFX.html#a5d1ce2e17b6ee5403d7feb1cfffa6527">vcl::BoundingBoxEditorBGFX&lt; ViewerDrawer &gt;</a>, and <a class="el" href="classvcl_1_1ShowNormalsEditorBGFX.html#aeea916f589ca2bc1be3a60ffcd7ed5ad">vcl::ShowNormalsEditorBGFX&lt; ViewerDrawer &gt;</a>.</p>
+<p>Reimplemented in <a class="el" href="classvcl_1_1BoundingBoxEditorBGFX.html#a5d1ce2e17b6ee5403d7feb1cfffa6527">vcl::BoundingBoxEditorBGFX&lt; ViewerDrawer &gt;</a>, <a class="el" href="classvcl_1_1InfoEditorBGFX.html#ae8f6f52a01d9520452ddd342353cd1d2">vcl::InfoEditorBGFX&lt; ViewerDrawer &gt;</a>, and <a class="el" href="classvcl_1_1ShowNormalsEditorBGFX.html#aeea916f589ca2bc1be3a60ffcd7ed5ad">vcl::ShowNormalsEditorBGFX&lt; ViewerDrawer &gt;</a>.</p>
 
 </div>
 </div>
@@ -441,7 +453,7 @@ template&lt;typename ViewerDrawer&gt; </div>
   </dd>
 </dl>
 
-<p>Reimplemented in <a class="el" href="classvcl_1_1BoundingBoxEditorBGFX.html#af0f5cf8f491efac217c911823793315e">vcl::BoundingBoxEditorBGFX&lt; ViewerDrawer &gt;</a>, <a class="el" href="classvcl_1_1SelectionEditorBGFX.html#ad048bc066f3bcc33a6874e14cd4415e7">vcl::SelectionEditorBGFX&lt; ViewerDrawer &gt;</a>, and <a class="el" href="classvcl_1_1ShowNormalsEditorBGFX.html#a173e73e118e8bb29827e854a6bd2d5a6">vcl::ShowNormalsEditorBGFX&lt; ViewerDrawer &gt;</a>.</p>
+<p>Reimplemented in <a class="el" href="classvcl_1_1BoundingBoxEditorBGFX.html#af0f5cf8f491efac217c911823793315e">vcl::BoundingBoxEditorBGFX&lt; ViewerDrawer &gt;</a>, <a class="el" href="classvcl_1_1InfoEditorBGFX.html#ad9ada44428f19e26f9b192d814f9ab3b">vcl::InfoEditorBGFX&lt; ViewerDrawer &gt;</a>, <a class="el" href="classvcl_1_1SelectionEditorBGFX.html#ad048bc066f3bcc33a6874e14cd4415e7">vcl::SelectionEditorBGFX&lt; ViewerDrawer &gt;</a>, and <a class="el" href="classvcl_1_1ShowNormalsEditorBGFX.html#a173e73e118e8bb29827e854a6bd2d5a6">vcl::ShowNormalsEditorBGFX&lt; ViewerDrawer &gt;</a>.</p>
 
 </div>
 </div>
@@ -473,7 +485,7 @@ template&lt;typename ViewerDrawer&gt; </div>
 <p>Returns the name of the editor, typically used in UI. </p>
 <dl class="section return"><dt>Returns</dt><dd>the name of the editor as a string. </dd></dl>
 
-<p>Implemented in <a class="el" href="classvcl_1_1BoundingBoxEditorBGFX.html#aaccab8d0afe8d5bd91564b5e590297bb">vcl::BoundingBoxEditorBGFX&lt; ViewerDrawer &gt;</a>, <a class="el" href="classvcl_1_1MeshSelectorEditor.html#a30096292c18199cedfa6975f379c2488">vcl::MeshSelectorEditor&lt; ViewerDrawer &gt;</a>, <a class="el" href="classvcl_1_1SelectionEditorBGFX.html#afd794d315ec3ba2eee821ae451e845ca">vcl::SelectionEditorBGFX&lt; ViewerDrawer &gt;</a>, and <a class="el" href="classvcl_1_1ShowNormalsEditorBGFX.html#a6eaa48a5e5d5a84b2140a47407ee27c0">vcl::ShowNormalsEditorBGFX&lt; ViewerDrawer &gt;</a>.</p>
+<p>Implemented in <a class="el" href="classvcl_1_1BoundingBoxEditorBGFX.html#aaccab8d0afe8d5bd91564b5e590297bb">vcl::BoundingBoxEditorBGFX&lt; ViewerDrawer &gt;</a>, <a class="el" href="classvcl_1_1InfoEditorBGFX.html#af6b7f967189d935922ee98f2f8893d9e">vcl::InfoEditorBGFX&lt; ViewerDrawer &gt;</a>, <a class="el" href="classvcl_1_1ObjectSelectorEditor.html#a40db2a7b0fd84196f503c6c34db6da0d">vcl::ObjectSelectorEditor&lt; ViewerDrawer &gt;</a>, <a class="el" href="classvcl_1_1SelectionEditorBGFX.html#afd794d315ec3ba2eee821ae451e845ca">vcl::SelectionEditorBGFX&lt; ViewerDrawer &gt;</a>, and <a class="el" href="classvcl_1_1ShowNormalsEditorBGFX.html#a6eaa48a5e5d5a84b2140a47407ee27c0">vcl::ShowNormalsEditorBGFX&lt; ViewerDrawer &gt;</a>.</p>
 
 </div>
 </div>
@@ -617,7 +629,7 @@ template&lt;typename ViewerDrawer&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if the event is consumed, false otherwise. </dd></dl>
 
-<p>Reimplemented in <a class="el" href="classvcl_1_1MeshSelectorEditor.html#a0ead54fb11b258b6a27f8b056a19f7e5">vcl::MeshSelectorEditor&lt; ViewerDrawer &gt;</a>, and <a class="el" href="classvcl_1_1SelectionEditorBGFX.html#a3006ccd04d15d1299cb523351ef39714">vcl::SelectionEditorBGFX&lt; ViewerDrawer &gt;</a>.</p>
+<p>Reimplemented in <a class="el" href="classvcl_1_1ObjectSelectorEditor.html#a6382d325d49ba0c10245c093df51f80e">vcl::ObjectSelectorEditor&lt; ViewerDrawer &gt;</a>, and <a class="el" href="classvcl_1_1SelectionEditorBGFX.html#a3006ccd04d15d1299cb523351ef39714">vcl::SelectionEditorBGFX&lt; ViewerDrawer &gt;</a>.</p>
 
 </div>
 </div>
@@ -723,7 +735,7 @@ template&lt;typename ViewerDrawer&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if the event is consumed, false otherwise. </dd></dl>
 
-<p>Reimplemented in <a class="el" href="classvcl_1_1MeshSelectorEditor.html#aba9c711f9609eaf5b790023511afcf64">vcl::MeshSelectorEditor&lt; ViewerDrawer &gt;</a>, and <a class="el" href="classvcl_1_1SelectionEditorBGFX.html#a858f9d43a7bcc56defce4b9b72847cdb">vcl::SelectionEditorBGFX&lt; ViewerDrawer &gt;</a>.</p>
+<p>Reimplemented in <a class="el" href="classvcl_1_1InfoEditorBGFX.html#ad64b65f2c233f5d8e7746beef8ed7032">vcl::InfoEditorBGFX&lt; ViewerDrawer &gt;</a>, <a class="el" href="classvcl_1_1ObjectSelectorEditor.html#aae922192a31d06815d9e5dace148237c">vcl::ObjectSelectorEditor&lt; ViewerDrawer &gt;</a>, and <a class="el" href="classvcl_1_1SelectionEditorBGFX.html#a858f9d43a7bcc56defce4b9b72847cdb">vcl::SelectionEditorBGFX&lt; ViewerDrawer &gt;</a>.</p>
 
 </div>
 </div>
@@ -861,7 +873,7 @@ template&lt;typename ViewerDrawer&gt; </div>
 <p>Called by the viewer immediately after the viewer pointer is set. </p>
 <p>Subclasses may override this function to perform initialization that requires access to the viewer, such as registering global actions. </p>
 
-<p>Reimplemented in <a class="el" href="classvcl_1_1BoundingBoxEditorBGFX.html#a7be2887791e2932eef3b494426838ddc">vcl::BoundingBoxEditorBGFX&lt; ViewerDrawer &gt;</a>, <a class="el" href="classvcl_1_1MeshSelectorEditor.html#ab19c1a2e70da435775102994aef5359e">vcl::MeshSelectorEditor&lt; ViewerDrawer &gt;</a>, <a class="el" href="classvcl_1_1SelectionEditorBGFX.html#a02d439130680a9aca685b49f40ee541e">vcl::SelectionEditorBGFX&lt; ViewerDrawer &gt;</a>, and <a class="el" href="classvcl_1_1ShowNormalsEditorBGFX.html#a8525843d200597b5d68807fcb5aa07af">vcl::ShowNormalsEditorBGFX&lt; ViewerDrawer &gt;</a>.</p>
+<p>Reimplemented in <a class="el" href="classvcl_1_1BoundingBoxEditorBGFX.html#a7be2887791e2932eef3b494426838ddc">vcl::BoundingBoxEditorBGFX&lt; ViewerDrawer &gt;</a>, <a class="el" href="classvcl_1_1InfoEditorBGFX.html#ae7237d1961b2480393a036ece5204223">vcl::InfoEditorBGFX&lt; ViewerDrawer &gt;</a>, <a class="el" href="classvcl_1_1ObjectSelectorEditor.html#a51803cbfdcb4f254d6eb54df20cb2101">vcl::ObjectSelectorEditor&lt; ViewerDrawer &gt;</a>, <a class="el" href="classvcl_1_1SelectionEditorBGFX.html#a02d439130680a9aca685b49f40ee541e">vcl::SelectionEditorBGFX&lt; ViewerDrawer &gt;</a>, and <a class="el" href="classvcl_1_1ShowNormalsEditorBGFX.html#a8525843d200597b5d68807fcb5aa07af">vcl::ShowNormalsEditorBGFX&lt; ViewerDrawer &gt;</a>.</p>
 
 </div>
 </div>
@@ -960,7 +972,7 @@ template&lt;typename ViewerDrawer&gt; </div>
 <p>Called by the viewer when the editor settings change. </p>
 <p>Subclasses may override this function to react to settings updates. </p>
 
-<p>Reimplemented in <a class="el" href="classvcl_1_1BoundingBoxEditorBGFX.html#a9d293468c2ada8c5a7b1059ada230645">vcl::BoundingBoxEditorBGFX&lt; ViewerDrawer &gt;</a>, and <a class="el" href="classvcl_1_1ShowNormalsEditorBGFX.html#a98c2213b25e73b00c140b703a4d7befd">vcl::ShowNormalsEditorBGFX&lt; ViewerDrawer &gt;</a>.</p>
+<p>Reimplemented in <a class="el" href="classvcl_1_1BoundingBoxEditorBGFX.html#a9d293468c2ada8c5a7b1059ada230645">vcl::BoundingBoxEditorBGFX&lt; ViewerDrawer &gt;</a>, <a class="el" href="classvcl_1_1InfoEditorBGFX.html#aab918d3e4900eef79b00ebfbd8e15599">vcl::InfoEditorBGFX&lt; ViewerDrawer &gt;</a>, and <a class="el" href="classvcl_1_1ShowNormalsEditorBGFX.html#a98c2213b25e73b00c140b703a4d7befd">vcl::ShowNormalsEditorBGFX&lt; ViewerDrawer &gt;</a>.</p>
 
 </div>
 </div>
@@ -997,7 +1009,7 @@ template&lt;typename ViewerDrawer&gt; </div>
   </dd>
 </dl>
 
-<p>Reimplemented in <a class="el" href="classvcl_1_1BoundingBoxEditorBGFX.html#aab28b9adce12ea2751ab5822bbba2b1e">vcl::BoundingBoxEditorBGFX&lt; ViewerDrawer &gt;</a>, <a class="el" href="classvcl_1_1SelectionEditorBGFX.html#a93b481dbca2e3280eb268a9077ea045a">vcl::SelectionEditorBGFX&lt; ViewerDrawer &gt;</a>, and <a class="el" href="classvcl_1_1ShowNormalsEditorBGFX.html#aa1e18897f9f520f2a40a097b8b15ba85">vcl::ShowNormalsEditorBGFX&lt; ViewerDrawer &gt;</a>.</p>
+<p>Reimplemented in <a class="el" href="classvcl_1_1BoundingBoxEditorBGFX.html#aab28b9adce12ea2751ab5822bbba2b1e">vcl::BoundingBoxEditorBGFX&lt; ViewerDrawer &gt;</a>, <a class="el" href="classvcl_1_1InfoEditorBGFX.html#a91e516581629817c99a014c20e874ebb">vcl::InfoEditorBGFX&lt; ViewerDrawer &gt;</a>, <a class="el" href="classvcl_1_1SelectionEditorBGFX.html#a93b481dbca2e3280eb268a9077ea045a">vcl::SelectionEditorBGFX&lt; ViewerDrawer &gt;</a>, and <a class="el" href="classvcl_1_1ShowNormalsEditorBGFX.html#aa1e18897f9f520f2a40a097b8b15ba85">vcl::ShowNormalsEditorBGFX&lt; ViewerDrawer &gt;</a>.</p>
 
 </div>
 </div>
@@ -1035,7 +1047,7 @@ template&lt;typename ViewerDrawer&gt; </div>
   </dd>
 </dl>
 
-<p>Reimplemented in <a class="el" href="classvcl_1_1BoundingBoxEditorBGFX.html#a68903d857059f159b338f0c7dab2f6f1">vcl::BoundingBoxEditorBGFX&lt; ViewerDrawer &gt;</a>, and <a class="el" href="classvcl_1_1ShowNormalsEditorBGFX.html#a7c407ddd81d707eccab050967b125209">vcl::ShowNormalsEditorBGFX&lt; ViewerDrawer &gt;</a>.</p>
+<p>Reimplemented in <a class="el" href="classvcl_1_1BoundingBoxEditorBGFX.html#a68903d857059f159b338f0c7dab2f6f1">vcl::BoundingBoxEditorBGFX&lt; ViewerDrawer &gt;</a>, <a class="el" href="classvcl_1_1InfoEditorBGFX.html#a434bdee28a38b40f25ae6c3a6f58d0a9">vcl::InfoEditorBGFX&lt; ViewerDrawer &gt;</a>, and <a class="el" href="classvcl_1_1ShowNormalsEditorBGFX.html#a7c407ddd81d707eccab050967b125209">vcl::ShowNormalsEditorBGFX&lt; ViewerDrawer &gt;</a>.</p>
 
 </div>
 </div>
@@ -1097,7 +1109,7 @@ template&lt;typename ViewerDrawer&gt; </div>
 <p>Returns the editor settings. </p>
 <dl class="section return"><dt>Returns</dt><dd>a const reference to the <a class="el" href="structvcl_1_1EditorSettings.html">EditorSettings</a> object. </dd></dl>
 
-<p>Implemented in <a class="el" href="classvcl_1_1BoundingBoxEditorBGFX.html#a9790df34e580fa9cefb07f2f6df983cc">vcl::BoundingBoxEditorBGFX&lt; ViewerDrawer &gt;</a>, <a class="el" href="classvcl_1_1MeshSelectorEditor.html#a62d49f64604b05d681f8f11cbb048161">vcl::MeshSelectorEditor&lt; ViewerDrawer &gt;</a>, <a class="el" href="classvcl_1_1SelectionEditorBGFX.html#a6fef75d30312d470bc71aea47450d956">vcl::SelectionEditorBGFX&lt; ViewerDrawer &gt;</a>, and <a class="el" href="classvcl_1_1ShowNormalsEditorBGFX.html#aef96558a6f548c81d851241c4d294d5c">vcl::ShowNormalsEditorBGFX&lt; ViewerDrawer &gt;</a>.</p>
+<p>Implemented in <a class="el" href="classvcl_1_1BoundingBoxEditorBGFX.html#a9790df34e580fa9cefb07f2f6df983cc">vcl::BoundingBoxEditorBGFX&lt; ViewerDrawer &gt;</a>, <a class="el" href="classvcl_1_1InfoEditorBGFX.html#a04161246f414ff3390d08dbb95f917ce">vcl::InfoEditorBGFX&lt; ViewerDrawer &gt;</a>, <a class="el" href="classvcl_1_1ObjectSelectorEditor.html#ab215f3aedd85bb6de25a80e7c3b26740">vcl::ObjectSelectorEditor&lt; ViewerDrawer &gt;</a>, <a class="el" href="classvcl_1_1SelectionEditorBGFX.html#a6fef75d30312d470bc71aea47450d956">vcl::SelectionEditorBGFX&lt; ViewerDrawer &gt;</a>, and <a class="el" href="classvcl_1_1ShowNormalsEditorBGFX.html#aef96558a6f548c81d851241c4d294d5c">vcl::ShowNormalsEditorBGFX&lt; ViewerDrawer &gt;</a>.</p>
 
 </div>
 </div>
@@ -1129,7 +1141,7 @@ template&lt;typename ViewerDrawer&gt; </div>
 <p>Returns the editor settings. </p>
 <dl class="section return"><dt>Returns</dt><dd>a reference to the <a class="el" href="structvcl_1_1EditorSettings.html">EditorSettings</a> object. </dd></dl>
 
-<p>Implemented in <a class="el" href="classvcl_1_1BoundingBoxEditorBGFX.html#a7f7602f40234aeec3bc2ffcd8e3de067">vcl::BoundingBoxEditorBGFX&lt; ViewerDrawer &gt;</a>, <a class="el" href="classvcl_1_1MeshSelectorEditor.html#af361e2d53ff33d0629234ab487882163">vcl::MeshSelectorEditor&lt; ViewerDrawer &gt;</a>, <a class="el" href="classvcl_1_1SelectionEditorBGFX.html#aaad7e806fb1b83b5aadc4ad7d9054af6">vcl::SelectionEditorBGFX&lt; ViewerDrawer &gt;</a>, and <a class="el" href="classvcl_1_1ShowNormalsEditorBGFX.html#abf7f8e800fe352605000bd8b9229a7d3">vcl::ShowNormalsEditorBGFX&lt; ViewerDrawer &gt;</a>.</p>
+<p>Implemented in <a class="el" href="classvcl_1_1BoundingBoxEditorBGFX.html#a7f7602f40234aeec3bc2ffcd8e3de067">vcl::BoundingBoxEditorBGFX&lt; ViewerDrawer &gt;</a>, <a class="el" href="classvcl_1_1InfoEditorBGFX.html#adbdd23be86296d35d84624aef8f03345">vcl::InfoEditorBGFX&lt; ViewerDrawer &gt;</a>, <a class="el" href="classvcl_1_1ObjectSelectorEditor.html#ac784af2da92c843ec88d1f7ca75d8cf6">vcl::ObjectSelectorEditor&lt; ViewerDrawer &gt;</a>, <a class="el" href="classvcl_1_1SelectionEditorBGFX.html#aaad7e806fb1b83b5aadc4ad7d9054af6">vcl::SelectionEditorBGFX&lt; ViewerDrawer &gt;</a>, and <a class="el" href="classvcl_1_1ShowNormalsEditorBGFX.html#abf7f8e800fe352605000bd8b9229a7d3">vcl::ShowNormalsEditorBGFX&lt; ViewerDrawer &gt;</a>.</p>
 
 </div>
 </div>
@@ -1253,8 +1265,8 @@ template&lt;typename ViewerDrawer&gt; </div>
 
 </div>
 </div>
-<a id="aaaf97e5573abc139d16b49322cf52ab2" name="aaaf97e5573abc139d16b49322cf52ab2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aaaf97e5573abc139d16b49322cf52ab2">&#9670;&#160;</a></span>viewerReadIdRequest()</h2>
+<a id="a971b5aac4ff3c0280bc93a14f55a72d4" name="a971b5aac4ff3c0280bc93a14f55a72d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a971b5aac4ff3c0280bc93a14f55a72d4">&#9670;&#160;</a></span>viewerReadElementIdRequest()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1265,7 +1277,7 @@ template&lt;typename ViewerDrawer&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void <a class="el" href="classvcl_1_1Editor.html">vcl::Editor</a>&lt; ViewerDrawer &gt;::viewerReadIdRequest </td>
+          <td class="memname">void <a class="el" href="classvcl_1_1Editor.html">vcl::Editor</a>&lt; ViewerDrawer &gt;::viewerReadElementIdRequest </td>
           <td>(</td>
           <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
         </tr>
@@ -1277,7 +1289,12 @@ template&lt;typename ViewerDrawer&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">std::function&lt; void(uint)&gt;</td>          <td class="paramname"><span class="paramname"><em>idCallback</em></span>&#160;)</td>
+          <td class="paramtype">std::function&lt; void(ushort, ushort, uint)&gt;</td>          <td class="paramname"><span class="paramname"><em>idCallback</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint</td>          <td class="paramname"><span class="paramname"><em>radius</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -1287,13 +1304,14 @@ template&lt;typename ViewerDrawer&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Requests the viewer to read the ID of the object at the given screen coordinates. </p>
+<p>Requests the viewer to read the Object ID, custom ID, and Element ID of the object at the given screen coordinates. </p>
 <p>The result is delivered asynchronously via the provided callback.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>the x coordinate of the point, in window pixels. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">y</td><td>the y coordinate of the point, in window pixels. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">idCallback</td><td>callback invoked with the ID of the object at the given coordinates once the read is complete. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">idCallback</td><td>callback invoked with the objectId, customId, and elementId </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">radius</td><td>the radius of the pixel neighborhood to consider when reading the ID. If radius is 0, only the pixel at (x, y) is considered. </td></tr>
   </table>
   </dd>
 </dl>

@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -188,7 +198,7 @@ $(function(){initNavTree('text__drawer_8h_source.html','',''); });
 <div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="keywordtype">void</span> onDraw(uint viewId) <span class="keyword">override</span> <span class="keyword">final</span></div>
 <div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    {</div>
 <div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        <span class="keyword">auto</span> fbh = DerivedRenderApp::DRW::canvasFrameBuffer(derived());</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        mTextView.frame(fbh);</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        mTextView.frame(viewId, fbh);</div>
 <div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    }</div>
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="comment">// text</span></div>
@@ -238,7 +248,7 @@ $(function(){initNavTree('text__drawer_8h_source.html','',''); });
 <div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span> </div>
 <div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span><span class="preprocessor">#endif </span><span class="comment">// VCL_BGFX_DRAWERS_TEXT_DRAWER_H</span></div>
 <div class="ttc" id="aclassvcl_1_1Color_html"><div class="ttname"><a href="classvcl_1_1Color.html">vcl::Color</a></div><div class="ttdoc">The Color class represents a 32 bit color.</div><div class="ttdef"><b>Definition</b> color.h:37</div></div>
-<div class="ttc" id="aclassvcl_1_1TextView_html"><div class="ttname"><a href="classvcl_1_1TextView.html">vcl::TextView</a></div><div class="ttdef"><b>Definition</b> text_view.h:17</div></div>
+<div class="ttc" id="aclassvcl_1_1TextView_html"><div class="ttname"><a href="classvcl_1_1TextView.html">vcl::TextView</a></div><div class="ttdoc">Manages 2D screen-space text rendering as an overlay on top of bgfx views.</div><div class="ttdef"><b>Definition</b> text_view.h:51</div></div>
 <div class="ttc" id="agroup__space__core_html_ga5bdf7581179ad35f96af589ef73ddb47"><div class="ttname"><a href="group__space__core.html#ga5bdf7581179ad35f96af589ef73ddb47">vcl::Point2f</a></div><div class="ttdeci">Point2&lt; float &gt; Point2f</div><div class="ttdoc">A convenience alias for a 2-dimensional Point with floating-point components.</div><div class="ttdef"><b>Definition</b> point.h:712</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

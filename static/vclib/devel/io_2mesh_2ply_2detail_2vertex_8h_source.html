@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -416,7 +426,7 @@ $(function(){initNavTree('io_2mesh_2ply_2detail_2vertex_8h_source.html','',''); 
 <div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>} <span class="comment">// namespace vcl::detail</span></div>
 <div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span> </div>
 <div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span><span class="preprocessor">#endif </span><span class="comment">// VCL_IO_MESH_PLY_DETAIL_VERTEX_H</span></div>
-<div class="ttc" id="agroup__mesh__traits_html_ga3e4d3910ffdfe614f2b11e797623d1a1"><div class="ttname"><a href="group__mesh__traits.html#ga3e4d3910ffdfe614f2b11e797623d1a1">vcl::VertexType</a></div><div class="ttdeci">typename detail::VertexTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type VertexType</div><div class="ttdoc">Extracts the Vertex proxy type from a Mesh, a Face, an Edge, a Wedge, or a Vertex itself.</div><div class="ttdef"><b>Definition</b> traits.h:490</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_ga3e4d3910ffdfe614f2b11e797623d1a1"><div class="ttname"><a href="group__mesh__traits.html#ga3e4d3910ffdfe614f2b11e797623d1a1">vcl::VertexType</a></div><div class="ttdeci">typename detail::VertexTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type VertexType</div><div class="ttdoc">Extracts the Vertex proxy type from a Mesh, a Face, an Edge, a Wedge, or a Vertex itself.</div><div class="ttdef"><b>Definition</b> traits.h:492</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

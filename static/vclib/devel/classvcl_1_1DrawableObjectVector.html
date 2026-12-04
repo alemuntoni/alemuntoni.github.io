@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -414,6 +424,7 @@ static const int&#160;</td><td class="memItemRight" valign="bottom"><b>SIZE</b><
 </div><div class="memdoc">
 
 <p>This member function should draw the object. It will be called on request when the renderer needs to draw the ID of the object. </p>
+<dl class="section note"><dt>Note</dt><dd><span class="tt">settings.objectId</span> (16-bit) is written into the lower 16 bits of the first 32-bit ID render target; implementations may pack an optional 16-bit custom ID in its upper 16 bits, and a 32-bit element ID in the second render target.</dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">settings</td><td>The settings to use to draw the object. </td></tr>

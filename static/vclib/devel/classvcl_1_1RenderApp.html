@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -220,8 +230,8 @@ auto&#160;</td><td class="memItemRight" valign="bottom"><b>dCanvasFrameBuffer</b
 uint&#160;</td><td class="memItemRight" valign="bottom"><b>dCanvasViewId</b> () const</td></tr>
 <tr class="memitem:a116d7f29d65e4aca9d508bdcf1e14553" id="r_a116d7f29d65e4aca9d508bdcf1e14553"><td class="memItemLeft" align="right" valign="top"><a id="a116d7f29d65e4aca9d508bdcf1e14553" name="a116d7f29d65e4aca9d508bdcf1e14553"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>dReadDepth</b> (const <a class="el" href="group__space__core.html#gabcd1d34238352136246bc056ee8672e1">Point2i</a> &amp;point, ReadBufferTypes::CallbackReadBuffer callback=nullptr)</td></tr>
-<tr class="memitem:a02617a552d3e5a932a27eae74312b5cd" id="r_a02617a552d3e5a932a27eae74312b5cd"><td class="memItemLeft" align="right" valign="top"><a id="a02617a552d3e5a932a27eae74312b5cd" name="a02617a552d3e5a932a27eae74312b5cd"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>dReadId</b> (const <a class="el" href="group__space__core.html#gabcd1d34238352136246bc056ee8672e1">Point2i</a> &amp;point, ReadBufferTypes::CallbackReadBuffer callback=nullptr)</td></tr>
+<tr class="memitem:ae1437d3f64063732641edef5594890d9" id="r_ae1437d3f64063732641edef5594890d9"><td class="memItemLeft" align="right" valign="top"><a id="ae1437d3f64063732641edef5594890d9" name="ae1437d3f64063732641edef5594890d9"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>dReadId</b> (const <a class="el" href="group__space__core.html#gabcd1d34238352136246bc056ee8672e1">Point2i</a> &amp;point, ReadBufferTypes::CallbackReadBuffer callback=nullptr, uint radius=0)</td></tr>
 <tr class="memitem:a346243fbef8b1e27995182d055292ef3" id="r_a346243fbef8b1e27995182d055292ef3"><td class="memItemLeft" align="right" valign="top"><a id="a346243fbef8b1e27995182d055292ef3" name="a346243fbef8b1e27995182d055292ef3"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>dScreenshot</b> (const std::string &amp;filename, uint multiplier=1)</td></tr>
 <tr class="memitem:af744c4d75ccc46878cc368067ccbdfe2" id="r_af744c4d75ccc46878cc368067ccbdfe2"><td class="memItemLeft" align="right" valign="top"><a id="af744c4d75ccc46878cc368067ccbdfe2" name="af744c4d75ccc46878cc368067ccbdfe2"></a>

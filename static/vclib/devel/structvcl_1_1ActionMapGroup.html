@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -160,7 +170,7 @@ std::vector&lt; std::reference_wrapper&lt; <a class="el" href="classvcl_1_1Abstr
 <tr class="memdesc:ac44aa07389e36d832c28fc8322d6db56"><td class="mdescLeft">&#160;</td><td class="mdescRight">A list of mutable references to the action maps owned by this group. The UI can use these references to display and modify the key bindings in real time. <br /></td></tr>
 <tr class="memitem:a75cc6664c5d75c070ed3dd012638a370" id="r_a75cc6664c5d75c070ed3dd012638a370"><td class="memItemLeft" align="right" valign="top"><a id="a75cc6664c5d75c070ed3dd012638a370" name="a75cc6664c5d75c070ed3dd012638a370"></a>
 std::string&#160;</td><td class="memItemRight" valign="bottom"><b>name</b></td></tr>
-<tr class="memdesc:a75cc6664c5d75c070ed3dd012638a370"><td class="mdescLeft">&#160;</td><td class="mdescRight">The name of the group (e.g., "Viewer", "Mesh Selector Editor"). This is used as the category title in the UI. <br /></td></tr>
+<tr class="memdesc:a75cc6664c5d75c070ed3dd012638a370"><td class="mdescLeft">&#160;</td><td class="mdescRight">The name of the group (e.g., "Viewer", "Object Selector Editor"). This is used as the category title in the UI. <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A struct that groups a list of action maps under a common owner name. </p>

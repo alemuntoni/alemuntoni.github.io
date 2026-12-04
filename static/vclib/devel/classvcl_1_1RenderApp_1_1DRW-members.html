@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -155,7 +165,7 @@ $(function(){initNavTree('classvcl_1_1RenderApp_1_1DRW.html','',''); });
   <tr class="even"><td class="entry"><a class="el" href="classvcl_1_1RenderApp_1_1DRW.html#a32114b91b4f7e1c276329259c95bdfdb">canvasViewId</a>(const RenderApp *r)</td><td class="entry"><a class="el" href="classvcl_1_1RenderApp_1_1DRW.html">vcl::RenderApp&lt; WindowManagerT, CanvasT, Drawers &gt;::DRW</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">static</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classvcl_1_1RenderApp_1_1DRW.html#a2a07f478a301225c111d935d640a83a6">dpiScale</a>(const RenderApp *r)</td><td class="entry"><a class="el" href="classvcl_1_1RenderApp_1_1DRW.html">vcl::RenderApp&lt; WindowManagerT, CanvasT, Drawers &gt;::DRW</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">static</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classvcl_1_1RenderApp_1_1DRW.html#a47ff88e48e11f9f84f4fb4167f38acd2">readDepth</a>(RenderApp *r, const Point2i &amp;point, ReadBufferTypes::CallbackReadBuffer callback=nullptr)</td><td class="entry"><a class="el" href="classvcl_1_1RenderApp_1_1DRW.html">vcl::RenderApp&lt; WindowManagerT, CanvasT, Drawers &gt;::DRW</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">static</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classvcl_1_1RenderApp_1_1DRW.html#a84f6380b90b6c574f834cd5365c9dfc9">readId</a>(RenderApp *r, const Point2i &amp;point, ReadBufferTypes::CallbackReadBuffer callback=nullptr)</td><td class="entry"><a class="el" href="classvcl_1_1RenderApp_1_1DRW.html">vcl::RenderApp&lt; WindowManagerT, CanvasT, Drawers &gt;::DRW</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">static</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classvcl_1_1RenderApp_1_1DRW.html#a61fbf85bdcc24aabfe2fe73666081951">readId</a>(RenderApp *r, const Point2i &amp;point, ReadBufferTypes::CallbackReadBuffer callback=nullptr, uint radius=0)</td><td class="entry"><a class="el" href="classvcl_1_1RenderApp_1_1DRW.html">vcl::RenderApp&lt; WindowManagerT, CanvasT, Drawers &gt;::DRW</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">static</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classvcl_1_1RenderApp_1_1DRW.html#a9f5ae6d2c599f3f1630ede75fdc52281">screenshot</a>(RenderApp *r, const std::string &amp;filename, uint multiplier=1)</td><td class="entry"><a class="el" href="classvcl_1_1RenderApp_1_1DRW.html">vcl::RenderApp&lt; WindowManagerT, CanvasT, Drawers &gt;::DRW</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">static</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classvcl_1_1RenderApp_1_1DRW.html#ad1975bf8460b71eeefcde46e1374f106">setCanvasDefaultClearColor</a>(RenderApp *r, const Color &amp;color)</td><td class="entry"><a class="el" href="classvcl_1_1RenderApp_1_1DRW.html">vcl::RenderApp&lt; WindowManagerT, CanvasT, Drawers &gt;::DRW</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">static</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classvcl_1_1RenderApp_1_1DRW.html#adab6193152943a22a8f7136e78085be0">setContinuousRedraw</a>(RenderApp *r, bool enabled)</td><td class="entry"><a class="el" href="classvcl_1_1RenderApp_1_1DRW.html">vcl::RenderApp&lt; WindowManagerT, CanvasT, Drawers &gt;::DRW</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">static</span></td></tr>

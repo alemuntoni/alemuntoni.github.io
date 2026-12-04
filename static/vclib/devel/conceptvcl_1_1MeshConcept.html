@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -154,9 +164,8 @@ $(function(){initNavTree('conceptvcl_1_1MeshConcept.html','',''); });
 <p><code>#include &lt;<a class="el" href="mesh_2mesh_8h_source.html">vclib/mesh/mesh.h</a>&gt;</code></p>
 <h2 id="header-conceptdef" class="groupheader">Concept definition</h2>
 <div class="fragment"><div class="line"><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="conceptvcl_1_1MeshConcept.html">vcl::MeshConcept</a> = </div>
-<div class="line">    <a class="code hl_variable" href="group__base.html#ga6856c5b5bb830c6061cbb56eeed8a9ea">IsDerivedFromSpecializationOfV&lt;T, Mesh&gt;</a></div>
-<div class="ttc" id="aconceptvcl_1_1MeshConcept_html"><div class="ttname"><a href="conceptvcl_1_1MeshConcept.html">vcl::MeshConcept</a></div><div class="ttdoc">Concept that checks whether a type T satisfies the Mesh concept.</div><div class="ttdef"><b>Definition</b> mesh.h:1520</div></div>
+<div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="conceptvcl_1_1MeshConcept.html">vcl::MeshConcept</a> =  <a class="code hl_variable" href="group__base.html#ga6856c5b5bb830c6061cbb56eeed8a9ea">IsDerivedFromSpecializationOfV&lt;T, Mesh&gt;</a></div>
+<div class="ttc" id="aconceptvcl_1_1MeshConcept_html"><div class="ttname"><a href="conceptvcl_1_1MeshConcept.html">vcl::MeshConcept</a></div><div class="ttdoc">Concept that checks whether a type T satisfies the Mesh concept.</div><div class="ttdef"><b>Definition</b> mesh.h:1532</div></div>
 <div class="ttc" id="agroup__base_html_ga6856c5b5bb830c6061cbb56eeed8a9ea"><div class="ttname"><a href="group__base.html#ga6856c5b5bb830c6061cbb56eeed8a9ea">vcl::IsDerivedFromSpecializationOfV</a></div><div class="ttdeci">constexpr bool IsDerivedFromSpecializationOfV</div><div class="ttdoc">Alias for IsDerivedFromSpecializationOf trait.</div><div class="ttdef"><b>Definition</b> variadic_templates.h:270</div></div>
 </div><!-- fragment --><a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Concept that checks whether a type T satisfies the Mesh concept. </p>

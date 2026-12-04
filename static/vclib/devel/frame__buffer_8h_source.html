@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -204,93 +214,94 @@ $(function(){initNavTree('frame__buffer_8h_source.html','',''); });
 <div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>        <span class="comment">// Destroy owned textures first</span></div>
 <div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; tex : mOwnedTextures) {</div>
 <div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>            <span class="keywordflow">if</span> (bgfx::isValid(tex)) {</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>                bgfx::destroy(tex);</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>            }</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>        }</div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>        mOwnedTextures.clear();</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span> </div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        <span class="comment">// Destroy the framebuffer</span></div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        <a class="code hl_function" href="classvcl_1_1GenericBuffer.html#a43ce8a561af6d950b6f9cd089848b474">Base::destroy</a>();</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    }</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>                assert(Context::isInitialized());</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>                bgfx::destroy(tex);</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>            }</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>        }</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>        mOwnedTextures.clear();</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span> </div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        <span class="comment">// Destroy the framebuffer</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        <a class="code hl_function" href="classvcl_1_1GenericBuffer.html#a43ce8a561af6d950b6f9cd089848b474">Base::destroy</a>();</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    }</div>
 </div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span></div>
-<div class="foldopen" id="foldopen00119" data-start="{" data-end="}">
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno"><a class="line" href="classvcl_1_1FrameBuffer.html#a67015053e03a3ea3ed6e8c32438fba3e">  119</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1FrameBuffer.html#a67015053e03a3ea3ed6e8c32438fba3e">create</a>(</div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>        uint16_t                  width,</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>        uint16_t                  height,</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        bgfx::TextureFormat::Enum colorFormat = Context::DEFAULT_COLOR_FORMAT,</div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>        bgfx::TextureFormat::Enum depthFormat = Context::defaultDepthFormat())</div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    {</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>        <a class="code hl_function" href="classvcl_1_1FrameBuffer.html#aa9ad9e8941c4996351e9751912e2a683">destroy</a>();</div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span> </div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>        <span class="keywordflow">if</span> (width &gt; 0 &amp;&amp; height &gt; 0) {</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>            mHandle = <a class="code hl_function" href="classvcl_1_1Context.html#ad04872e399645c2db8bfd07fed57de2d">Context::instance</a>().<a class="code hl_function" href="classvcl_1_1Context.html#a06025b5b585e4d66c89e38d685571ff6">createOffscreenFramebuffer</a>(</div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>                width, height, colorFormat, depthFormat);</div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        }</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    }</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span></div>
+<div class="foldopen" id="foldopen00120" data-start="{" data-end="}">
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno"><a class="line" href="classvcl_1_1FrameBuffer.html#a67015053e03a3ea3ed6e8c32438fba3e">  120</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1FrameBuffer.html#a67015053e03a3ea3ed6e8c32438fba3e">create</a>(</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>        uint16_t                  width,</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        uint16_t                  height,</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>        bgfx::TextureFormat::Enum colorFormat = Context::DEFAULT_COLOR_FORMAT,</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>        bgfx::TextureFormat::Enum depthFormat = Context::defaultDepthFormat())</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    {</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>        <a class="code hl_function" href="classvcl_1_1FrameBuffer.html#aa9ad9e8941c4996351e9751912e2a683">destroy</a>();</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span> </div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>        <span class="keywordflow">if</span> (width &gt; 0 &amp;&amp; height &gt; 0) {</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>            mHandle = <a class="code hl_function" href="classvcl_1_1Context.html#ad04872e399645c2db8bfd07fed57de2d">Context::instance</a>().<a class="code hl_function" href="classvcl_1_1Context.html#a06025b5b585e4d66c89e38d685571ff6">createOffscreenFramebuffer</a>(</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>                width, height, colorFormat, depthFormat);</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>        }</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    }</div>
 </div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span></div>
-<div class="foldopen" id="foldopen00149" data-start="{" data-end="}">
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno"><a class="line" href="classvcl_1_1FrameBuffer.html#a087027dd23867df31cc67e3cc3bce1df">  149</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1FrameBuffer.html#a087027dd23867df31cc67e3cc3bce1df">create</a>(</div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>        bgfx::TextureHandle* textureHandles,</div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>        uint8_t              count,</div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>        <span class="keywordtype">bool</span>                 destroyTextures = <span class="keyword">false</span>)</div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    {</div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>        <a class="code hl_function" href="classvcl_1_1FrameBuffer.html#aa9ad9e8941c4996351e9751912e2a683">destroy</a>();</div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span> </div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>        <span class="keywordflow">if</span> (count &gt; 0) {</div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>            mHandle =</div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>                bgfx::createFrameBuffer(count, textureHandles, destroyTextures);</div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span> </div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>            <span class="comment">// If we&#39;re not destroying textures via bgfx</span></div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>            <span class="comment">// (destroyTextures=false), but the caller wants us to manage them,</span></div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>            <span class="comment">// store them Note: bgfx&#39;s destroyTextures parameter handles</span></div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>            <span class="comment">// destruction automatically when set to true, so we only track if</span></div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>            <span class="comment">// bgfx will destroy them</span></div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>            <span class="keywordflow">if</span> (destroyTextures) {</div>
-<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>                <span class="comment">// bgfx will destroy the textures, so we don&#39;t need to track</span></div>
-<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>                <span class="comment">// them</span></div>
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>                mOwnedTextures.clear();</div>
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>            }</div>
-<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>        }</div>
-<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>    }</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span></div>
+<div class="foldopen" id="foldopen00150" data-start="{" data-end="}">
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno"><a class="line" href="classvcl_1_1FrameBuffer.html#a087027dd23867df31cc67e3cc3bce1df">  150</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1FrameBuffer.html#a087027dd23867df31cc67e3cc3bce1df">create</a>(</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>        bgfx::TextureHandle* textureHandles,</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>        uint8_t              count,</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>        <span class="keywordtype">bool</span>                 destroyTextures = <span class="keyword">false</span>)</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    {</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>        <a class="code hl_function" href="classvcl_1_1FrameBuffer.html#aa9ad9e8941c4996351e9751912e2a683">destroy</a>();</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span> </div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>        <span class="keywordflow">if</span> (count &gt; 0) {</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>            mHandle =</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>                bgfx::createFrameBuffer(count, textureHandles, destroyTextures);</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span> </div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>            <span class="comment">// If we&#39;re not destroying textures via bgfx</span></div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>            <span class="comment">// (destroyTextures=false), but the caller wants us to manage them,</span></div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>            <span class="comment">// store them Note: bgfx&#39;s destroyTextures parameter handles</span></div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>            <span class="comment">// destruction automatically when set to true, so we only track if</span></div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>            <span class="comment">// bgfx will destroy them</span></div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>            <span class="keywordflow">if</span> (destroyTextures) {</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>                <span class="comment">// bgfx will destroy the textures, so we don&#39;t need to track</span></div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>                <span class="comment">// them</span></div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>                mOwnedTextures.clear();</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>            }</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>        }</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    }</div>
 </div>
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span></div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno"><a class="line" href="classvcl_1_1FrameBuffer.html#a0549d7fef3e6885beae949381ff37856">  178</a></span>    bgfx::FrameBufferHandle <a class="code hl_function" href="classvcl_1_1FrameBuffer.html#a0549d7fef3e6885beae949381ff37856">handle</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> mHandle; }</div>
-<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span></div>
-<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>    <span class="keyword">operator</span> bgfx::FrameBufferHandle()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> mHandle; }</div>
-<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span></div>
-<div class="foldopen" id="foldopen00195" data-start="{" data-end="}">
-<div class="line"><a id="l00195" name="l00195"></a><span class="lineno"><a class="line" href="classvcl_1_1FrameBuffer.html#a3f4518415b4c40d0abdb848bafc9dd98">  195</a></span>    bgfx::TextureHandle <a class="code hl_function" href="classvcl_1_1FrameBuffer.html#a3f4518415b4c40d0abdb848bafc9dd98">getTexture</a>(uint8_t attachment = 0)<span class="keyword"> const</span></div>
-<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span><span class="keyword">    </span>{</div>
-<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>        <span class="keywordflow">if</span> (bgfx::isValid(mHandle)) {</div>
-<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>            <span class="keywordflow">return</span> bgfx::getTexture(mHandle, attachment);</div>
-<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>        }</div>
-<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>        <span class="keywordflow">return</span> BGFX_INVALID_HANDLE;</div>
-<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>    }</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span></div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno"><a class="line" href="classvcl_1_1FrameBuffer.html#a0549d7fef3e6885beae949381ff37856">  179</a></span>    bgfx::FrameBufferHandle <a class="code hl_function" href="classvcl_1_1FrameBuffer.html#a0549d7fef3e6885beae949381ff37856">handle</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> mHandle; }</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span></div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>    <span class="keyword">operator</span> bgfx::FrameBufferHandle()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> mHandle; }</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span></div>
+<div class="foldopen" id="foldopen00196" data-start="{" data-end="}">
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno"><a class="line" href="classvcl_1_1FrameBuffer.html#a3f4518415b4c40d0abdb848bafc9dd98">  196</a></span>    bgfx::TextureHandle <a class="code hl_function" href="classvcl_1_1FrameBuffer.html#a3f4518415b4c40d0abdb848bafc9dd98">getTexture</a>(uint8_t attachment = 0)<span class="keyword"> const</span></div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>        <span class="keywordflow">if</span> (bgfx::isValid(mHandle)) {</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>            <span class="keywordflow">return</span> bgfx::getTexture(mHandle, attachment);</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>        }</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>        <span class="keywordflow">return</span> BGFX_INVALID_HANDLE;</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>    }</div>
 </div>
-<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>};</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>};</div>
 </div>
-<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span> </div>
-<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>} <span class="comment">// namespace vcl</span></div>
-<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span> </div>
-<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span><span class="preprocessor">#endif </span><span class="comment">// VCL_BGFX_BUFFERS_FRAME_BUFFER_H</span></div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span> </div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>} <span class="comment">// namespace vcl</span></div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span> </div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span><span class="preprocessor">#endif </span><span class="comment">// VCL_BGFX_BUFFERS_FRAME_BUFFER_H</span></div>
 <div class="ttc" id="aclassvcl_1_1Context_html_a06025b5b585e4d66c89e38d685571ff6"><div class="ttname"><a href="classvcl_1_1Context.html#a06025b5b585e4d66c89e38d685571ff6">vcl::Context::createOffscreenFramebuffer</a></div><div class="ttdeci">bgfx::FrameBufferHandle createOffscreenFramebuffer(uint16_t width, uint16_t height, bgfx::TextureFormat::Enum colorFormat=DEFAULT_COLOR_FORMAT, bgfx::TextureFormat::Enum depthFormat=defaultDepthFormat())</div><div class="ttdoc">Create a framebuffer with with 2 attachments (color and depth).</div><div class="ttdef"><b>Definition</b> context.cpp:175</div></div>
 <div class="ttc" id="aclassvcl_1_1Context_html_ad04872e399645c2db8bfd07fed57de2d"><div class="ttname"><a href="classvcl_1_1Context.html#ad04872e399645c2db8bfd07fed57de2d">vcl::Context::instance</a></div><div class="ttdeci">static Context &amp; instance(void *windowHandle=nullptr, void *displayHandle=nullptr, vcl::NativeWindowHandleType windowType=vcl::NativeWindowHandleType::DEFAULT)</div><div class="ttdoc">Return the context instance.</div><div class="ttdef"><b>Definition</b> context.cpp:411</div></div>
 <div class="ttc" id="aclassvcl_1_1FrameBuffer_html"><div class="ttname"><a href="classvcl_1_1FrameBuffer.html">vcl::FrameBuffer</a></div><div class="ttdoc">The FrameBuffer class manages the lifetime of a bgfx::FrameBufferHandle.</div><div class="ttdef"><b>Definition</b> frame_buffer.h:33</div></div>
-<div class="ttc" id="aclassvcl_1_1FrameBuffer_html_a0549d7fef3e6885beae949381ff37856"><div class="ttname"><a href="classvcl_1_1FrameBuffer.html#a0549d7fef3e6885beae949381ff37856">vcl::FrameBuffer::handle</a></div><div class="ttdeci">bgfx::FrameBufferHandle handle() const</div><div class="ttdoc">Get the raw bgfx framebuffer handle.</div><div class="ttdef"><b>Definition</b> frame_buffer.h:178</div></div>
-<div class="ttc" id="aclassvcl_1_1FrameBuffer_html_a087027dd23867df31cc67e3cc3bce1df"><div class="ttname"><a href="classvcl_1_1FrameBuffer.html#a087027dd23867df31cc67e3cc3bce1df">vcl::FrameBuffer::create</a></div><div class="ttdeci">void create(bgfx::TextureHandle *textureHandles, uint8_t count, bool destroyTextures=false)</div><div class="ttdoc">Creates a framebuffer from an array of texture handles.</div><div class="ttdef"><b>Definition</b> frame_buffer.h:149</div></div>
+<div class="ttc" id="aclassvcl_1_1FrameBuffer_html_a0549d7fef3e6885beae949381ff37856"><div class="ttname"><a href="classvcl_1_1FrameBuffer.html#a0549d7fef3e6885beae949381ff37856">vcl::FrameBuffer::handle</a></div><div class="ttdeci">bgfx::FrameBufferHandle handle() const</div><div class="ttdoc">Get the raw bgfx framebuffer handle.</div><div class="ttdef"><b>Definition</b> frame_buffer.h:179</div></div>
+<div class="ttc" id="aclassvcl_1_1FrameBuffer_html_a087027dd23867df31cc67e3cc3bce1df"><div class="ttname"><a href="classvcl_1_1FrameBuffer.html#a087027dd23867df31cc67e3cc3bce1df">vcl::FrameBuffer::create</a></div><div class="ttdeci">void create(bgfx::TextureHandle *textureHandles, uint8_t count, bool destroyTextures=false)</div><div class="ttdoc">Creates a framebuffer from an array of texture handles.</div><div class="ttdef"><b>Definition</b> frame_buffer.h:150</div></div>
 <div class="ttc" id="aclassvcl_1_1FrameBuffer_html_a0e82383a62bcce2783697fdde48224de"><div class="ttname"><a href="classvcl_1_1FrameBuffer.html#a0e82383a62bcce2783697fdde48224de">vcl::FrameBuffer::~FrameBuffer</a></div><div class="ttdeci">~FrameBuffer()</div><div class="ttdoc">Destructor.</div><div class="ttdef"><b>Definition</b> frame_buffer.h:51</div></div>
-<div class="ttc" id="aclassvcl_1_1FrameBuffer_html_a3f4518415b4c40d0abdb848bafc9dd98"><div class="ttname"><a href="classvcl_1_1FrameBuffer.html#a3f4518415b4c40d0abdb848bafc9dd98">vcl::FrameBuffer::getTexture</a></div><div class="ttdeci">bgfx::TextureHandle getTexture(uint8_t attachment=0) const</div><div class="ttdoc">Get a texture handle for a specific attachment.</div><div class="ttdef"><b>Definition</b> frame_buffer.h:195</div></div>
-<div class="ttc" id="aclassvcl_1_1FrameBuffer_html_a67015053e03a3ea3ed6e8c32438fba3e"><div class="ttname"><a href="classvcl_1_1FrameBuffer.html#a67015053e03a3ea3ed6e8c32438fba3e">vcl::FrameBuffer::create</a></div><div class="ttdeci">void create(uint16_t width, uint16_t height, bgfx::TextureFormat::Enum colorFormat=Context::DEFAULT_COLOR_FORMAT, bgfx::TextureFormat::Enum depthFormat=Context::defaultDepthFormat())</div><div class="ttdoc">Creates a simple offscreen framebuffer with color and depth attachments.</div><div class="ttdef"><b>Definition</b> frame_buffer.h:119</div></div>
+<div class="ttc" id="aclassvcl_1_1FrameBuffer_html_a3f4518415b4c40d0abdb848bafc9dd98"><div class="ttname"><a href="classvcl_1_1FrameBuffer.html#a3f4518415b4c40d0abdb848bafc9dd98">vcl::FrameBuffer::getTexture</a></div><div class="ttdeci">bgfx::TextureHandle getTexture(uint8_t attachment=0) const</div><div class="ttdoc">Get a texture handle for a specific attachment.</div><div class="ttdef"><b>Definition</b> frame_buffer.h:196</div></div>
+<div class="ttc" id="aclassvcl_1_1FrameBuffer_html_a67015053e03a3ea3ed6e8c32438fba3e"><div class="ttname"><a href="classvcl_1_1FrameBuffer.html#a67015053e03a3ea3ed6e8c32438fba3e">vcl::FrameBuffer::create</a></div><div class="ttdeci">void create(uint16_t width, uint16_t height, bgfx::TextureFormat::Enum colorFormat=Context::DEFAULT_COLOR_FORMAT, bgfx::TextureFormat::Enum depthFormat=Context::defaultDepthFormat())</div><div class="ttdoc">Creates a simple offscreen framebuffer with color and depth attachments.</div><div class="ttdef"><b>Definition</b> frame_buffer.h:120</div></div>
 <div class="ttc" id="aclassvcl_1_1FrameBuffer_html_a82982b68e2e849969db6bcd17f6ec881"><div class="ttname"><a href="classvcl_1_1FrameBuffer.html#a82982b68e2e849969db6bcd17f6ec881">vcl::FrameBuffer::operator=</a></div><div class="ttdeci">FrameBuffer &amp; operator=(FrameBuffer &amp;&amp;other) noexcept</div><div class="ttdoc">Move assignment operator.</div><div class="ttdef"><b>Definition</b> frame_buffer.h:70</div></div>
 <div class="ttc" id="aclassvcl_1_1FrameBuffer_html_aa6ce31bdf49bfab211c54c1c083f0597"><div class="ttname"><a href="classvcl_1_1FrameBuffer.html#aa6ce31bdf49bfab211c54c1c083f0597">vcl::FrameBuffer::swap</a></div><div class="ttdeci">void swap(FrameBuffer &amp;other)</div><div class="ttdoc">Swap the content of this object with another FrameBuffer object.</div><div class="ttdef"><b>Definition</b> frame_buffer.h:81</div></div>
 <div class="ttc" id="aclassvcl_1_1FrameBuffer_html_aa9ad9e8941c4996351e9751912e2a683"><div class="ttname"><a href="classvcl_1_1FrameBuffer.html#aa9ad9e8941c4996351e9751912e2a683">vcl::FrameBuffer::destroy</a></div><div class="ttdeci">void destroy()</div><div class="ttdoc">Destroy the framebuffer and any owned textures.</div><div class="ttdef"><b>Definition</b> frame_buffer.h:93</div></div>
 <div class="ttc" id="aclassvcl_1_1FrameBuffer_html_ad2a2eaafb7393c79299c98d6df1ac4c6"><div class="ttname"><a href="classvcl_1_1FrameBuffer.html#ad2a2eaafb7393c79299c98d6df1ac4c6">vcl::FrameBuffer::FrameBuffer</a></div><div class="ttdeci">FrameBuffer()=default</div><div class="ttdoc">Empty constructor.</div></div>
 <div class="ttc" id="aclassvcl_1_1FrameBuffer_html_adba1239b9d686caacf325d55bcd744db"><div class="ttname"><a href="classvcl_1_1FrameBuffer.html#adba1239b9d686caacf325d55bcd744db">vcl::FrameBuffer::FrameBuffer</a></div><div class="ttdeci">FrameBuffer(FrameBuffer &amp;&amp;other) noexcept</div><div class="ttdoc">Move constructor.</div><div class="ttdef"><b>Definition</b> frame_buffer.h:60</div></div>
-<div class="ttc" id="aclassvcl_1_1GenericBuffer_html_a43ce8a561af6d950b6f9cd089848b474"><div class="ttname"><a href="classvcl_1_1GenericBuffer.html#a43ce8a561af6d950b6f9cd089848b474">vcl::GenericBuffer&lt; bgfx::FrameBufferHandle &gt;::destroy</a></div><div class="ttdeci">void destroy()</div><div class="ttdef"><b>Definition</b> generic_buffer.h:44</div></div>
+<div class="ttc" id="aclassvcl_1_1GenericBuffer_html_a43ce8a561af6d950b6f9cd089848b474"><div class="ttname"><a href="classvcl_1_1GenericBuffer.html#a43ce8a561af6d950b6f9cd089848b474">vcl::GenericBuffer&lt; bgfx::FrameBufferHandle &gt;::destroy</a></div><div class="ttdeci">void destroy()</div><div class="ttdef"><b>Definition</b> generic_buffer.h:45</div></div>
 <div class="ttc" id="aclassvcl_1_1GenericBuffer_html_a5b91544706f2b378c20bf9c25cf70487"><div class="ttname"><a href="classvcl_1_1GenericBuffer.html#a5b91544706f2b378c20bf9c25cf70487">vcl::GenericBuffer&lt; bgfx::FrameBufferHandle &gt;::GenericBuffer</a></div><div class="ttdeci">GenericBuffer()=default</div></div>
-<div class="ttc" id="aclassvcl_1_1GenericBuffer_html_abc7ee65f855f1a2b9f9b410df309a19e"><div class="ttname"><a href="classvcl_1_1GenericBuffer.html#abc7ee65f855f1a2b9f9b410df309a19e">vcl::GenericBuffer&lt; bgfx::FrameBufferHandle &gt;::swap</a></div><div class="ttdeci">void swap(GenericBuffer &amp;other)</div><div class="ttdef"><b>Definition</b> generic_buffer.h:101</div></div>
+<div class="ttc" id="aclassvcl_1_1GenericBuffer_html_abc7ee65f855f1a2b9f9b410df309a19e"><div class="ttname"><a href="classvcl_1_1GenericBuffer.html#abc7ee65f855f1a2b9f9b410df309a19e">vcl::GenericBuffer&lt; bgfx::FrameBufferHandle &gt;::swap</a></div><div class="ttdeci">void swap(GenericBuffer &amp;other)</div><div class="ttdef"><b>Definition</b> generic_buffer.h:103</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

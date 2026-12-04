@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -420,7 +430,7 @@ $(function(){initNavTree('mesh__inertia_8h_source.html','',''); });
 <div class="ttc" id="aconceptvcl_1_1FaceConcept_html"><div class="ttname"><a href="conceptvcl_1_1FaceConcept.html">vcl::FaceConcept</a></div><div class="ttdoc">Concept that checks whether a type T is a Face element.</div><div class="ttdef"><b>Definition</b> face.h:189</div></div>
 <div class="ttc" id="agroup__core__polygon_html_ga09503104d504cadeface5469ba0c1053"><div class="ttname"><a href="group__core__polygon.html#ga09503104d504cadeface5469ba0c1053">vcl::faceNormal</a></div><div class="ttdeci">auto faceNormal(const FaceType &amp;f)</div><div class="ttdoc">Computes the normal of a face, without modifying the face. Works both for triangle and polygonal face...</div><div class="ttdef"><b>Definition</b> geometry.h:32</div></div>
 <div class="ttc" id="agroup__core__polygon_html_ga9fc3b9cae851d7a729f40dc2f4ebe824"><div class="ttname"><a href="group__core__polygon.html#ga9fc3b9cae851d7a729f40dc2f4ebe824">vcl::faceArea</a></div><div class="ttdeci">auto faceArea(const FaceType &amp;f)</div><div class="ttdoc">Computes the area of a face. Works both for triangle and polygonal faces, and it is optimized in case...</div><div class="ttdef"><b>Definition</b> geometry.h:94</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_gad26f6190556c13ddced02796ffbb6d1e"><div class="ttname"><a href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">vcl::ScalarType</a></div><div class="ttdeci">typename detail::ScalarTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ScalarType</div><div class="ttdoc">Extracts the fundamental scalar type (e.g. float, double) from a Vertex position, a Mesh,...</div><div class="ttdef"><b>Definition</b> traits.h:585</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_gad26f6190556c13ddced02796ffbb6d1e"><div class="ttname"><a href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">vcl::ScalarType</a></div><div class="ttdeci">typename detail::ScalarTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ScalarType</div><div class="ttdoc">Extracts the fundamental scalar type (e.g. float, double) from a Vertex position, a Mesh,...</div><div class="ttdef"><b>Definition</b> traits.h:587</div></div>
 <div class="ttc" id="agroup__space__core_html_ga00f4f7fa66273e0e1eba47c9ee3b4392"><div class="ttname"><a href="group__space__core.html#ga00f4f7fa66273e0e1eba47c9ee3b4392">vcl::Point3</a></div><div class="ttdeci">Point&lt; Scalar, 3 &gt; Point3</div><div class="ttdoc">A convenience alias for a 3-dimensional Point.</div><div class="ttdef"><b>Definition</b> point.h:738</div></div>
 <div class="ttc" id="agroup__space__core_html_gab73d65ed74ce258e7e1429a90b0ad2eb"><div class="ttname"><a href="group__space__core.html#gab73d65ed74ce258e7e1429a90b0ad2eb">vcl::Point3d</a></div><div class="ttdeci">Point3&lt; double &gt; Point3d</div><div class="ttdoc">A convenience alias for a 3-dimensional Point with double-precision floating-point components.</div><div class="ttdef"><b>Definition</b> point.h:773</div></div>
 </div><!-- fragment --></div><!-- contents -->

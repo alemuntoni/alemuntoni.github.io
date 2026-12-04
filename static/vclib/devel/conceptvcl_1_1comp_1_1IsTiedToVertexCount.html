@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -159,7 +169,7 @@ $(function(){initNavTree('conceptvcl_1_1comp_1_1IsTiedToVertexCount.html','','')
 <div class="line">        std::remove_cvref_t&lt;Comp&gt;::TIED_TO_VERTEX_COUNT</div>
 <div class="line">    } -&gt; std::convertible_to&lt;bool&gt;;</div>
 <div class="line">} &amp;&amp; std::remove_cvref_t&lt;Comp&gt;::TIED_TO_VERTEX_COUNT</div>
-<div class="ttc" id="aconceptvcl_1_1comp_1_1IsTiedToVertexCount_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1IsTiedToVertexCount.html">vcl::comp::IsTiedToVertexCount</a></div><div class="ttdoc">Concept that checks whether a component Comp is tied to the vertex count (has static constexpr bool T...</div><div class="ttdef"><b>Definition</b> component_predicates.h:154</div></div>
+<div class="ttc" id="aconceptvcl_1_1comp_1_1IsTiedToVertexCount_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1IsTiedToVertexCount.html">vcl::comp::IsTiedToVertexCount</a></div><div class="ttdoc">Concept that checks whether a component Comp is tied to the vertex count (has static constexpr bool T...</div><div class="ttdef"><b>Definition</b> component_predicates.h:172</div></div>
 </div><!-- fragment --><a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Concept that checks whether a component Comp is tied to the vertex count (has static constexpr bool TIED_TO_VERTEX_COUNT = true). </p>
 </div></div><!-- contents -->

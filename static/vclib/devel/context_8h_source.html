@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -335,9 +345,9 @@ $(function(){initNavTree('context_8h_source.html','',''); });
 <div class="ttc" id="aclassvcl_1_1Context_html_ab851c9abdf382cf764f9845817394092"><div class="ttname"><a href="classvcl_1_1Context.html#ab851c9abdf382cf764f9845817394092">vcl::Context::capabilites</a></div><div class="ttdeci">const bgfx::Caps &amp; capabilites() const</div><div class="ttdoc">Return the capabilities of the backend renderer.</div><div class="ttdef"><b>Definition</b> context.cpp:112</div></div>
 <div class="ttc" id="aclassvcl_1_1Context_html_ac2a413b318fbcfd391bd9122b907414f"><div class="ttname"><a href="classvcl_1_1Context.html#ac2a413b318fbcfd391bd9122b907414f">vcl::Context::renderType</a></div><div class="ttdeci">static bgfx::RendererType::Enum renderType()</div><div class="ttdoc">Return the backend renderer type used by bgfx.</div><div class="ttdef"><b>Definition</b> context.cpp:53</div></div>
 <div class="ttc" id="aclassvcl_1_1Context_html_ad04872e399645c2db8bfd07fed57de2d"><div class="ttname"><a href="classvcl_1_1Context.html#ad04872e399645c2db8bfd07fed57de2d">vcl::Context::instance</a></div><div class="ttdeci">static Context &amp; instance(void *windowHandle=nullptr, void *displayHandle=nullptr, vcl::NativeWindowHandleType windowType=vcl::NativeWindowHandleType::DEFAULT)</div><div class="ttdoc">Return the context instance.</div><div class="ttdef"><b>Definition</b> context.cpp:411</div></div>
-<div class="ttc" id="aclassvcl_1_1FontManager_html"><div class="ttname"><a href="classvcl_1_1FontManager.html">vcl::FontManager</a></div><div class="ttdoc">Manages loading, caching, and retrieval of fonts using bgfx.</div><div class="ttdef"><b>Definition</b> font_manager.h:29</div></div>
+<div class="ttc" id="aclassvcl_1_1FontManager_html"><div class="ttname"><a href="classvcl_1_1FontManager.html">vcl::FontManager</a></div><div class="ttdoc">Manages loading, caching, and retrieval of fonts using bgfx.</div><div class="ttdef"><b>Definition</b> font_manager.h:32</div></div>
 <div class="ttc" id="aclassvcl_1_1ProgramManager_html"><div class="ttname"><a href="classvcl_1_1ProgramManager.html">vcl::ProgramManager</a></div><div class="ttdoc">Manages the creation, retrieval, and lifetime of bgfx programs.</div><div class="ttdef"><b>Definition</b> program_manager.h:29</div></div>
-<div class="ttc" id="aclassvcl_1_1Uniform_html"><div class="ttname"><a href="classvcl_1_1Uniform.html">vcl::Uniform</a></div><div class="ttdoc">The Uniform class wraps a bgfx::UniformHandle and provides a simple interface to set the uniform data...</div><div class="ttdef"><b>Definition</b> uniform.h:28</div></div>
+<div class="ttc" id="aclassvcl_1_1Uniform_html"><div class="ttname"><a href="classvcl_1_1Uniform.html">vcl::Uniform</a></div><div class="ttdoc">The Uniform class wraps a bgfx::UniformHandle and provides a simple interface to set the uniform data...</div><div class="ttdef"><b>Definition</b> uniform.h:29</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

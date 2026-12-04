@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -165,8 +175,8 @@ $(function(){initNavTree('algorithms_2mesh_2stat_2selection_8h_source.html','','
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="keyword">auto</span> elementSelectionCount(<span class="keyword">const</span> MeshType&amp; m)</div>
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>{</div>
 <div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <span class="keyword">using </span><a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> = <span class="keyword">typename</span> MeshType::IndexType;</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a><span class="keyword">&gt;</span>(</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>        std::ranges::distance(m.template elements&lt;ELEM_ID&gt;() | <a class="code hl_variable" href="group__views.html#ga79db9a8da48a798780c1ac12af450be9">views::selected</a>));</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a><span class="keyword">&gt;</span>(std::ranges::distance(</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>        m.template elements&lt;ELEM_ID&gt;() | <a class="code hl_variable" href="group__views.html#ga79db9a8da48a798780c1ac12af450be9">views::selected</a>));</div>
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>}</div>
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span></div>
 <div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="keyword">template</span>&lt;MeshConcept MeshType&gt;</div>
@@ -205,8 +215,8 @@ $(function(){initNavTree('algorithms_2mesh_2stat_2selection_8h_source.html','','
 <div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>} <span class="comment">// namespace vcl</span></div>
 <div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span> </div>
 <div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span><span class="preprocessor">#endif </span><span class="comment">// VCL_ALGORITHMS_MESH_STAT_SELECTION_H</span></div>
-<div class="ttc" id="agroup__mesh__traits_html_ga416a1ba7d13e66d631aa764f2491c057"><div class="ttname"><a href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">vcl::IndexType</a></div><div class="ttdeci">typename detail::IndexTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type IndexType</div><div class="ttdoc">Extracts the index type (e.g. uint, uint64_t) from an Element, Container, or Mesh.</div><div class="ttdef"><b>Definition</b> traits.h:555</div></div>
-<div class="ttc" id="agroup__views_html_ga79db9a8da48a798780c1ac12af450be9"><div class="ttname"><a href="group__views.html#ga79db9a8da48a798780c1ac12af450be9">vcl::views::selected</a></div><div class="ttdeci">constexpr detail::SelectedView selected</div><div class="ttdoc">View adaptor that filters a range of elements, yielding only those that are selected.</div><div class="ttdef"><b>Definition</b> selection.h:90</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_ga416a1ba7d13e66d631aa764f2491c057"><div class="ttname"><a href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">vcl::IndexType</a></div><div class="ttdeci">typename detail::IndexTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type IndexType</div><div class="ttdoc">Extracts the index type (e.g. uint, uint64_t) from an Element, Container, or Mesh.</div><div class="ttdef"><b>Definition</b> traits.h:557</div></div>
+<div class="ttc" id="agroup__views_html_ga79db9a8da48a798780c1ac12af450be9"><div class="ttname"><a href="group__views.html#ga79db9a8da48a798780c1ac12af450be9">vcl::views::selected</a></div><div class="ttdeci">constexpr detail::SelectedView selected</div><div class="ttdoc">View adaptor that filters a range of elements, yielding only those that are selected.</div><div class="ttdef"><b>Definition</b> selection.h:94</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

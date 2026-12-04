@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -155,7 +165,7 @@ $(function(){initNavTree('conceptvcl_1_1QuadMeshConcept.html','',''); });
 <h2 id="header-conceptdef" class="groupheader">Concept definition</h2>
 <div class="fragment"><div class="line"><span class="keyword">template</span>&lt;<span class="keyword">typename</span> M&gt;</div>
 <div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="conceptvcl_1_1QuadMeshConcept.html">vcl::QuadMeshConcept</a> =  <a class="code hl_concept" href="conceptvcl_1_1FaceMeshConcept.html">FaceMeshConcept&lt;M&gt;</a> &amp;&amp; <a class="code hl_concept" href="conceptvcl_1_1HasQuads.html">HasQuads&lt;M&gt;</a></div>
-<div class="ttc" id="aconceptvcl_1_1FaceMeshConcept_html"><div class="ttname"><a href="conceptvcl_1_1FaceMeshConcept.html">vcl::FaceMeshConcept</a></div><div class="ttdoc">Concept that checks whether a type is a Mesh with faces.</div><div class="ttdef"><b>Definition</b> base.h:61</div></div>
+<div class="ttc" id="aconceptvcl_1_1FaceMeshConcept_html"><div class="ttname"><a href="conceptvcl_1_1FaceMeshConcept.html">vcl::FaceMeshConcept</a></div><div class="ttdoc">Concept that checks whether a type is a Mesh with faces.</div><div class="ttdef"><b>Definition</b> base.h:62</div></div>
 <div class="ttc" id="aconceptvcl_1_1HasQuads_html"><div class="ttname"><a href="conceptvcl_1_1HasQuads.html">vcl::HasQuads</a></div><div class="ttdoc">Concept that checks whether a Mesh has quadrilateral faces.</div><div class="ttdef"><b>Definition</b> face.h:34</div></div>
 <div class="ttc" id="aconceptvcl_1_1QuadMeshConcept_html"><div class="ttname"><a href="conceptvcl_1_1QuadMeshConcept.html">vcl::QuadMeshConcept</a></div><div class="ttdoc">Concept that checks whether a type is a quadrilateral Mesh.</div><div class="ttdef"><b>Definition</b> face.h:61</div></div>
 </div><!-- fragment --><a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>

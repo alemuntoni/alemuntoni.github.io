@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -385,7 +395,7 @@ Private Types</h2></td></tr>
 <tr class="memitem:a8e3062f6fc30533d48a2c3a4062c7a14" id="r_a8e3062f6fc30533d48a2c3a4062c7a14"><td class="memTemplParams" colspan="2"><a id="a8e3062f6fc30533d48a2c3a4062c7a14" name="a8e3062f6fc30533d48a2c3a4062c7a14"></a>
 template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a8e3062f6fc30533d48a2c3a4062c7a14 template"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><b>Rebound</b> = mesh::detail::RebindContainer&lt;T, Mesh&lt;Args...&gt;&gt;</td></tr>
-<tr class="memitem:a7868d09013040add5d31e5961872b15c" id="r_a7868d09013040add5d31e5961872b15c"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7868d09013040add5d31e5961872b15c">VertexContainerType</a></td></tr>
+<tr class="memitem:a0b5e0ab3550a78a707d5d75a681fa4a5" id="r_a0b5e0ab3550a78a707d5d75a681fa4a5"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0b5e0ab3550a78a707d5d75a681fa4a5">VertexContainerType</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
@@ -556,8 +566,8 @@ template&lt;typename... Args&gt; </div>
 </div><!-- fragment --> 
 </div>
 </div>
-<a id="a7868d09013040add5d31e5961872b15c" name="a7868d09013040add5d31e5961872b15c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7868d09013040add5d31e5961872b15c">&#9670;&#160;</a></span>VertexContainerType</h2>
+<a id="a0b5e0ab3550a78a707d5d75a681fa4a5" name="a0b5e0ab3550a78a707d5d75a681fa4a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0b5e0ab3550a78a707d5d75a681fa4a5">&#9670;&#160;</a></span>VertexContainerType</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -577,8 +587,8 @@ template&lt;typename... Args&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<b>Initial value:</b><div class="fragment"><div class="line"> </div>
-<div class="line">        <span class="keyword">typename</span> mesh::detail::FindContainer&lt;ElemId::VERTEX, Rebound&lt;Args&gt;...&gt;<a class="code hl_class" href="structvcl_1_1FilterTypesByCondition.html">::type</a></div>
+<b>Initial value:</b><div class="fragment"><div class="line"> <span class="keyword">typename</span> mesh::detail::</div>
+<div class="line">        FindContainer&lt;ElemId::VERTEX, Rebound&lt;Args&gt;...&gt;<a class="code hl_class" href="structvcl_1_1FilterTypesByCondition.html">::type</a></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -2269,7 +2279,7 @@ requires (<a class="el" href="#a7d0840e67b91bd20317a51e7a1295c11">hasElementComp
 <div class="line">    <a class="code hl_function" href="#af051929f4a67afa71a9781f76e3ebba3">serializeElementCustomComponentsOfType</a>&lt;</div>
 <div class="line">        ElemId::VERTEX, <span class="keywordtype">float</span>&gt;(os);</div>
 <div class="line">os.close();</div>
-<div class="ttc" id="aclassvcl_1_1Mesh_html_af051929f4a67afa71a9781f76e3ebba3"><div class="ttname"><a href="#af051929f4a67afa71a9781f76e3ebba3">vcl::Mesh::serializeElementCustomComponentsOfType</a></div><div class="ttdeci">void serializeElementCustomComponentsOfType(std::ostream &amp;os) const</div><div class="ttdoc">Serializes the custom components of type CompType of the element with ID ELEM_ID.</div><div class="ttdef"><b>Definition</b> mesh.h:1206</div></div>
+<div class="ttc" id="aclassvcl_1_1Mesh_html_af051929f4a67afa71a9781f76e3ebba3"><div class="ttname"><a href="#af051929f4a67afa71a9781f76e3ebba3">vcl::Mesh::serializeElementCustomComponentsOfType</a></div><div class="ttdeci">void serializeElementCustomComponentsOfType(std::ostream &amp;os) const</div><div class="ttdoc">Serializes the custom components of type CompType of the element with ID ELEM_ID.</div><div class="ttdef"><b>Definition</b> mesh.h:1205</div></div>
 </div><!-- fragment --><dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">ELEM_ID</td><td>the ID of the element. </td></tr>
@@ -2396,7 +2406,7 @@ template&lt;typename T, typename ExpectedIndex&gt; </div>
 <div class="line">            <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
 <div class="line">        }</div>
 <div class="line">    }()</div>
-<div class="ttc" id="aconceptvcl_1_1mesh_1_1ElementContainerConcept_html"><div class="ttname"><a href="conceptvcl_1_1mesh_1_1ElementContainerConcept.html">vcl::mesh::ElementContainerConcept</a></div><div class="ttdoc">Concept that checks whether a type T is an ElementContainer.</div><div class="ttdef"><b>Definition</b> element_container.h:1575</div></div>
+<div class="ttc" id="aconceptvcl_1_1mesh_1_1ElementContainerConcept_html"><div class="ttname"><a href="conceptvcl_1_1mesh_1_1ElementContainerConcept.html">vcl::mesh::ElementContainerConcept</a></div><div class="ttdoc">Concept that checks whether a type T is an ElementContainer.</div><div class="ttdef"><b>Definition</b> element_container.h:1588</div></div>
 </div><!-- fragment -->
 </div>
 </div>

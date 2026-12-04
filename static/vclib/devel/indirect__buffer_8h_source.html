@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -193,9 +203,9 @@ $(function(){initNavTree('indirect__buffer_8h_source.html','',''); });
 <div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>} <span class="comment">// namespace vcl</span></div>
 <div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="preprocessor">#endif </span><span class="comment">// VCL_BGFX_BUFFERS_INDIRECT_BUFFER_H</span></div>
-<div class="ttc" id="aclassvcl_1_1GenericBuffer_html_a43ce8a561af6d950b6f9cd089848b474"><div class="ttname"><a href="classvcl_1_1GenericBuffer.html#a43ce8a561af6d950b6f9cd089848b474">vcl::GenericBuffer&lt; bgfx::IndirectBufferHandle &gt;::destroy</a></div><div class="ttdeci">void destroy()</div><div class="ttdef"><b>Definition</b> generic_buffer.h:44</div></div>
+<div class="ttc" id="aclassvcl_1_1GenericBuffer_html_a43ce8a561af6d950b6f9cd089848b474"><div class="ttname"><a href="classvcl_1_1GenericBuffer.html#a43ce8a561af6d950b6f9cd089848b474">vcl::GenericBuffer&lt; bgfx::IndirectBufferHandle &gt;::destroy</a></div><div class="ttdeci">void destroy()</div><div class="ttdef"><b>Definition</b> generic_buffer.h:45</div></div>
 <div class="ttc" id="aclassvcl_1_1GenericBuffer_html_a5b91544706f2b378c20bf9c25cf70487"><div class="ttname"><a href="classvcl_1_1GenericBuffer.html#a5b91544706f2b378c20bf9c25cf70487">vcl::GenericBuffer&lt; bgfx::IndirectBufferHandle &gt;::GenericBuffer</a></div><div class="ttdeci">GenericBuffer()=default</div></div>
-<div class="ttc" id="aclassvcl_1_1GenericBuffer_html_abc7ee65f855f1a2b9f9b410df309a19e"><div class="ttname"><a href="classvcl_1_1GenericBuffer.html#abc7ee65f855f1a2b9f9b410df309a19e">vcl::GenericBuffer&lt; bgfx::IndirectBufferHandle &gt;::swap</a></div><div class="ttdeci">void swap(GenericBuffer &amp;other)</div><div class="ttdef"><b>Definition</b> generic_buffer.h:101</div></div>
+<div class="ttc" id="aclassvcl_1_1GenericBuffer_html_abc7ee65f855f1a2b9f9b410df309a19e"><div class="ttname"><a href="classvcl_1_1GenericBuffer.html#abc7ee65f855f1a2b9f9b410df309a19e">vcl::GenericBuffer&lt; bgfx::IndirectBufferHandle &gt;::swap</a></div><div class="ttdeci">void swap(GenericBuffer &amp;other)</div><div class="ttdef"><b>Definition</b> generic_buffer.h:103</div></div>
 <div class="ttc" id="aclassvcl_1_1IndirectBuffer_html_a129b011b0a426e53f00894bced408827"><div class="ttname"><a href="classvcl_1_1IndirectBuffer.html#a129b011b0a426e53f00894bced408827">vcl::IndirectBuffer::create</a></div><div class="ttdeci">void create(uint num)</div><div class="ttdoc">Creates the indirect buffer with the given number of indirect calls.</div><div class="ttdef"><b>Definition</b> indirect_buffer.h:38</div></div>
 <div class="ttc" id="aclassvcl_1_1IndirectBuffer_html_a131b1dcf2da17d612f732d8eb3e9b3b8"><div class="ttname"><a href="classvcl_1_1IndirectBuffer.html#a131b1dcf2da17d612f732d8eb3e9b3b8">vcl::IndirectBuffer::handle</a></div><div class="ttdeci">bgfx::IndirectBufferHandle handle() const</div><div class="ttdoc">Returns the handle of the indirect buffer.</div><div class="ttdef"><b>Definition</b> indirect_buffer.h:49</div></div>
 <div class="ttc" id="aclassvcl_1_1IndirectBuffer_html_a766a55fe5833dc3b5d100d11a84e2257"><div class="ttname"><a href="classvcl_1_1IndirectBuffer.html#a766a55fe5833dc3b5d100d11a84e2257">vcl::IndirectBuffer::IndirectBuffer</a></div><div class="ttdeci">IndirectBuffer()=default</div><div class="ttdoc">Empty constructor.</div></div>

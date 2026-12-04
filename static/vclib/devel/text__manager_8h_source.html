@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -165,47 +175,59 @@ $(function(){initNavTree('text__manager_8h_source.html','',''); });
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;string&gt;</span></div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">namespace </span>vcl {</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
-<div class="foldopen" id="foldopen00020" data-start="{" data-end="};">
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="classvcl_1_1TextManager.html">   20</a></span><span class="keyword">class </span>TextManager</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>{</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    bgfx::TextBufferManager* mTextBufferManager = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    bgfx::TextBufferHandle   mStaticText;</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    bgfx::TextBufferHandle   mTransientText;</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    bgfx::FontHandle mCurrentFont = BGFX_INVALID_HANDLE;</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    TextManager();</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    ~TextManager();</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <span class="keywordtype">void</span> init();</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keywordtype">void</span> loadFont(<span class="keyword">const</span> std::string&amp; filePath, <span class="keyword">const</span> std::string&amp; fontName);</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="keywordtype">void</span> clear();</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="keywordtype">void</span> setCurrentFont(VclFont::Enum font, uint16_t fontSize);</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="keywordtype">void</span> setCurrentFont(<span class="keyword">const</span> std::string&amp; fontName, uint16_t fontSize);</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="keywordtype">void</span> appendTransientText(</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        <span class="keyword">const</span> <a class="code hl_typedef" href="group__space__core.html#ga5bdf7581179ad35f96af589ef73ddb47">vcl::Point2f</a>&amp; pos,</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        <span class="keyword">const</span> std::string&amp;  text,</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        <span class="keyword">const</span> <a class="code hl_class" href="classvcl_1_1Color.html">vcl::Color</a>&amp;   color = vcl::Color::Black);</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span></div>
+<div class="foldopen" id="foldopen00040" data-start="{" data-end="};">
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="classvcl_1_1TextManager.html">   40</a></span><span class="keyword">class </span><a class="code hl_function" href="classvcl_1_1TextManager.html#a06f41b9f79dcc7409357b9cff29f6c58">TextManager</a></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>{</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    bgfx::TextBufferManager* mTextBufferManager = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    bgfx::TextBufferHandle   mStaticText;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    bgfx::TextBufferHandle   mTransientText;</div>
 <div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keywordtype">void</span> appendStaticText(</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        <span class="keyword">const</span> <a class="code hl_typedef" href="group__space__core.html#ga5bdf7581179ad35f96af589ef73ddb47">vcl::Point2f</a>&amp; pos,</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>        <span class="keyword">const</span> std::string&amp;  text,</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        <span class="keyword">const</span> <a class="code hl_class" href="classvcl_1_1Color.html">vcl::Color</a>&amp;   color = vcl::Color::Black);</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keywordtype">void</span> submit(uint viewId);</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>};</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    std::string mCurrentFontName;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    uint16_t    mCurrentFontSize = 20;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <a class="code hl_function" href="classvcl_1_1TextManager.html#a06f41b9f79dcc7409357b9cff29f6c58">TextManager</a>();</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <a class="code hl_function" href="classvcl_1_1TextManager.html#a1e3ea7547c8cd95ab9f6d30bbdec0367">~TextManager</a>();</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1TextManager.html#ae74e2b7f15f9c6ac611ada30fd4183f5">init</a>();</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1TextManager.html#a0c8e9bbc59c414bafd58041206b1ad7e">loadFont</a>(<span class="keyword">const</span> std::string&amp; filePath, <span class="keyword">const</span> std::string&amp; fontName);</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span></div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1TextManager.html#a64c96256a2081dc16c0b3240bb13bf43">clear</a>();</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span></div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1TextManager.html#a26203cf8724e5fd6a9fb8f578f51042d">setCurrentFont</a>(VclFont::Enum font, uint16_t fontSize);</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span></div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1TextManager.html#a26203cf8724e5fd6a9fb8f578f51042d">setCurrentFont</a>(<span class="keyword">const</span> std::string&amp; fontName, uint16_t fontSize);</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span></div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1TextManager.html#a50f65432aa54e89d1fdefe74717334ae">appendTransientText</a>(</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        <span class="keyword">const</span> <a class="code hl_typedef" href="group__space__core.html#ga5bdf7581179ad35f96af589ef73ddb47">vcl::Point2f</a>&amp; pos,</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        <span class="keyword">const</span> std::string&amp;  text,</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        <span class="keyword">const</span> <a class="code hl_class" href="classvcl_1_1Color.html">vcl::Color</a>&amp;   color = vcl::Color::Black);</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span></div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1TextManager.html#a7ca60e8d6b2c1434a54a1e97736cb875">appendStaticText</a>(</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>        <span class="keyword">const</span> <a class="code hl_typedef" href="group__space__core.html#ga5bdf7581179ad35f96af589ef73ddb47">vcl::Point2f</a>&amp; pos,</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        <span class="keyword">const</span> std::string&amp;  text,</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>        <span class="keyword">const</span> <a class="code hl_class" href="classvcl_1_1Color.html">vcl::Color</a>&amp;   color = vcl::Color::Black);</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span></div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1TextManager.html#a30ff89804d5b31005d48a064e11d2567">submit</a>(uint viewId);</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>};</div>
 </div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>} <span class="comment">// namespace vcl</span></div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="preprocessor">#endif </span><span class="comment">// VCL_BGFX_TEXT_TEXT_MANAGER_H</span></div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span> </div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>} <span class="comment">// namespace vcl</span></div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span> </div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span><span class="preprocessor">#endif </span><span class="comment">// VCL_BGFX_TEXT_TEXT_MANAGER_H</span></div>
 <div class="ttc" id="aclassvcl_1_1Color_html"><div class="ttname"><a href="classvcl_1_1Color.html">vcl::Color</a></div><div class="ttdoc">The Color class represents a 32 bit color.</div><div class="ttdef"><b>Definition</b> color.h:37</div></div>
+<div class="ttc" id="aclassvcl_1_1TextManager_html_a06f41b9f79dcc7409357b9cff29f6c58"><div class="ttname"><a href="classvcl_1_1TextManager.html#a06f41b9f79dcc7409357b9cff29f6c58">vcl::TextManager::TextManager</a></div><div class="ttdeci">TextManager()</div><div class="ttdoc">Constructs an uninitialized TextManager.</div><div class="ttdef"><b>Definition</b> text_manager.cpp:14</div></div>
+<div class="ttc" id="aclassvcl_1_1TextManager_html_a0c8e9bbc59c414bafd58041206b1ad7e"><div class="ttname"><a href="classvcl_1_1TextManager.html#a0c8e9bbc59c414bafd58041206b1ad7e">vcl::TextManager::loadFont</a></div><div class="ttdeci">void loadFont(const std::string &amp;filePath, const std::string &amp;fontName)</div><div class="ttdoc">Loads a TrueType font file from disk and registers it under the given font name.</div><div class="ttdef"><b>Definition</b> text_manager.cpp:41</div></div>
+<div class="ttc" id="aclassvcl_1_1TextManager_html_a1e3ea7547c8cd95ab9f6d30bbdec0367"><div class="ttname"><a href="classvcl_1_1TextManager.html#a1e3ea7547c8cd95ab9f6d30bbdec0367">vcl::TextManager::~TextManager</a></div><div class="ttdeci">~TextManager()</div><div class="ttdoc">Destructor. Destroys the managed static and transient text buffers and frees the underlying bgfx::Tex...</div><div class="ttdef"><b>Definition</b> text_manager.cpp:18</div></div>
+<div class="ttc" id="aclassvcl_1_1TextManager_html_a26203cf8724e5fd6a9fb8f578f51042d"><div class="ttname"><a href="classvcl_1_1TextManager.html#a26203cf8724e5fd6a9fb8f578f51042d">vcl::TextManager::setCurrentFont</a></div><div class="ttdeci">void setCurrentFont(VclFont::Enum font, uint16_t fontSize)</div><div class="ttdoc">Sets the active font using a predefined embedded font enum and sets its size.</div><div class="ttdef"><b>Definition</b> text_manager.cpp:54</div></div>
+<div class="ttc" id="aclassvcl_1_1TextManager_html_a30ff89804d5b31005d48a064e11d2567"><div class="ttname"><a href="classvcl_1_1TextManager.html#a30ff89804d5b31005d48a064e11d2567">vcl::TextManager::submit</a></div><div class="ttdeci">void submit(uint viewId)</div><div class="ttdoc">Submits both transient and static text buffers to the specified bgfx view for rendering,...</div><div class="ttdef"><b>Definition</b> text_manager.cpp:95</div></div>
+<div class="ttc" id="aclassvcl_1_1TextManager_html_a50f65432aa54e89d1fdefe74717334ae"><div class="ttname"><a href="classvcl_1_1TextManager.html#a50f65432aa54e89d1fdefe74717334ae">vcl::TextManager::appendTransientText</a></div><div class="ttdeci">void appendTransientText(const vcl::Point2f &amp;pos, const std::string &amp;text, const vcl::Color &amp;color=vcl::Color::Black)</div><div class="ttdoc">Appends single-frame (transient) text to be drawn at the given 2D position.</div><div class="ttdef"><b>Definition</b> text_manager.cpp:67</div></div>
+<div class="ttc" id="aclassvcl_1_1TextManager_html_a64c96256a2081dc16c0b3240bb13bf43"><div class="ttname"><a href="classvcl_1_1TextManager.html#a64c96256a2081dc16c0b3240bb13bf43">vcl::TextManager::clear</a></div><div class="ttdeci">void clear()</div><div class="ttdoc">Clears both the static and transient text buffers.</div><div class="ttdef"><b>Definition</b> text_manager.cpp:48</div></div>
+<div class="ttc" id="aclassvcl_1_1TextManager_html_a7ca60e8d6b2c1434a54a1e97736cb875"><div class="ttname"><a href="classvcl_1_1TextManager.html#a7ca60e8d6b2c1434a54a1e97736cb875">vcl::TextManager::appendStaticText</a></div><div class="ttdeci">void appendStaticText(const vcl::Point2f &amp;pos, const std::string &amp;text, const vcl::Color &amp;color=vcl::Color::Black)</div><div class="ttdoc">Appends persistent (static) text to be drawn at the given 2D position.</div><div class="ttdef"><b>Definition</b> text_manager.cpp:81</div></div>
+<div class="ttc" id="aclassvcl_1_1TextManager_html_ae74e2b7f15f9c6ac611ada30fd4183f5"><div class="ttname"><a href="classvcl_1_1TextManager.html#ae74e2b7f15f9c6ac611ada30fd4183f5">vcl::TextManager::init</a></div><div class="ttdeci">void init()</div><div class="ttdoc">Initializes the internal bgfx::TextBufferManager and allocates static and transient text buffers usin...</div><div class="ttdef"><b>Definition</b> text_manager.cpp:27</div></div>
 <div class="ttc" id="agroup__space__core_html_ga5bdf7581179ad35f96af589ef73ddb47"><div class="ttname"><a href="group__space__core.html#ga5bdf7581179ad35f96af589ef73ddb47">vcl::Point2f</a></div><div class="ttdeci">Point2&lt; float &gt; Point2f</div><div class="ttdoc">A convenience alias for a 2-dimensional Point with floating-point components.</div><div class="ttdef"><b>Definition</b> point.h:712</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

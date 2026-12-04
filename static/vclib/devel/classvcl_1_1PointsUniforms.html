@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -162,7 +172,7 @@ Static Public Member Functions</h2></td></tr>
 <tr class="memitem:aa6e41ea6ee43392638e9b8a57ad5c895" id="r_aa6e41ea6ee43392638e9b8a57ad5c895"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa6e41ea6ee43392638e9b8a57ad5c895">setGeneralColor</a> (const <a class="el" href="classvcl_1_1Color.html">vcl::Color</a> &amp;color)</td></tr>
 <tr class="memdesc:aa6e41ea6ee43392638e9b8a57ad5c895"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the general color for points.  <br /></td></tr>
 <tr class="memitem:abe1b0a24468c940dda6469c0b543cd4c" id="r_abe1b0a24468c940dda6469c0b543cd4c"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abe1b0a24468c940dda6469c0b543cd4c">setId</a> (uint32_t id)</td></tr>
-<tr class="memdesc:abe1b0a24468c940dda6469c0b543cd4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the object ID for points.  <br /></td></tr>
+<tr class="memdesc:abe1b0a24468c940dda6469c0b543cd4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the ID for picking.  <br /></td></tr>
 <tr class="memitem:a57dc6515d9a863315db29f9b4946f8f2" id="r_a57dc6515d9a863315db29f9b4946f8f2"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a57dc6515d9a863315db29f9b4946f8f2">setSelectionColor</a> (const <a class="el" href="classvcl_1_1Color.html">vcl::Color</a> &amp;color)</td></tr>
 <tr class="memdesc:a57dc6515d9a863315db29f9b4946f8f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the selection color for points.  <br /></td></tr>
 <tr class="memitem:ab87a75dc3d18b8a6dcf5b468d904092f" id="r_ab87a75dc3d18b8a6dcf5b468d904092f"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab87a75dc3d18b8a6dcf5b468d904092f">setWidth</a> (float width)</td></tr>
@@ -296,10 +306,10 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Sets the object ID for points. </p>
+<p>Sets the ID for picking. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">id</td><td>The object ID. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">id</td><td>The packed ID (lower 16 bits: objectId, upper 16 bits: customId). </td></tr>
   </table>
   </dd>
 </dl>

@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -321,7 +331,7 @@ template&lt;typename Scalar = double, std::unsigned_integral Index = uint&gt; </
 <div class="line">    edge::OptionalQuality&lt;Scalar&gt;,</div>
 <div class="line">    edge::OptionalAdjacentEdges&lt;Index&gt;,</div>
 <div class="line">    edge::CustomComponents&gt;</div>
-<div class="ttc" id="astructvcl_1_1EdgeComponents_html"><div class="ttname"><a href="structvcl_1_1EdgeComponents.html">vcl::EdgeComponents</a></div><div class="ttdoc">The EdgeComponents struct defines a type-wrapper for the components of an Edge, checking at compile-t...</div><div class="ttdef"><b>Definition</b> edge.h:109</div></div>
+<div class="ttc" id="astructvcl_1_1EdgeComponents_html"><div class="ttname"><a href="structvcl_1_1EdgeComponents.html">vcl::EdgeComponents</a></div><div class="ttdoc">The EdgeComponents struct defines a type-wrapper for the components of an Edge, checking at compile-t...</div><div class="ttdef"><b>Definition</b> edge.h:107</div></div>
 </div><!-- fragment -->
 <p>The <a class="el" href="structvcl_1_1EdgeComponents.html" title="The EdgeComponents struct defines a type-wrapper for the components of an Edge, checking at compile-t...">EdgeComponents</a> type used by the <a class="el" href="#ga43a3042835f21c6dd2bd25719a7e4971" title="The EdgeMeshT class is a mesh class that represents a mesh that stores only vertices and edges (no fa...">EdgeMeshT</a> class. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>

@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -169,8 +179,8 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>onPaint</b> ()</td></
 <tr class="memdesc:af8f94af541edbfb6e01f8904b7f3bc24"><td class="mdescLeft">&#160;</td><td class="mdescRight">Automatically called by the DerivedRenderApp when the window asks to repaint. <br /></td></tr>
 <tr class="memitem:ad8581b008848df2530d01e2eee2e194d" id="r_ad8581b008848df2530d01e2eee2e194d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad8581b008848df2530d01e2eee2e194d">onReadDepth</a> (const <a class="el" href="group__space__core.html#gabcd1d34238352136246bc056ee8672e1">Point2i</a> &amp;point, CallbackReadBuffer callback=nullptr)</td></tr>
 <tr class="memdesc:ad8581b008848df2530d01e2eee2e194d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Automatically called by the DerivedRenderApp when a drawer asks to read the depth buffer at a specific point.  <br /></td></tr>
-<tr class="memitem:a597ead311f9f6929b6038aa630279be8" id="r_a597ead311f9f6929b6038aa630279be8"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a597ead311f9f6929b6038aa630279be8">onReadId</a> (const <a class="el" href="group__space__core.html#gabcd1d34238352136246bc056ee8672e1">Point2i</a> &amp;point, CallbackReadBuffer callback=nullptr)</td></tr>
-<tr class="memdesc:a597ead311f9f6929b6038aa630279be8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Automatically called by the DerivedRenderApp when a drawer asks to read the ID at a specific point.  <br /></td></tr>
+<tr class="memitem:a98458514e3781f0d039492a25ef6a377" id="r_a98458514e3781f0d039492a25ef6a377"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a98458514e3781f0d039492a25ef6a377">onReadId</a> (const <a class="el" href="group__space__core.html#gabcd1d34238352136246bc056ee8672e1">Point2i</a> &amp;point, CallbackReadBuffer callback=nullptr, uint radius=0)</td></tr>
+<tr class="memdesc:a98458514e3781f0d039492a25ef6a377"><td class="mdescLeft">&#160;</td><td class="mdescRight">Automatically called by the DerivedRenderApp when a drawer asks to read the ID at a specific point.  <br /></td></tr>
 <tr class="memitem:a6c625e5568929b0c42f6f51047e54d2d" id="r_a6c625e5568929b0c42f6f51047e54d2d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6c625e5568929b0c42f6f51047e54d2d">onResize</a> (uint width, uint height)</td></tr>
 <tr class="memdesc:a6c625e5568929b0c42f6f51047e54d2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Automatically called by the DerivedRenderApp when the window is resized.  <br /></td></tr>
 <tr class="memitem:a95a6c0e683bae97aada6ef80c1fdd4d5" id="r_a95a6c0e683bae97aada6ef80c1fdd4d5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a95a6c0e683bae97aada6ef80c1fdd4d5">onScreenshot</a> (const std::string &amp;filename, uint multiplier=1)</td></tr>
@@ -301,8 +311,8 @@ template&lt;typename DerivedRenderApp&gt; </div>
 
 </div>
 </div>
-<a id="a597ead311f9f6929b6038aa630279be8" name="a597ead311f9f6929b6038aa630279be8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a597ead311f9f6929b6038aa630279be8">&#9670;&#160;</a></span>onReadId()</h2>
+<a id="a98458514e3781f0d039492a25ef6a377" name="a98458514e3781f0d039492a25ef6a377"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98458514e3781f0d039492a25ef6a377">&#9670;&#160;</a></span>onReadId()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -320,7 +330,12 @@ template&lt;typename DerivedRenderApp&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">CallbackReadBuffer</td>          <td class="paramname"><span class="paramname"><em>callback</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
+          <td class="paramtype">CallbackReadBuffer</td>          <td class="paramname"><span class="paramname"><em>callback</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint</td>          <td class="paramname"><span class="paramname"><em>radius</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -333,8 +348,9 @@ template&lt;typename DerivedRenderApp&gt; </div>
 <p>Automatically called by the DerivedRenderApp when a drawer asks to read the ID at a specific point. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">point</td><td>The point where the ID must be read. </td></tr>
-    <tr><td class="paramname">callback</td><td>The callback function that will be called when the ID is read. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">point</td><td>The point where the ID must be read. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">callback</td><td>The callback function that will be called when the ID is read. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">radius</td><td>The radius of the area around the point where the ID must be read. If radius is 0, only the point is read. </td></tr>
   </table>
   </dd>
 </dl>

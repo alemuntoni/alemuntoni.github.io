@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -220,7 +230,7 @@ $(function(){initNavTree('icosahedron_8h_source.html','',''); });
 <div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
 <div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span><span class="preprocessor">#endif </span><span class="comment">// VCL_ALGORITHMS_MESH_CREATE_ICOSAHEDRON_H</span></div>
 <div class="ttc" id="agroup__create_html_ga6cf9b8ea5cd197d17f2a1bcf68c89050"><div class="ttname"><a href="group__create.html#ga6cf9b8ea5cd197d17f2a1bcf68c89050">vcl::createIcosahedron</a></div><div class="ttdeci">MeshType createIcosahedron(bool normalizeVertices=false)</div><div class="ttdoc">Creates and returns an icosahedron mesh.</div><div class="ttdef"><b>Definition</b> icosahedron.h:27</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_gae532b224f9433f1f087dec64f772c989"><div class="ttname"><a href="group__mesh__traits.html#gae532b224f9433f1f087dec64f772c989">vcl::PositionType</a></div><div class="ttdeci">typename detail::PositionTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type PositionType</div><div class="ttdoc">Extracts the 3D position type (e.g. Point3f, Point3d) from a Vertex or a Mesh.</div><div class="ttdef"><b>Definition</b> traits.h:575</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_gae532b224f9433f1f087dec64f772c989"><div class="ttname"><a href="group__mesh__traits.html#gae532b224f9433f1f087dec64f772c989">vcl::PositionType</a></div><div class="ttdeci">typename detail::PositionTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type PositionType</div><div class="ttdoc">Extracts the 3D position type (e.g. Point3f, Point3d) from a Vertex or a Mesh.</div><div class="ttdef"><b>Definition</b> traits.h:577</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

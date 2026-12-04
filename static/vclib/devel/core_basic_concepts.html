@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -156,11 +166,11 @@ Let's start</h1>
 <div class="line"> </div>
 <div class="line"><a class="code hl_typedef" href="group__meshes.html#ga0e86b95b1923b4ddc2ad17f176c516ee">vcl::TriMesh</a> myTriMesh;</div>
 <div class="line"> </div>
-<div class="line"><a class="code hl_function" href="group__load__mesh.html#gae21495ee10c361e020eab171bd4dd48d">vcl::loadMesh</a>(myTriMesh, <span class="stringliteral">&quot;bunny.ply&quot;</span>);</div>
-<div class="ttc" id="agroup__load__mesh_html_gae21495ee10c361e020eab171bd4dd48d"><div class="ttname"><a href="group__load__mesh.html#gae21495ee10c361e020eab171bd4dd48d">vcl::loadMesh</a></div><div class="ttdeci">void loadMesh(MeshType &amp;m, const std::string &amp;filename, MeshInfo &amp;loadedInfo, const LoadSettings &amp;settings, LogType &amp;log=nullLogger)</div><div class="ttdoc">Loads a mesh from a file with the given filename and stores it in the given mesh object....</div><div class="ttdef"><b>Definition</b> load_mesh.h:80</div></div>
+<div class="line"><a class="code hl_function" href="group__load__mesh.html#ga7fe57201fc4370e7c9a65a8a3748eb74">vcl::loadMesh</a>(myTriMesh, <span class="stringliteral">&quot;bunny.ply&quot;</span>);</div>
+<div class="ttc" id="agroup__load__mesh_html_ga7fe57201fc4370e7c9a65a8a3748eb74"><div class="ttname"><a href="group__load__mesh.html#ga7fe57201fc4370e7c9a65a8a3748eb74">vcl::loadMesh</a></div><div class="ttdeci">void loadMesh(MeshType &amp;m, const std::string &amp;filename, const LoadSettings &amp;settings, LogType &amp;log=nullLogger)</div><div class="ttdoc">Loads a mesh from a file with the given filename and stores it in the given mesh object....</div><div class="ttdef"><b>Definition</b> load_mesh.h:227</div></div>
 <div class="ttc" id="agroup__meshes_html_ga0e86b95b1923b4ddc2ad17f176c516ee"><div class="ttname"><a href="group__meshes.html#ga0e86b95b1923b4ddc2ad17f176c516ee">vcl::TriMesh</a></div><div class="ttdeci">TriMeshT&lt; double, uint &gt; TriMesh</div><div class="ttdoc">The TriMesh class is a specialization of the TriMeshT class that uses double as scalar and uint for i...</div><div class="ttdef"><b>Definition</b> tri_mesh.h:88</div></div>
 </div><!-- fragment --><p>Or:</p>
-<div class="fragment"><div class="line"><a class="code hl_typedef" href="group__meshes.html#ga0e86b95b1923b4ddc2ad17f176c516ee">vcl::TriMesh</a> myTriMesh = <a class="code hl_function" href="group__load__mesh.html#gae21495ee10c361e020eab171bd4dd48d">vcl::loadMesh&lt;vcl::TriMesh&gt;</a>(<span class="stringliteral">&quot;bunny.ply&quot;</span>);</div>
+<div class="fragment"><div class="line"><a class="code hl_typedef" href="group__meshes.html#ga0e86b95b1923b4ddc2ad17f176c516ee">vcl::TriMesh</a> myTriMesh = <a class="code hl_function" href="group__load__mesh.html#ga7fe57201fc4370e7c9a65a8a3748eb74">vcl::loadMesh&lt;vcl::TriMesh&gt;</a>(<span class="stringliteral">&quot;bunny.ply&quot;</span>);</div>
 </div><!-- fragment --><p>The TriMesh data structure has containers of Vertices and Faces, plus some other info like Bounding Box, Transform Matrix, ...</p>
 <p>You can find more info about the TriMesh class and other built-in classes in the <a class="el" href="core_meshes.html">Built-in Meshes</a> page and the list of them in the <a class="el" href="group__meshes.html">Meshes</a> group.</p>
 <p>We can, for example, print some statistics and update the bounding box component of the mesh after that it has been loaded:</p>
@@ -212,8 +222,8 @@ Access Elements</h1>
 <div class="fragment"><div class="line"><span class="keywordflow">for</span> (<span class="keyword">const</span> <a class="code hl_typedef" href="group__space__core.html#gab73d65ed74ce258e7e1429a90b0ad2eb">vcl::Point3d</a>&amp; p : myTriMesh | <a class="code hl_variable" href="group__views.html#gae55a7544cb59464c26959bcc4cec23ea">vcl::views::vertices</a> | <a class="code hl_variable" href="group__views.html#ga024277ee104462559734e7c52ed99b71">vcl::views::positions</a>) {</div>
 <div class="line">    std::cout &lt;&lt; p &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__views_html_ga024277ee104462559734e7c52ed99b71"><div class="ttname"><a href="group__views.html#ga024277ee104462559734e7c52ed99b71">vcl::views::positions</a></div><div class="ttdeci">constexpr detail::PositionsView positions</div><div class="ttdoc">View adaptor that transforms a range of elements into a range of their positions.</div><div class="ttdef"><b>Definition</b> positions.h:70</div></div>
-<div class="ttc" id="agroup__views_html_gae55a7544cb59464c26959bcc4cec23ea"><div class="ttname"><a href="group__views.html#gae55a7544cb59464c26959bcc4cec23ea">vcl::views::vertices</a></div><div class="ttdeci">constexpr detail::VerticesView vertices</div><div class="ttdoc">A view adaptor that allows to iterate over the Vertex elements of an object.</div><div class="ttdef"><b>Definition</b> vertex.h:67</div></div>
+<div class="ttc" id="agroup__views_html_ga024277ee104462559734e7c52ed99b71"><div class="ttname"><a href="group__views.html#ga024277ee104462559734e7c52ed99b71">vcl::views::positions</a></div><div class="ttdeci">constexpr detail::PositionsView positions</div><div class="ttdoc">View adaptor that transforms a range of elements into a range of their positions.</div><div class="ttdef"><b>Definition</b> positions.h:72</div></div>
+<div class="ttc" id="agroup__views_html_gae55a7544cb59464c26959bcc4cec23ea"><div class="ttname"><a href="group__views.html#gae55a7544cb59464c26959bcc4cec23ea">vcl::views::vertices</a></div><div class="ttdeci">constexpr detail::VerticesView vertices</div><div class="ttdoc">A view adaptor that allows to iterate over the Vertex elements of an object.</div><div class="ttdef"><b>Definition</b> vertex.h:71</div></div>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md24"></a>
 Add, set and delete Elements</h1>
 <p>We can create from scratch a mesh:</p>

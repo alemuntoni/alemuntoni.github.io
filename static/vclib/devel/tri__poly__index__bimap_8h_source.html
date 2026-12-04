@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -256,26 +266,27 @@ $(function(){initNavTree('tri__poly__index__bimap_8h_source.html','',''); });
 <div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>        <span class="comment">// number of polygons because deleted polygons have a triangle count of</span></div>
 <div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>        <span class="comment">// 0. A mesh with deleted faces and quadrangles could coincidentally</span></div>
 <div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>        <span class="comment">// have the same number of total triangles and total polygons.</span></div>
-<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>        <span class="comment">// Furthermore, if faces are sorted or permuted (e.g. sorted by material),</span></div>
-<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>        <span class="comment">// each polygon may map to 1 triangle but not with the identity index.</span></div>
-<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>        <span class="comment">// Therefore, we must explicitly verify that every polygon maps to</span></div>
-<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>        <span class="comment">// exactly one triangle and that polygon i maps to triangle i.</span></div>
-<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>        <span class="keywordflow">if</span> (mPolyToTri.size() != mTriToPoly.size())</div>
-<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span> </div>
-<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>        <span class="keywordflow">for</span> (std::size_t i = 0; i &lt; mPolyToTri.size(); ++i) {</div>
-<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>            <span class="keywordflow">if</span> (mPolyToTriCount[i] != 1 || mPolyToTri[i] != i)</div>
-<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>                <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>        }</div>
-<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>    }</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>        <span class="comment">// Furthermore, if faces are sorted or permuted (e.g. sorted by</span></div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>        <span class="comment">// material), each polygon may map to 1 triangle but not with the</span></div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>        <span class="comment">// identity index. Therefore, we must explicitly verify that every</span></div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>        <span class="comment">// polygon maps to exactly one triangle and that polygon i maps to</span></div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>        <span class="comment">// triangle i.</span></div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>        <span class="keywordflow">if</span> (mPolyToTri.size() != mTriToPoly.size())</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span> </div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>        <span class="keywordflow">for</span> (std::size_t i = 0; i &lt; mPolyToTri.size(); ++i) {</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>            <span class="keywordflow">if</span> (mPolyToTriCount[i] != 1 || mPolyToTri[i] != i)</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>                <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>        }</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>    }</div>
 </div>
-<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>};</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>};</div>
 </div>
-<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span> </div>
-<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>} <span class="comment">// namespace vcl</span></div>
-<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span> </div>
-<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span><span class="preprocessor">#endif </span><span class="comment">// VCL_SPACE_COMPLEX_TRI_POLY_INDEX_BIMAP_H</span></div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span> </div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>} <span class="comment">// namespace vcl</span></div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span> </div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span><span class="preprocessor">#endif </span><span class="comment">// VCL_SPACE_COMPLEX_TRI_POLY_INDEX_BIMAP_H</span></div>
 <div class="ttc" id="aclassvcl_1_1TriPolyIndexBiMap_html_a092f177be8ff421c1ce5707609b3e8c7"><div class="ttname"><a href="classvcl_1_1TriPolyIndexBiMap.html#a092f177be8ff421c1ce5707609b3e8c7">vcl::TriPolyIndexBiMap::TriPolyIndexBiMap</a></div><div class="ttdeci">TriPolyIndexBiMap()=default</div><div class="ttdoc">Creates an empty BiMap.</div></div>
 <div class="ttc" id="aclassvcl_1_1TriPolyIndexBiMap_html_a2a08ee6586f4b093ca1515727fd727ea"><div class="ttname"><a href="classvcl_1_1TriPolyIndexBiMap.html#a2a08ee6586f4b093ca1515727fd727ea">vcl::TriPolyIndexBiMap::insert</a></div><div class="ttdeci">void insert(std::size_t triangleIndex, std::size_t polygonIndex)</div><div class="ttdoc">Performs an insertion into the BiMap, and associates:</div><div class="ttdef"><b>Definition</b> tri_poly_index_bimap.h:147</div></div>
 <div class="ttc" id="aclassvcl_1_1TriPolyIndexBiMap_html_a2f3dab6fdb2021ed382caab5eda59f94"><div class="ttname"><a href="classvcl_1_1TriPolyIndexBiMap.html#a2f3dab6fdb2021ed382caab5eda59f94">vcl::TriPolyIndexBiMap::clear</a></div><div class="ttdeci">void clear()</div><div class="ttdoc">Clears the BiMap.</div><div class="ttdef"><b>Definition</b> tri_poly_index_bimap.h:112</div></div>

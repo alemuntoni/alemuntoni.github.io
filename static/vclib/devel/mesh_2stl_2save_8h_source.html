@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -328,13 +338,13 @@ $(function(){initNavTree('mesh_2stl_2save_8h_source.html','',''); });
 <div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span> </div>
 <div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span><span class="preprocessor">#endif </span><span class="comment">// VCL_IO_MESH_STL_SAVE_H</span></div>
 <div class="ttc" id="aclassvcl_1_1MeshInfo_html"><div class="ttname"><a href="classvcl_1_1MeshInfo.html">vcl::MeshInfo</a></div><div class="ttdoc">A simple class that allows to store which elements and their components have been imported/loaded or ...</div><div class="ttdef"><b>Definition</b> mesh_info.h:61</div></div>
-<div class="ttc" id="aconceptvcl_1_1HasFaceColor_html"><div class="ttname"><a href="conceptvcl_1_1HasFaceColor.html">vcl::HasFaceColor</a></div><div class="ttdef"><b>Definition</b> face.h:85</div></div>
-<div class="ttc" id="aconceptvcl_1_1HasFaces_html"><div class="ttname"><a href="conceptvcl_1_1HasFaces.html">vcl::HasFaces</a></div><div class="ttdoc">Concept that checks whether a Mesh has a FaceContainer.</div><div class="ttdef"><b>Definition</b> base.h:47</div></div>
+<div class="ttc" id="aconceptvcl_1_1HasFaceColor_html"><div class="ttname"><a href="conceptvcl_1_1HasFaceColor.html">vcl::HasFaceColor</a></div><div class="ttdef"><b>Definition</b> face.h:84</div></div>
+<div class="ttc" id="aconceptvcl_1_1HasFaces_html"><div class="ttname"><a href="conceptvcl_1_1HasFaces.html">vcl::HasFaces</a></div><div class="ttdoc">Concept that checks whether a Mesh has a FaceContainer.</div><div class="ttdef"><b>Definition</b> base.h:48</div></div>
 <div class="ttc" id="agroup__base_html_ga3377e3c875ec245e90ac5a395105ce99"><div class="ttname"><a href="group__base.html#ga3377e3c875ec245e90ac5a395105ce99">vcl::nullLogger</a></div><div class="ttdeci">NullLogger nullLogger</div><div class="ttdoc">The nullLogger object is an object of type NullLogger that is used as default argument in the functio...</div><div class="ttdef"><b>Definition</b> null_logger.h:94</div></div>
 <div class="ttc" id="agroup__core__polygon_html_ga09503104d504cadeface5469ba0c1053"><div class="ttname"><a href="group__core__polygon.html#ga09503104d504cadeface5469ba0c1053">vcl::faceNormal</a></div><div class="ttdeci">auto faceNormal(const FaceType &amp;f)</div><div class="ttdoc">Computes the normal of a face, without modifying the face. Works both for triangle and polygonal face...</div><div class="ttdef"><b>Definition</b> geometry.h:32</div></div>
 <div class="ttc" id="agroup__core__polygon_html_ga5529ffbd22f80c7b3502d461b3f25fd2"><div class="ttname"><a href="group__core__polygon.html#ga5529ffbd22f80c7b3502d461b3f25fd2">vcl::earCut</a></div><div class="ttdeci">std::vector&lt; uint &gt; earCut(Iterator begin, Iterator end)</div><div class="ttdoc">Triangulates a simple polygon with no holes using the ear-cutting algorithm.</div><div class="ttdef"><b>Definition</b> ear_cut.h:75</div></div>
-<div class="ttc" id="agroup__mesh__stat_html_gabb5cff1757710ac1a900e322ad4b2d04"><div class="ttname"><a href="group__mesh__stat.html#gabb5cff1757710ac1a900e322ad4b2d04">vcl::triangulatedFaceCount</a></div><div class="ttdeci">auto triangulatedFaceCount(const FaceMeshConcept auto &amp;mesh)</div><div class="ttdoc">Counts the number of resulting triangles if the input mesh would be triangulated by splitting each fa...</div><div class="ttdef"><b>Definition</b> topology.h:235</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_ga4ed5d19dcb3d2cba902177c3d59f35c9"><div class="ttname"><a href="group__mesh__traits.html#ga4ed5d19dcb3d2cba902177c3d59f35c9">vcl::NormalType</a></div><div class="ttdeci">typename detail::NormalTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type NormalType</div><div class="ttdoc">Extracts the normal vector type from a Vertex, a Face with face normal, or a Wedge proxy....</div><div class="ttdef"><b>Definition</b> traits.h:598</div></div>
+<div class="ttc" id="agroup__mesh__stat_html_gabb5cff1757710ac1a900e322ad4b2d04"><div class="ttname"><a href="group__mesh__stat.html#gabb5cff1757710ac1a900e322ad4b2d04">vcl::triangulatedFaceCount</a></div><div class="ttdeci">auto triangulatedFaceCount(const FaceMeshConcept auto &amp;mesh)</div><div class="ttdoc">Counts the number of resulting triangles if the input mesh would be triangulated by splitting each fa...</div><div class="ttdef"><b>Definition</b> topology.h:234</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_ga4ed5d19dcb3d2cba902177c3d59f35c9"><div class="ttname"><a href="group__mesh__traits.html#ga4ed5d19dcb3d2cba902177c3d59f35c9">vcl::NormalType</a></div><div class="ttdeci">typename detail::NormalTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type NormalType</div><div class="ttdoc">Extracts the normal vector type from a Vertex, a Face with face normal, or a Wedge proxy....</div><div class="ttdef"><b>Definition</b> traits.h:600</div></div>
 <div class="ttc" id="agroup__version_html_ga5bbde1126573849f73b00e63964c3d98"><div class="ttname"><a href="group__version.html#ga5bbde1126573849f73b00e63964c3d98">VCLIB_VERSION_STRING</a></div><div class="ttdeci">#define VCLIB_VERSION_STRING</div><div class="ttdoc">Full version string.</div><div class="ttdef"><b>Definition</b> version.h:42</div></div>
 <div class="ttc" id="astructvcl_1_1SaveSettings_html"><div class="ttname"><a href="structvcl_1_1SaveSettings.html">vcl::SaveSettings</a></div><div class="ttdoc">The SaveSettings structure contains the settings that can be used to save a mesh to a stream/file.</div><div class="ttdef"><b>Definition</b> settings.h:47</div></div>
 </div><!-- fragment --></div><!-- contents -->

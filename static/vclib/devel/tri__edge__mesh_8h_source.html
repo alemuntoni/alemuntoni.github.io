@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -245,7 +255,7 @@ $(function(){initNavTree('tri__edge__mesh_8h_source.html','',''); });
 <div class="ttc" id="agroup__meshes_html_gac19adbe3a36371d955206b89bbe332cc"><div class="ttname"><a href="group__meshes.html#gac19adbe3a36371d955206b89bbe332cc">vcl::TriEdgeMeshf</a></div><div class="ttdeci">TriEdgeMeshT&lt; float, uint &gt; TriEdgeMeshf</div><div class="ttdoc">The TriEdgeMeshf class is a specialization of the TriEdgeMeshT class that uses float as scalar and ui...</div><div class="ttdef"><b>Definition</b> tri_edge_mesh.h:119</div></div>
 <div class="ttc" id="agroup__meshes_html_gad12a4ad7a5efe3b52bcbdf0ed0f4ecc5"><div class="ttname"><a href="group__meshes.html#gad12a4ad7a5efe3b52bcbdf0ed0f4ecc5">vcl::triedgemesh::VertexComponents</a></div><div class="ttdeci">vcl::VertexComponents&lt; vert::BitFlags, vert::Position3&lt; Scalar &gt;, vert::Normal3&lt; Scalar &gt;, vert::OptionalColor, vert::OptionalQuality&lt; Scalar &gt;, vert::OptionalAdjacentEdges&lt; Index &gt;, vert::OptionalAdjacentFaces&lt; Index &gt;, vert::OptionalAdjacentVertices&lt; Index &gt;, vert::OptionalPrincipalCurvature&lt; Scalar &gt;, vert::OptionalTexCoord&lt; Scalar &gt;, vert::OptionalMaterialIndex, vert::OptionalTangent3&lt; Scalar &gt;, vert::CustomComponents &gt; VertexComponents</div><div class="ttdoc">The VertexComponents type used by the TriEdgeMeshT class.</div><div class="ttdef"><b>Definition</b> tri_edge_mesh.h:26</div></div>
 <div class="ttc" id="agroup__meshes_html_gadd6614a31f18a0744636fb2938856d2d"><div class="ttname"><a href="group__meshes.html#gadd6614a31f18a0744636fb2938856d2d">vcl::TriEdgeMesh64</a></div><div class="ttdeci">TriEdgeMeshT&lt; double, uint64_t &gt; TriEdgeMesh64</div><div class="ttdoc">The TriEdgeMesh64 class is a specialization of the TriEdgeMeshT class that uses double as scalar and ...</div><div class="ttdef"><b>Definition</b> tri_edge_mesh.h:126</div></div>
-<div class="ttc" id="astructvcl_1_1EdgeComponents_html"><div class="ttname"><a href="structvcl_1_1EdgeComponents.html">vcl::EdgeComponents</a></div><div class="ttdoc">The EdgeComponents struct defines a type-wrapper for the components of an Edge, checking at compile-t...</div><div class="ttdef"><b>Definition</b> edge.h:109</div></div>
+<div class="ttc" id="astructvcl_1_1EdgeComponents_html"><div class="ttname"><a href="structvcl_1_1EdgeComponents.html">vcl::EdgeComponents</a></div><div class="ttdoc">The EdgeComponents struct defines a type-wrapper for the components of an Edge, checking at compile-t...</div><div class="ttdef"><b>Definition</b> edge.h:107</div></div>
 <div class="ttc" id="astructvcl_1_1FaceComponents_html"><div class="ttname"><a href="structvcl_1_1FaceComponents.html">vcl::FaceComponents</a></div><div class="ttdoc">The FaceComponents struct defines a type-wrapper for the components of a Face, checking at compile-ti...</div><div class="ttdef"><b>Definition</b> face.h:166</div></div>
 <div class="ttc" id="astructvcl_1_1VertexComponents_html"><div class="ttname"><a href="structvcl_1_1VertexComponents.html">vcl::VertexComponents</a></div><div class="ttdoc">The VertexComponents struct defines a type-wrapper for the components of a Vertex,...</div><div class="ttdef"><b>Definition</b> vertex.h:103</div></div>
 </div><!-- fragment --></div><!-- contents -->

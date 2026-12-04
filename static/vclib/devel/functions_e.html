@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -208,6 +218,7 @@ $(function(){initNavTree('functions_e.html','',''); });
 <li>enableOptionalComponent()&#160;:&#160;<a class="el" href="classvcl_1_1mesh_1_1ElementContainer.html#a5c60e087db6ca72b5ff8dbe601466ad7">vcl::mesh::ElementContainer&lt; ComponentList, ParentMesh, Index, Element &gt;</a></li>
 <li>enableOptionalComponents&#160;:&#160;<a class="el" href="structvcl_1_1LoadSettings.html#a219cd1e5a5cddb0e33b4cafb59ffcc2c">vcl::LoadSettings</a></li>
 <li>enableSameOptionalComponentsOf()&#160;:&#160;<a class="el" href="classvcl_1_1mesh_1_1ElementContainer.html#a9934242bcc162cd3f4ddd2f358f3a7b6">vcl::mesh::ElementContainer&lt; ComponentList, ParentMesh, Index, Element &gt;</a>, <a class="el" href="classvcl_1_1Mesh.html#a2cf9afbe9b8c768423855b3a576e84a0">vcl::Mesh&lt; Args &gt;</a></li>
+<li>enableText()&#160;:&#160;<a class="el" href="classvcl_1_1TextView.html#aee7f72897bfe95ff2ad4c186ca1874d7">vcl::TextView</a></li>
 <li>enableVertexComponent()&#160;:&#160;<a class="el" href="classvcl_1_1mesh_1_1VertexContainer.html#ac3799c9dee61ee05ff0e887d8167ce7e">vcl::mesh::VertexContainer&lt; CompList, Index, ParentMesh &gt;</a></li>
 <li>end()&#160;:&#160;<a class="el" href="classvcl_1_1Array.html#a4fe6b895e045f62902e22f676d75f006">vcl::Array&lt; T, N &gt;</a>, <a class="el" href="classvcl_1_1mesh_1_1ElementContainer.html#a04e4d2a7304257f7125d08f3d466eb14">vcl::mesh::ElementContainer&lt; ComponentList, ParentMesh, Index, Element &gt;</a>, <a class="el" href="classvcl_1_1PointSampler.html#a3aff49b3ddcd7a4bbdae5f549ba0885f">vcl::PointSampler&lt; PointT &gt;</a>, <a class="el" href="classvcl_1_1Polygon.html#ab5b9b737ffdc8048298b0aab0165379a">vcl::Polygon&lt; PointT &gt;</a>, <a class="el" href="classvcl_1_1Vector.html#abad82d12fbf3ed7a0891528a9cdd1400">vcl::Vector&lt; T, N &gt;</a></li>
 <li>endDragMotion()&#160;:&#160;<a class="el" href="classvcl_1_1TrackBall.html#a3b7db49bfa5f30bd5bb8fbd88acbe8ab">vcl::TrackBall&lt; Scalar &gt;</a></li>

@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -354,68 +364,69 @@ $(function(){initNavTree('opengl2_2canvas_8h_source.html','',''); });
 <div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>    }</div>
 </div>
 <div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span></div>
-<div class="foldopen" id="foldopen00285" data-start="{" data-end="}">
-<div class="line"><a id="l00285" name="l00285"></a><span class="lineno"><a class="line" href="classvcl_1_1CanvasOpenGL2.html#a597ead311f9f6929b6038aa630279be8">  285</a></span>    [[nodiscard]] <span class="keywordtype">bool</span> <a class="code hl_function" href="classvcl_1_1CanvasOpenGL2.html#a597ead311f9f6929b6038aa630279be8">onReadId</a>(</div>
-<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>        <span class="keyword">const</span> <a class="code hl_typedef" href="group__space__core.html#gabcd1d34238352136246bc056ee8672e1">Point2i</a>&amp;     point,</div>
-<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>        CallbackReadBuffer callback = <span class="keyword">nullptr</span>)</div>
-<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>    {</div>
-<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>    }</div>
+<div class="foldopen" id="foldopen00287" data-start="{" data-end="}">
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno"><a class="line" href="classvcl_1_1CanvasOpenGL2.html#a98458514e3781f0d039492a25ef6a377">  287</a></span>    [[nodiscard]] <span class="keywordtype">bool</span> <a class="code hl_function" href="classvcl_1_1CanvasOpenGL2.html#a98458514e3781f0d039492a25ef6a377">onReadId</a>(</div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>        <span class="keyword">const</span> <a class="code hl_typedef" href="group__space__core.html#gabcd1d34238352136246bc056ee8672e1">Point2i</a>&amp;     point,</div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>        CallbackReadBuffer callback = <span class="keyword">nullptr</span>,</div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>        uint               radius   = 0)</div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>    {</div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>    }</div>
 </div>
-<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span> </div>
-<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>    <span class="keywordtype">void</span> readDepthData()</div>
-<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>    {</div>
-<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>        <span class="comment">// get depth range</span></div>
-<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>        std::array&lt;GLfloat, 2&gt; depthRange = {0, 0};</div>
-<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>        glGetFloatv(GL_DEPTH_RANGE, depthRange.data());</div>
-<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span> </div>
-<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>        <span class="comment">// get viewport heigth only</span></div>
-<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>        GLint viewport[4];</div>
-<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>        glGetIntegerv(GL_VIEWPORT, viewport);</div>
-<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span> </div>
-<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>        <span class="comment">// read depth</span></div>
-<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>        GLfloat depth = depthRange[1];</div>
-<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>        glReadPixels(</div>
-<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>            GLint(mReadDepthPoint.<a class="code hl_function" href="classvcl_1_1Point.html#a884b2f0eab66bd96ee9476d84a963483">x</a>()),</div>
-<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>            GLint(viewport[3] - mReadDepthPoint.<a class="code hl_function" href="classvcl_1_1Point.html#a8ea6cb1f27584b4e4a3cb7bbc2638764">y</a>() - 1),</div>
-<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>            1,</div>
-<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>            1,</div>
-<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>            GL_DEPTH_COMPONENT,</div>
-<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>            GL_FLOAT,</div>
-<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>            &amp;depth);</div>
-<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span> </div>
-<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>        <span class="comment">// normalize depth into [0,1] interval</span></div>
-<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span>        depth = (depth - depthRange[0]) / (depthRange[1] - depthRange[0]);</div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span> </div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>    <span class="keywordtype">void</span> readDepthData()</div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>    {</div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>        <span class="comment">// get depth range</span></div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>        std::array&lt;GLfloat, 2&gt; depthRange = {0, 0};</div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>        glGetFloatv(GL_DEPTH_RANGE, depthRange.data());</div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span> </div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>        <span class="comment">// get viewport heigth only</span></div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>        GLint viewport[4];</div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>        glGetIntegerv(GL_VIEWPORT, viewport);</div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span> </div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>        <span class="comment">// read depth</span></div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>        GLfloat depth = depthRange[1];</div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>        glReadPixels(</div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>            GLint(mReadDepthPoint.<a class="code hl_function" href="classvcl_1_1Point.html#a884b2f0eab66bd96ee9476d84a963483">x</a>()),</div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>            GLint(viewport[3] - mReadDepthPoint.<a class="code hl_function" href="classvcl_1_1Point.html#a8ea6cb1f27584b4e4a3cb7bbc2638764">y</a>() - 1),</div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>            1,</div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>            1,</div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>            GL_DEPTH_COMPONENT,</div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>            GL_FLOAT,</div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span>            &amp;depth);</div>
 <div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span> </div>
-<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>        ReadData rd = FloatData({depth});</div>
-<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span> </div>
-<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span>        <span class="comment">// callback</span></div>
-<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>        mReadBufferCallback(rd);</div>
+<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>        <span class="comment">// normalize depth into [0,1] interval</span></div>
+<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span>        depth = (depth - depthRange[0]) / (depthRange[1] - depthRange[0]);</div>
+<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span> </div>
+<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>        ReadData rd = FloatData({depth});</div>
 <div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span> </div>
-<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>        <span class="comment">// cleanup</span></div>
-<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>        mReadDepthPoint     = {-1, -1};</div>
-<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span>        mReadBufferCallback = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>    }</div>
-<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span> </div>
-<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>    <span class="keyword">auto</span>* derived() { <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>DerivedRenderApp*<span class="keyword">&gt;</span>(<span class="keyword">this</span>); }</div>
-<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span> </div>
-<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>    <span class="keyword">const</span> <span class="keyword">auto</span>* derived()<span class="keyword"> const</span></div>
-<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span><span class="keyword">    </span>{</div>
-<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>        <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keyword">const </span>DerivedRenderApp*<span class="keyword">&gt;</span>(<span class="keyword">this</span>);</div>
-<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>    }</div>
-<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>};</div>
+<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>        <span class="comment">// callback</span></div>
+<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>        mReadBufferCallback(rd);</div>
+<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span> </div>
+<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>        <span class="comment">// cleanup</span></div>
+<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span>        mReadDepthPoint     = {-1, -1};</div>
+<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>        mReadBufferCallback = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>    }</div>
+<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span> </div>
+<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>    <span class="keyword">auto</span>* derived() { <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>DerivedRenderApp*<span class="keyword">&gt;</span>(<span class="keyword">this</span>); }</div>
+<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span> </div>
+<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>    <span class="keyword">const</span> <span class="keyword">auto</span>* derived()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>        <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keyword">const </span>DerivedRenderApp*<span class="keyword">&gt;</span>(<span class="keyword">this</span>);</div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>    }</div>
+<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>};</div>
 </div>
-<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span> </div>
-<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>} <span class="comment">// namespace vcl</span></div>
-<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span> </div>
-<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span><span class="preprocessor">#endif </span><span class="comment">// VCL_OPENGL2_CANVAS_H</span></div>
+<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span> </div>
+<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>} <span class="comment">// namespace vcl</span></div>
+<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span> </div>
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span><span class="preprocessor">#endif </span><span class="comment">// VCL_OPENGL2_CANVAS_H</span></div>
 <div class="ttc" id="aclassvcl_1_1CanvasOpenGL2_html_a2a25273773432372ffd2a71d97cc64df"><div class="ttname"><a href="classvcl_1_1CanvasOpenGL2.html#a2a25273773432372ffd2a71d97cc64df">vcl::CanvasOpenGL2::onInit</a></div><div class="ttdeci">void onInit()</div><div class="ttdoc">Functions called by the DerivedRenderApp.</div><div class="ttdef"><b>Definition</b> canvas.h:141</div></div>
-<div class="ttc" id="aclassvcl_1_1CanvasOpenGL2_html_a597ead311f9f6929b6038aa630279be8"><div class="ttname"><a href="classvcl_1_1CanvasOpenGL2.html#a597ead311f9f6929b6038aa630279be8">vcl::CanvasOpenGL2::onReadId</a></div><div class="ttdeci">bool onReadId(const Point2i &amp;point, CallbackReadBuffer callback=nullptr)</div><div class="ttdoc">Automatically called by the DerivedRenderApp when a drawer asks to read the ID at a specific point.</div><div class="ttdef"><b>Definition</b> canvas.h:285</div></div>
 <div class="ttc" id="aclassvcl_1_1CanvasOpenGL2_html_a6c625e5568929b0c42f6f51047e54d2d"><div class="ttname"><a href="classvcl_1_1CanvasOpenGL2.html#a6c625e5568929b0c42f6f51047e54d2d">vcl::CanvasOpenGL2::onResize</a></div><div class="ttdeci">void onResize(uint width, uint height)</div><div class="ttdoc">Automatically called by the DerivedRenderApp when the window is resized.</div><div class="ttdef"><b>Definition</b> canvas.h:157</div></div>
 <div class="ttc" id="aclassvcl_1_1CanvasOpenGL2_html_a7ca4e6334fdab3ed43ba9fb72f7eacbf"><div class="ttname"><a href="classvcl_1_1CanvasOpenGL2.html#a7ca4e6334fdab3ed43ba9fb72f7eacbf">vcl::CanvasOpenGL2::screenshot</a></div><div class="ttdeci">bool screenshot(const std::string &amp;filename, uint multiplier=1)</div><div class="ttdoc">Request a screenshot of the canvas.</div><div class="ttdef"><b>Definition</b> canvas.h:116</div></div>
 <div class="ttc" id="aclassvcl_1_1CanvasOpenGL2_html_a938c1876a703ad15bf1817d52628a901"><div class="ttname"><a href="classvcl_1_1CanvasOpenGL2.html#a938c1876a703ad15bf1817d52628a901">vcl::CanvasOpenGL2::screenshot</a></div><div class="ttdeci">bool screenshot(vcl::Image &amp;image, uint multiplier=1)</div><div class="ttdoc">Request a screenshot of the canvas in memory.</div><div class="ttdef"><b>Definition</b> canvas.h:127</div></div>
 <div class="ttc" id="aclassvcl_1_1CanvasOpenGL2_html_a95a6c0e683bae97aada6ef80c1fdd4d5"><div class="ttname"><a href="classvcl_1_1CanvasOpenGL2.html#a95a6c0e683bae97aada6ef80c1fdd4d5">vcl::CanvasOpenGL2::onScreenshot</a></div><div class="ttdeci">bool onScreenshot(const std::string &amp;filename, uint multiplier=1)</div><div class="ttdoc">Automatically called by the DerivedRenderApp when a drawer asks for a screenshot.</div><div class="ttdef"><b>Definition</b> canvas.h:212</div></div>
+<div class="ttc" id="aclassvcl_1_1CanvasOpenGL2_html_a98458514e3781f0d039492a25ef6a377"><div class="ttname"><a href="classvcl_1_1CanvasOpenGL2.html#a98458514e3781f0d039492a25ef6a377">vcl::CanvasOpenGL2::onReadId</a></div><div class="ttdeci">bool onReadId(const Point2i &amp;point, CallbackReadBuffer callback=nullptr, uint radius=0)</div><div class="ttdoc">Automatically called by the DerivedRenderApp when a drawer asks to read the ID at a specific point.</div><div class="ttdef"><b>Definition</b> canvas.h:287</div></div>
 <div class="ttc" id="aclassvcl_1_1CanvasOpenGL2_html_ad8581b008848df2530d01e2eee2e194d"><div class="ttname"><a href="classvcl_1_1CanvasOpenGL2.html#ad8581b008848df2530d01e2eee2e194d">vcl::CanvasOpenGL2::onReadDepth</a></div><div class="ttdeci">bool onReadDepth(const Point2i &amp;point, CallbackReadBuffer callback=nullptr)</div><div class="ttdoc">Automatically called by the DerivedRenderApp when a drawer asks to read the depth buffer at a specifi...</div><div class="ttdef"><b>Definition</b> canvas.h:189</div></div>
 <div class="ttc" id="aclassvcl_1_1CanvasOpenGL2_html_aeca85f727b89cf1d57f1b7f29c74e751"><div class="ttname"><a href="classvcl_1_1CanvasOpenGL2.html#aeca85f727b89cf1d57f1b7f29c74e751">vcl::CanvasOpenGL2::onScreenshot</a></div><div class="ttdeci">bool onScreenshot(vcl::Image &amp;image, uint multiplier=1)</div><div class="ttdoc">Automatically called by the DerivedRenderApp when a drawer asks for a screenshot in memory....</div><div class="ttdef"><b>Definition</b> canvas.h:250</div></div>
 <div class="ttc" id="aclassvcl_1_1CanvasOpenGL2_html_af8f94af541edbfb6e01f8904b7f3bc24"><div class="ttname"><a href="classvcl_1_1CanvasOpenGL2.html#af8f94af541edbfb6e01f8904b7f3bc24">vcl::CanvasOpenGL2::onPaint</a></div><div class="ttdeci">void onPaint()</div><div class="ttdoc">Automatically called by the DerivedRenderApp when the window asks to repaint.</div><div class="ttdef"><b>Definition</b> canvas.h:167</div></div>

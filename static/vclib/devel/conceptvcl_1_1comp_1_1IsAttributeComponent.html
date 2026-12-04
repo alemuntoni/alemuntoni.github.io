@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -155,15 +165,11 @@ $(function(){initNavTree('conceptvcl_1_1comp_1_1IsAttributeComponent.html','',''
 <h2 id="header-conceptdef" class="groupheader">Concept definition</h2>
 <div class="fragment"><div class="line"><span class="keyword">template</span>&lt;CompId COMP_ID&gt;</div>
 <div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="conceptvcl_1_1comp_1_1IsAttributeComponent.html">vcl::comp::IsAttributeComponent</a> = </div>
-<div class="line">    COMP_ID == CompId::POSITION ||</div>
-<div class="line">    COMP_ID == CompId::NORMAL ||</div>
-<div class="line">    COMP_ID == CompId::COLOR ||</div>
-<div class="line">    COMP_ID == CompId::QUALITY ||</div>
-<div class="line">    COMP_ID == CompId::TEX_COORD ||</div>
-<div class="line">    COMP_ID == CompId::TANGENT ||</div>
-<div class="line">    COMP_ID == CompId::PRINCIPAL_CURVATURE ||</div>
-<div class="line">    COMP_ID == CompId::MATERIAL_INDEX</div>
-<div class="ttc" id="aconceptvcl_1_1comp_1_1IsAttributeComponent_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1IsAttributeComponent.html">vcl::comp::IsAttributeComponent</a></div><div class="ttdoc">Concept that checks whether a CompId corresponds to a standard data attribute component (non-structur...</div><div class="ttdef"><b>Definition</b> component_predicates.h:276</div></div>
+<div class="line">    COMP_ID == CompId::POSITION || COMP_ID == CompId::NORMAL ||</div>
+<div class="line">    COMP_ID == CompId::COLOR || COMP_ID == CompId::QUALITY ||</div>
+<div class="line">    COMP_ID == CompId::TEX_COORD || COMP_ID == CompId::TANGENT ||</div>
+<div class="line">    COMP_ID == CompId::PRINCIPAL_CURVATURE || COMP_ID == CompId::MATERIAL_INDEX</div>
+<div class="ttc" id="aconceptvcl_1_1comp_1_1IsAttributeComponent_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1IsAttributeComponent.html">vcl::comp::IsAttributeComponent</a></div><div class="ttdoc">Concept that checks whether a CompId corresponds to a standard data attribute component (non-structur...</div><div class="ttdef"><b>Definition</b> component_predicates.h:294</div></div>
 </div><!-- fragment --><a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Concept that checks whether a CompId corresponds to a standard data attribute component (non-structural, non-reference, non-TTVC). </p>
 <p>These components can be safely accessed as raw values on ElementProxy via componentValue&lt;COMP_ID&gt;() and on ElementContainerProxy via component&lt;COMP_ID&gt;() without risking container invariants or desynchronizing Tied-To-Vertex-Count (TTVC) dynamic arrays. </p>

@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -564,14 +574,14 @@ $(function(){initNavTree('drawable__mesh__opengl2_8h_source.html','',''); });
 <div class="line"><a id="l00417" name="l00417"></a><span class="lineno">  417</span>                glShadeModel(GL_SMOOTH);</div>
 <div class="line"><a id="l00418" name="l00418"></a><span class="lineno">  418</span>                <span class="keywordtype">int</span> n_tris = nt;</div>
 <div class="line"><a id="l00419" name="l00419"></a><span class="lineno">  419</span>                <span class="keywordflow">for</span> (<span class="keywordtype">int</span> tid = 0; tid &lt; n_tris; ++tid) {</div>
-<div class="line"><a id="l00420" name="l00420"></a><span class="lineno">  420</span>                    <span class="keywordtype">int</span>   tid_ptr  = 3 * tid;</div>
-<div class="line"><a id="l00421" name="l00421"></a><span class="lineno">  421</span>                    <span class="keywordtype">int</span>   vid0     = triangles[tid_ptr + 0];</div>
-<div class="line"><a id="l00422" name="l00422"></a><span class="lineno">  422</span>                    <span class="keywordtype">int</span>   vid1     = triangles[tid_ptr + 1];</div>
-<div class="line"><a id="l00423" name="l00423"></a><span class="lineno">  423</span>                    <span class="keywordtype">int</span>   vid2     = triangles[tid_ptr + 2];</div>
-<div class="line"><a id="l00424" name="l00424"></a><span class="lineno">  424</span>                    <span class="keywordtype">int</span>   vid0_ptr = 3 * vid0;</div>
-<div class="line"><a id="l00425" name="l00425"></a><span class="lineno">  425</span>                    <span class="keywordtype">int</span>   vid1_ptr = 3 * vid1;</div>
-<div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span>                    <span class="keywordtype">int</span>   vid2_ptr = 3 * vid2;</div>
-<div class="line"><a id="l00427" name="l00427"></a><span class="lineno">  427</span>                    <span class="keyword">auto</span> texIdx = mMRD.vertexTextureIDsBufferData()[tid];</div>
+<div class="line"><a id="l00420" name="l00420"></a><span class="lineno">  420</span>                    <span class="keywordtype">int</span>  tid_ptr  = 3 * tid;</div>
+<div class="line"><a id="l00421" name="l00421"></a><span class="lineno">  421</span>                    <span class="keywordtype">int</span>  vid0     = triangles[tid_ptr + 0];</div>
+<div class="line"><a id="l00422" name="l00422"></a><span class="lineno">  422</span>                    <span class="keywordtype">int</span>  vid1     = triangles[tid_ptr + 1];</div>
+<div class="line"><a id="l00423" name="l00423"></a><span class="lineno">  423</span>                    <span class="keywordtype">int</span>  vid2     = triangles[tid_ptr + 2];</div>
+<div class="line"><a id="l00424" name="l00424"></a><span class="lineno">  424</span>                    <span class="keywordtype">int</span>  vid0_ptr = 3 * vid0;</div>
+<div class="line"><a id="l00425" name="l00425"></a><span class="lineno">  425</span>                    <span class="keywordtype">int</span>  vid1_ptr = 3 * vid1;</div>
+<div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span>                    <span class="keywordtype">int</span>  vid2_ptr = 3 * vid2;</div>
+<div class="line"><a id="l00427" name="l00427"></a><span class="lineno">  427</span>                    <span class="keyword">auto</span> texIdx   = mMRD.vertexTextureIDsBufferData()[tid];</div>
 <div class="line"><a id="l00428" name="l00428"></a><span class="lineno">  428</span>                    uint texture =</div>
 <div class="line"><a id="l00429" name="l00429"></a><span class="lineno">  429</span>                        (texIdx != <a class="code hl_variable" href="group__base.html#ga5022a360a9cf84260ef3b3d86920cb94">USHORT_NULL</a> &amp;&amp; texIdx &lt; mTextID.size()) ?</div>
 <div class="line"><a id="l00430" name="l00430"></a><span class="lineno">  430</span>                            mTextID[texIdx] :</div>
@@ -601,14 +611,14 @@ $(function(){initNavTree('drawable__mesh__opengl2_8h_source.html','',''); });
 <div class="line"><a id="l00454" name="l00454"></a><span class="lineno">  454</span>            <span class="keywordflow">else</span> <span class="keywordflow">if</span> (mMRS.isSurface(MRI::Surface::COLOR_WEDGE_TEX)) {</div>
 <div class="line"><a id="l00455" name="l00455"></a><span class="lineno">  455</span>                <span class="keywordtype">int</span> n_tris = nt;</div>
 <div class="line"><a id="l00456" name="l00456"></a><span class="lineno">  456</span>                <span class="keywordflow">for</span> (<span class="keywordtype">int</span> tid = 0; tid &lt; n_tris; ++tid) {</div>
-<div class="line"><a id="l00457" name="l00457"></a><span class="lineno">  457</span>                    <span class="keywordtype">int</span>   tid_ptr  = 3 * tid;</div>
-<div class="line"><a id="l00458" name="l00458"></a><span class="lineno">  458</span>                    <span class="keywordtype">int</span>   vid0     = triangles[tid_ptr + 0];</div>
-<div class="line"><a id="l00459" name="l00459"></a><span class="lineno">  459</span>                    <span class="keywordtype">int</span>   vid1     = triangles[tid_ptr + 1];</div>
-<div class="line"><a id="l00460" name="l00460"></a><span class="lineno">  460</span>                    <span class="keywordtype">int</span>   vid2     = triangles[tid_ptr + 2];</div>
-<div class="line"><a id="l00461" name="l00461"></a><span class="lineno">  461</span>                    <span class="keywordtype">int</span>   vid0_ptr = 3 * vid0;</div>
-<div class="line"><a id="l00462" name="l00462"></a><span class="lineno">  462</span>                    <span class="keywordtype">int</span>   vid1_ptr = 3 * vid1;</div>
-<div class="line"><a id="l00463" name="l00463"></a><span class="lineno">  463</span>                    <span class="keywordtype">int</span>   vid2_ptr = 3 * vid2;</div>
-<div class="line"><a id="l00464" name="l00464"></a><span class="lineno">  464</span>                    <span class="keyword">auto</span> texIdx = mMRD.wedgeTextureIDsBufferData()[tid];</div>
+<div class="line"><a id="l00457" name="l00457"></a><span class="lineno">  457</span>                    <span class="keywordtype">int</span>  tid_ptr  = 3 * tid;</div>
+<div class="line"><a id="l00458" name="l00458"></a><span class="lineno">  458</span>                    <span class="keywordtype">int</span>  vid0     = triangles[tid_ptr + 0];</div>
+<div class="line"><a id="l00459" name="l00459"></a><span class="lineno">  459</span>                    <span class="keywordtype">int</span>  vid1     = triangles[tid_ptr + 1];</div>
+<div class="line"><a id="l00460" name="l00460"></a><span class="lineno">  460</span>                    <span class="keywordtype">int</span>  vid2     = triangles[tid_ptr + 2];</div>
+<div class="line"><a id="l00461" name="l00461"></a><span class="lineno">  461</span>                    <span class="keywordtype">int</span>  vid0_ptr = 3 * vid0;</div>
+<div class="line"><a id="l00462" name="l00462"></a><span class="lineno">  462</span>                    <span class="keywordtype">int</span>  vid1_ptr = 3 * vid1;</div>
+<div class="line"><a id="l00463" name="l00463"></a><span class="lineno">  463</span>                    <span class="keywordtype">int</span>  vid2_ptr = 3 * vid2;</div>
+<div class="line"><a id="l00464" name="l00464"></a><span class="lineno">  464</span>                    <span class="keyword">auto</span> texIdx   = mMRD.wedgeTextureIDsBufferData()[tid];</div>
 <div class="line"><a id="l00465" name="l00465"></a><span class="lineno">  465</span>                    uint texture =</div>
 <div class="line"><a id="l00466" name="l00466"></a><span class="lineno">  466</span>                        (texIdx != <a class="code hl_variable" href="group__base.html#ga5022a360a9cf84260ef3b3d86920cb94">USHORT_NULL</a> &amp;&amp; texIdx &lt; mTextID.size()) ?</div>
 <div class="line"><a id="l00467" name="l00467"></a><span class="lineno">  467</span>                            mTextID[texIdx] :</div>
@@ -700,7 +710,7 @@ $(function(){initNavTree('drawable__mesh__opengl2_8h_source.html','',''); });
 <div class="ttc" id="aclassvcl_1_1DrawableMeshOpenGL2_html_a6b6e258c903cc349d0fe75bb263f6f1c"><div class="ttname"><a href="classvcl_1_1DrawableMeshOpenGL2.html#a6b6e258c903cc349d0fe75bb263f6f1c">vcl::DrawableMeshOpenGL2::name</a></div><div class="ttdeci">std::string &amp; name() override</div><div class="ttdoc">Returns a reference of the name of the object, that allows to modify it.</div><div class="ttdef"><b>Definition</b> drawable_mesh_opengl2.h:241</div></div>
 <div class="ttc" id="aclassvcl_1_1DrawableMeshOpenGL2_html_aaac98117497d51a01a102863bca7a086"><div class="ttname"><a href="classvcl_1_1DrawableMeshOpenGL2.html#aaac98117497d51a01a102863bca7a086">vcl::DrawableMeshOpenGL2::draw</a></div><div class="ttdeci">void draw(const DrawObjectSettings &amp;settings={}) override</div><div class="ttdoc">This member function must draw the object. It will be called at every frame.</div><div class="ttdef"><b>Definition</b> drawable_mesh_opengl2.h:169</div></div>
 <div class="ttc" id="aclassvcl_1_1DrawableMeshOpenGL2_html_ac97cdc11ce240ddde37e054b687f7f63"><div class="ttname"><a href="classvcl_1_1DrawableMeshOpenGL2.html#ac97cdc11ce240ddde37e054b687f7f63">vcl::DrawableMeshOpenGL2::init</a></div><div class="ttdeci">void init() override</div><div class="ttdoc">This member function is called after the initialization of the Context. It must initialize and bind d...</div><div class="ttdef"><b>Definition</b> drawable_mesh_opengl2.h:167</div></div>
-<div class="ttc" id="aclassvcl_1_1DrawableObject_html_aabe8c851d6722f281f0c3dd3a849e10e"><div class="ttname"><a href="classvcl_1_1DrawableObject.html#aabe8c851d6722f281f0c3dd3a849e10e">vcl::DrawableObject::name</a></div><div class="ttdeci">virtual const std::string &amp; name() const</div><div class="ttdoc">Returns the name of the object.</div><div class="ttdef"><b>Definition</b> drawable_object.h:101</div></div>
+<div class="ttc" id="aclassvcl_1_1DrawableObject_html_aabe8c851d6722f281f0c3dd3a849e10e"><div class="ttname"><a href="classvcl_1_1DrawableObject.html#aabe8c851d6722f281f0c3dd3a849e10e">vcl::DrawableObject::name</a></div><div class="ttdeci">virtual const std::string &amp; name() const</div><div class="ttdoc">Returns the name of the object.</div><div class="ttdef"><b>Definition</b> drawable_object.h:106</div></div>
 <div class="ttc" id="aclassvcl_1_1MeshProviderReference_html"><div class="ttname"><a href="classvcl_1_1MeshProviderReference.html">vcl::MeshProviderReference</a></div><div class="ttdoc">A standalone MeshProvider that acts as a reference to an existing Mesh.</div><div class="ttdef"><b>Definition</b> mesh_provider.h:39</div></div>
 <div class="ttc" id="aclassvcl_1_1MeshRenderInfo_html"><div class="ttname"><a href="classvcl_1_1MeshRenderInfo.html">vcl::MeshRenderInfo</a></div><div class="ttdoc">The MeshRenderInfo class is a collection of rendering settings for a Mesh.</div><div class="ttdef"><b>Definition</b> mesh_render_info.h:48</div></div>
 <div class="ttc" id="aclassvcl_1_1MeshRenderSettings_html_a078f60b40973bf4ea67846967462ab45"><div class="ttname"><a href="classvcl_1_1MeshRenderSettings.html#a078f60b40973bf4ea67846967462ab45">vcl::MeshRenderSettings::isPoints</a></div><div class="ttdeci">bool isPoints(MeshRenderInfo::Points p) const</div><div class="ttdoc">Returns whether the given points option is set.</div><div class="ttdef"><b>Definition</b> mesh_render_settings.h:225</div></div>

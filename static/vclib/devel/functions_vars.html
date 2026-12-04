@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -194,6 +204,7 @@ $(function(){initNavTree('functions_vars.html','',''); });
 <li>magicsMode&#160;:&#160;<a class="el" href="structvcl_1_1SaveSettings.html#aa3666ddbec1b5985916a87af67283da3">vcl::SaveSettings</a></li>
 <li>maps&#160;:&#160;<a class="el" href="structvcl_1_1ActionMapGroup.html#ac44aa07389e36d832c28fc8322d6db56">vcl::ActionMapGroup</a></li>
 <li>mAspect&#160;:&#160;<a class="el" href="classvcl_1_1Camera.html#ab9f43d6ff614734ef72c5657059578c6">vcl::Camera&lt; Scalar &gt;</a></li>
+<li>mBaseFontMap&#160;:&#160;<a class="el" href="classvcl_1_1FontManager.html#a077e506969c4b1058a974072fd4f2d20">vcl::FontManager</a></li>
 <li>mCenter&#160;:&#160;<a class="el" href="classvcl_1_1Camera.html#a2edb13b2b6aae4650d7d73e4b0b921f4">vcl::Camera&lt; Scalar &gt;</a></li>
 <li>mCPrograms&#160;:&#160;<a class="el" href="classvcl_1_1ProgramManager.html#a262c295d7c0b1ae099c5526772145f70">vcl::ProgramManager</a></li>
 <li>mCustomComponents&#160;:&#160;<a class="el" href="classvcl_1_1mesh_1_1ElementContainer.html#a6f544ba7d532001a46c356d4cab2c906">vcl::mesh::ElementContainer&lt; ComponentList, ParentMesh, Index, Element &gt;</a></li>
@@ -202,8 +213,9 @@ $(function(){initNavTree('functions_vars.html','',''); });
 <li>meshlabCompatibility&#160;:&#160;<a class="el" href="structvcl_1_1SaveSettings.html#ab94841a4b2103b541c50011e53a65145">vcl::SaveSettings</a></li>
 <li>mEye&#160;:&#160;<a class="el" href="classvcl_1_1Camera.html#aeffdf7123827526791be547eabf812f4">vcl::Camera&lt; Scalar &gt;</a></li>
 <li>mFar&#160;:&#160;<a class="el" href="classvcl_1_1Camera.html#a3d212d9ad54be6517e409c11a68d58aa">vcl::Camera&lt; Scalar &gt;</a></li>
+<li>mFontLRU&#160;:&#160;<a class="el" href="classvcl_1_1FontManager.html#ad6044b428e8a577c58661aaceb4cd791">vcl::FontManager</a></li>
 <li>mFontManager&#160;:&#160;<a class="el" href="classvcl_1_1FontManager.html#a5619a3c3fd7f6cc008398e2bae5ae9e6">vcl::FontManager</a></li>
-<li>mFontMap&#160;:&#160;<a class="el" href="classvcl_1_1FontManager.html#a2b462217a4528876479d7c7fcadcd627">vcl::FontManager</a></li>
+<li>mFontMap&#160;:&#160;<a class="el" href="classvcl_1_1FontManager.html#ae227ec2793c72a809bed640f2c1dbc47">vcl::FontManager</a></li>
 <li>mFovDeg&#160;:&#160;<a class="el" href="classvcl_1_1Camera.html#a167ec39c1852c5c57c7f11235617c730">vcl::Camera&lt; Scalar &gt;</a></li>
 <li>mInfo&#160;:&#160;<a class="el" href="classvcl_1_1DrawableObject.html#a1f17ca3194eda2318237a30ada604270">vcl::DrawableObject</a></li>
 <li>mIsHeadless&#160;:&#160;<a class="el" href="classvcl_1_1Context.html#a74e2f7f3af8e76578cf902e316b13e5e">vcl::Context</a></li>
@@ -211,7 +223,7 @@ $(function(){initNavTree('functions_vars.html','',''); });
 <li>mMinFilter&#160;:&#160;<a class="el" href="classvcl_1_1TextureDescriptor.html#a29fec681d45ed7a6c393e76755bc82b1">vcl::TextureDescriptor</a></li>
 <li>mNear&#160;:&#160;<a class="el" href="classvcl_1_1Camera.html#a07a52a894a330e511eecac4d6d92b3c5">vcl::Camera&lt; Scalar &gt;</a></li>
 <li>mObjName&#160;:&#160;<a class="el" href="classvcl_1_1DrawableObject.html#a6e12c4405d5f17127b59fdc21c623bd0">vcl::DrawableObject</a></li>
-<li>mouseBindings&#160;:&#160;<a class="el" href="structvcl_1_1MeshSelectorEditorSettings.html#a6339d1c626deeca562b2d42dd7ed81bc">vcl::MeshSelectorEditorSettings</a></li>
+<li>mouseBindings&#160;:&#160;<a class="el" href="structvcl_1_1ObjectSelectorEditorSettings.html#ab7c99a16bd4d7f29c0de89e37716be2a">vcl::ObjectSelectorEditorSettings</a></li>
 <li>mPath&#160;:&#160;<a class="el" href="classvcl_1_1TextureDescriptor.html#a3f01cdc8be49754f25033f5cc0857ba0">vcl::TextureDescriptor</a></li>
 <li>mPreSelectionStates&#160;:&#160;<a class="el" href="classvcl_1_1SelectionEditorBGFX.html#a949e2d2a6cd7082f9157214865c65a20">vcl::SelectionEditorBGFX&lt; ViewerDrawer &gt;</a></li>
 <li>mProjectionMode&#160;:&#160;<a class="el" href="classvcl_1_1Camera.html#a1891131cf50669db41c6d517d966969e">vcl::Camera&lt; Scalar &gt;</a></li>
@@ -235,7 +247,7 @@ $(function(){initNavTree('functions_vars.html','',''); });
 
 
 <h3 class="doxsection"><a id="index_o" name="index_o"></a>- o -</h3><ul>
-<li>objectId&#160;:&#160;<a class="el" href="structvcl_1_1DrawObjectSettingsBGFX.html#a839ef1775cab34aea41cd547565062e8">vcl::DrawObjectSettingsBGFX</a>, <a class="el" href="structvcl_1_1DrawObjectSettingsOpenGL2.html#a9185b3ab78726774d64d3eb0e5106ff1">vcl::DrawObjectSettingsOpenGL2</a></li>
+<li>objectId&#160;:&#160;<a class="el" href="structvcl_1_1DrawObjectSettingsBGFX.html#a1fd01ccbecc4d0cf60abc09297b94432">vcl::DrawObjectSettingsBGFX</a>, <a class="el" href="structvcl_1_1DrawObjectSettingsOpenGL2.html#a9185b3ab78726774d64d3eb0e5106ff1">vcl::DrawObjectSettingsOpenGL2</a></li>
 </ul>
 
 

@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -179,7 +189,7 @@ $(function(){initNavTree('action__map__group_8h_source.html','',''); });
 <div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="preprocessor">#endif </span><span class="comment">// VCL_RENDER_INPUT_ACTION_MAP_GROUP_H</span></div>
 <div class="ttc" id="aclassvcl_1_1AbstractInputActionMap_html"><div class="ttname"><a href="classvcl_1_1AbstractInputActionMap.html">vcl::AbstractInputActionMap</a></div><div class="ttdoc">Base polymorphic interface for action maps.</div><div class="ttdef"><b>Definition</b> abstract_input_action_map.h:27</div></div>
 <div class="ttc" id="astructvcl_1_1ActionMapGroup_html"><div class="ttname"><a href="structvcl_1_1ActionMapGroup.html">vcl::ActionMapGroup</a></div><div class="ttdoc">A struct that groups a list of action maps under a common owner name.</div><div class="ttdef"><b>Definition</b> action_map_group.h:28</div></div>
-<div class="ttc" id="astructvcl_1_1ActionMapGroup_html_a75cc6664c5d75c070ed3dd012638a370"><div class="ttname"><a href="structvcl_1_1ActionMapGroup.html#a75cc6664c5d75c070ed3dd012638a370">vcl::ActionMapGroup::name</a></div><div class="ttdeci">std::string name</div><div class="ttdoc">The name of the group (e.g., &quot;Viewer&quot;, &quot;Mesh Selector Editor&quot;). This is used as the category title in...</div><div class="ttdef"><b>Definition</b> action_map_group.h:33</div></div>
+<div class="ttc" id="astructvcl_1_1ActionMapGroup_html_a75cc6664c5d75c070ed3dd012638a370"><div class="ttname"><a href="structvcl_1_1ActionMapGroup.html#a75cc6664c5d75c070ed3dd012638a370">vcl::ActionMapGroup::name</a></div><div class="ttdeci">std::string name</div><div class="ttdoc">The name of the group (e.g., &quot;Viewer&quot;, &quot;Object Selector Editor&quot;). This is used as the category title ...</div><div class="ttdef"><b>Definition</b> action_map_group.h:33</div></div>
 <div class="ttc" id="astructvcl_1_1ActionMapGroup_html_ac44aa07389e36d832c28fc8322d6db56"><div class="ttname"><a href="structvcl_1_1ActionMapGroup.html#ac44aa07389e36d832c28fc8322d6db56">vcl::ActionMapGroup::maps</a></div><div class="ttdeci">std::vector&lt; std::reference_wrapper&lt; AbstractInputActionMap &gt; &gt; maps</div><div class="ttdoc">A list of mutable references to the action maps owned by this group. The UI can use these references ...</div><div class="ttdef"><b>Definition</b> action_map_group.h:40</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

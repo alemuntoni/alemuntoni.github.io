@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -159,6 +169,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:aa894b61e631290b1f8129df4f0490da2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Binds the texture to a texture stage for rendering.  <br /></td></tr>
 <tr class="memitem:a0fb505f3282ec1f26a1029a501530ba3" id="r_a0fb505f3282ec1f26a1029a501530ba3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0fb505f3282ec1f26a1029a501530ba3">bindForCompute</a> (uint stage, uint mip, bgfx::Access::Enum access, bgfx::TextureFormat::Enum format=bgfx::TextureFormat::Count) const</td></tr>
 <tr class="memdesc:a0fb505f3282ec1f26a1029a501530ba3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Binds the texture to a texture stage for compute shaders.  <br /></td></tr>
+<tr class="memitem:ad0727dac4ba20d24e1fde5486b75f5aa" id="r_ad0727dac4ba20d24e1fde5486b75f5aa"><td class="memItemLeft" align="right" valign="top"><a id="ad0727dac4ba20d24e1fde5486b75f5aa" name="ad0727dac4ba20d24e1fde5486b75f5aa"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>destroy</b> ()</td></tr>
 <tr class="memitem:a02c2aea925898e19525a8eb5bf10992b" id="r_a02c2aea925898e19525a8eb5bf10992b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a02c2aea925898e19525a8eb5bf10992b">isValid</a> () const</td></tr>
 <tr class="memdesc:a02c2aea925898e19525a8eb5bf10992b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if the <a class="el" href="classvcl_1_1Texture.html" title="Manages a BGFX texture.">Texture</a> holds valid BGFX texture handle.  <br /></td></tr>
 <tr class="memitem:a584a2880a01da4bee43c5b3937a2bdd8" id="r_a584a2880a01da4bee43c5b3937a2bdd8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a725e48b0ca5f4f4bf24fc69dc0cf6c3a">Texture</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a584a2880a01da4bee43c5b3937a2bdd8">operator=</a> (const <a class="el" href="#a725e48b0ca5f4f4bf24fc69dc0cf6c3a">Texture</a> &amp;other)=delete</td></tr>

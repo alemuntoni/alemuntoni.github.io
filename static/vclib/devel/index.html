@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -148,7 +158,7 @@ $(function(){initNavTree('index.html','',''); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md_docs_2index"></a></p>
-<p>The Visual Computing Library is a C++23 and python modern, multi-platform Mesh and Geometry Processing library. It provides a set of functionalities for low level and high level mesh processing, rendering and visualization, and it is designed to be easily extensible customizable, and easily integrable in other projects.</p>
+<div style="text-align: center; margin: 1.5em 0;"> <span class="vclib-logo-light"><img src="vclib_light.svg" alt="VCLib Logo" width="420" style="pointer-events: none;" class="inline"/></span> <span class="vclib-logo-dark"><img src="vclib_dark.svg" alt="VCLib Logo" width="420" style="pointer-events: none;" class="inline"/></span> </div><p>The Visual Computing Library is a C++23 and python modern, multi-platform Mesh and Geometry Processing library. It provides a set of functionalities for low level and high level mesh processing, rendering and visualization, and it is designed to be easily extensible customizable, and easily integrable in other projects.</p>
 <p>All the modules can be found in the <a href="https://github.com/cnr-isti-vclab/vclib/tree/main/vclib">vclib</a> directory inside the root of the repository. They are written in C++23, and can be built with CMake. The python side of the library is then generated using <a href="https://pybind11.readthedocs.io/en/stable/">pybind11</a>.</p>
 <p>The library is divided in several modules, each one with a specific purpose:</p>
 <ul>

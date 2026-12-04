@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -150,8 +160,7 @@ $(function(){initNavTree('conceptvcl_1_1QualitiesRangeConcept.html','',''); });
 <h2 id="header-conceptdef" class="groupheader">Concept definition</h2>
 <div class="fragment"><div class="line"><span class="keyword">template</span>&lt;<span class="keyword">typename</span> R&gt;</div>
 <div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="conceptvcl_1_1QualitiesRangeConcept.html">vcl::QualitiesRangeConcept</a> = </div>
-<div class="line">    std::ranges::range&lt;R&gt; &amp;&amp;</div>
-<div class="line">    (<span class="keyword">requires</span>(R&amp;&amp; r) {</div>
+<div class="line">    std::ranges::range&lt;R&gt; &amp;&amp; (<span class="keyword">requires</span> (R&amp;&amp; r) {</div>
 <div class="line">        { std::forward&lt;R&gt;(r).qualities() } -&gt; std::ranges::range;</div>
 <div class="line">    } || HasQualityMember&lt;std::ranges::range_reference_t&lt;R&gt;&gt;)</div>
 <div class="ttc" id="aconceptvcl_1_1QualitiesRangeConcept_html"><div class="ttname"><a href="conceptvcl_1_1QualitiesRangeConcept.html">vcl::QualitiesRangeConcept</a></div><div class="ttdef"><b>Definition</b> quality.h:25</div></div>

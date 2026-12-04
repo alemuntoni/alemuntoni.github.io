@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -315,7 +325,7 @@ $(function(){initNavTree('algorithms_2core_2random_8h_source.html','',''); });
 <div class="ttc" id="agroup__base_html_gabd80cd7bd7cacfd7b14c01ff6f796d9f"><div class="ttname"><a href="group__base.html#gabd80cd7bd7cacfd7b14c01ff6f796d9f">vcl::callWithRandomGenerator</a></div><div class="ttdeci">decltype(auto) callWithRandomGenerator(RandomConfig config, Func &amp;&amp;func)</div><div class="ttdoc">Calls a function with a random number generator based on the provided RandomConfig.</div><div class="ttdef"><b>Definition</b> random.h:140</div></div>
 <div class="ttc" id="agroup__base_html_gac4578b986c126145b20d39f22571b835"><div class="ttname"><a href="group__base.html#gac4578b986c126145b20d39f22571b835">vcl::callWithDistribution</a></div><div class="ttdeci">decltype(auto) callWithDistribution(const DistConfig&lt; T &gt; &amp;distConf, Func &amp;&amp;func)</div><div class="ttdoc">Calls a function with a random number generator and a distribution based on the provided DistConfig.</div><div class="ttdef"><b>Definition</b> random.h:194</div></div>
 <div class="ttc" id="agroup__base_html_gaecdf019bc5518531342e0eed84317651"><div class="ttname"><a href="group__base.html#gaecdf019bc5518531342e0eed84317651">vcl::DistConfig</a></div><div class="ttdeci">std:: variant&lt; std::monostate, std::pair&lt; T, T &gt;, std::function&lt; T(std::mt19937 &amp;)&gt; &gt; DistConfig</div><div class="ttdoc">Configuration type for random value distribution behavior.</div><div class="ttdef"><b>Definition</b> random.h:78</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_gad26f6190556c13ddced02796ffbb6d1e"><div class="ttname"><a href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">vcl::ScalarType</a></div><div class="ttdeci">typename detail::ScalarTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ScalarType</div><div class="ttdoc">Extracts the fundamental scalar type (e.g. float, double) from a Vertex position, a Mesh,...</div><div class="ttdef"><b>Definition</b> traits.h:585</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_gad26f6190556c13ddced02796ffbb6d1e"><div class="ttname"><a href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">vcl::ScalarType</a></div><div class="ttdeci">typename detail::ScalarTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ScalarType</div><div class="ttdoc">Extracts the fundamental scalar type (e.g. float, double) from a Vertex position, a Mesh,...</div><div class="ttdef"><b>Definition</b> traits.h:587</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
