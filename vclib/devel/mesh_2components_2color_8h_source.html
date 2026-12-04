@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -195,35 +205,35 @@ $(function(){initNavTree('mesh_2components_2color_8h_source.html','',''); });
 <div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
 <div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="conceptvcl_1_1comp_1_1HasColor.html">   80</a></span><span class="keyword">concept </span><a class="code hl_concept" href="conceptvcl_1_1comp_1_1HasColor.html">HasColor</a> = <a class="code hl_concept" href="conceptvcl_1_1comp_1_1HasComponent.html">HasComponent&lt;CompId::COLOR, T&gt;</a>;</div>
 <div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span></div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="conceptvcl_1_1comp_1_1HasOptionalColor.html">   90</a></span><span class="keyword">concept </span><a class="code hl_concept" href="conceptvcl_1_1comp_1_1HasOptionalColor.html">HasOptionalColor</a> =</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <a class="code hl_concept" href="conceptvcl_1_1comp_1_1HasColor.html">HasColor&lt;T&gt;</a> &amp;&amp; <a class="code hl_concept" href="conceptvcl_1_1comp_1_1HasOptionalComponent.html">HasOptionalComponent&lt;CompId::COLOR, T&gt;</a>;</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span> </div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span><span class="comment">/* Implementation of member functions */</span></div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span> </div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span><span class="keyword">template</span>&lt;<span class="keywordtype">bool</span> OPT&gt;</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> OtherElement&gt;</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span><span class="keywordtype">void</span> Color&lt;OPT&gt;::importFrom(<span class="keyword">this</span> <span class="keyword">auto</span>&amp;&amp; self, <span class="keyword">const</span> OtherElement&amp; other, <span class="keywordtype">bool</span>)</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>{</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_concept" href="conceptvcl_1_1comp_1_1HasColor.html">HasColor&lt;OtherElement&gt;</a>) {</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>        <span class="keywordflow">if</span> (other.template isComponentAvailable&lt;CompId::COLOR&gt;()) {</div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>            self.color() = other.color();</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>        }</div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    }</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>}</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>} <span class="comment">// namespace vcl::comp</span></div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span> </div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span><span class="preprocessor">#endif </span><span class="comment">// VCL_MESH_COMPONENTS_COLOR_H</span></div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno"><a class="line" href="conceptvcl_1_1comp_1_1HasOptionalColor.html">   91</a></span><span class="keyword">concept </span><a class="code hl_concept" href="conceptvcl_1_1comp_1_1HasOptionalColor.html">HasOptionalColor</a> =</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <a class="code hl_concept" href="conceptvcl_1_1comp_1_1HasColor.html">HasColor&lt;T&gt;</a> &amp;&amp; <a class="code hl_concept" href="conceptvcl_1_1comp_1_1HasOptionalComponent.html">HasOptionalComponent&lt;CompId::COLOR, T&gt;</a>;</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span> </div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span><span class="comment">/* Implementation of member functions */</span></div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span> </div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span><span class="keyword">template</span>&lt;<span class="keywordtype">bool</span> OPT&gt;</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> OtherElement&gt;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span><span class="keywordtype">void</span> Color&lt;OPT&gt;::importFrom(<span class="keyword">this</span> <span class="keyword">auto</span>&amp;&amp; self, <span class="keyword">const</span> OtherElement&amp; other, <span class="keywordtype">bool</span>)</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>{</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_concept" href="conceptvcl_1_1comp_1_1HasColor.html">HasColor&lt;OtherElement&gt;</a>) {</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>        <span class="keywordflow">if</span> (other.template isComponentAvailable&lt;CompId::COLOR&gt;()) {</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>            self.color() = other.color();</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        }</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    }</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>}</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span> </div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>} <span class="comment">// namespace vcl::comp</span></div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span> </div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span><span class="preprocessor">#endif </span><span class="comment">// VCL_MESH_COMPONENTS_COLOR_H</span></div>
 <div class="ttc" id="aclassvcl_1_1Color_html"><div class="ttname"><a href="classvcl_1_1Color.html">vcl::Color</a></div><div class="ttdoc">The Color class represents a 32 bit color.</div><div class="ttdef"><b>Definition</b> color.h:37</div></div>
 <div class="ttc" id="aclassvcl_1_1comp_1_1Color_html_a2ad8651c7e8bd109b9223fca78c570ac"><div class="ttname"><a href="classvcl_1_1comp_1_1Color.html#a2ad8651c7e8bd109b9223fca78c570ac">vcl::comp::Color::Color</a></div><div class="ttdeci">Color()=default</div><div class="ttdoc">Initializes the Color component.</div></div>
 <div class="ttc" id="aclassvcl_1_1comp_1_1Color_html_a68e4fedf4d68bd127661d55e6386dd9a"><div class="ttname"><a href="classvcl_1_1comp_1_1Color.html#a68e4fedf4d68bd127661d55e6386dd9a">vcl::comp::Color::color</a></div><div class="ttdeci">decltype(auto) color(this auto &amp;&amp;self)</div><div class="ttdoc">Returns a reference to the color of the element. Propagates constness automatically from the caller (...</div><div class="ttdef"><b>Definition</b> color.h:57</div></div>
 <div class="ttc" id="aclassvcl_1_1comp_1_1Color_html_a9a4f88944540ab73c431b64c8fe7cff2"><div class="ttname"><a href="classvcl_1_1comp_1_1Color.html#a9a4f88944540ab73c431b64c8fe7cff2">vcl::comp::Color::ColorType</a></div><div class="ttdeci">vcl::Color ColorType</div><div class="ttdoc">Expose the type of the Color.</div><div class="ttdef"><b>Definition</b> color.h:41</div></div>
 <div class="ttc" id="aclassvcl_1_1comp_1_1Component_html"><div class="ttname"><a href="classvcl_1_1comp_1_1Component.html">vcl::comp::Component</a></div><div class="ttdoc">Base class for all components. It exposes the DataType (used by the container to build the tuple) and...</div><div class="ttdef"><b>Definition</b> component.h:40</div></div>
 <div class="ttc" id="aconceptvcl_1_1comp_1_1HasColor_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasColor.html">vcl::comp::HasColor</a></div><div class="ttdoc">A concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> color.h:80</div></div>
-<div class="ttc" id="aconceptvcl_1_1comp_1_1HasComponent_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasComponent.html">vcl::comp::HasComponent</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> component_predicates.h:119</div></div>
-<div class="ttc" id="aconceptvcl_1_1comp_1_1HasOptionalColor_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasOptionalColor.html">vcl::comp::HasOptionalColor</a></div><div class="ttdoc">A concept that checks whether a type T has the Color component and it is optional.</div><div class="ttdef"><b>Definition</b> color.h:90</div></div>
-<div class="ttc" id="aconceptvcl_1_1comp_1_1HasOptionalComponent_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasOptionalComponent.html">vcl::comp::HasOptionalComponent</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> component_predicates.h:214</div></div>
+<div class="ttc" id="aconceptvcl_1_1comp_1_1HasComponent_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasComponent.html">vcl::comp::HasComponent</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> component_predicates.h:137</div></div>
+<div class="ttc" id="aconceptvcl_1_1comp_1_1HasOptionalColor_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasOptionalColor.html">vcl::comp::HasOptionalColor</a></div><div class="ttdoc">A concept that checks whether a type T has the Color component and it is optional.</div><div class="ttdef"><b>Definition</b> color.h:91</div></div>
+<div class="ttc" id="aconceptvcl_1_1comp_1_1HasOptionalComponent_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasOptionalComponent.html">vcl::comp::HasOptionalComponent</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> component_predicates.h:232</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

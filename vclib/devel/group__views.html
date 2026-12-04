@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -318,8 +328,9 @@ Variables</h2></td></tr>
 <p><a class="el" href="classvcl_1_1View.html" title="The View class is a simple class that stores and exposes two iterators begin and end.">View</a> adaptor that gives access to the adjacent vertices of the element that has been piped. Every element having the adjacency component (i.e., having the <span class="tt"><a class="el" href="#gac6c6f11bfb2c7e15a79e93285d83a608" title="View adaptor that gives access to the adjacent vertices of the element that has been piped....">adjVertices()</a></span> member function) can be applied to this view. </p>
 <p>The resulting range contains proxies to the adjacent vertices. Proxies of missing adjacencies are invalid (they evaluate to <span class="tt">false</span>). If you are interested only on the valid ones, you can use the <span class="tt"><a class="el" href="#ga9259be1defbf4731d9e7e76bdf3e269b" title="The notNull view allows to filter the pointers of a range. The resulting view will iterate only on th...">notNull</a></span> view:</p>
 <div class="fragment"><div class="line"><span class="keywordflow">for</span> (<span class="keyword">auto</span> av : e | <a class="code hl_variable" href="#gac6c6f11bfb2c7e15a79e93285d83a608">views::adjVertices</a> | <a class="code hl_variable" href="#ga9259be1defbf4731d9e7e76bdf3e269b">views::notNull</a>) { ... }</div>
-<div class="ttc" id="agroup__views_html_gac6c6f11bfb2c7e15a79e93285d83a608"><div class="ttname"><a href="#gac6c6f11bfb2c7e15a79e93285d83a608">vcl::views::adjVertices</a></div><div class="ttdeci">constexpr detail::AdjVerticesView adjVertices</div><div class="ttdoc">View adaptor that gives access to the adjacent vertices of the element that has been piped....</div><div class="ttdef"><b>Definition</b> adj_vertices.h:81</div></div>
-</div><!-- fragment --><p>When applied to a range of elements (e.g. <span class="tt">mesh.vertices() | <a class="el" href="#gac6c6f11bfb2c7e15a79e93285d83a608" title="View adaptor that gives access to the adjacent vertices of the element that has been piped....">views::adjVertices</a></span>), it transforms each element to the range of its adjacent vertices. </p>
+<div class="ttc" id="agroup__views_html_gac6c6f11bfb2c7e15a79e93285d83a608"><div class="ttname"><a href="#gac6c6f11bfb2c7e15a79e93285d83a608">vcl::views::adjVertices</a></div><div class="ttdeci">constexpr detail::AdjVerticesView adjVertices</div><div class="ttdoc">View adaptor that gives access to the adjacent vertices of the element that has been piped....</div><div class="ttdef"><b>Definition</b> adj_vertices.h:82</div></div>
+</div><!-- fragment --><p>When applied to a range of elements (e.g. <span class="tt">mesh.vertices() |
+<a class="el" href="#gac6c6f11bfb2c7e15a79e93285d83a608" title="View adaptor that gives access to the adjacent vertices of the element that has been piped....">views::adjVertices</a></span>), it transforms each element to the range of its adjacent vertices. </p>
 
 </div>
 </div>
@@ -344,8 +355,10 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 
 <p><a class="el" href="classvcl_1_1View.html" title="The View class is a simple class that stores and exposes two iterators begin and end.">View</a> adaptor that transforms a range of elements into a range of their colors. </p>
-<p>When applied directly to an ElementContainerProxy (e.g. <span class="tt">mesh.vertices() | <a class="el" href="#gadf1ef5005674f8a17d8f30e3d67cf5fe" title="View adaptor that transforms a range of elements into a range of their colors.">views::colors</a></span> or <span class="tt">mesh.faces() | <a class="el" href="#gadf1ef5005674f8a17d8f30e3d67cf5fe" title="View adaptor that transforms a range of elements into a range of their colors.">views::colors</a></span>), it directly returns a contiguous ComponentView over the SoA buffer without proxy overhead.</p>
-<p>When applied to a filtered or transformed range (e.g. <span class="tt">mesh.vertices() | <a class="el" href="#ga79db9a8da48a798780c1ac12af450be9" title="View adaptor that filters a range of elements, yielding only those that are selected.">views::selected</a> | <a class="el" href="#gadf1ef5005674f8a17d8f30e3d67cf5fe" title="View adaptor that transforms a range of elements into a range of their colors.">views::colors</a></span>), it transforms each element to its color reference. </p>
+<p>When applied directly to an ElementContainerProxy (e.g. <span class="tt">mesh.vertices() |
+<a class="el" href="#gadf1ef5005674f8a17d8f30e3d67cf5fe" title="View adaptor that transforms a range of elements into a range of their colors.">views::colors</a></span> or <span class="tt">mesh.faces() | <a class="el" href="#gadf1ef5005674f8a17d8f30e3d67cf5fe" title="View adaptor that transforms a range of elements into a range of their colors.">views::colors</a></span>), it directly returns a contiguous ComponentView over the SoA buffer without proxy overhead.</p>
+<p>When applied to a filtered or transformed range (e.g. <span class="tt">mesh.vertices() |
+<a class="el" href="#ga79db9a8da48a798780c1ac12af450be9" title="View adaptor that filters a range of elements, yielding only those that are selected.">views::selected</a> | <a class="el" href="#gadf1ef5005674f8a17d8f30e3d67cf5fe" title="View adaptor that transforms a range of elements into a range of their colors.">views::colors</a></span>), it transforms each element to its color reference. </p>
 
 </div>
 </div>
@@ -474,8 +487,10 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 
 <p><a class="el" href="classvcl_1_1View.html" title="The View class is a simple class that stores and exposes two iterators begin and end.">View</a> adaptor that transforms a range of elements into a range of their normals. </p>
-<p>When applied directly to an ElementContainerProxy (e.g. <span class="tt">mesh.vertices() | <a class="el" href="#ga4d6a23dc026174e9415a8a15088801ba" title="View adaptor that transforms a range of elements into a range of their normals.">views::normals</a></span> or <span class="tt">mesh.faces() | <a class="el" href="#ga4d6a23dc026174e9415a8a15088801ba" title="View adaptor that transforms a range of elements into a range of their normals.">views::normals</a></span>), it directly returns a contiguous ComponentView over the SoA buffer without proxy overhead.</p>
-<p>When applied to a filtered or transformed range (e.g. <span class="tt">mesh.vertices() | <a class="el" href="#ga79db9a8da48a798780c1ac12af450be9" title="View adaptor that filters a range of elements, yielding only those that are selected.">views::selected</a> | <a class="el" href="#ga4d6a23dc026174e9415a8a15088801ba" title="View adaptor that transforms a range of elements into a range of their normals.">views::normals</a></span>), it transforms each element to its normal reference. </p>
+<p>When applied directly to an ElementContainerProxy (e.g. <span class="tt">mesh.vertices() |
+<a class="el" href="#ga4d6a23dc026174e9415a8a15088801ba" title="View adaptor that transforms a range of elements into a range of their normals.">views::normals</a></span> or <span class="tt">mesh.faces() | <a class="el" href="#ga4d6a23dc026174e9415a8a15088801ba" title="View adaptor that transforms a range of elements into a range of their normals.">views::normals</a></span>), it directly returns a contiguous ComponentView over the SoA buffer without proxy overhead.</p>
+<p>When applied to a filtered or transformed range (e.g. <span class="tt">mesh.vertices() |
+<a class="el" href="#ga79db9a8da48a798780c1ac12af450be9" title="View adaptor that filters a range of elements, yielding only those that are selected.">views::selected</a> | <a class="el" href="#ga4d6a23dc026174e9415a8a15088801ba" title="View adaptor that transforms a range of elements into a range of their normals.">views::normals</a></span>), it transforms each element to its normal reference. </p>
 
 </div>
 </div>
@@ -550,8 +565,10 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 
 <p><a class="el" href="classvcl_1_1View.html" title="The View class is a simple class that stores and exposes two iterators begin and end.">View</a> adaptor that transforms a range of elements into a range of their positions. </p>
-<p>When applied directly to an ElementContainerProxy (e.g. <span class="tt">mesh.vertices() | <a class="el" href="#ga024277ee104462559734e7c52ed99b71" title="View adaptor that transforms a range of elements into a range of their positions.">views::positions</a></span>), it directly returns a contiguous ComponentView over the SoA buffer without proxy overhead.</p>
-<p>When applied to a filtered or transformed range (e.g. <span class="tt">mesh.vertices() | <a class="el" href="#ga79db9a8da48a798780c1ac12af450be9" title="View adaptor that filters a range of elements, yielding only those that are selected.">views::selected</a> | <a class="el" href="#ga024277ee104462559734e7c52ed99b71" title="View adaptor that transforms a range of elements into a range of their positions.">views::positions</a></span>), it transforms each element to its position reference. </p>
+<p>When applied directly to an ElementContainerProxy (e.g. <span class="tt">mesh.vertices() |
+<a class="el" href="#ga024277ee104462559734e7c52ed99b71" title="View adaptor that transforms a range of elements into a range of their positions.">views::positions</a></span>), it directly returns a contiguous ComponentView over the SoA buffer without proxy overhead.</p>
+<p>When applied to a filtered or transformed range (e.g. <span class="tt">mesh.vertices() |
+<a class="el" href="#ga79db9a8da48a798780c1ac12af450be9" title="View adaptor that filters a range of elements, yielding only those that are selected.">views::selected</a> | <a class="el" href="#ga024277ee104462559734e7c52ed99b71" title="View adaptor that transforms a range of elements into a range of their positions.">views::positions</a></span>), it transforms each element to its position reference. </p>
 
 </div>
 </div>
@@ -576,8 +593,10 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 
 <p><a class="el" href="classvcl_1_1View.html" title="The View class is a simple class that stores and exposes two iterators begin and end.">View</a> adaptor that transforms a range of elements into a range of their principal curvatures. </p>
-<p>When applied directly to an ElementContainerProxy (e.g. <span class="tt">mesh.vertices() | <a class="el" href="#gab7d0331e5f5316320f5051daffd49324" title="View adaptor that transforms a range of elements into a range of their principal curvatures.">views::principalCurvatures</a></span>), it directly returns a contiguous ComponentView over the SoA buffer without proxy overhead.</p>
-<p>When applied to a filtered or transformed range (e.g. <span class="tt">mesh.vertices() | <a class="el" href="#ga79db9a8da48a798780c1ac12af450be9" title="View adaptor that filters a range of elements, yielding only those that are selected.">views::selected</a> | <a class="el" href="#gab7d0331e5f5316320f5051daffd49324" title="View adaptor that transforms a range of elements into a range of their principal curvatures.">views::principalCurvatures</a></span>), it transforms each element to its principal curvature reference. </p>
+<p>When applied directly to an ElementContainerProxy (e.g. <span class="tt">mesh.vertices() |
+<a class="el" href="#gab7d0331e5f5316320f5051daffd49324" title="View adaptor that transforms a range of elements into a range of their principal curvatures.">views::principalCurvatures</a></span>), it directly returns a contiguous ComponentView over the SoA buffer without proxy overhead.</p>
+<p>When applied to a filtered or transformed range (e.g. <span class="tt">mesh.vertices() |
+<a class="el" href="#ga79db9a8da48a798780c1ac12af450be9" title="View adaptor that filters a range of elements, yielding only those that are selected.">views::selected</a> | <a class="el" href="#gab7d0331e5f5316320f5051daffd49324" title="View adaptor that transforms a range of elements into a range of their principal curvatures.">views::principalCurvatures</a></span>), it transforms each element to its principal curvature reference. </p>
 
 </div>
 </div>
@@ -602,8 +621,10 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 
 <p><a class="el" href="classvcl_1_1View.html" title="The View class is a simple class that stores and exposes two iterators begin and end.">View</a> adaptor that transforms a range of elements into a range of their qualities. </p>
-<p>When applied directly to an ElementContainerProxy (e.g. <span class="tt">mesh.vertices() | <a class="el" href="#ga0b790014970200e518858e6437258bca" title="View adaptor that transforms a range of elements into a range of their qualities.">views::qualities</a></span> or <span class="tt">mesh.faces() | <a class="el" href="#ga0b790014970200e518858e6437258bca" title="View adaptor that transforms a range of elements into a range of their qualities.">views::qualities</a></span>), it directly returns a contiguous ComponentView over the SoA buffer without proxy overhead.</p>
-<p>When applied to a filtered or transformed range (e.g. <span class="tt">mesh.vertices() | <a class="el" href="#ga79db9a8da48a798780c1ac12af450be9" title="View adaptor that filters a range of elements, yielding only those that are selected.">views::selected</a> | <a class="el" href="#ga0b790014970200e518858e6437258bca" title="View adaptor that transforms a range of elements into a range of their qualities.">views::qualities</a></span>), it transforms each element to its quality reference. </p>
+<p>When applied directly to an ElementContainerProxy (e.g. <span class="tt">mesh.vertices() |
+<a class="el" href="#ga0b790014970200e518858e6437258bca" title="View adaptor that transforms a range of elements into a range of their qualities.">views::qualities</a></span> or <span class="tt">mesh.faces() | <a class="el" href="#ga0b790014970200e518858e6437258bca" title="View adaptor that transforms a range of elements into a range of their qualities.">views::qualities</a></span>), it directly returns a contiguous ComponentView over the SoA buffer without proxy overhead.</p>
+<p>When applied to a filtered or transformed range (e.g. <span class="tt">mesh.vertices() |
+<a class="el" href="#ga79db9a8da48a798780c1ac12af450be9" title="View adaptor that filters a range of elements, yielding only those that are selected.">views::selected</a> | <a class="el" href="#ga0b790014970200e518858e6437258bca" title="View adaptor that transforms a range of elements into a range of their qualities.">views::qualities</a></span>), it transforms each element to its quality reference. </p>
 
 </div>
 </div>
@@ -705,7 +726,8 @@ Variables</h2></td></tr>
 <p><a class="el" href="classvcl_1_1View.html" title="The View class is a simple class that stores and exposes two iterators begin and end.">View</a> adaptor that gives access to the texture coordinates. </p>
 <p>When applied directly to an ElementContainerProxy (e.g. <span class="tt">mesh.vertices() | <a class="el" href="#gac7587a6cd2948f792442e83a26fb7276" title="View adaptor that gives access to the texture coordinates.">views::texCoords</a></span>), it directly returns a contiguous ComponentView over the SoA buffer without proxy overhead.</p>
 <p>When applied to a filtered or transformed range (e.g. <span class="tt">mesh.vertices() | <a class="el" href="#ga79db9a8da48a798780c1ac12af450be9" title="View adaptor that filters a range of elements, yielding only those that are selected.">views::selected</a> | <a class="el" href="#gac7587a6cd2948f792442e83a26fb7276" title="View adaptor that gives access to the texture coordinates.">views::texCoords</a></span>), it transforms each element to its texture coordinate reference.</p>
-<p>When applied to a range of wedge elements (e.g. <span class="tt">face.wedges() | <a class="el" href="#gac7587a6cd2948f792442e83a26fb7276" title="View adaptor that gives access to the texture coordinates.">views::texCoords</a></span> or <span class="tt">face | <a class="el" href="#ga1adeb86a747edccb1e6139e09b654df9" title="A view adaptor that allows to iterate over the Wedge elements of an object.">views::wedges</a> | <a class="el" href="#gac7587a6cd2948f792442e83a26fb7276" title="View adaptor that gives access to the texture coordinates.">views::texCoords</a></span>), it returns the range of its wedge texture coordinates. </p>
+<p>When applied to a range of wedge elements (e.g. <span class="tt">face.wedges() | <a class="el" href="#gac7587a6cd2948f792442e83a26fb7276" title="View adaptor that gives access to the texture coordinates.">views::texCoords</a></span> or <span class="tt">face | <a class="el" href="#ga1adeb86a747edccb1e6139e09b654df9" title="A view adaptor that allows to iterate over the Wedge elements of an object.">views::wedges</a> |
+<a class="el" href="#gac7587a6cd2948f792442e83a26fb7276" title="View adaptor that gives access to the texture coordinates.">views::texCoords</a></span>), it returns the range of its wedge texture coordinates. </p>
 
 </div>
 </div>

@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -237,7 +247,7 @@ $(function(){initNavTree('core2_8h_source.html','',''); });
 <div class="ttc" id="agroup__core__polygon_html_gab42eaf577be42c2e6054b6edec73a1da"><div class="ttname"><a href="group__core__polygon.html#gab42eaf577be42c2e6054b6edec73a1da">vcl::areCounterClockwise</a></div><div class="ttdeci">bool areCounterClockwise(const PointType &amp;p0, const PointType &amp;p1, const PointType &amp;p2)</div><div class="ttdoc">Checks if the three points are counter-clockwise.</div><div class="ttdef"><b>Definition</b> core2.h:60</div></div>
 <div class="ttc" id="agroup__core__polygon_html_gad713d64f5e56ceb6b7f9bbb4b8eb27b3"><div class="ttname"><a href="group__core__polygon.html#gad713d64f5e56ceb6b7f9bbb4b8eb27b3">vcl::sortConvexPolygonVertices</a></div><div class="ttdeci">void sortConvexPolygonVertices(Iterator begin, Iterator end)</div><div class="ttdoc">Sorts the vertices of a convex polygon in counter-clockwise order.</div><div class="ttdef"><b>Definition</b> core2.h:120</div></div>
 <div class="ttc" id="agroup__core__polygon_html_gafcb157835aefece9139942d19a63d7c5"><div class="ttname"><a href="group__core__polygon.html#gafcb157835aefece9139942d19a63d7c5">vcl::isCounterClockWise</a></div><div class="ttdeci">bool isCounterClockWise(Iterator begin, Iterator end)</div><div class="ttdoc">Checks if a set of points that form a polygon are in counter-clockwise order.</div><div class="ttdef"><b>Definition</b> core2.h:81</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_gad26f6190556c13ddced02796ffbb6d1e"><div class="ttname"><a href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">vcl::ScalarType</a></div><div class="ttdeci">typename detail::ScalarTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ScalarType</div><div class="ttdoc">Extracts the fundamental scalar type (e.g. float, double) from a Vertex position, a Mesh,...</div><div class="ttdef"><b>Definition</b> traits.h:585</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_gad26f6190556c13ddced02796ffbb6d1e"><div class="ttname"><a href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">vcl::ScalarType</a></div><div class="ttdeci">typename detail::ScalarTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ScalarType</div><div class="ttdoc">Extracts the fundamental scalar type (e.g. float, double) from a Vertex position, a Mesh,...</div><div class="ttdef"><b>Definition</b> traits.h:587</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

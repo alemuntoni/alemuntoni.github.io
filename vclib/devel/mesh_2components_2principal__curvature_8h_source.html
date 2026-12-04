@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -205,50 +215,51 @@ $(function(){initNavTree('mesh_2components_2principal__curvature_8h_source.html'
 <div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span></div>
 <div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
 <div class="line"><a id="l00105" name="l00105"></a><span class="lineno"><a class="line" href="conceptvcl_1_1comp_1_1HasOptionalPrincipalCurvature.html">  105</a></span><span class="keyword">concept </span><a class="code hl_concept" href="conceptvcl_1_1comp_1_1HasOptionalPrincipalCurvature.html">HasOptionalPrincipalCurvature</a> =</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    <a class="code hl_concept" href="conceptvcl_1_1comp_1_1HasPrincipalCurvature.html">HasPrincipalCurvature&lt;T&gt;</a> &amp;&amp; <a class="code hl_concept" href="conceptvcl_1_1comp_1_1HasOptionalComponent.html">HasOptionalComponent&lt;CompId::PRINCIPAL_CURVATURE, T&gt;</a>;</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span> </div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span><span class="comment">/* Detector function to check if a class has PrincipalCurvature available */</span></div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span> </div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span><span class="comment">/* importFrom function */</span></div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span> </div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> Scalar, <span class="keywordtype">bool</span> OPT&gt;</div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> OtherElement&gt;</div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span><span class="keywordtype">void</span> PrincipalCurvature&lt;Scalar, OPT&gt;::importFrom(</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    <span class="keyword">this</span> <span class="keyword">auto</span>&amp;&amp; self,</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    <span class="keyword">const</span> OtherElement&amp; e,</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    <span class="keywordtype">bool</span>)</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>{</div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_concept" href="conceptvcl_1_1comp_1_1HasPrincipalCurvature.html">HasPrincipalCurvature&lt;OtherElement&gt;</a>) {</div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>        <span class="keywordflow">if</span> (e.template isComponentAvailable&lt;CompId::PRINCIPAL_CURVATURE&gt;()) {</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>            self.principalCurvature() =</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>                e.principalCurvature().template cast&lt;Scalar&gt;();</div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>        }</div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    }</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>}</div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span> </div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span><span class="comment">/* Specialization Aliases */</span></div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span></div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span><span class="keyword">template</span>&lt;<span class="keywordtype">bool</span> OPT = false&gt;</div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno"><a class="line" href="group__components.html#gac09cf6676dff48fc3034bb0f2bdf290a">  138</a></span><span class="keyword">using </span><a class="code hl_typedef" href="group__components.html#gac09cf6676dff48fc3034bb0f2bdf290a">PrincipalCurvaturef</a> = <a class="code hl_class" href="classvcl_1_1comp_1_1PrincipalCurvature.html">PrincipalCurvature&lt;float, OPT&gt;</a>;</div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span></div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span><span class="keyword">template</span>&lt;<span class="keywordtype">bool</span> OPT = false&gt;</div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno"><a class="line" href="group__components.html#ga63358dab8ba91033680dffc0732deb16">  149</a></span><span class="keyword">using </span><a class="code hl_typedef" href="group__components.html#ga63358dab8ba91033680dffc0732deb16">PrincipalCurvatured</a> = <a class="code hl_class" href="classvcl_1_1comp_1_1PrincipalCurvature.html">PrincipalCurvature&lt;double, OPT&gt;</a>;</div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span> </div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>} <span class="comment">// namespace vcl::comp</span></div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span> </div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span><span class="preprocessor">#endif </span><span class="comment">// VCL_MESH_COMPONENTS_PRINCIPAL_CURVATURE_H</span></div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    <a class="code hl_concept" href="conceptvcl_1_1comp_1_1HasPrincipalCurvature.html">HasPrincipalCurvature&lt;T&gt;</a> &amp;&amp;</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    <a class="code hl_concept" href="conceptvcl_1_1comp_1_1HasOptionalComponent.html">HasOptionalComponent&lt;CompId::PRINCIPAL_CURVATURE, T&gt;</a>;</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span> </div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span><span class="comment">/* Detector function to check if a class has PrincipalCurvature available */</span></div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span> </div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span><span class="comment">/* importFrom function */</span></div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span> </div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> Scalar, <span class="keywordtype">bool</span> OPT&gt;</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> OtherElement&gt;</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span><span class="keywordtype">void</span> PrincipalCurvature&lt;Scalar, OPT&gt;::importFrom(</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    <span class="keyword">this</span> <span class="keyword">auto</span>&amp;&amp;         self,</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    <span class="keyword">const</span> OtherElement&amp; e,</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    <span class="keywordtype">bool</span>)</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>{</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_concept" href="conceptvcl_1_1comp_1_1HasPrincipalCurvature.html">HasPrincipalCurvature&lt;OtherElement&gt;</a>) {</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>        <span class="keywordflow">if</span> (e.template isComponentAvailable&lt;CompId::PRINCIPAL_CURVATURE&gt;()) {</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>            self.principalCurvature() =</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>                e.principalCurvature().template cast&lt;Scalar&gt;();</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>        }</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    }</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>}</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span> </div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span><span class="comment">/* Specialization Aliases */</span></div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span></div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span><span class="keyword">template</span>&lt;<span class="keywordtype">bool</span> OPT = false&gt;</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno"><a class="line" href="group__components.html#gac09cf6676dff48fc3034bb0f2bdf290a">  139</a></span><span class="keyword">using </span><a class="code hl_typedef" href="group__components.html#gac09cf6676dff48fc3034bb0f2bdf290a">PrincipalCurvaturef</a> = <a class="code hl_class" href="classvcl_1_1comp_1_1PrincipalCurvature.html">PrincipalCurvature&lt;float, OPT&gt;</a>;</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span></div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span><span class="keyword">template</span>&lt;<span class="keywordtype">bool</span> OPT = false&gt;</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno"><a class="line" href="group__components.html#ga63358dab8ba91033680dffc0732deb16">  150</a></span><span class="keyword">using </span><a class="code hl_typedef" href="group__components.html#ga63358dab8ba91033680dffc0732deb16">PrincipalCurvatured</a> = <a class="code hl_class" href="classvcl_1_1comp_1_1PrincipalCurvature.html">PrincipalCurvature&lt;double, OPT&gt;</a>;</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span> </div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>} <span class="comment">// namespace vcl::comp</span></div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span> </div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span><span class="preprocessor">#endif </span><span class="comment">// VCL_MESH_COMPONENTS_PRINCIPAL_CURVATURE_H</span></div>
 <div class="ttc" id="aclassvcl_1_1PrincipalCurvature_html"><div class="ttname"><a href="classvcl_1_1PrincipalCurvature.html">vcl::PrincipalCurvature</a></div><div class="ttdoc">The PrincipalCurvature class stores the principal curvature directions and values at a point on a 3D ...</div><div class="ttdef"><b>Definition</b> principal_curvature.h:29</div></div>
 <div class="ttc" id="aclassvcl_1_1comp_1_1Component_html"><div class="ttname"><a href="classvcl_1_1comp_1_1Component.html">vcl::comp::Component</a></div><div class="ttdoc">Base class for all components. It exposes the DataType (used by the container to build the tuple) and...</div><div class="ttdef"><b>Definition</b> component.h:40</div></div>
 <div class="ttc" id="aclassvcl_1_1comp_1_1PrincipalCurvature_html"><div class="ttname"><a href="classvcl_1_1comp_1_1PrincipalCurvature.html">vcl::comp::PrincipalCurvature</a></div><div class="ttdoc">The PrincipalCurvature class represents a component that stores the principal curvature directions an...</div><div class="ttdef"><b>Definition</b> principal_curvature.h:47</div></div>
 <div class="ttc" id="aclassvcl_1_1comp_1_1PrincipalCurvature_html_a64749e48cd61a79a4b7b9f6c9a0d482c"><div class="ttname"><a href="classvcl_1_1comp_1_1PrincipalCurvature.html#a64749e48cd61a79a4b7b9f6c9a0d482c">vcl::comp::PrincipalCurvature::PrincipalCurvature</a></div><div class="ttdeci">PrincipalCurvature()=default</div><div class="ttdoc">Initializes the PrincipalCurvature values to 0.</div></div>
 <div class="ttc" id="aclassvcl_1_1comp_1_1PrincipalCurvature_html_a7d7bc39498cb3a6b2ede4b3766cdab6f"><div class="ttname"><a href="classvcl_1_1comp_1_1PrincipalCurvature.html#a7d7bc39498cb3a6b2ede4b3766cdab6f">vcl::comp::PrincipalCurvature&lt; float, OPT &gt;::principalCurvature</a></div><div class="ttdeci">decltype(auto) principalCurvature(this auto &amp;&amp;self)</div><div class="ttdef"><b>Definition</b> principal_curvature.h:72</div></div>
 <div class="ttc" id="aclassvcl_1_1comp_1_1PrincipalCurvature_html_af76d50d9599647d39557a97de364dd7b"><div class="ttname"><a href="classvcl_1_1comp_1_1PrincipalCurvature.html#af76d50d9599647d39557a97de364dd7b">vcl::comp::PrincipalCurvature::PrincipalCurvatureType</a></div><div class="ttdeci">vcl::PrincipalCurvature&lt; Scalar &gt; PrincipalCurvatureType</div><div class="ttdoc">Expose the type of the principal curvature object.</div><div class="ttdef"><b>Definition</b> principal_curvature.h:57</div></div>
-<div class="ttc" id="aconceptvcl_1_1comp_1_1HasComponent_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasComponent.html">vcl::comp::HasComponent</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> component_predicates.h:119</div></div>
-<div class="ttc" id="aconceptvcl_1_1comp_1_1HasOptionalComponent_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasOptionalComponent.html">vcl::comp::HasOptionalComponent</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> component_predicates.h:214</div></div>
+<div class="ttc" id="aconceptvcl_1_1comp_1_1HasComponent_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasComponent.html">vcl::comp::HasComponent</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> component_predicates.h:137</div></div>
+<div class="ttc" id="aconceptvcl_1_1comp_1_1HasOptionalComponent_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasOptionalComponent.html">vcl::comp::HasOptionalComponent</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> component_predicates.h:232</div></div>
 <div class="ttc" id="aconceptvcl_1_1comp_1_1HasOptionalPrincipalCurvature_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasOptionalPrincipalCurvature.html">vcl::comp::HasOptionalPrincipalCurvature</a></div><div class="ttdoc">A concept that checks whether a type T has the PrincipalCurvature component and it is optional.</div><div class="ttdef"><b>Definition</b> principal_curvature.h:105</div></div>
 <div class="ttc" id="aconceptvcl_1_1comp_1_1HasPrincipalCurvature_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasPrincipalCurvature.html">vcl::comp::HasPrincipalCurvature</a></div><div class="ttdoc">A concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> principal_curvature.h:94</div></div>
-<div class="ttc" id="agroup__components_html_ga63358dab8ba91033680dffc0732deb16"><div class="ttname"><a href="group__components.html#ga63358dab8ba91033680dffc0732deb16">vcl::comp::PrincipalCurvatured</a></div><div class="ttdeci">PrincipalCurvature&lt; double, OPT &gt; PrincipalCurvatured</div><div class="ttdef"><b>Definition</b> principal_curvature.h:149</div></div>
-<div class="ttc" id="agroup__components_html_gac09cf6676dff48fc3034bb0f2bdf290a"><div class="ttname"><a href="group__components.html#gac09cf6676dff48fc3034bb0f2bdf290a">vcl::comp::PrincipalCurvaturef</a></div><div class="ttdeci">PrincipalCurvature&lt; float, OPT &gt; PrincipalCurvaturef</div><div class="ttdef"><b>Definition</b> principal_curvature.h:138</div></div>
+<div class="ttc" id="agroup__components_html_ga63358dab8ba91033680dffc0732deb16"><div class="ttname"><a href="group__components.html#ga63358dab8ba91033680dffc0732deb16">vcl::comp::PrincipalCurvatured</a></div><div class="ttdeci">PrincipalCurvature&lt; double, OPT &gt; PrincipalCurvatured</div><div class="ttdef"><b>Definition</b> principal_curvature.h:150</div></div>
+<div class="ttc" id="agroup__components_html_gac09cf6676dff48fc3034bb0f2bdf290a"><div class="ttname"><a href="group__components.html#gac09cf6676dff48fc3034bb0f2bdf290a">vcl::comp::PrincipalCurvaturef</a></div><div class="ttdeci">PrincipalCurvature&lt; float, OPT &gt; PrincipalCurvaturef</div><div class="ttdef"><b>Definition</b> principal_curvature.h:139</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

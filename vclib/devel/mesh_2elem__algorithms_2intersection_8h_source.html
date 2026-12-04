@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -276,45 +286,44 @@ $(function(){initNavTree('mesh_2elem__algorithms_2intersection_8h_source.html','
 <div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>}</div>
 </div>
 <div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span></div>
-<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> SScalar, FaceConcept FaceType, Po<span class="keywordtype">int</span>Concept Po<span class="keywordtype">int</span>Type&gt;</div>
-<div class="foldopen" id="foldopen00175" data-start="{" data-end="}">
-<div class="line"><a id="l00175" name="l00175"></a><span class="lineno"><a class="line" href="group__core__intersection.html#ga056de5bfd9564c0f96eee135c2dffd42">  175</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="group__core__intersection.html#ga96a9fcaca279cd7327556634aa931a47">intersect</a>(</div>
-<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    <span class="keyword">const</span> <a class="code hl_class" href="classvcl_1_1Sphere.html">Sphere&lt;SScalar&gt;</a>&amp;       sphere,</div>
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">FaceType</a>&amp;              f,</div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>    PointType&amp;                   witness,</div>
-<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>    std::pair&lt;SScalar, SScalar&gt;&amp; res)</div>
-<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>{</div>
-<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="group__core__intersection.html#ga96a9fcaca279cd7327556634aa931a47">intersect</a>(f, sphere, witness, res);</div>
-<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>}</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> SScalar, FaceConcept FaceType, Po<span class="keywordtype">int</span>Concept Po<span class="keywordtype">int</span>Type&gt;</div>
+<div class="foldopen" id="foldopen00176" data-start="{" data-end="}">
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno"><a class="line" href="group__core__intersection.html#ga056de5bfd9564c0f96eee135c2dffd42">  176</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="group__core__intersection.html#ga96a9fcaca279cd7327556634aa931a47">intersect</a>(</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>    <span class="keyword">const</span> <a class="code hl_class" href="classvcl_1_1Sphere.html">Sphere&lt;SScalar&gt;</a>&amp;       sphere,</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">FaceType</a>&amp;              f,</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>    PointType&amp;                   witness,</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>    std::pair&lt;SScalar, SScalar&gt;&amp; res)</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>{</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="group__core__intersection.html#ga96a9fcaca279cd7327556634aa931a47">intersect</a>(f, sphere, witness, res);</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>}</div>
 </div>
-<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span></div>
-<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span><span class="keyword">template</span>&lt;FaceConcept FaceType, <span class="keyword">typename</span> SScalar&gt;</div>
-<div class="foldopen" id="foldopen00200" data-start="{" data-end="}">
-<div class="line"><a id="l00200" name="l00200"></a><span class="lineno"><a class="line" href="group__core__intersection.html#gaa623c542e6470b7731f4a912be8a5267">  200</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="group__core__intersection.html#ga96a9fcaca279cd7327556634aa931a47">intersect</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">FaceType</a>&amp; f, <span class="keyword">const</span> <a class="code hl_class" href="classvcl_1_1Sphere.html">Sphere&lt;SScalar&gt;</a>&amp; sphere)</div>
-<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>{</div>
-<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>    <a class="code hl_typedef" href="group__space__core.html#ga00f4f7fa66273e0e1eba47c9ee3b4392">Point3&lt;SScalar&gt;</a>             witness;</div>
-<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    std::pair&lt;SScalar, SScalar&gt; res;</div>
-<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="group__core__intersection.html#ga96a9fcaca279cd7327556634aa931a47">intersect</a>(f, sphere, witness, res);</div>
-<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>}</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span></div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span><span class="keyword">template</span>&lt;FaceConcept FaceType, <span class="keyword">typename</span> SScalar&gt;</div>
+<div class="foldopen" id="foldopen00201" data-start="{" data-end="}">
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno"><a class="line" href="group__core__intersection.html#gaa623c542e6470b7731f4a912be8a5267">  201</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="group__core__intersection.html#ga96a9fcaca279cd7327556634aa931a47">intersect</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">FaceType</a>&amp; f, <span class="keyword">const</span> <a class="code hl_class" href="classvcl_1_1Sphere.html">Sphere&lt;SScalar&gt;</a>&amp; sphere)</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>{</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    <a class="code hl_typedef" href="group__space__core.html#ga00f4f7fa66273e0e1eba47c9ee3b4392">Point3&lt;SScalar&gt;</a>             witness;</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>    std::pair&lt;SScalar, SScalar&gt; res;</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="group__core__intersection.html#ga96a9fcaca279cd7327556634aa931a47">intersect</a>(f, sphere, witness, res);</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>}</div>
 </div>
-<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span></div>
-<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> SScalar, FaceConcept FaceType&gt;</div>
-<div class="foldopen" id="foldopen00213" data-start="{" data-end="}">
-<div class="line"><a id="l00213" name="l00213"></a><span class="lineno"><a class="line" href="group__core__intersection.html#ga4d7bb86c7eb506e9427d45251a544367">  213</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="group__core__intersection.html#ga96a9fcaca279cd7327556634aa931a47">intersect</a>(<span class="keyword">const</span> <a class="code hl_class" href="classvcl_1_1Sphere.html">Sphere&lt;SScalar&gt;</a>&amp; sphere, <span class="keyword">const</span> <a class="code hl_typedef" href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">FaceType</a>&amp; f)</div>
-<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>{</div>
-<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="group__core__intersection.html#ga96a9fcaca279cd7327556634aa931a47">intersect</a>(f, sphere);</div>
-<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>}</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span></div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> SScalar, FaceConcept FaceType&gt;</div>
+<div class="foldopen" id="foldopen00214" data-start="{" data-end="}">
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno"><a class="line" href="group__core__intersection.html#ga4d7bb86c7eb506e9427d45251a544367">  214</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="group__core__intersection.html#ga96a9fcaca279cd7327556634aa931a47">intersect</a>(<span class="keyword">const</span> <a class="code hl_class" href="classvcl_1_1Sphere.html">Sphere&lt;SScalar&gt;</a>&amp; sphere, <span class="keyword">const</span> <a class="code hl_typedef" href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">FaceType</a>&amp; f)</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>{</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="group__core__intersection.html#ga96a9fcaca279cd7327556634aa931a47">intersect</a>(f, sphere);</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>}</div>
 </div>
-<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span></div>
-<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span><span class="keyword">template</span>&lt;Ray3Concept RayType, FaceConcept FaceType&gt;</div>
-<div class="foldopen" id="foldopen00245" data-start="{" data-end="}">
-<div class="line"><a id="l00245" name="l00245"></a><span class="lineno"><a class="line" href="group__core__intersection.html#ga87f8c90709c6a23414fcd0ebfdaa65b7">  245</a></span>std::optional&lt;typename RayType::PointType&gt; <a class="code hl_function" href="group__core__intersection.html#gaba60df4752cc6a0ad3deb049beb2a289">intersection</a>(</div>
-<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>    <span class="keyword">const</span> RayType&amp;                                                      ray,</div>
-<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">FaceType</a>&amp;                                                     face,</div>
-<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>    std::optional&lt;std::reference_wrapper&lt;typename RayType::ScalarType&gt;&gt; t = {})</div>
-<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>    <span class="keyword">requires</span> std::same_as&lt;</div>
-<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>        <span class="keyword">typename</span> RayType::ScalarType,</div>
-<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>        <a class="code hl_typedef" href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">ScalarType</a>&lt;<a class="code hl_typedef" href="group__mesh__traits.html#ga3e4d3910ffdfe614f2b11e797623d1a1">VertexType&lt;FaceType&gt;</a>&gt;&gt;</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span></div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span><span class="keyword">template</span>&lt;Ray3Concept RayType, FaceConcept FaceType&gt;</div>
+<div class="foldopen" id="foldopen00246" data-start="{" data-end="}">
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno"><a class="line" href="group__core__intersection.html#gae6661c4a02502b007ab6790e80d58574">  246</a></span>std::optional&lt;typename RayType::PointType&gt; <a class="code hl_function" href="group__core__intersection.html#gaba60df4752cc6a0ad3deb049beb2a289">intersection</a>(</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>    <span class="keyword">const</span> RayType&amp;                                                      ray,</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">FaceType</a>&amp;                                                     face,</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>    std::optional&lt;std::reference_wrapper&lt;typename RayType::ScalarType&gt;&gt; t = {})</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>    <span class="keyword">requires</span> std::</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>        same_as&lt;typename RayType::<a class="code hl_typedef" href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">ScalarType</a>, <a class="code hl_typedef" href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">ScalarType</a>&lt;<a class="code hl_typedef" href="group__mesh__traits.html#ga3e4d3910ffdfe614f2b11e797623d1a1">VertexType</a>&lt;<a class="code hl_typedef" href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">FaceType</a>&gt;&gt;&gt;</div>
 <div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>{</div>
 <div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>    <span class="keyword">using </span>PointType  = <span class="keyword">typename</span> RayType::PointType;</div>
 <div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>    <span class="keyword">using </span><a class="code hl_typedef" href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">ScalarType</a> = <span class="keyword">typename</span> PointType::ScalarType;</div>
@@ -359,37 +368,36 @@ $(function(){initNavTree('mesh_2elem__algorithms_2intersection_8h_source.html','
 <div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span></div>
 <div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span><span class="keyword">template</span>&lt;FaceConcept FaceType, Ray3Concept RayType&gt;</div>
 <div class="foldopen" id="foldopen00300" data-start="{" data-end="}">
-<div class="line"><a id="l00300" name="l00300"></a><span class="lineno"><a class="line" href="group__core__intersection.html#ga7b79d4eedf32fad30b018aee8f8f5b88">  300</a></span>std::optional&lt;typename RayType::PointType&gt; <a class="code hl_function" href="group__core__intersection.html#gaba60df4752cc6a0ad3deb049beb2a289">intersection</a>(</div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno"><a class="line" href="group__core__intersection.html#ga532d09c90c92d4108db004e8564aa1ea">  300</a></span>std::optional&lt;typename RayType::PointType&gt; <a class="code hl_function" href="group__core__intersection.html#gaba60df4752cc6a0ad3deb049beb2a289">intersection</a>(</div>
 <div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">FaceType</a>&amp;                                                     face,</div>
 <div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>    <span class="keyword">const</span> RayType&amp;                                                      ray,</div>
 <div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>    std::optional&lt;std::reference_wrapper&lt;typename RayType::ScalarType&gt;&gt; t = {})</div>
-<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>    <span class="keyword">requires</span> std::same_as&lt;</div>
-<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>        <span class="keyword">typename</span> RayType::ScalarType,</div>
-<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>        <a class="code hl_typedef" href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">ScalarType</a>&lt;<a class="code hl_typedef" href="group__mesh__traits.html#ga3e4d3910ffdfe614f2b11e797623d1a1">VertexType&lt;FaceType&gt;</a>&gt;&gt;</div>
-<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>{</div>
-<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="group__core__intersection.html#gaba60df4752cc6a0ad3deb049beb2a289">intersection</a>(ray, face, t);</div>
-<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>}</div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>    <span class="keyword">requires</span> std::</div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>        same_as&lt;typename RayType::<a class="code hl_typedef" href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">ScalarType</a>, <a class="code hl_typedef" href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">ScalarType</a>&lt;<a class="code hl_typedef" href="group__mesh__traits.html#ga3e4d3910ffdfe614f2b11e797623d1a1">VertexType</a>&lt;<a class="code hl_typedef" href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">FaceType</a>&gt;&gt;&gt;</div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>{</div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="group__core__intersection.html#gaba60df4752cc6a0ad3deb049beb2a289">intersection</a>(ray, face, t);</div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>}</div>
 </div>
-<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span></div>
-<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span><span class="keyword">template</span>&lt;Ray3Concept RayType, FaceConcept FaceType&gt;</div>
-<div class="foldopen" id="foldopen00333" data-start="{" data-end="}">
-<div class="line"><a id="l00333" name="l00333"></a><span class="lineno"><a class="line" href="group__core__intersection.html#ga23af92529dea9898d610ac7d1f59c68c">  333</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="group__core__intersection.html#ga96a9fcaca279cd7327556634aa931a47">intersect</a>(<span class="keyword">const</span> RayType&amp; ray, <span class="keyword">const</span> <a class="code hl_typedef" href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">FaceType</a>&amp; face)</div>
-<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>{</div>
-<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="group__core__intersection.html#gaba60df4752cc6a0ad3deb049beb2a289">intersection</a>(ray, face).has_value();</div>
-<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>}</div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span></div>
+<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span><span class="keyword">template</span>&lt;Ray3Concept RayType, FaceConcept FaceType&gt;</div>
+<div class="foldopen" id="foldopen00332" data-start="{" data-end="}">
+<div class="line"><a id="l00332" name="l00332"></a><span class="lineno"><a class="line" href="group__core__intersection.html#ga23af92529dea9898d610ac7d1f59c68c">  332</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="group__core__intersection.html#ga96a9fcaca279cd7327556634aa931a47">intersect</a>(<span class="keyword">const</span> RayType&amp; ray, <span class="keyword">const</span> <a class="code hl_typedef" href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">FaceType</a>&amp; face)</div>
+<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>{</div>
+<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="group__core__intersection.html#gaba60df4752cc6a0ad3deb049beb2a289">intersection</a>(ray, face).has_value();</div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>}</div>
 </div>
-<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span></div>
-<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span><span class="keyword">template</span>&lt;FaceConcept FaceType, Ray3Concept RayType&gt;</div>
-<div class="foldopen" id="foldopen00344" data-start="{" data-end="}">
-<div class="line"><a id="l00344" name="l00344"></a><span class="lineno"><a class="line" href="group__core__intersection.html#ga36454cc78ef7fb355a93c83d2bb47ef6">  344</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="group__core__intersection.html#ga96a9fcaca279cd7327556634aa931a47">intersect</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">FaceType</a>&amp; face, <span class="keyword">const</span> RayType&amp; ray)</div>
-<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>{</div>
-<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="group__core__intersection.html#ga96a9fcaca279cd7327556634aa931a47">intersect</a>(ray, face);</div>
-<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>}</div>
+<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span></div>
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span><span class="keyword">template</span>&lt;FaceConcept FaceType, Ray3Concept RayType&gt;</div>
+<div class="foldopen" id="foldopen00343" data-start="{" data-end="}">
+<div class="line"><a id="l00343" name="l00343"></a><span class="lineno"><a class="line" href="group__core__intersection.html#ga36454cc78ef7fb355a93c83d2bb47ef6">  343</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="group__core__intersection.html#ga96a9fcaca279cd7327556634aa931a47">intersect</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">FaceType</a>&amp; face, <span class="keyword">const</span> RayType&amp; ray)</div>
+<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>{</div>
+<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="group__core__intersection.html#ga96a9fcaca279cd7327556634aa931a47">intersect</a>(ray, face);</div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>}</div>
 </div>
-<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span> </div>
-<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>} <span class="comment">// namespace vcl</span></div>
-<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span> </div>
-<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span><span class="preprocessor">#endif </span><span class="comment">// VCL_MESH_ELEM_ALGORITHMS_INTERSECTION_H</span></div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span> </div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>} <span class="comment">// namespace vcl</span></div>
+<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span> </div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span><span class="preprocessor">#endif </span><span class="comment">// VCL_MESH_ELEM_ALGORITHMS_INTERSECTION_H</span></div>
 <div class="ttc" id="aclassvcl_1_1Box_html"><div class="ttname"><a href="classvcl_1_1Box.html">vcl::Box</a></div><div class="ttdoc">A class representing a box in N-dimensional space.</div><div class="ttdef"><b>Definition</b> box.h:31</div></div>
 <div class="ttc" id="aclassvcl_1_1Sphere_html"><div class="ttname"><a href="classvcl_1_1Sphere.html">vcl::Sphere</a></div><div class="ttdef"><b>Definition</b> sphere.h:17</div></div>
 <div class="ttc" id="aclassvcl_1_1TriangleWrapper_html"><div class="ttname"><a href="classvcl_1_1TriangleWrapper.html">vcl::TriangleWrapper</a></div><div class="ttdoc">The TriangleWrapper class is a wrapper around a N-Dimensional triangle.</div><div class="ttdef"><b>Definition</b> triangle_wrapper.h:39</div></div>
@@ -397,9 +405,9 @@ $(function(){initNavTree('mesh_2elem__algorithms_2intersection_8h_source.html','
 <div class="ttc" id="agroup__core__intersection_html_ga96a9fcaca279cd7327556634aa931a47"><div class="ttname"><a href="group__core__intersection.html#ga96a9fcaca279cd7327556634aa931a47">vcl::intersect</a></div><div class="ttdeci">bool intersect(const PlaneType &amp;plane, const BoxType &amp;box)</div><div class="ttdoc">Checks if a plane intersects with a box.</div><div class="ttdef"><b>Definition</b> intersect.h:243</div></div>
 <div class="ttc" id="agroup__core__intersection_html_gaba60df4752cc6a0ad3deb049beb2a289"><div class="ttname"><a href="group__core__intersection.html#gaba60df4752cc6a0ad3deb049beb2a289">vcl::intersection</a></div><div class="ttdeci">std::optional&lt; typename SegmentType::PointType &gt; intersection(const PlaneType &amp;plane, const SegmentType &amp;segment)</div><div class="ttdoc">Returns the intersection point between a plane and a segment, if it exists.</div><div class="ttdef"><b>Definition</b> intersect.h:349</div></div>
 <div class="ttc" id="agroup__core__polygon_html_ga5529ffbd22f80c7b3502d461b3f25fd2"><div class="ttname"><a href="group__core__polygon.html#ga5529ffbd22f80c7b3502d461b3f25fd2">vcl::earCut</a></div><div class="ttdeci">std::vector&lt; uint &gt; earCut(Iterator begin, Iterator end)</div><div class="ttdoc">Triangulates a simple polygon with no holes using the ear-cutting algorithm.</div><div class="ttdef"><b>Definition</b> ear_cut.h:75</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_ga2deeef46ec88fece56163d5c3fcdee49"><div class="ttname"><a href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">vcl::FaceType</a></div><div class="ttdeci">typename detail::FaceTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type FaceType</div><div class="ttdoc">Extracts the Face proxy type from a FaceMesh, a Wedge, or a Face itself.</div><div class="ttdef"><b>Definition</b> traits.h:510</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_ga3e4d3910ffdfe614f2b11e797623d1a1"><div class="ttname"><a href="group__mesh__traits.html#ga3e4d3910ffdfe614f2b11e797623d1a1">vcl::VertexType</a></div><div class="ttdeci">typename detail::VertexTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type VertexType</div><div class="ttdoc">Extracts the Vertex proxy type from a Mesh, a Face, an Edge, a Wedge, or a Vertex itself.</div><div class="ttdef"><b>Definition</b> traits.h:490</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_gad26f6190556c13ddced02796ffbb6d1e"><div class="ttname"><a href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">vcl::ScalarType</a></div><div class="ttdeci">typename detail::ScalarTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ScalarType</div><div class="ttdoc">Extracts the fundamental scalar type (e.g. float, double) from a Vertex position, a Mesh,...</div><div class="ttdef"><b>Definition</b> traits.h:585</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_ga2deeef46ec88fece56163d5c3fcdee49"><div class="ttname"><a href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">vcl::FaceType</a></div><div class="ttdeci">typename detail::FaceTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type FaceType</div><div class="ttdoc">Extracts the Face proxy type from a FaceMesh, a Wedge, or a Face itself.</div><div class="ttdef"><b>Definition</b> traits.h:512</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_ga3e4d3910ffdfe614f2b11e797623d1a1"><div class="ttname"><a href="group__mesh__traits.html#ga3e4d3910ffdfe614f2b11e797623d1a1">vcl::VertexType</a></div><div class="ttdeci">typename detail::VertexTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type VertexType</div><div class="ttdoc">Extracts the Vertex proxy type from a Mesh, a Face, an Edge, a Wedge, or a Vertex itself.</div><div class="ttdef"><b>Definition</b> traits.h:492</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_gad26f6190556c13ddced02796ffbb6d1e"><div class="ttname"><a href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">vcl::ScalarType</a></div><div class="ttdeci">typename detail::ScalarTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ScalarType</div><div class="ttdoc">Extracts the fundamental scalar type (e.g. float, double) from a Vertex position, a Mesh,...</div><div class="ttdef"><b>Definition</b> traits.h:587</div></div>
 <div class="ttc" id="agroup__space__core_html_ga00f4f7fa66273e0e1eba47c9ee3b4392"><div class="ttname"><a href="group__space__core.html#ga00f4f7fa66273e0e1eba47c9ee3b4392">vcl::Point3</a></div><div class="ttdeci">Point&lt; Scalar, 3 &gt; Point3</div><div class="ttdoc">A convenience alias for a 3-dimensional Point.</div><div class="ttdef"><b>Definition</b> point.h:738</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

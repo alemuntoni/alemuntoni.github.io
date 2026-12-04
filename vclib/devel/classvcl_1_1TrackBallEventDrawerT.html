@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -220,6 +230,9 @@ Matrix44&lt; Scalar &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>p
 <tr class="memdesc:a8068e7caacadc721b6ca93c824df15cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers a new atomic action or overwrites an existing one.  <br /></td></tr>
 <tr class="memitem:af78e8c44d1433e49e9bd6b3366fb8ae7" id="r_af78e8c44d1433e49e9bd6b3366fb8ae7"><td class="memItemLeft" align="right" valign="top"><a id="af78e8c44d1433e49e9bd6b3366fb8ae7" name="af78e8c44d1433e49e9bd6b3366fb8ae7"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>reset</b> ()</td></tr>
+<tr class="memitem:a9d013c2432620d897e3068bd42da010c" id="r_a9d013c2432620d897e3068bd42da010c"><td class="memItemLeft" align="right" valign="top"><a id="a9d013c2432620d897e3068bd42da010c" name="a9d013c2432620d897e3068bd42da010c"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>resetDirectionalLight</b> ()</td></tr>
+<tr class="memdesc:a9d013c2432620d897e3068bd42da010c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resets the directional light to its default direction. <br /></td></tr>
 <tr class="memitem:a3c36087dd05ed3f4d6c44afb6d361b53" id="r_a3c36087dd05ed3f4d6c44afb6d361b53"><td class="memItemLeft" align="right" valign="top"><a id="a3c36087dd05ed3f4d6c44afb6d361b53" name="a3c36087dd05ed3f4d6c44afb6d361b53"></a>
 ScrollAtomicMap &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>scrollAtomicMap</b> ()</td></tr>
 <tr class="memdesc:a3c36087dd05ed3f4d6c44afb6d361b53"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a reference to the ScrollAtomicMap to allow reading or modifying scroll bindings. <br /></td></tr>
@@ -227,6 +240,8 @@ ScrollAtomicMap &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>scro
 const ScrollAtomicMap &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>scrollAtomicMap</b> () const</td></tr>
 <tr class="memitem:a89b98d76df037ae4f9e490cdc9a4d440" id="r_a89b98d76df037ae4f9e490cdc9a4d440"><td class="memItemLeft" align="right" valign="top"><a id="a89b98d76df037ae4f9e490cdc9a4d440" name="a89b98d76df037ae4f9e490cdc9a4d440"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>setCamera</b> (const <a class="el" href="classvcl_1_1Camera.html">Camera</a>&lt; Scalar &gt; &amp;cam)</td></tr>
+<tr class="memitem:a014a1948154cc22ca969a80f0151a691" id="r_a014a1948154cc22ca969a80f0151a691"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a014a1948154cc22ca969a80f0151a691">setLightDirection</a> (const PointType &amp;direction)</td></tr>
+<tr class="memdesc:a014a1948154cc22ca969a80f0151a691"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the directional light direction.  <br /></td></tr>
 <tr class="memitem:ac41e4cee136b2b68ab1873592733a4c9" id="r_ac41e4cee136b2b68ab1873592733a4c9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac41e4cee136b2b68ab1873592733a4c9">setShortcutToggleTrackballCallback</a> (std::function&lt; void(void)&gt; callback)</td></tr>
 <tr class="memdesc:ac41e4cee136b2b68ab1873592733a4c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the callback function that will be called when the user presses the shortcut to toggle the trackball visibility (by default, the shortcut is T).  <br /></td></tr>
 <tr class="memitem:ab4667443648f2f649aa69fbc159b470e" id="r_ab4667443648f2f649aa69fbc159b470e"><td class="memItemLeft" align="right" valign="top"><a id="ab4667443648f2f649aa69fbc159b470e" name="ab4667443648f2f649aa69fbc159b470e"></a>
@@ -240,6 +255,8 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>toggleTrackBallVisibi
 <tr class="memdesc:acc06b0093dc148369fb0b241d08aa318"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rolls the trackball around the camera view axis.  <br /></td></tr>
 <tr class="memitem:a31a15f0f7603420aed584d70c3997080" id="r_a31a15f0f7603420aed584d70c3997080"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a31a15f0f7603420aed584d70c3997080">trackballRotate</a> (const PointType &amp;axis, ScalarType angleRad)</td></tr>
 <tr class="memdesc:a31a15f0f7603420aed584d70c3997080"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rotates the trackball around an arbitrary axis.  <br /></td></tr>
+<tr class="memitem:af6887524ca50bd1da0fc63280c3bb8a5" id="r_af6887524ca50bd1da0fc63280c3bb8a5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af6887524ca50bd1da0fc63280c3bb8a5">trackballRotateLight</a> (const PointType &amp;axis, ScalarType angleRad)</td></tr>
+<tr class="memdesc:af6887524ca50bd1da0fc63280c3bb8a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rotates the directional light around an arbitrary axis.  <br /></td></tr>
 <tr class="memitem:a193bedceda27bffdace306a38978a339" id="r_a193bedceda27bffdace306a38978a339"><td class="memItemLeft" align="right" valign="top"><a id="a193bedceda27bffdace306a38978a339" name="a193bedceda27bffdace306a38978a339"></a>
 virtual <a class="el" href="structvcl_1_1TrackballSettings.html">TrackballSettings</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>trackballSettings</b> ()</td></tr>
 <tr class="memitem:abb642664f5a518dcc41ea6c7195f0e49" id="r_abb642664f5a518dcc41ea6c7195f0e49"><td class="memItemLeft" align="right" valign="top"><a id="abb642664f5a518dcc41ea6c7195f0e49" name="abb642664f5a518dcc41ea6c7195f0e49"></a>
@@ -748,6 +765,41 @@ template&lt;typename Scalar, typename DerivedRenderApp&gt; </div>
 
 </div>
 </div>
+<a id="a014a1948154cc22ca969a80f0151a691" name="a014a1948154cc22ca969a80f0151a691"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a014a1948154cc22ca969a80f0151a691">&#9670;&#160;</a></span>setLightDirection()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Scalar, typename DerivedRenderApp&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classvcl_1_1TrackBallEventDrawerT.html">vcl::TrackBallEventDrawerT</a>&lt; Scalar, DerivedRenderApp &gt;::setLightDirection </td>
+          <td>(</td>
+          <td class="paramtype">const PointType &amp;</td>          <td class="paramname"><span class="paramname"><em>direction</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the directional light direction. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">direction</td><td>The new light direction vector. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="ac41e4cee136b2b68ab1873592733a4c9" name="ac41e4cee136b2b68ab1873592733a4c9"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac41e4cee136b2b68ab1873592733a4c9">&#9670;&#160;</a></span>setShortcutToggleTrackballCallback()</h2>
 
@@ -894,6 +946,46 @@ template&lt;typename Scalar, typename DerivedRenderApp&gt; </div>
 
 </div>
 </div>
+<a id="af6887524ca50bd1da0fc63280c3bb8a5" name="af6887524ca50bd1da0fc63280c3bb8a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6887524ca50bd1da0fc63280c3bb8a5">&#9670;&#160;</a></span>trackballRotateLight()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Scalar, typename DerivedRenderApp&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classvcl_1_1TrackBallEventDrawerT.html">vcl::TrackBallEventDrawerT</a>&lt; Scalar, DerivedRenderApp &gt;::trackballRotateLight </td>
+          <td>(</td>
+          <td class="paramtype">const PointType &amp;</td>          <td class="paramname"><span class="paramname"><em>axis</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ScalarType</td>          <td class="paramname"><span class="paramname"><em>angleRad</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Rotates the directional light around an arbitrary axis. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">axis</td><td>Rotation axis. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">angleRad</td><td>Rotation angle in radians. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a19da69f71e8d74335ca0cb69ed24d20d" name="a19da69f71e8d74335ca0cb69ed24d20d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a19da69f71e8d74335ca0cb69ed24d20d">&#9670;&#160;</a></span>trackballZoom()</h2>
 
@@ -979,7 +1071,7 @@ template&lt;typename Scalar, typename DerivedRenderApp&gt; </div>
 </div><div class="memdoc">
 <b>Initial value:</b><div class="fragment"><div class="line">=</div>
 <div class="line">        [<span class="keyword">this</span>]() { <a class="code hl_function" href="#ab4667443648f2f649aa69fbc159b470e">toggleTrackBallVisibility</a>(); }</div>
-<div class="ttc" id="aclassvcl_1_1TrackBallEventDrawerT_html_ab4667443648f2f649aa69fbc159b470e"><div class="ttname"><a href="#ab4667443648f2f649aa69fbc159b470e">vcl::TrackBallEventDrawerT::toggleTrackBallVisibility</a></div><div class="ttdeci">void toggleTrackBallVisibility()</div><div class="ttdoc">Toggles the visibility of the trackball.</div><div class="ttdef"><b>Definition</b> trackball_event_drawer.h:198</div></div>
+<div class="ttc" id="aclassvcl_1_1TrackBallEventDrawerT_html_ab4667443648f2f649aa69fbc159b470e"><div class="ttname"><a href="#ab4667443648f2f649aa69fbc159b470e">vcl::TrackBallEventDrawerT::toggleTrackBallVisibility</a></div><div class="ttdeci">void toggleTrackBallVisibility()</div><div class="ttdoc">Toggles the visibility of the trackball.</div><div class="ttdef"><b>Definition</b> trackball_event_drawer.h:228</div></div>
 </div><!-- fragment -->
 </div>
 </div>

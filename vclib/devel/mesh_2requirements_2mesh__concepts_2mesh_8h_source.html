@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -194,19 +204,18 @@ $(function(){initNavTree('mesh_2requirements_2mesh__concepts_2mesh_8h_source.htm
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>} <span class="comment">// namespace vcl</span></div>
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
 <div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="preprocessor">#endif </span><span class="comment">// VCL_MESH_REQUIREMENTS_MESH_CONCEPTS_MESH_H</span></div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
 <div class="ttc" id="aconceptvcl_1_1HasBoundingBox_html"><div class="ttname"><a href="conceptvcl_1_1HasBoundingBox.html">vcl::HasBoundingBox</a></div><div class="ttdef"><b>Definition</b> mesh.h:23</div></div>
 <div class="ttc" id="aconceptvcl_1_1HasMaterials_html"><div class="ttname"><a href="conceptvcl_1_1HasMaterials.html">vcl::HasMaterials</a></div><div class="ttdef"><b>Definition</b> mesh.h:26</div></div>
 <div class="ttc" id="aconceptvcl_1_1HasMeshColor_html"><div class="ttname"><a href="conceptvcl_1_1HasMeshColor.html">vcl::HasMeshColor</a></div><div class="ttdef"><b>Definition</b> mesh.h:32</div></div>
 <div class="ttc" id="aconceptvcl_1_1HasMeshCustomComponents_html"><div class="ttname"><a href="conceptvcl_1_1HasMeshCustomComponents.html">vcl::HasMeshCustomComponents</a></div><div class="ttdef"><b>Definition</b> mesh.h:35</div></div>
 <div class="ttc" id="aconceptvcl_1_1HasName_html"><div class="ttname"><a href="conceptvcl_1_1HasName.html">vcl::HasName</a></div><div class="ttdef"><b>Definition</b> mesh.h:29</div></div>
 <div class="ttc" id="aconceptvcl_1_1HasTransformMatrix_html"><div class="ttname"><a href="conceptvcl_1_1HasTransformMatrix.html">vcl::HasTransformMatrix</a></div><div class="ttdef"><b>Definition</b> mesh.h:20</div></div>
-<div class="ttc" id="aconceptvcl_1_1MeshConcept_html"><div class="ttname"><a href="conceptvcl_1_1MeshConcept.html">vcl::MeshConcept</a></div><div class="ttdoc">Concept that checks whether a type T satisfies the Mesh concept.</div><div class="ttdef"><b>Definition</b> mesh.h:1520</div></div>
+<div class="ttc" id="aconceptvcl_1_1MeshConcept_html"><div class="ttname"><a href="conceptvcl_1_1MeshConcept.html">vcl::MeshConcept</a></div><div class="ttdoc">Concept that checks whether a type T satisfies the Mesh concept.</div><div class="ttdef"><b>Definition</b> mesh.h:1532</div></div>
 <div class="ttc" id="aconceptvcl_1_1RangeOfMeshes_html"><div class="ttname"><a href="conceptvcl_1_1RangeOfMeshes.html">vcl::RangeOfMeshes</a></div><div class="ttdoc">A concept that checks whether a type is a range of Meshes.</div><div class="ttdef"><b>Definition</b> mesh.h:53</div></div>
-<div class="ttc" id="aconceptvcl_1_1mesh_1_1HasBoundingBox_html"><div class="ttname"><a href="conceptvcl_1_1mesh_1_1HasBoundingBox.html">vcl::mesh::HasBoundingBox</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> bounding_box.h:113</div></div>
-<div class="ttc" id="aconceptvcl_1_1mesh_1_1HasColor_html"><div class="ttname"><a href="conceptvcl_1_1mesh_1_1HasColor.html">vcl::mesh::HasColor</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> color.h:87</div></div>
+<div class="ttc" id="aconceptvcl_1_1mesh_1_1HasBoundingBox_html"><div class="ttname"><a href="conceptvcl_1_1mesh_1_1HasBoundingBox.html">vcl::mesh::HasBoundingBox</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> bounding_box.h:105</div></div>
+<div class="ttc" id="aconceptvcl_1_1mesh_1_1HasColor_html"><div class="ttname"><a href="conceptvcl_1_1mesh_1_1HasColor.html">vcl::mesh::HasColor</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> color.h:88</div></div>
 <div class="ttc" id="aconceptvcl_1_1mesh_1_1HasCustomComponents_html"><div class="ttname"><a href="conceptvcl_1_1mesh_1_1HasCustomComponents.html">vcl::mesh::HasCustomComponents</a></div><div class="ttdoc">Concept that checks whether a type T has the mesh-level CustomComponents component (COMP_ID = CompId:...</div><div class="ttdef"><b>Definition</b> custom_components.h:296</div></div>
-<div class="ttc" id="aconceptvcl_1_1mesh_1_1HasMaterials_html"><div class="ttname"><a href="conceptvcl_1_1mesh_1_1HasMaterials.html">vcl::mesh::HasMaterials</a></div><div class="ttdoc">A concept that checks whether a type T (that should be a Mesh) has the Materials component (inherits ...</div><div class="ttdef"><b>Definition</b> materials.h:332</div></div>
+<div class="ttc" id="aconceptvcl_1_1mesh_1_1HasMaterials_html"><div class="ttname"><a href="conceptvcl_1_1mesh_1_1HasMaterials.html">vcl::mesh::HasMaterials</a></div><div class="ttdoc">A concept that checks whether a type T (that should be a Mesh) has the Materials component (inherits ...</div><div class="ttdef"><b>Definition</b> materials.h:323</div></div>
 <div class="ttc" id="aconceptvcl_1_1mesh_1_1HasName_html"><div class="ttname"><a href="conceptvcl_1_1mesh_1_1HasName.html">vcl::mesh::HasName</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> name.h:77</div></div>
 <div class="ttc" id="aconceptvcl_1_1mesh_1_1HasTransformMatrix_html"><div class="ttname"><a href="conceptvcl_1_1mesh_1_1HasTransformMatrix.html">vcl::mesh::HasTransformMatrix</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> transform_matrix.h:109</div></div>
 </div><!-- fragment --></div><!-- contents -->

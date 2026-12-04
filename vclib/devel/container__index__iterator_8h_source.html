@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -169,7 +179,7 @@ $(function(){initNavTree('container__index__iterator_8h_source.html','',''); });
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
 <div class="foldopen" id="foldopen00025" data-start="{" data-end="}">
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="conceptvcl_1_1mesh_1_1ContainerIndexIteratorConcept.html">   25</a></span><span class="keyword">concept </span><a class="code hl_concept" href="conceptvcl_1_1mesh_1_1ContainerIndexIteratorConcept.html">ContainerIndexIteratorConcept</a> =</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    (!std::integral&lt;T&gt;) &amp;&amp; <span class="keyword">requires</span>(<span class="keyword">const</span> T&amp; it) {</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    (!std::integral&lt;T&gt;) &amp;&amp; <span class="keyword">requires</span> (<span class="keyword">const</span> T&amp; it) {</div>
 <div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>        it.index();</div>
 <div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>        it.parentContainer();</div>
 <div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    };</div>

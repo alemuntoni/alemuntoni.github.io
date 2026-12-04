@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -416,8 +426,8 @@ $(function(){initNavTree('core_2transform_8h_source.html','',''); });
 <div class="ttc" id="agroup__algorithms__core_html_gabd5d95d87600e42a0da835735e35ea99"><div class="ttname"><a href="group__algorithms__core.html#gabd5d95d87600e42a0da835735e35ea99">vcl::setTransformMatrixRotationDeg</a></div><div class="ttdeci">void setTransformMatrixRotationDeg(MatrixType &amp;matrix, PointType axis, const ScalarType &amp;angleDeg)</div><div class="ttdoc">Given an 3D axis and an angle expressed in degrees, fills the given matrix with a transform matrix th...</div><div class="ttdef"><b>Definition</b> transform.h:69</div></div>
 <div class="ttc" id="agroup__algorithms__core_html_gaefa0051d67bdf4a551140929a2cc0b2f"><div class="ttname"><a href="group__algorithms__core.html#gaefa0051d67bdf4a551140929a2cc0b2f">vcl::rotationMatrix</a></div><div class="ttdeci">MatrixType rotationMatrix(const PointType &amp;axis, const ScalarType &amp;angleRad)</div><div class="ttdoc">Given an 3D axis and an angle expressed in radiants, returns a transform matrix that represents the r...</div><div class="ttdef"><b>Definition</b> transform.h:152</div></div>
 <div class="ttc" id="agroup__base_html_ga47c44328e5dfdb6c7e872aaa04fd2eba"><div class="ttname"><a href="group__base.html#ga47c44328e5dfdb6c7e872aaa04fd2eba">vcl::toRad</a></div><div class="ttdeci">Scalar toRad(const Scalar &amp;deg)</div><div class="ttdoc">Converts an angle in degrees to radians.</div><div class="ttdef"><b>Definition</b> math.h:89</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_gad26f6190556c13ddced02796ffbb6d1e"><div class="ttname"><a href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">vcl::ScalarType</a></div><div class="ttdeci">typename detail::ScalarTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ScalarType</div><div class="ttdoc">Extracts the fundamental scalar type (e.g. float, double) from a Vertex position, a Mesh,...</div><div class="ttdef"><b>Definition</b> traits.h:585</div></div>
-<div class="ttc" id="agroup__update_html_ga5217f309d49911db6e36a4f6d31acdaa"><div class="ttname"><a href="group__update.html#ga5217f309d49911db6e36a4f6d31acdaa">vcl::scale</a></div><div class="ttdeci">void scale(MeshType &amp;mesh, const PointType &amp;s)</div><div class="ttdoc">Scales the vertex positions of the mesh non-uniformly along each coordinate axis.</div><div class="ttdef"><b>Definition</b> transform.h:160</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_gad26f6190556c13ddced02796ffbb6d1e"><div class="ttname"><a href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">vcl::ScalarType</a></div><div class="ttdeci">typename detail::ScalarTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ScalarType</div><div class="ttdoc">Extracts the fundamental scalar type (e.g. float, double) from a Vertex position, a Mesh,...</div><div class="ttdef"><b>Definition</b> traits.h:587</div></div>
+<div class="ttc" id="agroup__update_html_ga5217f309d49911db6e36a4f6d31acdaa"><div class="ttname"><a href="group__update.html#ga5217f309d49911db6e36a4f6d31acdaa">vcl::scale</a></div><div class="ttdeci">void scale(MeshType &amp;mesh, const PointType &amp;s)</div><div class="ttdoc">Scales the vertex positions of the mesh non-uniformly along each coordinate axis.</div><div class="ttdef"><b>Definition</b> transform.h:165</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

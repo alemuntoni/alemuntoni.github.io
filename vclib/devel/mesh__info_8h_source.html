@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -931,185 +941,183 @@ $(function(){initNavTree('mesh__info_8h_source.html','',''); });
 <div class="line"><a id="l00929" name="l00929"></a><span class="lineno">  929</span>        m.template addElementCustomComponent&lt;ELEM_ID, char&gt;(cc.name);</div>
 <div class="line"><a id="l00930" name="l00930"></a><span class="lineno">  930</span>        <span class="keywordflow">break</span>;</div>
 <div class="line"><a id="l00931" name="l00931"></a><span class="lineno">  931</span>    <span class="keywordflow">case</span> PrimitiveType::UCHAR:</div>
-<div class="line"><a id="l00932" name="l00932"></a><span class="lineno">  932</span>        m.template addElementCustomComponent&lt;ELEM_ID, unsigned char&gt;(</div>
-<div class="line"><a id="l00933" name="l00933"></a><span class="lineno">  933</span>            cc.name);</div>
-<div class="line"><a id="l00934" name="l00934"></a><span class="lineno">  934</span>        <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00935" name="l00935"></a><span class="lineno">  935</span>    <span class="keywordflow">case</span> PrimitiveType::SHORT:</div>
-<div class="line"><a id="l00936" name="l00936"></a><span class="lineno">  936</span>        m.template addElementCustomComponent&lt;ELEM_ID, short&gt;(cc.name);</div>
-<div class="line"><a id="l00937" name="l00937"></a><span class="lineno">  937</span>        <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00938" name="l00938"></a><span class="lineno">  938</span>    <span class="keywordflow">case</span> PrimitiveType::USHORT:</div>
-<div class="line"><a id="l00939" name="l00939"></a><span class="lineno">  939</span>        m.template addElementCustomComponent&lt;ELEM_ID, unsigned short&gt;(</div>
-<div class="line"><a id="l00940" name="l00940"></a><span class="lineno">  940</span>            cc.name);</div>
-<div class="line"><a id="l00941" name="l00941"></a><span class="lineno">  941</span>        <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00942" name="l00942"></a><span class="lineno">  942</span>    <span class="keywordflow">case</span> PrimitiveType::INT:</div>
-<div class="line"><a id="l00943" name="l00943"></a><span class="lineno">  943</span>        m.template addElementCustomComponent&lt;ELEM_ID, int&gt;(cc.name);</div>
-<div class="line"><a id="l00944" name="l00944"></a><span class="lineno">  944</span>        <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00945" name="l00945"></a><span class="lineno">  945</span>    <span class="keywordflow">case</span> PrimitiveType::UINT:</div>
-<div class="line"><a id="l00946" name="l00946"></a><span class="lineno">  946</span>        m.template addElementCustomComponent&lt;ELEM_ID, uint&gt;(cc.name);</div>
-<div class="line"><a id="l00947" name="l00947"></a><span class="lineno">  947</span>        <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00948" name="l00948"></a><span class="lineno">  948</span>    <span class="keywordflow">case</span> PrimitiveType::FLOAT:</div>
-<div class="line"><a id="l00949" name="l00949"></a><span class="lineno">  949</span>        m.template addElementCustomComponent&lt;ELEM_ID, float&gt;(cc.name);</div>
-<div class="line"><a id="l00950" name="l00950"></a><span class="lineno">  950</span>        <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00951" name="l00951"></a><span class="lineno">  951</span>    <span class="keywordflow">case</span> PrimitiveType::DOUBLE:</div>
-<div class="line"><a id="l00952" name="l00952"></a><span class="lineno">  952</span>        m.template addElementCustomComponent&lt;ELEM_ID, double&gt;(cc.name);</div>
-<div class="line"><a id="l00953" name="l00953"></a><span class="lineno">  953</span>        <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00954" name="l00954"></a><span class="lineno">  954</span>    <span class="keywordflow">default</span>: assert(0);</div>
-<div class="line"><a id="l00955" name="l00955"></a><span class="lineno">  955</span>    }</div>
-<div class="line"><a id="l00956" name="l00956"></a><span class="lineno">  956</span>}</div>
-<div class="line"><a id="l00957" name="l00957"></a><span class="lineno">  957</span> </div>
-<div class="line"><a id="l00958" name="l00958"></a><span class="lineno">  958</span><span class="keyword">template</span>&lt;MeshConcept MeshType&gt;</div>
-<div class="line"><a id="l00959" name="l00959"></a><span class="lineno">  959</span><span class="keywordtype">void</span> addVertexCustomComponent(MeshType&amp; m, <span class="keyword">const</span> <a class="code hl_struct" href="structvcl_1_1MeshInfo_1_1CustomComponent.html">MeshInfo::CustomComponent</a>&amp; cc)</div>
-<div class="line"><a id="l00960" name="l00960"></a><span class="lineno">  960</span>{</div>
-<div class="line"><a id="l00961" name="l00961"></a><span class="lineno">  961</span>    addElementCustomComponent&lt;ElemId::VERTEX&gt;(m, cc);</div>
-<div class="line"><a id="l00962" name="l00962"></a><span class="lineno">  962</span>}</div>
-<div class="line"><a id="l00963" name="l00963"></a><span class="lineno">  963</span> </div>
-<div class="line"><a id="l00964" name="l00964"></a><span class="lineno">  964</span><span class="keyword">template</span>&lt;FaceMeshConcept MeshType&gt;</div>
-<div class="line"><a id="l00965" name="l00965"></a><span class="lineno">  965</span><span class="keywordtype">void</span> addFaceCustomComponent(MeshType&amp; m, <span class="keyword">const</span> <a class="code hl_struct" href="structvcl_1_1MeshInfo_1_1CustomComponent.html">MeshInfo::CustomComponent</a>&amp; cc)</div>
-<div class="line"><a id="l00966" name="l00966"></a><span class="lineno">  966</span>{</div>
-<div class="line"><a id="l00967" name="l00967"></a><span class="lineno">  967</span>    addElementCustomComponent&lt;ElemId::FACE&gt;(m, cc);</div>
-<div class="line"><a id="l00968" name="l00968"></a><span class="lineno">  968</span>}</div>
-<div class="line"><a id="l00969" name="l00969"></a><span class="lineno">  969</span> </div>
-<div class="line"><a id="l00970" name="l00970"></a><span class="lineno">  970</span><span class="keyword">template</span>&lt;EdgeMeshConcept MeshType&gt;</div>
-<div class="line"><a id="l00971" name="l00971"></a><span class="lineno">  971</span><span class="keywordtype">void</span> addEdgeCustomComponent(MeshType&amp; m, <span class="keyword">const</span> <a class="code hl_struct" href="structvcl_1_1MeshInfo_1_1CustomComponent.html">MeshInfo::CustomComponent</a>&amp; cc)</div>
-<div class="line"><a id="l00972" name="l00972"></a><span class="lineno">  972</span>{</div>
-<div class="line"><a id="l00973" name="l00973"></a><span class="lineno">  973</span>    addElementCustomComponent&lt;ElemId::EDGE&gt;(m, cc);</div>
-<div class="line"><a id="l00974" name="l00974"></a><span class="lineno">  974</span>}</div>
-<div class="line"><a id="l00975" name="l00975"></a><span class="lineno">  975</span></div>
-<div class="line"><a id="l00989" name="l00989"></a><span class="lineno">  989</span><span class="keyword">template</span>&lt;MeshConcept MeshType&gt;</div>
-<div class="line"><a id="l00990" name="l00990"></a><span class="lineno">  990</span><span class="keywordtype">void</span> enableOptionalComponentsFromInfo(<a class="code hl_class" href="classvcl_1_1MeshInfo.html">MeshInfo</a>&amp; info, MeshType&amp; m)</div>
-<div class="line"><a id="l00991" name="l00991"></a><span class="lineno">  991</span>{</div>
-<div class="line"><a id="l00992" name="l00992"></a><span class="lineno">  992</span>    <span class="keywordflow">if</span> (info.hasVertices()) {</div>
-<div class="line"><a id="l00993" name="l00993"></a><span class="lineno">  993</span>        <span class="keywordflow">if</span> (info.hasVertexColor()) {</div>
-<div class="line"><a id="l00994" name="l00994"></a><span class="lineno">  994</span>            <span class="keywordflow">if</span> (!enableIfVertexColorOptional(m)) {</div>
-<div class="line"><a id="l00995" name="l00995"></a><span class="lineno">  995</span>                info.setVertexColor(<span class="keyword">false</span>);</div>
-<div class="line"><a id="l00996" name="l00996"></a><span class="lineno">  996</span>            }</div>
-<div class="line"><a id="l00997" name="l00997"></a><span class="lineno">  997</span>        }</div>
-<div class="line"><a id="l00998" name="l00998"></a><span class="lineno">  998</span>        <span class="keywordflow">if</span> (info.hasVertexNormal()) {</div>
-<div class="line"><a id="l00999" name="l00999"></a><span class="lineno">  999</span>            <span class="keywordflow">if</span> (!enableIfVertexNormalOptional(m)) {</div>
-<div class="line"><a id="l01000" name="l01000"></a><span class="lineno"> 1000</span>                info.setVertexNormal(<span class="keyword">false</span>);</div>
-<div class="line"><a id="l01001" name="l01001"></a><span class="lineno"> 1001</span>            }</div>
-<div class="line"><a id="l01002" name="l01002"></a><span class="lineno"> 1002</span>        }</div>
-<div class="line"><a id="l01003" name="l01003"></a><span class="lineno"> 1003</span>        <span class="keywordflow">if</span> (info.hasVertexQuality()) {</div>
-<div class="line"><a id="l01004" name="l01004"></a><span class="lineno"> 1004</span>            <span class="keywordflow">if</span> (!enableIfVertexQualityOptional(m)) {</div>
-<div class="line"><a id="l01005" name="l01005"></a><span class="lineno"> 1005</span>                info.setVertexQuality(<span class="keyword">false</span>);</div>
-<div class="line"><a id="l01006" name="l01006"></a><span class="lineno"> 1006</span>            }</div>
-<div class="line"><a id="l01007" name="l01007"></a><span class="lineno"> 1007</span>        }</div>
-<div class="line"><a id="l01008" name="l01008"></a><span class="lineno"> 1008</span>        <span class="keywordflow">if</span> (info.hasVertexTangent()) {</div>
-<div class="line"><a id="l01009" name="l01009"></a><span class="lineno"> 1009</span>            <span class="keywordflow">if</span> (!enableIfVertexTangentOptional(m)) {</div>
-<div class="line"><a id="l01010" name="l01010"></a><span class="lineno"> 1010</span>                info.setVertexTangent(<span class="keyword">false</span>);</div>
-<div class="line"><a id="l01011" name="l01011"></a><span class="lineno"> 1011</span>            }</div>
-<div class="line"><a id="l01012" name="l01012"></a><span class="lineno"> 1012</span>        }</div>
-<div class="line"><a id="l01013" name="l01013"></a><span class="lineno"> 1013</span>        <span class="keywordflow">if</span> (info.hasVertexTexCoord()) {</div>
-<div class="line"><a id="l01014" name="l01014"></a><span class="lineno"> 1014</span>            <span class="keywordflow">if</span> (!enableIfVertexTexCoordOptional(m)) {</div>
-<div class="line"><a id="l01015" name="l01015"></a><span class="lineno"> 1015</span>                info.setVertexTexCoord(<span class="keyword">false</span>);</div>
-<div class="line"><a id="l01016" name="l01016"></a><span class="lineno"> 1016</span>            }</div>
-<div class="line"><a id="l01017" name="l01017"></a><span class="lineno"> 1017</span>        }</div>
-<div class="line"><a id="l01018" name="l01018"></a><span class="lineno"> 1018</span>        <span class="keywordflow">if</span> (info.hasVertexMaterialIndex()) {</div>
-<div class="line"><a id="l01019" name="l01019"></a><span class="lineno"> 1019</span>            <span class="keywordflow">if</span> (!enableIfVertexMaterialIndexOptional(m)) {</div>
-<div class="line"><a id="l01020" name="l01020"></a><span class="lineno"> 1020</span>                info.setVertexMaterialIndex(<span class="keyword">false</span>);</div>
-<div class="line"><a id="l01021" name="l01021"></a><span class="lineno"> 1021</span>            }</div>
-<div class="line"><a id="l01022" name="l01022"></a><span class="lineno"> 1022</span>        }</div>
-<div class="line"><a id="l01023" name="l01023"></a><span class="lineno"> 1023</span>        <span class="keywordflow">if</span> (info.hasVertexCustomComponents()) {</div>
-<div class="line"><a id="l01024" name="l01024"></a><span class="lineno"> 1024</span>            <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_concept" href="conceptvcl_1_1HasVertexCustomComponents.html">HasVertexCustomComponents&lt;MeshType&gt;</a>) {</div>
-<div class="line"><a id="l01025" name="l01025"></a><span class="lineno"> 1025</span>                <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; cc : info.vertexCustomComponents()) {</div>
-<div class="line"><a id="l01026" name="l01026"></a><span class="lineno"> 1026</span>                    addVertexCustomComponent(m, cc);</div>
-<div class="line"><a id="l01027" name="l01027"></a><span class="lineno"> 1027</span>                }</div>
-<div class="line"><a id="l01028" name="l01028"></a><span class="lineno"> 1028</span>            }</div>
-<div class="line"><a id="l01029" name="l01029"></a><span class="lineno"> 1029</span>            <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l01030" name="l01030"></a><span class="lineno"> 1030</span>                info.clearVertexCustomComponents();</div>
-<div class="line"><a id="l01031" name="l01031"></a><span class="lineno"> 1031</span>            }</div>
-<div class="line"><a id="l01032" name="l01032"></a><span class="lineno"> 1032</span>        }</div>
-<div class="line"><a id="l01033" name="l01033"></a><span class="lineno"> 1033</span>    }</div>
-<div class="line"><a id="l01034" name="l01034"></a><span class="lineno"> 1034</span>    <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l01035" name="l01035"></a><span class="lineno"> 1035</span>        info.setVertices(<span class="keyword">false</span>);</div>
-<div class="line"><a id="l01036" name="l01036"></a><span class="lineno"> 1036</span>    }</div>
-<div class="line"><a id="l01037" name="l01037"></a><span class="lineno"> 1037</span> </div>
-<div class="line"><a id="l01038" name="l01038"></a><span class="lineno"> 1038</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_concept" href="conceptvcl_1_1HasFaces.html">HasFaces&lt;MeshType&gt;</a>) {</div>
-<div class="line"><a id="l01039" name="l01039"></a><span class="lineno"> 1039</span>        <span class="keywordflow">if</span> (info.hasFaces()) {</div>
-<div class="line"><a id="l01040" name="l01040"></a><span class="lineno"> 1040</span>            <span class="keywordflow">if</span> (info.hasFaceColor()) {</div>
-<div class="line"><a id="l01041" name="l01041"></a><span class="lineno"> 1041</span>                <span class="keywordflow">if</span> (!enableIfFaceColorOptional(m)) {</div>
-<div class="line"><a id="l01042" name="l01042"></a><span class="lineno"> 1042</span>                    info.setFaceColor(<span class="keyword">false</span>);</div>
-<div class="line"><a id="l01043" name="l01043"></a><span class="lineno"> 1043</span>                }</div>
-<div class="line"><a id="l01044" name="l01044"></a><span class="lineno"> 1044</span>            }</div>
-<div class="line"><a id="l01045" name="l01045"></a><span class="lineno"> 1045</span>            <span class="keywordflow">if</span> (info.hasFaceNormal()) {</div>
-<div class="line"><a id="l01046" name="l01046"></a><span class="lineno"> 1046</span>                <span class="keywordflow">if</span> (!enableIfFaceNormalOptional(m)) {</div>
-<div class="line"><a id="l01047" name="l01047"></a><span class="lineno"> 1047</span>                    info.setFaceNormal(<span class="keyword">false</span>);</div>
-<div class="line"><a id="l01048" name="l01048"></a><span class="lineno"> 1048</span>                }</div>
-<div class="line"><a id="l01049" name="l01049"></a><span class="lineno"> 1049</span>            }</div>
-<div class="line"><a id="l01050" name="l01050"></a><span class="lineno"> 1050</span>            <span class="keywordflow">if</span> (info.hasFaceQuality()) {</div>
-<div class="line"><a id="l01051" name="l01051"></a><span class="lineno"> 1051</span>                <span class="keywordflow">if</span> (!enableIfFaceQualityOptional(m)) {</div>
-<div class="line"><a id="l01052" name="l01052"></a><span class="lineno"> 1052</span>                    info.setFaceQuality(<span class="keyword">false</span>);</div>
-<div class="line"><a id="l01053" name="l01053"></a><span class="lineno"> 1053</span>                }</div>
-<div class="line"><a id="l01054" name="l01054"></a><span class="lineno"> 1054</span>            }</div>
-<div class="line"><a id="l01055" name="l01055"></a><span class="lineno"> 1055</span>            <span class="keywordflow">if</span> (info.hasFaceWedgeTexCoords()) {</div>
-<div class="line"><a id="l01056" name="l01056"></a><span class="lineno"> 1056</span>                <span class="keywordflow">if</span> (!enableIfFaceWedgeTexCoordsOptional(m)) {</div>
-<div class="line"><a id="l01057" name="l01057"></a><span class="lineno"> 1057</span>                    info.setFaceWedgeTexCoords(<span class="keyword">false</span>);</div>
-<div class="line"><a id="l01058" name="l01058"></a><span class="lineno"> 1058</span>                }</div>
-<div class="line"><a id="l01059" name="l01059"></a><span class="lineno"> 1059</span>            }</div>
-<div class="line"><a id="l01060" name="l01060"></a><span class="lineno"> 1060</span>            <span class="keywordflow">if</span> (info.hasFaceMaterialIndex()) {</div>
-<div class="line"><a id="l01061" name="l01061"></a><span class="lineno"> 1061</span>                <span class="keywordflow">if</span> (!enableIfFaceMaterialIndexOptional(m)) {</div>
-<div class="line"><a id="l01062" name="l01062"></a><span class="lineno"> 1062</span>                    info.setFaceMaterialIndex(<span class="keyword">false</span>);</div>
-<div class="line"><a id="l01063" name="l01063"></a><span class="lineno"> 1063</span>                }</div>
-<div class="line"><a id="l01064" name="l01064"></a><span class="lineno"> 1064</span>            }</div>
-<div class="line"><a id="l01065" name="l01065"></a><span class="lineno"> 1065</span>            <span class="keywordflow">if</span> (info.hasFaceCustomComponents()) {</div>
-<div class="line"><a id="l01066" name="l01066"></a><span class="lineno"> 1066</span>                <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_concept" href="conceptvcl_1_1HasFaceCustomComponents.html">HasFaceCustomComponents&lt;MeshType&gt;</a>) {</div>
-<div class="line"><a id="l01067" name="l01067"></a><span class="lineno"> 1067</span>                    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; cc : info.faceCustomComponents()) {</div>
-<div class="line"><a id="l01068" name="l01068"></a><span class="lineno"> 1068</span>                        addFaceCustomComponent(m, cc);</div>
-<div class="line"><a id="l01069" name="l01069"></a><span class="lineno"> 1069</span>                    }</div>
-<div class="line"><a id="l01070" name="l01070"></a><span class="lineno"> 1070</span>                }</div>
-<div class="line"><a id="l01071" name="l01071"></a><span class="lineno"> 1071</span>                <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l01072" name="l01072"></a><span class="lineno"> 1072</span>                    info.clearFaceCustomComponents();</div>
-<div class="line"><a id="l01073" name="l01073"></a><span class="lineno"> 1073</span>                }</div>
-<div class="line"><a id="l01074" name="l01074"></a><span class="lineno"> 1074</span>            }</div>
-<div class="line"><a id="l01075" name="l01075"></a><span class="lineno"> 1075</span>        }</div>
-<div class="line"><a id="l01076" name="l01076"></a><span class="lineno"> 1076</span>        <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l01077" name="l01077"></a><span class="lineno"> 1077</span>            info.setFaces(<span class="keyword">false</span>);</div>
-<div class="line"><a id="l01078" name="l01078"></a><span class="lineno"> 1078</span>        }</div>
-<div class="line"><a id="l01079" name="l01079"></a><span class="lineno"> 1079</span>    }</div>
-<div class="line"><a id="l01080" name="l01080"></a><span class="lineno"> 1080</span>    <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l01081" name="l01081"></a><span class="lineno"> 1081</span>        info.setFaces(<span class="keyword">false</span>);</div>
-<div class="line"><a id="l01082" name="l01082"></a><span class="lineno"> 1082</span>    }</div>
-<div class="line"><a id="l01083" name="l01083"></a><span class="lineno"> 1083</span> </div>
-<div class="line"><a id="l01084" name="l01084"></a><span class="lineno"> 1084</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_concept" href="conceptvcl_1_1HasEdges.html">HasEdges&lt;MeshType&gt;</a>) {</div>
-<div class="line"><a id="l01085" name="l01085"></a><span class="lineno"> 1085</span>        <span class="keywordflow">if</span> (info.hasEdges()) {</div>
-<div class="line"><a id="l01086" name="l01086"></a><span class="lineno"> 1086</span>            <span class="keywordflow">if</span> (info.hasEdgeColor()) {</div>
-<div class="line"><a id="l01087" name="l01087"></a><span class="lineno"> 1087</span>                <span class="keywordflow">if</span> (!enableIfEdgeColorOptional(m)) {</div>
-<div class="line"><a id="l01088" name="l01088"></a><span class="lineno"> 1088</span>                    info.setEdgeColor(<span class="keyword">false</span>);</div>
-<div class="line"><a id="l01089" name="l01089"></a><span class="lineno"> 1089</span>                }</div>
-<div class="line"><a id="l01090" name="l01090"></a><span class="lineno"> 1090</span>            }</div>
-<div class="line"><a id="l01091" name="l01091"></a><span class="lineno"> 1091</span>            <span class="keywordflow">if</span> (info.hasEdgeNormal()) {</div>
-<div class="line"><a id="l01092" name="l01092"></a><span class="lineno"> 1092</span>                <span class="keywordflow">if</span> (!enableIfEdgeNormalOptional(m)) {</div>
-<div class="line"><a id="l01093" name="l01093"></a><span class="lineno"> 1093</span>                    info.setEdgeNormal(<span class="keyword">false</span>);</div>
-<div class="line"><a id="l01094" name="l01094"></a><span class="lineno"> 1094</span>                }</div>
-<div class="line"><a id="l01095" name="l01095"></a><span class="lineno"> 1095</span>            }</div>
-<div class="line"><a id="l01096" name="l01096"></a><span class="lineno"> 1096</span>            <span class="keywordflow">if</span> (info.hasEdgeQuality()) {</div>
-<div class="line"><a id="l01097" name="l01097"></a><span class="lineno"> 1097</span>                <span class="keywordflow">if</span> (!enableIfEdgeQualityOptional(m)) {</div>
-<div class="line"><a id="l01098" name="l01098"></a><span class="lineno"> 1098</span>                    info.setEdgeQuality(<span class="keyword">false</span>);</div>
-<div class="line"><a id="l01099" name="l01099"></a><span class="lineno"> 1099</span>                }</div>
-<div class="line"><a id="l01100" name="l01100"></a><span class="lineno"> 1100</span>            }</div>
-<div class="line"><a id="l01101" name="l01101"></a><span class="lineno"> 1101</span>            <span class="keywordflow">if</span> (info.hasEdgeCustomComponents()) {</div>
-<div class="line"><a id="l01102" name="l01102"></a><span class="lineno"> 1102</span>                <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_concept" href="conceptvcl_1_1HasEdgeCustomComponents.html">HasEdgeCustomComponents&lt;MeshType&gt;</a>) {</div>
-<div class="line"><a id="l01103" name="l01103"></a><span class="lineno"> 1103</span>                    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; cc : info.edgeCustomComponents()) {</div>
-<div class="line"><a id="l01104" name="l01104"></a><span class="lineno"> 1104</span>                        addEdgeCustomComponent(m, cc);</div>
-<div class="line"><a id="l01105" name="l01105"></a><span class="lineno"> 1105</span>                    }</div>
-<div class="line"><a id="l01106" name="l01106"></a><span class="lineno"> 1106</span>                }</div>
-<div class="line"><a id="l01107" name="l01107"></a><span class="lineno"> 1107</span>                <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l01108" name="l01108"></a><span class="lineno"> 1108</span>                    info.clearEdgeCustomComponents();</div>
-<div class="line"><a id="l01109" name="l01109"></a><span class="lineno"> 1109</span>                }</div>
-<div class="line"><a id="l01110" name="l01110"></a><span class="lineno"> 1110</span>            }</div>
-<div class="line"><a id="l01111" name="l01111"></a><span class="lineno"> 1111</span>        }</div>
-<div class="line"><a id="l01112" name="l01112"></a><span class="lineno"> 1112</span>        <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l01113" name="l01113"></a><span class="lineno"> 1113</span>            info.setEdges(<span class="keyword">false</span>);</div>
-<div class="line"><a id="l01114" name="l01114"></a><span class="lineno"> 1114</span>        }</div>
-<div class="line"><a id="l01115" name="l01115"></a><span class="lineno"> 1115</span>    }</div>
-<div class="line"><a id="l01116" name="l01116"></a><span class="lineno"> 1116</span>    <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l01117" name="l01117"></a><span class="lineno"> 1117</span>        info.setEdges(<span class="keyword">false</span>);</div>
-<div class="line"><a id="l01118" name="l01118"></a><span class="lineno"> 1118</span>    }</div>
-<div class="line"><a id="l01119" name="l01119"></a><span class="lineno"> 1119</span>}</div>
+<div class="line"><a id="l00932" name="l00932"></a><span class="lineno">  932</span>        m.template addElementCustomComponent&lt;ELEM_ID, unsigned char&gt;(cc.name);</div>
+<div class="line"><a id="l00933" name="l00933"></a><span class="lineno">  933</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00934" name="l00934"></a><span class="lineno">  934</span>    <span class="keywordflow">case</span> PrimitiveType::SHORT:</div>
+<div class="line"><a id="l00935" name="l00935"></a><span class="lineno">  935</span>        m.template addElementCustomComponent&lt;ELEM_ID, short&gt;(cc.name);</div>
+<div class="line"><a id="l00936" name="l00936"></a><span class="lineno">  936</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00937" name="l00937"></a><span class="lineno">  937</span>    <span class="keywordflow">case</span> PrimitiveType::USHORT:</div>
+<div class="line"><a id="l00938" name="l00938"></a><span class="lineno">  938</span>        m.template addElementCustomComponent&lt;ELEM_ID, unsigned short&gt;(cc.name);</div>
+<div class="line"><a id="l00939" name="l00939"></a><span class="lineno">  939</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00940" name="l00940"></a><span class="lineno">  940</span>    <span class="keywordflow">case</span> PrimitiveType::INT:</div>
+<div class="line"><a id="l00941" name="l00941"></a><span class="lineno">  941</span>        m.template addElementCustomComponent&lt;ELEM_ID, int&gt;(cc.name);</div>
+<div class="line"><a id="l00942" name="l00942"></a><span class="lineno">  942</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00943" name="l00943"></a><span class="lineno">  943</span>    <span class="keywordflow">case</span> PrimitiveType::UINT:</div>
+<div class="line"><a id="l00944" name="l00944"></a><span class="lineno">  944</span>        m.template addElementCustomComponent&lt;ELEM_ID, uint&gt;(cc.name);</div>
+<div class="line"><a id="l00945" name="l00945"></a><span class="lineno">  945</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00946" name="l00946"></a><span class="lineno">  946</span>    <span class="keywordflow">case</span> PrimitiveType::FLOAT:</div>
+<div class="line"><a id="l00947" name="l00947"></a><span class="lineno">  947</span>        m.template addElementCustomComponent&lt;ELEM_ID, float&gt;(cc.name);</div>
+<div class="line"><a id="l00948" name="l00948"></a><span class="lineno">  948</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00949" name="l00949"></a><span class="lineno">  949</span>    <span class="keywordflow">case</span> PrimitiveType::DOUBLE:</div>
+<div class="line"><a id="l00950" name="l00950"></a><span class="lineno">  950</span>        m.template addElementCustomComponent&lt;ELEM_ID, double&gt;(cc.name);</div>
+<div class="line"><a id="l00951" name="l00951"></a><span class="lineno">  951</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00952" name="l00952"></a><span class="lineno">  952</span>    <span class="keywordflow">default</span>: assert(0);</div>
+<div class="line"><a id="l00953" name="l00953"></a><span class="lineno">  953</span>    }</div>
+<div class="line"><a id="l00954" name="l00954"></a><span class="lineno">  954</span>}</div>
+<div class="line"><a id="l00955" name="l00955"></a><span class="lineno">  955</span> </div>
+<div class="line"><a id="l00956" name="l00956"></a><span class="lineno">  956</span><span class="keyword">template</span>&lt;MeshConcept MeshType&gt;</div>
+<div class="line"><a id="l00957" name="l00957"></a><span class="lineno">  957</span><span class="keywordtype">void</span> addVertexCustomComponent(MeshType&amp; m, <span class="keyword">const</span> <a class="code hl_struct" href="structvcl_1_1MeshInfo_1_1CustomComponent.html">MeshInfo::CustomComponent</a>&amp; cc)</div>
+<div class="line"><a id="l00958" name="l00958"></a><span class="lineno">  958</span>{</div>
+<div class="line"><a id="l00959" name="l00959"></a><span class="lineno">  959</span>    addElementCustomComponent&lt;ElemId::VERTEX&gt;(m, cc);</div>
+<div class="line"><a id="l00960" name="l00960"></a><span class="lineno">  960</span>}</div>
+<div class="line"><a id="l00961" name="l00961"></a><span class="lineno">  961</span> </div>
+<div class="line"><a id="l00962" name="l00962"></a><span class="lineno">  962</span><span class="keyword">template</span>&lt;FaceMeshConcept MeshType&gt;</div>
+<div class="line"><a id="l00963" name="l00963"></a><span class="lineno">  963</span><span class="keywordtype">void</span> addFaceCustomComponent(MeshType&amp; m, <span class="keyword">const</span> <a class="code hl_struct" href="structvcl_1_1MeshInfo_1_1CustomComponent.html">MeshInfo::CustomComponent</a>&amp; cc)</div>
+<div class="line"><a id="l00964" name="l00964"></a><span class="lineno">  964</span>{</div>
+<div class="line"><a id="l00965" name="l00965"></a><span class="lineno">  965</span>    addElementCustomComponent&lt;ElemId::FACE&gt;(m, cc);</div>
+<div class="line"><a id="l00966" name="l00966"></a><span class="lineno">  966</span>}</div>
+<div class="line"><a id="l00967" name="l00967"></a><span class="lineno">  967</span> </div>
+<div class="line"><a id="l00968" name="l00968"></a><span class="lineno">  968</span><span class="keyword">template</span>&lt;EdgeMeshConcept MeshType&gt;</div>
+<div class="line"><a id="l00969" name="l00969"></a><span class="lineno">  969</span><span class="keywordtype">void</span> addEdgeCustomComponent(MeshType&amp; m, <span class="keyword">const</span> <a class="code hl_struct" href="structvcl_1_1MeshInfo_1_1CustomComponent.html">MeshInfo::CustomComponent</a>&amp; cc)</div>
+<div class="line"><a id="l00970" name="l00970"></a><span class="lineno">  970</span>{</div>
+<div class="line"><a id="l00971" name="l00971"></a><span class="lineno">  971</span>    addElementCustomComponent&lt;ElemId::EDGE&gt;(m, cc);</div>
+<div class="line"><a id="l00972" name="l00972"></a><span class="lineno">  972</span>}</div>
+<div class="line"><a id="l00973" name="l00973"></a><span class="lineno">  973</span></div>
+<div class="line"><a id="l00987" name="l00987"></a><span class="lineno">  987</span><span class="keyword">template</span>&lt;MeshConcept MeshType&gt;</div>
+<div class="line"><a id="l00988" name="l00988"></a><span class="lineno">  988</span><span class="keywordtype">void</span> enableOptionalComponentsFromInfo(<a class="code hl_class" href="classvcl_1_1MeshInfo.html">MeshInfo</a>&amp; info, MeshType&amp; m)</div>
+<div class="line"><a id="l00989" name="l00989"></a><span class="lineno">  989</span>{</div>
+<div class="line"><a id="l00990" name="l00990"></a><span class="lineno">  990</span>    <span class="keywordflow">if</span> (info.hasVertices()) {</div>
+<div class="line"><a id="l00991" name="l00991"></a><span class="lineno">  991</span>        <span class="keywordflow">if</span> (info.hasVertexColor()) {</div>
+<div class="line"><a id="l00992" name="l00992"></a><span class="lineno">  992</span>            <span class="keywordflow">if</span> (!enableIfVertexColorOptional(m)) {</div>
+<div class="line"><a id="l00993" name="l00993"></a><span class="lineno">  993</span>                info.setVertexColor(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l00994" name="l00994"></a><span class="lineno">  994</span>            }</div>
+<div class="line"><a id="l00995" name="l00995"></a><span class="lineno">  995</span>        }</div>
+<div class="line"><a id="l00996" name="l00996"></a><span class="lineno">  996</span>        <span class="keywordflow">if</span> (info.hasVertexNormal()) {</div>
+<div class="line"><a id="l00997" name="l00997"></a><span class="lineno">  997</span>            <span class="keywordflow">if</span> (!enableIfVertexNormalOptional(m)) {</div>
+<div class="line"><a id="l00998" name="l00998"></a><span class="lineno">  998</span>                info.setVertexNormal(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l00999" name="l00999"></a><span class="lineno">  999</span>            }</div>
+<div class="line"><a id="l01000" name="l01000"></a><span class="lineno"> 1000</span>        }</div>
+<div class="line"><a id="l01001" name="l01001"></a><span class="lineno"> 1001</span>        <span class="keywordflow">if</span> (info.hasVertexQuality()) {</div>
+<div class="line"><a id="l01002" name="l01002"></a><span class="lineno"> 1002</span>            <span class="keywordflow">if</span> (!enableIfVertexQualityOptional(m)) {</div>
+<div class="line"><a id="l01003" name="l01003"></a><span class="lineno"> 1003</span>                info.setVertexQuality(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l01004" name="l01004"></a><span class="lineno"> 1004</span>            }</div>
+<div class="line"><a id="l01005" name="l01005"></a><span class="lineno"> 1005</span>        }</div>
+<div class="line"><a id="l01006" name="l01006"></a><span class="lineno"> 1006</span>        <span class="keywordflow">if</span> (info.hasVertexTangent()) {</div>
+<div class="line"><a id="l01007" name="l01007"></a><span class="lineno"> 1007</span>            <span class="keywordflow">if</span> (!enableIfVertexTangentOptional(m)) {</div>
+<div class="line"><a id="l01008" name="l01008"></a><span class="lineno"> 1008</span>                info.setVertexTangent(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l01009" name="l01009"></a><span class="lineno"> 1009</span>            }</div>
+<div class="line"><a id="l01010" name="l01010"></a><span class="lineno"> 1010</span>        }</div>
+<div class="line"><a id="l01011" name="l01011"></a><span class="lineno"> 1011</span>        <span class="keywordflow">if</span> (info.hasVertexTexCoord()) {</div>
+<div class="line"><a id="l01012" name="l01012"></a><span class="lineno"> 1012</span>            <span class="keywordflow">if</span> (!enableIfVertexTexCoordOptional(m)) {</div>
+<div class="line"><a id="l01013" name="l01013"></a><span class="lineno"> 1013</span>                info.setVertexTexCoord(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l01014" name="l01014"></a><span class="lineno"> 1014</span>            }</div>
+<div class="line"><a id="l01015" name="l01015"></a><span class="lineno"> 1015</span>        }</div>
+<div class="line"><a id="l01016" name="l01016"></a><span class="lineno"> 1016</span>        <span class="keywordflow">if</span> (info.hasVertexMaterialIndex()) {</div>
+<div class="line"><a id="l01017" name="l01017"></a><span class="lineno"> 1017</span>            <span class="keywordflow">if</span> (!enableIfVertexMaterialIndexOptional(m)) {</div>
+<div class="line"><a id="l01018" name="l01018"></a><span class="lineno"> 1018</span>                info.setVertexMaterialIndex(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l01019" name="l01019"></a><span class="lineno"> 1019</span>            }</div>
+<div class="line"><a id="l01020" name="l01020"></a><span class="lineno"> 1020</span>        }</div>
+<div class="line"><a id="l01021" name="l01021"></a><span class="lineno"> 1021</span>        <span class="keywordflow">if</span> (info.hasVertexCustomComponents()) {</div>
+<div class="line"><a id="l01022" name="l01022"></a><span class="lineno"> 1022</span>            <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_concept" href="conceptvcl_1_1HasVertexCustomComponents.html">HasVertexCustomComponents&lt;MeshType&gt;</a>) {</div>
+<div class="line"><a id="l01023" name="l01023"></a><span class="lineno"> 1023</span>                <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; cc : info.vertexCustomComponents()) {</div>
+<div class="line"><a id="l01024" name="l01024"></a><span class="lineno"> 1024</span>                    addVertexCustomComponent(m, cc);</div>
+<div class="line"><a id="l01025" name="l01025"></a><span class="lineno"> 1025</span>                }</div>
+<div class="line"><a id="l01026" name="l01026"></a><span class="lineno"> 1026</span>            }</div>
+<div class="line"><a id="l01027" name="l01027"></a><span class="lineno"> 1027</span>            <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l01028" name="l01028"></a><span class="lineno"> 1028</span>                info.clearVertexCustomComponents();</div>
+<div class="line"><a id="l01029" name="l01029"></a><span class="lineno"> 1029</span>            }</div>
+<div class="line"><a id="l01030" name="l01030"></a><span class="lineno"> 1030</span>        }</div>
+<div class="line"><a id="l01031" name="l01031"></a><span class="lineno"> 1031</span>    }</div>
+<div class="line"><a id="l01032" name="l01032"></a><span class="lineno"> 1032</span>    <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l01033" name="l01033"></a><span class="lineno"> 1033</span>        info.setVertices(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l01034" name="l01034"></a><span class="lineno"> 1034</span>    }</div>
+<div class="line"><a id="l01035" name="l01035"></a><span class="lineno"> 1035</span> </div>
+<div class="line"><a id="l01036" name="l01036"></a><span class="lineno"> 1036</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_concept" href="conceptvcl_1_1HasFaces.html">HasFaces&lt;MeshType&gt;</a>) {</div>
+<div class="line"><a id="l01037" name="l01037"></a><span class="lineno"> 1037</span>        <span class="keywordflow">if</span> (info.hasFaces()) {</div>
+<div class="line"><a id="l01038" name="l01038"></a><span class="lineno"> 1038</span>            <span class="keywordflow">if</span> (info.hasFaceColor()) {</div>
+<div class="line"><a id="l01039" name="l01039"></a><span class="lineno"> 1039</span>                <span class="keywordflow">if</span> (!enableIfFaceColorOptional(m)) {</div>
+<div class="line"><a id="l01040" name="l01040"></a><span class="lineno"> 1040</span>                    info.setFaceColor(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l01041" name="l01041"></a><span class="lineno"> 1041</span>                }</div>
+<div class="line"><a id="l01042" name="l01042"></a><span class="lineno"> 1042</span>            }</div>
+<div class="line"><a id="l01043" name="l01043"></a><span class="lineno"> 1043</span>            <span class="keywordflow">if</span> (info.hasFaceNormal()) {</div>
+<div class="line"><a id="l01044" name="l01044"></a><span class="lineno"> 1044</span>                <span class="keywordflow">if</span> (!enableIfFaceNormalOptional(m)) {</div>
+<div class="line"><a id="l01045" name="l01045"></a><span class="lineno"> 1045</span>                    info.setFaceNormal(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l01046" name="l01046"></a><span class="lineno"> 1046</span>                }</div>
+<div class="line"><a id="l01047" name="l01047"></a><span class="lineno"> 1047</span>            }</div>
+<div class="line"><a id="l01048" name="l01048"></a><span class="lineno"> 1048</span>            <span class="keywordflow">if</span> (info.hasFaceQuality()) {</div>
+<div class="line"><a id="l01049" name="l01049"></a><span class="lineno"> 1049</span>                <span class="keywordflow">if</span> (!enableIfFaceQualityOptional(m)) {</div>
+<div class="line"><a id="l01050" name="l01050"></a><span class="lineno"> 1050</span>                    info.setFaceQuality(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l01051" name="l01051"></a><span class="lineno"> 1051</span>                }</div>
+<div class="line"><a id="l01052" name="l01052"></a><span class="lineno"> 1052</span>            }</div>
+<div class="line"><a id="l01053" name="l01053"></a><span class="lineno"> 1053</span>            <span class="keywordflow">if</span> (info.hasFaceWedgeTexCoords()) {</div>
+<div class="line"><a id="l01054" name="l01054"></a><span class="lineno"> 1054</span>                <span class="keywordflow">if</span> (!enableIfFaceWedgeTexCoordsOptional(m)) {</div>
+<div class="line"><a id="l01055" name="l01055"></a><span class="lineno"> 1055</span>                    info.setFaceWedgeTexCoords(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l01056" name="l01056"></a><span class="lineno"> 1056</span>                }</div>
+<div class="line"><a id="l01057" name="l01057"></a><span class="lineno"> 1057</span>            }</div>
+<div class="line"><a id="l01058" name="l01058"></a><span class="lineno"> 1058</span>            <span class="keywordflow">if</span> (info.hasFaceMaterialIndex()) {</div>
+<div class="line"><a id="l01059" name="l01059"></a><span class="lineno"> 1059</span>                <span class="keywordflow">if</span> (!enableIfFaceMaterialIndexOptional(m)) {</div>
+<div class="line"><a id="l01060" name="l01060"></a><span class="lineno"> 1060</span>                    info.setFaceMaterialIndex(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l01061" name="l01061"></a><span class="lineno"> 1061</span>                }</div>
+<div class="line"><a id="l01062" name="l01062"></a><span class="lineno"> 1062</span>            }</div>
+<div class="line"><a id="l01063" name="l01063"></a><span class="lineno"> 1063</span>            <span class="keywordflow">if</span> (info.hasFaceCustomComponents()) {</div>
+<div class="line"><a id="l01064" name="l01064"></a><span class="lineno"> 1064</span>                <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_concept" href="conceptvcl_1_1HasFaceCustomComponents.html">HasFaceCustomComponents&lt;MeshType&gt;</a>) {</div>
+<div class="line"><a id="l01065" name="l01065"></a><span class="lineno"> 1065</span>                    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; cc : info.faceCustomComponents()) {</div>
+<div class="line"><a id="l01066" name="l01066"></a><span class="lineno"> 1066</span>                        addFaceCustomComponent(m, cc);</div>
+<div class="line"><a id="l01067" name="l01067"></a><span class="lineno"> 1067</span>                    }</div>
+<div class="line"><a id="l01068" name="l01068"></a><span class="lineno"> 1068</span>                }</div>
+<div class="line"><a id="l01069" name="l01069"></a><span class="lineno"> 1069</span>                <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l01070" name="l01070"></a><span class="lineno"> 1070</span>                    info.clearFaceCustomComponents();</div>
+<div class="line"><a id="l01071" name="l01071"></a><span class="lineno"> 1071</span>                }</div>
+<div class="line"><a id="l01072" name="l01072"></a><span class="lineno"> 1072</span>            }</div>
+<div class="line"><a id="l01073" name="l01073"></a><span class="lineno"> 1073</span>        }</div>
+<div class="line"><a id="l01074" name="l01074"></a><span class="lineno"> 1074</span>        <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l01075" name="l01075"></a><span class="lineno"> 1075</span>            info.setFaces(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l01076" name="l01076"></a><span class="lineno"> 1076</span>        }</div>
+<div class="line"><a id="l01077" name="l01077"></a><span class="lineno"> 1077</span>    }</div>
+<div class="line"><a id="l01078" name="l01078"></a><span class="lineno"> 1078</span>    <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l01079" name="l01079"></a><span class="lineno"> 1079</span>        info.setFaces(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l01080" name="l01080"></a><span class="lineno"> 1080</span>    }</div>
+<div class="line"><a id="l01081" name="l01081"></a><span class="lineno"> 1081</span> </div>
+<div class="line"><a id="l01082" name="l01082"></a><span class="lineno"> 1082</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_concept" href="conceptvcl_1_1HasEdges.html">HasEdges&lt;MeshType&gt;</a>) {</div>
+<div class="line"><a id="l01083" name="l01083"></a><span class="lineno"> 1083</span>        <span class="keywordflow">if</span> (info.hasEdges()) {</div>
+<div class="line"><a id="l01084" name="l01084"></a><span class="lineno"> 1084</span>            <span class="keywordflow">if</span> (info.hasEdgeColor()) {</div>
+<div class="line"><a id="l01085" name="l01085"></a><span class="lineno"> 1085</span>                <span class="keywordflow">if</span> (!enableIfEdgeColorOptional(m)) {</div>
+<div class="line"><a id="l01086" name="l01086"></a><span class="lineno"> 1086</span>                    info.setEdgeColor(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l01087" name="l01087"></a><span class="lineno"> 1087</span>                }</div>
+<div class="line"><a id="l01088" name="l01088"></a><span class="lineno"> 1088</span>            }</div>
+<div class="line"><a id="l01089" name="l01089"></a><span class="lineno"> 1089</span>            <span class="keywordflow">if</span> (info.hasEdgeNormal()) {</div>
+<div class="line"><a id="l01090" name="l01090"></a><span class="lineno"> 1090</span>                <span class="keywordflow">if</span> (!enableIfEdgeNormalOptional(m)) {</div>
+<div class="line"><a id="l01091" name="l01091"></a><span class="lineno"> 1091</span>                    info.setEdgeNormal(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l01092" name="l01092"></a><span class="lineno"> 1092</span>                }</div>
+<div class="line"><a id="l01093" name="l01093"></a><span class="lineno"> 1093</span>            }</div>
+<div class="line"><a id="l01094" name="l01094"></a><span class="lineno"> 1094</span>            <span class="keywordflow">if</span> (info.hasEdgeQuality()) {</div>
+<div class="line"><a id="l01095" name="l01095"></a><span class="lineno"> 1095</span>                <span class="keywordflow">if</span> (!enableIfEdgeQualityOptional(m)) {</div>
+<div class="line"><a id="l01096" name="l01096"></a><span class="lineno"> 1096</span>                    info.setEdgeQuality(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l01097" name="l01097"></a><span class="lineno"> 1097</span>                }</div>
+<div class="line"><a id="l01098" name="l01098"></a><span class="lineno"> 1098</span>            }</div>
+<div class="line"><a id="l01099" name="l01099"></a><span class="lineno"> 1099</span>            <span class="keywordflow">if</span> (info.hasEdgeCustomComponents()) {</div>
+<div class="line"><a id="l01100" name="l01100"></a><span class="lineno"> 1100</span>                <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_concept" href="conceptvcl_1_1HasEdgeCustomComponents.html">HasEdgeCustomComponents&lt;MeshType&gt;</a>) {</div>
+<div class="line"><a id="l01101" name="l01101"></a><span class="lineno"> 1101</span>                    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; cc : info.edgeCustomComponents()) {</div>
+<div class="line"><a id="l01102" name="l01102"></a><span class="lineno"> 1102</span>                        addEdgeCustomComponent(m, cc);</div>
+<div class="line"><a id="l01103" name="l01103"></a><span class="lineno"> 1103</span>                    }</div>
+<div class="line"><a id="l01104" name="l01104"></a><span class="lineno"> 1104</span>                }</div>
+<div class="line"><a id="l01105" name="l01105"></a><span class="lineno"> 1105</span>                <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l01106" name="l01106"></a><span class="lineno"> 1106</span>                    info.clearEdgeCustomComponents();</div>
+<div class="line"><a id="l01107" name="l01107"></a><span class="lineno"> 1107</span>                }</div>
+<div class="line"><a id="l01108" name="l01108"></a><span class="lineno"> 1108</span>            }</div>
+<div class="line"><a id="l01109" name="l01109"></a><span class="lineno"> 1109</span>        }</div>
+<div class="line"><a id="l01110" name="l01110"></a><span class="lineno"> 1110</span>        <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l01111" name="l01111"></a><span class="lineno"> 1111</span>            info.setEdges(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l01112" name="l01112"></a><span class="lineno"> 1112</span>        }</div>
+<div class="line"><a id="l01113" name="l01113"></a><span class="lineno"> 1113</span>    }</div>
+<div class="line"><a id="l01114" name="l01114"></a><span class="lineno"> 1114</span>    <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l01115" name="l01115"></a><span class="lineno"> 1115</span>        info.setEdges(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l01116" name="l01116"></a><span class="lineno"> 1116</span>    }</div>
+<div class="line"><a id="l01117" name="l01117"></a><span class="lineno"> 1117</span>}</div>
+<div class="line"><a id="l01118" name="l01118"></a><span class="lineno"> 1118</span> </div>
+<div class="line"><a id="l01119" name="l01119"></a><span class="lineno"> 1119</span>} <span class="comment">// namespace vcl</span></div>
 <div class="line"><a id="l01120" name="l01120"></a><span class="lineno"> 1120</span> </div>
-<div class="line"><a id="l01121" name="l01121"></a><span class="lineno"> 1121</span>} <span class="comment">// namespace vcl</span></div>
-<div class="line"><a id="l01122" name="l01122"></a><span class="lineno"> 1122</span> </div>
-<div class="line"><a id="l01123" name="l01123"></a><span class="lineno"> 1123</span><span class="preprocessor">#endif </span><span class="comment">// VCL_SPACE_COMPLEX_MESH_INFO_H</span></div>
+<div class="line"><a id="l01121" name="l01121"></a><span class="lineno"> 1121</span><span class="preprocessor">#endif </span><span class="comment">// VCL_SPACE_COMPLEX_MESH_INFO_H</span></div>
 <div class="ttc" id="aclassvcl_1_1MeshInfo_html"><div class="ttname"><a href="classvcl_1_1MeshInfo.html">vcl::MeshInfo</a></div><div class="ttdoc">A simple class that allows to store which elements and their components have been imported/loaded or ...</div><div class="ttdef"><b>Definition</b> mesh_info.h:61</div></div>
 <div class="ttc" id="aclassvcl_1_1MeshInfo_html_a041447d0780c8cca570df39356cd5a1b"><div class="ttname"><a href="classvcl_1_1MeshInfo.html#a041447d0780c8cca570df39356cd5a1b">vcl::MeshInfo::intersect</a></div><div class="ttdeci">MeshInfo intersect(const MeshInfo &amp;info) const</div><div class="ttdoc">Returns a MeshInfo object that is the intersection between this and info.</div><div class="ttdef"><b>Definition</b> mesh_info.h:844</div></div>
 <div class="ttc" id="aclassvcl_1_1MeshInfo_html_a12dcd9611238039a9a9a695fd671e4d7"><div class="ttname"><a href="classvcl_1_1MeshInfo.html#a12dcd9611238039a9a9a695fd671e4d7">vcl::MeshInfo::getType</a></div><div class="ttdeci">static DataType getType()</div><div class="ttdoc">Given the template T, returns the corresponding enum DataType value of T.</div><div class="ttdef"><b>Definition</b> mesh_info.h:877</div></div>
@@ -1141,32 +1149,32 @@ $(function(){initNavTree('mesh__info_8h_source.html','',''); });
 <div class="ttc" id="aclassvcl_1_1MeshInfo_html_af475213ace86d4f5c5ffb9db6b5a52b9"><div class="ttname"><a href="classvcl_1_1MeshInfo.html#af475213ace86d4f5c5ffb9db6b5a52b9">vcl::MeshInfo::MeshInfo</a></div><div class="ttdeci">MeshInfo(const Mesh &amp;m)</div><div class="ttdoc">Sets the current status of the MeshInfo object from the input mesh.</div><div class="ttdef"><b>Definition</b> mesh_info.h:152</div></div>
 <div class="ttc" id="aclassvcl_1_1MeshInfo_html_afa7c37698fe8e745372cf25f24a322cc"><div class="ttname"><a href="classvcl_1_1MeshInfo.html#afa7c37698fe8e745372cf25f24a322cc">vcl::MeshInfo::MeshType</a></div><div class="ttdeci">MeshType</div><div class="ttdoc">Enum used to describe the type of the Mesh - by default, the value is set to UNKNOWN.</div><div class="ttdef"><b>Definition</b> mesh_info.h:67</div></div>
 <div class="ttc" id="aclassvcl_1_1Mesh_html"><div class="ttname"><a href="classvcl_1_1Mesh.html">vcl::Mesh</a></div><div class="ttdoc">The Mesh class represents a generic mesh composed of element containers (VertexContainer,...</div><div class="ttdef"><b>Definition</b> mesh.h:59</div></div>
-<div class="ttc" id="aconceptvcl_1_1HasEdgeColor_html"><div class="ttname"><a href="conceptvcl_1_1HasEdgeColor.html">vcl::HasEdgeColor</a></div><div class="ttdef"><b>Definition</b> edge.h:30</div></div>
-<div class="ttc" id="aconceptvcl_1_1HasEdgeCustomComponents_html"><div class="ttname"><a href="conceptvcl_1_1HasEdgeCustomComponents.html">vcl::HasEdgeCustomComponents</a></div><div class="ttdef"><b>Definition</b> edge.h:65</div></div>
-<div class="ttc" id="aconceptvcl_1_1HasEdges_html"><div class="ttname"><a href="conceptvcl_1_1HasEdges.html">vcl::HasEdges</a></div><div class="ttdoc">Concept that checks whether a Mesh has an EdgeContainer.</div><div class="ttdef"><b>Definition</b> base.h:54</div></div>
-<div class="ttc" id="aconceptvcl_1_1HasFaceColor_html"><div class="ttname"><a href="conceptvcl_1_1HasFaceColor.html">vcl::HasFaceColor</a></div><div class="ttdef"><b>Definition</b> face.h:85</div></div>
-<div class="ttc" id="aconceptvcl_1_1HasFaceCustomComponents_html"><div class="ttname"><a href="conceptvcl_1_1HasFaceCustomComponents.html">vcl::HasFaceCustomComponents</a></div><div class="ttdef"><b>Definition</b> face.h:158</div></div>
-<div class="ttc" id="aconceptvcl_1_1HasFaceMaterialIndex_html"><div class="ttname"><a href="conceptvcl_1_1HasFaceMaterialIndex.html">vcl::HasFaceMaterialIndex</a></div><div class="ttdef"><b>Definition</b> face.h:149</div></div>
+<div class="ttc" id="aconceptvcl_1_1HasEdgeColor_html"><div class="ttname"><a href="conceptvcl_1_1HasEdgeColor.html">vcl::HasEdgeColor</a></div><div class="ttdef"><b>Definition</b> edge.h:29</div></div>
+<div class="ttc" id="aconceptvcl_1_1HasEdgeCustomComponents_html"><div class="ttname"><a href="conceptvcl_1_1HasEdgeCustomComponents.html">vcl::HasEdgeCustomComponents</a></div><div class="ttdef"><b>Definition</b> edge.h:60</div></div>
+<div class="ttc" id="aconceptvcl_1_1HasEdges_html"><div class="ttname"><a href="conceptvcl_1_1HasEdges.html">vcl::HasEdges</a></div><div class="ttdoc">Concept that checks whether a Mesh has an EdgeContainer.</div><div class="ttdef"><b>Definition</b> base.h:55</div></div>
+<div class="ttc" id="aconceptvcl_1_1HasFaceColor_html"><div class="ttname"><a href="conceptvcl_1_1HasFaceColor.html">vcl::HasFaceColor</a></div><div class="ttdef"><b>Definition</b> face.h:84</div></div>
+<div class="ttc" id="aconceptvcl_1_1HasFaceCustomComponents_html"><div class="ttname"><a href="conceptvcl_1_1HasFaceCustomComponents.html">vcl::HasFaceCustomComponents</a></div><div class="ttdef"><b>Definition</b> face.h:153</div></div>
+<div class="ttc" id="aconceptvcl_1_1HasFaceMaterialIndex_html"><div class="ttname"><a href="conceptvcl_1_1HasFaceMaterialIndex.html">vcl::HasFaceMaterialIndex</a></div><div class="ttdef"><b>Definition</b> face.h:144</div></div>
 <div class="ttc" id="aconceptvcl_1_1HasFaceNormal_html"><div class="ttname"><a href="conceptvcl_1_1HasFaceNormal.html">vcl::HasFaceNormal</a></div><div class="ttdef"><b>Definition</b> face.h:76</div></div>
-<div class="ttc" id="aconceptvcl_1_1HasFaceQuality_html"><div class="ttname"><a href="conceptvcl_1_1HasFaceQuality.html">vcl::HasFaceQuality</a></div><div class="ttdef"><b>Definition</b> face.h:140</div></div>
-<div class="ttc" id="aconceptvcl_1_1HasFaceWedgeTexCoords_html"><div class="ttname"><a href="conceptvcl_1_1HasFaceWedgeTexCoords.html">vcl::HasFaceWedgeTexCoords</a></div><div class="ttdef"><b>Definition</b> face.h:102</div></div>
-<div class="ttc" id="aconceptvcl_1_1HasFaces_html"><div class="ttname"><a href="conceptvcl_1_1HasFaces.html">vcl::HasFaces</a></div><div class="ttdoc">Concept that checks whether a Mesh has a FaceContainer.</div><div class="ttdef"><b>Definition</b> base.h:47</div></div>
+<div class="ttc" id="aconceptvcl_1_1HasFaceQuality_html"><div class="ttname"><a href="conceptvcl_1_1HasFaceQuality.html">vcl::HasFaceQuality</a></div><div class="ttdef"><b>Definition</b> face.h:136</div></div>
+<div class="ttc" id="aconceptvcl_1_1HasFaceWedgeTexCoords_html"><div class="ttname"><a href="conceptvcl_1_1HasFaceWedgeTexCoords.html">vcl::HasFaceWedgeTexCoords</a></div><div class="ttdef"><b>Definition</b> face.h:100</div></div>
+<div class="ttc" id="aconceptvcl_1_1HasFaces_html"><div class="ttname"><a href="conceptvcl_1_1HasFaces.html">vcl::HasFaces</a></div><div class="ttdoc">Concept that checks whether a Mesh has a FaceContainer.</div><div class="ttdef"><b>Definition</b> base.h:48</div></div>
 <div class="ttc" id="aconceptvcl_1_1HasMaterials_html"><div class="ttname"><a href="conceptvcl_1_1HasMaterials.html">vcl::HasMaterials</a></div><div class="ttdef"><b>Definition</b> mesh.h:26</div></div>
 <div class="ttc" id="aconceptvcl_1_1HasQuads_html"><div class="ttname"><a href="conceptvcl_1_1HasQuads.html">vcl::HasQuads</a></div><div class="ttdoc">Concept that checks whether a Mesh has quadrilateral faces.</div><div class="ttdef"><b>Definition</b> face.h:34</div></div>
 <div class="ttc" id="aconceptvcl_1_1HasTriangles_html"><div class="ttname"><a href="conceptvcl_1_1HasTriangles.html">vcl::HasTriangles</a></div><div class="ttdoc">Concept that checks whether a Mesh has triangular faces.</div><div class="ttdef"><b>Definition</b> face.h:24</div></div>
 <div class="ttc" id="aconceptvcl_1_1HasVertexColor_html"><div class="ttname"><a href="conceptvcl_1_1HasVertexColor.html">vcl::HasVertexColor</a></div><div class="ttdef"><b>Definition</b> vertex.h:30</div></div>
-<div class="ttc" id="aconceptvcl_1_1HasVertexCustomComponents_html"><div class="ttname"><a href="conceptvcl_1_1HasVertexCustomComponents.html">vcl::HasVertexCustomComponents</a></div><div class="ttdef"><b>Definition</b> vertex.h:109</div></div>
-<div class="ttc" id="aconceptvcl_1_1HasVertexMaterialIndex_html"><div class="ttname"><a href="conceptvcl_1_1HasVertexMaterialIndex.html">vcl::HasVertexMaterialIndex</a></div><div class="ttdef"><b>Definition</b> vertex.h:100</div></div>
+<div class="ttc" id="aconceptvcl_1_1HasVertexCustomComponents_html"><div class="ttname"><a href="conceptvcl_1_1HasVertexCustomComponents.html">vcl::HasVertexCustomComponents</a></div><div class="ttdef"><b>Definition</b> vertex.h:106</div></div>
+<div class="ttc" id="aconceptvcl_1_1HasVertexMaterialIndex_html"><div class="ttname"><a href="conceptvcl_1_1HasVertexMaterialIndex.html">vcl::HasVertexMaterialIndex</a></div><div class="ttdef"><b>Definition</b> vertex.h:97</div></div>
 <div class="ttc" id="aconceptvcl_1_1HasVertexNormal_html"><div class="ttname"><a href="conceptvcl_1_1HasVertexNormal.html">vcl::HasVertexNormal</a></div><div class="ttdef"><b>Definition</b> vertex.h:21</div></div>
-<div class="ttc" id="aconceptvcl_1_1HasVertexQuality_html"><div class="ttname"><a href="conceptvcl_1_1HasVertexQuality.html">vcl::HasVertexQuality</a></div><div class="ttdef"><b>Definition</b> vertex.h:73</div></div>
-<div class="ttc" id="aconceptvcl_1_1HasVertexTangent_html"><div class="ttname"><a href="conceptvcl_1_1HasVertexTangent.html">vcl::HasVertexTangent</a></div><div class="ttdef"><b>Definition</b> vertex.h:91</div></div>
-<div class="ttc" id="aconceptvcl_1_1HasVertexTexCoord_html"><div class="ttname"><a href="conceptvcl_1_1HasVertexTexCoord.html">vcl::HasVertexTexCoord</a></div><div class="ttdef"><b>Definition</b> vertex.h:39</div></div>
+<div class="ttc" id="aconceptvcl_1_1HasVertexQuality_html"><div class="ttname"><a href="conceptvcl_1_1HasVertexQuality.html">vcl::HasVertexQuality</a></div><div class="ttdef"><b>Definition</b> vertex.h:70</div></div>
+<div class="ttc" id="aconceptvcl_1_1HasVertexTangent_html"><div class="ttname"><a href="conceptvcl_1_1HasVertexTangent.html">vcl::HasVertexTangent</a></div><div class="ttdef"><b>Definition</b> vertex.h:88</div></div>
+<div class="ttc" id="aconceptvcl_1_1HasVertexTexCoord_html"><div class="ttname"><a href="conceptvcl_1_1HasVertexTexCoord.html">vcl::HasVertexTexCoord</a></div><div class="ttdef"><b>Definition</b> vertex.h:38</div></div>
 <div class="ttc" id="agroup__base_html_ga35a36b617de9550e23e0c1426a783464"><div class="ttname"><a href="group__base.html#ga35a36b617de9550e23e0c1426a783464">vcl::PrimitiveType</a></div><div class="ttdeci">PrimitiveType</div><div class="ttdoc">A simple type that enumerates the main primitive types.</div><div class="ttdef"><b>Definition</b> base.h:73</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_ga08766439d639343367ec6969d8f16163"><div class="ttname"><a href="group__mesh__traits.html#ga08766439d639343367ec6969d8f16163">vcl::WedgeType</a></div><div class="ttdeci">typename detail::WedgeTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type WedgeType</div><div class="ttdoc">Extracts the Wedge proxy type from a Face.</div><div class="ttdef"><b>Definition</b> traits.h:545</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_ga2deeef46ec88fece56163d5c3fcdee49"><div class="ttname"><a href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">vcl::FaceType</a></div><div class="ttdeci">typename detail::FaceTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type FaceType</div><div class="ttdoc">Extracts the Face proxy type from a FaceMesh, a Wedge, or a Face itself.</div><div class="ttdef"><b>Definition</b> traits.h:510</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_ga3e4d3910ffdfe614f2b11e797623d1a1"><div class="ttname"><a href="group__mesh__traits.html#ga3e4d3910ffdfe614f2b11e797623d1a1">vcl::VertexType</a></div><div class="ttdeci">typename detail::VertexTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type VertexType</div><div class="ttdoc">Extracts the Vertex proxy type from a Mesh, a Face, an Edge, a Wedge, or a Vertex itself.</div><div class="ttdef"><b>Definition</b> traits.h:490</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_ga66329a8a9de2acd7eae3f86d9213138c"><div class="ttname"><a href="group__mesh__traits.html#ga66329a8a9de2acd7eae3f86d9213138c">vcl::TexCoordType</a></div><div class="ttdeci">typename detail::TexCoordTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type TexCoordType</div><div class="ttdoc">Extracts the texture coordinates type from a Vertex or a Wedge proxy. Not available on Face or Mesh t...</div><div class="ttdef"><b>Definition</b> traits.h:611</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_gad26f6190556c13ddced02796ffbb6d1e"><div class="ttname"><a href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">vcl::ScalarType</a></div><div class="ttdeci">typename detail::ScalarTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ScalarType</div><div class="ttdoc">Extracts the fundamental scalar type (e.g. float, double) from a Vertex position, a Mesh,...</div><div class="ttdef"><b>Definition</b> traits.h:585</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_ga08766439d639343367ec6969d8f16163"><div class="ttname"><a href="group__mesh__traits.html#ga08766439d639343367ec6969d8f16163">vcl::WedgeType</a></div><div class="ttdeci">typename detail::WedgeTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type WedgeType</div><div class="ttdoc">Extracts the Wedge proxy type from a Face.</div><div class="ttdef"><b>Definition</b> traits.h:547</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_ga2deeef46ec88fece56163d5c3fcdee49"><div class="ttname"><a href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">vcl::FaceType</a></div><div class="ttdeci">typename detail::FaceTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type FaceType</div><div class="ttdoc">Extracts the Face proxy type from a FaceMesh, a Wedge, or a Face itself.</div><div class="ttdef"><b>Definition</b> traits.h:512</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_ga3e4d3910ffdfe614f2b11e797623d1a1"><div class="ttname"><a href="group__mesh__traits.html#ga3e4d3910ffdfe614f2b11e797623d1a1">vcl::VertexType</a></div><div class="ttdeci">typename detail::VertexTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type VertexType</div><div class="ttdoc">Extracts the Vertex proxy type from a Mesh, a Face, an Edge, a Wedge, or a Vertex itself.</div><div class="ttdef"><b>Definition</b> traits.h:492</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_ga66329a8a9de2acd7eae3f86d9213138c"><div class="ttname"><a href="group__mesh__traits.html#ga66329a8a9de2acd7eae3f86d9213138c">vcl::TexCoordType</a></div><div class="ttdeci">typename detail::TexCoordTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type TexCoordType</div><div class="ttdoc">Extracts the texture coordinates type from a Vertex or a Wedge proxy. Not available on Face or Mesh t...</div><div class="ttdef"><b>Definition</b> traits.h:613</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_gad26f6190556c13ddced02796ffbb6d1e"><div class="ttname"><a href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">vcl::ScalarType</a></div><div class="ttdeci">typename detail::ScalarTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ScalarType</div><div class="ttdoc">Extracts the fundamental scalar type (e.g. float, double) from a Vertex position, a Mesh,...</div><div class="ttdef"><b>Definition</b> traits.h:587</div></div>
 <div class="ttc" id="astructvcl_1_1MeshInfo_1_1CustomComponent_html"><div class="ttname"><a href="structvcl_1_1MeshInfo_1_1CustomComponent.html">vcl::MeshInfo::CustomComponent</a></div><div class="ttdoc">The CustomComponent struct is a simple structure that describes a custom component of an Element (or ...</div><div class="ttdef"><b>Definition</b> mesh_info.h:108</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

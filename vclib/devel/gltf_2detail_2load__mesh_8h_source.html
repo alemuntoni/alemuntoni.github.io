@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -712,8 +722,8 @@ $(function(){initNavTree('gltf_2detail_2load__mesh_8h_source.html','',''); });
 <div class="line"><a id="l00563" name="l00563"></a><span class="lineno">  563</span>            }</div>
 <div class="line"><a id="l00564" name="l00564"></a><span class="lineno">  564</span>        }</div>
 <div class="line"><a id="l00565" name="l00565"></a><span class="lineno">  565</span>        <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00566" name="l00566"></a><span class="lineno">  566</span>            triCount = (m.vertexCount() - firstVertex) / 3;</div>
-<div class="line"><a id="l00567" name="l00567"></a><span class="lineno">  567</span>            <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> fi  = m.addFaces(triCount);</div>
+<div class="line"><a id="l00566" name="l00566"></a><span class="lineno">  566</span>            triCount     = (m.vertexCount() - firstVertex) / 3;</div>
+<div class="line"><a id="l00567" name="l00567"></a><span class="lineno">  567</span>            <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> fi = m.addFaces(triCount);</div>
 <div class="line"><a id="l00568" name="l00568"></a><span class="lineno">  568</span>            <span class="keywordflow">for</span> (uint i = 0; i &lt; triCount * 3; i += 3, ++fi) {</div>
 <div class="line"><a id="l00569" name="l00569"></a><span class="lineno">  569</span>                <span class="keyword">auto</span> f = m.face(fi);</div>
 <div class="line"><a id="l00570" name="l00570"></a><span class="lineno">  570</span>                <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (HasPolygons&lt;MeshType&gt;) {</div>
@@ -749,8 +759,8 @@ $(function(){initNavTree('gltf_2detail_2load__mesh_8h_source.html','',''); });
 <div class="line"><a id="l00600" name="l00600"></a><span class="lineno">  600</span>            }</div>
 <div class="line"><a id="l00601" name="l00601"></a><span class="lineno">  601</span>        }</div>
 <div class="line"><a id="l00602" name="l00602"></a><span class="lineno">  602</span>        <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00603" name="l00603"></a><span class="lineno">  603</span>            lineCount = m.vertexCount() / 2 - firstVertex;</div>
-<div class="line"><a id="l00604" name="l00604"></a><span class="lineno">  604</span>            <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> ei   = m.addEdges(lineCount);</div>
+<div class="line"><a id="l00603" name="l00603"></a><span class="lineno">  603</span>            lineCount    = m.vertexCount() / 2 - firstVertex;</div>
+<div class="line"><a id="l00604" name="l00604"></a><span class="lineno">  604</span>            <a class="code hl_typedef" href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">IndexType</a> ei = m.addEdges(lineCount);</div>
 <div class="line"><a id="l00605" name="l00605"></a><span class="lineno">  605</span>            <span class="keywordflow">for</span> (uint i = 0; i &lt; lineCount * 2; i += 2, ++ei) {</div>
 <div class="line"><a id="l00606" name="l00606"></a><span class="lineno">  606</span>                <span class="keyword">auto</span> e = m.edge(ei);</div>
 <div class="line"><a id="l00607" name="l00607"></a><span class="lineno">  607</span>                e.setVertices(firstVertex + i, firstVertex + i + 1);</div>
@@ -964,172 +974,170 @@ $(function(){initNavTree('gltf_2detail_2load__mesh_8h_source.html','',''); });
 <div class="line"><a id="l00844" name="l00844"></a><span class="lineno">  844</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
 <div class="line"><a id="l00845" name="l00845"></a><span class="lineno">  845</span>}</div>
 <div class="line"><a id="l00846" name="l00846"></a><span class="lineno">  846</span></div>
-<div class="line"><a id="l00853" name="l00853"></a><span class="lineno">  853</span><span class="keyword">template</span>&lt;</div>
-<div class="line"><a id="l00854" name="l00854"></a><span class="lineno">  854</span>    MeshConcept   MeshType,</div>
-<div class="line"><a id="l00855" name="l00855"></a><span class="lineno">  855</span>    LoggerConcept LogType&gt;</div>
-<div class="line"><a id="l00856" name="l00856"></a><span class="lineno">  856</span><span class="keywordtype">void</span> loadGltfMeshPrimitive(</div>
-<div class="line"><a id="l00857" name="l00857"></a><span class="lineno">  857</span>    MeshType&amp;                  m,</div>
-<div class="line"><a id="l00858" name="l00858"></a><span class="lineno">  858</span>    MeshInfo&amp;                  info,</div>
-<div class="line"><a id="l00859" name="l00859"></a><span class="lineno">  859</span>    <span class="keyword">const</span> tinygltf::Model&amp;     model,</div>
-<div class="line"><a id="l00860" name="l00860"></a><span class="lineno">  860</span>    <span class="keyword">const</span> tinygltf::Primitive&amp; p,</div>
-<div class="line"><a id="l00861" name="l00861"></a><span class="lineno">  861</span>    <span class="keyword">const</span> LoadSettings&amp;        settings,</div>
-<div class="line"><a id="l00862" name="l00862"></a><span class="lineno">  862</span>    LogType&amp;                   log)</div>
-<div class="line"><a id="l00863" name="l00863"></a><span class="lineno">  863</span>{</div>
-<div class="line"><a id="l00864" name="l00864"></a><span class="lineno">  864</span>    <span class="keywordtype">int</span> materialId = loadGltfPrimitiveMaterial(m, model, p);</div>
+<div class="line"><a id="l00853" name="l00853"></a><span class="lineno">  853</span><span class="keyword">template</span>&lt;MeshConcept MeshType, LoggerConcept LogType&gt;</div>
+<div class="line"><a id="l00854" name="l00854"></a><span class="lineno">  854</span><span class="keywordtype">void</span> loadGltfMeshPrimitive(</div>
+<div class="line"><a id="l00855" name="l00855"></a><span class="lineno">  855</span>    MeshType&amp;                  m,</div>
+<div class="line"><a id="l00856" name="l00856"></a><span class="lineno">  856</span>    MeshInfo&amp;                  info,</div>
+<div class="line"><a id="l00857" name="l00857"></a><span class="lineno">  857</span>    <span class="keyword">const</span> tinygltf::Model&amp;     model,</div>
+<div class="line"><a id="l00858" name="l00858"></a><span class="lineno">  858</span>    <span class="keyword">const</span> tinygltf::Primitive&amp; p,</div>
+<div class="line"><a id="l00859" name="l00859"></a><span class="lineno">  859</span>    <span class="keyword">const</span> LoadSettings&amp;        settings,</div>
+<div class="line"><a id="l00860" name="l00860"></a><span class="lineno">  860</span>    LogType&amp;                   log)</div>
+<div class="line"><a id="l00861" name="l00861"></a><span class="lineno">  861</span>{</div>
+<div class="line"><a id="l00862" name="l00862"></a><span class="lineno">  862</span>    <span class="keywordtype">int</span> materialId = loadGltfPrimitiveMaterial(m, model, p);</div>
+<div class="line"><a id="l00863" name="l00863"></a><span class="lineno">  863</span> </div>
+<div class="line"><a id="l00864" name="l00864"></a><span class="lineno">  864</span>    uint firstVertex = m.vertexCount();</div>
 <div class="line"><a id="l00865" name="l00865"></a><span class="lineno">  865</span> </div>
-<div class="line"><a id="l00866" name="l00866"></a><span class="lineno">  866</span>    uint firstVertex = m.vertexCount();</div>
-<div class="line"><a id="l00867" name="l00867"></a><span class="lineno">  867</span> </div>
-<div class="line"><a id="l00868" name="l00868"></a><span class="lineno">  868</span>    <span class="comment">// load vertex position attribute</span></div>
-<div class="line"><a id="l00869" name="l00869"></a><span class="lineno">  869</span>    loadGltfAttribute(</div>
-<div class="line"><a id="l00870" name="l00870"></a><span class="lineno">  870</span>        m,</div>
-<div class="line"><a id="l00871" name="l00871"></a><span class="lineno">  871</span>        firstVertex,</div>
-<div class="line"><a id="l00872" name="l00872"></a><span class="lineno">  872</span>        settings.enableOptionalComponents,</div>
-<div class="line"><a id="l00873" name="l00873"></a><span class="lineno">  873</span>        model,</div>
-<div class="line"><a id="l00874" name="l00874"></a><span class="lineno">  874</span>        p,</div>
-<div class="line"><a id="l00875" name="l00875"></a><span class="lineno">  875</span>        GltfAttrType::POSITION);</div>
-<div class="line"><a id="l00876" name="l00876"></a><span class="lineno">  876</span>    info.setVertices();</div>
-<div class="line"><a id="l00877" name="l00877"></a><span class="lineno">  877</span> </div>
-<div class="line"><a id="l00878" name="l00878"></a><span class="lineno">  878</span>    <span class="keywordtype">bool</span> lvn = loadGltfAttribute(</div>
-<div class="line"><a id="l00879" name="l00879"></a><span class="lineno">  879</span>        m,</div>
-<div class="line"><a id="l00880" name="l00880"></a><span class="lineno">  880</span>        firstVertex,</div>
-<div class="line"><a id="l00881" name="l00881"></a><span class="lineno">  881</span>        settings.enableOptionalComponents,</div>
-<div class="line"><a id="l00882" name="l00882"></a><span class="lineno">  882</span>        model,</div>
-<div class="line"><a id="l00883" name="l00883"></a><span class="lineno">  883</span>        p,</div>
-<div class="line"><a id="l00884" name="l00884"></a><span class="lineno">  884</span>        GltfAttrType::NORMAL);</div>
-<div class="line"><a id="l00885" name="l00885"></a><span class="lineno">  885</span>    info.setVertexNormal(lvn);</div>
-<div class="line"><a id="l00886" name="l00886"></a><span class="lineno">  886</span> </div>
-<div class="line"><a id="l00887" name="l00887"></a><span class="lineno">  887</span>    <span class="keywordtype">bool</span> lvc = loadGltfAttribute(</div>
-<div class="line"><a id="l00888" name="l00888"></a><span class="lineno">  888</span>        m,</div>
-<div class="line"><a id="l00889" name="l00889"></a><span class="lineno">  889</span>        firstVertex,</div>
-<div class="line"><a id="l00890" name="l00890"></a><span class="lineno">  890</span>        settings.enableOptionalComponents,</div>
-<div class="line"><a id="l00891" name="l00891"></a><span class="lineno">  891</span>        model,</div>
-<div class="line"><a id="l00892" name="l00892"></a><span class="lineno">  892</span>        p,</div>
-<div class="line"><a id="l00893" name="l00893"></a><span class="lineno">  893</span>        GltfAttrType::COLOR_0);</div>
-<div class="line"><a id="l00894" name="l00894"></a><span class="lineno">  894</span>    <span class="keywordflow">if</span> (lvc) {</div>
-<div class="line"><a id="l00895" name="l00895"></a><span class="lineno">  895</span>        info.setVertexColor();</div>
-<div class="line"><a id="l00896" name="l00896"></a><span class="lineno">  896</span>    }</div>
-<div class="line"><a id="l00897" name="l00897"></a><span class="lineno">  897</span> </div>
-<div class="line"><a id="l00898" name="l00898"></a><span class="lineno">  898</span>    <span class="keywordtype">bool</span> lvt = loadGltfAttribute(</div>
-<div class="line"><a id="l00899" name="l00899"></a><span class="lineno">  899</span>        m,</div>
-<div class="line"><a id="l00900" name="l00900"></a><span class="lineno">  900</span>        firstVertex,</div>
-<div class="line"><a id="l00901" name="l00901"></a><span class="lineno">  901</span>        settings.enableOptionalComponents,</div>
-<div class="line"><a id="l00902" name="l00902"></a><span class="lineno">  902</span>        model,</div>
-<div class="line"><a id="l00903" name="l00903"></a><span class="lineno">  903</span>        p,</div>
-<div class="line"><a id="l00904" name="l00904"></a><span class="lineno">  904</span>        GltfAttrType::TEXCOORD_0);</div>
-<div class="line"><a id="l00905" name="l00905"></a><span class="lineno">  905</span>    <span class="keywordflow">if</span> (lvt) {</div>
-<div class="line"><a id="l00906" name="l00906"></a><span class="lineno">  906</span>        info.setVertexTexCoord();</div>
-<div class="line"><a id="l00907" name="l00907"></a><span class="lineno">  907</span>    }</div>
-<div class="line"><a id="l00908" name="l00908"></a><span class="lineno">  908</span> </div>
-<div class="line"><a id="l00909" name="l00909"></a><span class="lineno">  909</span>    <span class="keywordtype">bool</span> lvtan = loadGltfAttribute(</div>
-<div class="line"><a id="l00910" name="l00910"></a><span class="lineno">  910</span>        m,</div>
-<div class="line"><a id="l00911" name="l00911"></a><span class="lineno">  911</span>        firstVertex,</div>
-<div class="line"><a id="l00912" name="l00912"></a><span class="lineno">  912</span>        settings.enableOptionalComponents,</div>
-<div class="line"><a id="l00913" name="l00913"></a><span class="lineno">  913</span>        model,</div>
-<div class="line"><a id="l00914" name="l00914"></a><span class="lineno">  914</span>        p,</div>
-<div class="line"><a id="l00915" name="l00915"></a><span class="lineno">  915</span>        GltfAttrType::TANGENT);</div>
-<div class="line"><a id="l00916" name="l00916"></a><span class="lineno">  916</span>    <span class="keywordflow">if</span> (lvtan) {</div>
-<div class="line"><a id="l00917" name="l00917"></a><span class="lineno">  917</span>        info.setVertexTangent();</div>
-<div class="line"><a id="l00918" name="l00918"></a><span class="lineno">  918</span>    }</div>
-<div class="line"><a id="l00919" name="l00919"></a><span class="lineno">  919</span> </div>
-<div class="line"><a id="l00920" name="l00920"></a><span class="lineno">  920</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (HasVertexMaterialIndex&lt;MeshType&gt;) {</div>
-<div class="line"><a id="l00921" name="l00921"></a><span class="lineno">  921</span>        <span class="keywordflow">if</span> (settings.enableOptionalComponents) {</div>
-<div class="line"><a id="l00922" name="l00922"></a><span class="lineno">  922</span>            enableIfVertexMaterialIndexOptional(m);</div>
-<div class="line"><a id="l00923" name="l00923"></a><span class="lineno">  923</span>        }</div>
-<div class="line"><a id="l00924" name="l00924"></a><span class="lineno">  924</span>        <span class="keywordflow">if</span> (m.isVertexMaterialIndexAvailable()) {</div>
-<div class="line"><a id="l00925" name="l00925"></a><span class="lineno">  925</span>            uint vnum = m.vertexCount();</div>
-<div class="line"><a id="l00926" name="l00926"></a><span class="lineno">  926</span>            <span class="keywordflow">for</span> (uint v = firstVertex; v &lt; vnum; ++v) {</div>
-<div class="line"><a id="l00927" name="l00927"></a><span class="lineno">  927</span>                m.vertex(v).materialIndex() = materialId;</div>
-<div class="line"><a id="l00928" name="l00928"></a><span class="lineno">  928</span>            }</div>
-<div class="line"><a id="l00929" name="l00929"></a><span class="lineno">  929</span>            info.setVertexMaterialIndex();</div>
-<div class="line"><a id="l00930" name="l00930"></a><span class="lineno">  930</span>        }</div>
-<div class="line"><a id="l00931" name="l00931"></a><span class="lineno">  931</span>    }</div>
-<div class="line"><a id="l00932" name="l00932"></a><span class="lineno">  932</span> </div>
-<div class="line"><a id="l00933" name="l00933"></a><span class="lineno">  933</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (HasFaces&lt;MeshType&gt;) {</div>
-<div class="line"><a id="l00934" name="l00934"></a><span class="lineno">  934</span>        <span class="comment">// if primitive mode is GL_TRIANGLES</span></div>
-<div class="line"><a id="l00935" name="l00935"></a><span class="lineno">  935</span>        <span class="keywordflow">if</span> (p.mode == TINYGLTF_MODE_TRIANGLES) {</div>
-<div class="line"><a id="l00936" name="l00936"></a><span class="lineno">  936</span>            uint firstFace = m.faceCount();</div>
-<div class="line"><a id="l00937" name="l00937"></a><span class="lineno">  937</span>            <span class="keywordtype">bool</span> lti       = loadGltfAttribute(</div>
-<div class="line"><a id="l00938" name="l00938"></a><span class="lineno">  938</span>                m,</div>
-<div class="line"><a id="l00939" name="l00939"></a><span class="lineno">  939</span>                firstVertex,</div>
-<div class="line"><a id="l00940" name="l00940"></a><span class="lineno">  940</span>                settings.enableOptionalComponents,</div>
-<div class="line"><a id="l00941" name="l00941"></a><span class="lineno">  941</span>                model,</div>
-<div class="line"><a id="l00942" name="l00942"></a><span class="lineno">  942</span>                p,</div>
-<div class="line"><a id="l00943" name="l00943"></a><span class="lineno">  943</span>                GltfAttrType::TRI_INDICES);</div>
-<div class="line"><a id="l00944" name="l00944"></a><span class="lineno">  944</span>            <span class="keywordflow">if</span> (lti) {</div>
-<div class="line"><a id="l00945" name="l00945"></a><span class="lineno">  945</span>                info.setTriangleMesh();</div>
-<div class="line"><a id="l00946" name="l00946"></a><span class="lineno">  946</span>                info.setFaces();</div>
-<div class="line"><a id="l00947" name="l00947"></a><span class="lineno">  947</span>                info.setFaceVertexReferences();</div>
-<div class="line"><a id="l00948" name="l00948"></a><span class="lineno">  948</span>            }</div>
-<div class="line"><a id="l00949" name="l00949"></a><span class="lineno">  949</span>        }</div>
-<div class="line"><a id="l00950" name="l00950"></a><span class="lineno">  950</span>    }</div>
-<div class="line"><a id="l00951" name="l00951"></a><span class="lineno">  951</span> </div>
-<div class="line"><a id="l00952" name="l00952"></a><span class="lineno">  952</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (HasEdges&lt;MeshType&gt;) {</div>
-<div class="line"><a id="l00953" name="l00953"></a><span class="lineno">  953</span>        <span class="comment">// if primitive mode is GL_LINES, we can load edges</span></div>
-<div class="line"><a id="l00954" name="l00954"></a><span class="lineno">  954</span>        <span class="keywordflow">if</span> (p.mode == TINYGLTF_MODE_LINE) {</div>
-<div class="line"><a id="l00955" name="l00955"></a><span class="lineno">  955</span>            uint firstEdge = m.edgeCount();</div>
-<div class="line"><a id="l00956" name="l00956"></a><span class="lineno">  956</span>            <span class="keywordtype">bool</span> lti       = loadGltfAttribute(</div>
-<div class="line"><a id="l00957" name="l00957"></a><span class="lineno">  957</span>                m,</div>
-<div class="line"><a id="l00958" name="l00958"></a><span class="lineno">  958</span>                firstVertex,</div>
-<div class="line"><a id="l00959" name="l00959"></a><span class="lineno">  959</span>                settings.enableOptionalComponents,</div>
-<div class="line"><a id="l00960" name="l00960"></a><span class="lineno">  960</span>                model,</div>
-<div class="line"><a id="l00961" name="l00961"></a><span class="lineno">  961</span>                p,</div>
-<div class="line"><a id="l00962" name="l00962"></a><span class="lineno">  962</span>                GltfAttrType::LINE_INDICES);</div>
-<div class="line"><a id="l00963" name="l00963"></a><span class="lineno">  963</span>            <span class="keywordflow">if</span> (lti) {</div>
-<div class="line"><a id="l00964" name="l00964"></a><span class="lineno">  964</span>                info.setEdges();</div>
-<div class="line"><a id="l00965" name="l00965"></a><span class="lineno">  965</span>                info.setEdgeVertexReferences();</div>
-<div class="line"><a id="l00966" name="l00966"></a><span class="lineno">  966</span>            }</div>
-<div class="line"><a id="l00967" name="l00967"></a><span class="lineno">  967</span>        }</div>
-<div class="line"><a id="l00968" name="l00968"></a><span class="lineno">  968</span>    }</div>
-<div class="line"><a id="l00969" name="l00969"></a><span class="lineno">  969</span>}</div>
-<div class="line"><a id="l00970" name="l00970"></a><span class="lineno">  970</span></div>
-<div class="line"><a id="l00979" name="l00979"></a><span class="lineno">  979</span><span class="keyword">template</span>&lt;</div>
-<div class="line"><a id="l00980" name="l00980"></a><span class="lineno">  980</span>    MeshConcept     MeshType,</div>
-<div class="line"><a id="l00981" name="l00981"></a><span class="lineno">  981</span>    Matrix44Concept MatrixType,</div>
-<div class="line"><a id="l00982" name="l00982"></a><span class="lineno">  982</span>    LoggerConcept   LogType&gt;</div>
-<div class="line"><a id="l00983" name="l00983"></a><span class="lineno">  983</span><span class="keywordtype">void</span> gltfLoadMesh(</div>
-<div class="line"><a id="l00984" name="l00984"></a><span class="lineno">  984</span>    MeshType&amp;              m,</div>
-<div class="line"><a id="l00985" name="l00985"></a><span class="lineno">  985</span>    MeshInfo&amp;              info,</div>
-<div class="line"><a id="l00986" name="l00986"></a><span class="lineno">  986</span>    <span class="keyword">const</span> tinygltf::Mesh&amp;  tm,</div>
-<div class="line"><a id="l00987" name="l00987"></a><span class="lineno">  987</span>    <span class="keyword">const</span> tinygltf::Model&amp; model,</div>
-<div class="line"><a id="l00988" name="l00988"></a><span class="lineno">  988</span>    <span class="keyword">const</span> MatrixType&amp;      transf,</div>
-<div class="line"><a id="l00989" name="l00989"></a><span class="lineno">  989</span>    <span class="keyword">const</span> LoadSettings&amp;    settings,</div>
-<div class="line"><a id="l00990" name="l00990"></a><span class="lineno">  990</span>    LogType&amp;               log)</div>
-<div class="line"><a id="l00991" name="l00991"></a><span class="lineno">  991</span>{</div>
-<div class="line"><a id="l00992" name="l00992"></a><span class="lineno">  992</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (HasName&lt;MeshType&gt;) {</div>
-<div class="line"><a id="l00993" name="l00993"></a><span class="lineno">  993</span>        <span class="keywordflow">if</span> (!tm.name.empty()) {</div>
-<div class="line"><a id="l00994" name="l00994"></a><span class="lineno">  994</span>            m.name() = tm.name;</div>
-<div class="line"><a id="l00995" name="l00995"></a><span class="lineno">  995</span>        }</div>
-<div class="line"><a id="l00996" name="l00996"></a><span class="lineno">  996</span>    }</div>
+<div class="line"><a id="l00866" name="l00866"></a><span class="lineno">  866</span>    <span class="comment">// load vertex position attribute</span></div>
+<div class="line"><a id="l00867" name="l00867"></a><span class="lineno">  867</span>    loadGltfAttribute(</div>
+<div class="line"><a id="l00868" name="l00868"></a><span class="lineno">  868</span>        m,</div>
+<div class="line"><a id="l00869" name="l00869"></a><span class="lineno">  869</span>        firstVertex,</div>
+<div class="line"><a id="l00870" name="l00870"></a><span class="lineno">  870</span>        settings.enableOptionalComponents,</div>
+<div class="line"><a id="l00871" name="l00871"></a><span class="lineno">  871</span>        model,</div>
+<div class="line"><a id="l00872" name="l00872"></a><span class="lineno">  872</span>        p,</div>
+<div class="line"><a id="l00873" name="l00873"></a><span class="lineno">  873</span>        GltfAttrType::POSITION);</div>
+<div class="line"><a id="l00874" name="l00874"></a><span class="lineno">  874</span>    info.setVertices();</div>
+<div class="line"><a id="l00875" name="l00875"></a><span class="lineno">  875</span> </div>
+<div class="line"><a id="l00876" name="l00876"></a><span class="lineno">  876</span>    <span class="keywordtype">bool</span> lvn = loadGltfAttribute(</div>
+<div class="line"><a id="l00877" name="l00877"></a><span class="lineno">  877</span>        m,</div>
+<div class="line"><a id="l00878" name="l00878"></a><span class="lineno">  878</span>        firstVertex,</div>
+<div class="line"><a id="l00879" name="l00879"></a><span class="lineno">  879</span>        settings.enableOptionalComponents,</div>
+<div class="line"><a id="l00880" name="l00880"></a><span class="lineno">  880</span>        model,</div>
+<div class="line"><a id="l00881" name="l00881"></a><span class="lineno">  881</span>        p,</div>
+<div class="line"><a id="l00882" name="l00882"></a><span class="lineno">  882</span>        GltfAttrType::NORMAL);</div>
+<div class="line"><a id="l00883" name="l00883"></a><span class="lineno">  883</span>    info.setVertexNormal(lvn);</div>
+<div class="line"><a id="l00884" name="l00884"></a><span class="lineno">  884</span> </div>
+<div class="line"><a id="l00885" name="l00885"></a><span class="lineno">  885</span>    <span class="keywordtype">bool</span> lvc = loadGltfAttribute(</div>
+<div class="line"><a id="l00886" name="l00886"></a><span class="lineno">  886</span>        m,</div>
+<div class="line"><a id="l00887" name="l00887"></a><span class="lineno">  887</span>        firstVertex,</div>
+<div class="line"><a id="l00888" name="l00888"></a><span class="lineno">  888</span>        settings.enableOptionalComponents,</div>
+<div class="line"><a id="l00889" name="l00889"></a><span class="lineno">  889</span>        model,</div>
+<div class="line"><a id="l00890" name="l00890"></a><span class="lineno">  890</span>        p,</div>
+<div class="line"><a id="l00891" name="l00891"></a><span class="lineno">  891</span>        GltfAttrType::COLOR_0);</div>
+<div class="line"><a id="l00892" name="l00892"></a><span class="lineno">  892</span>    <span class="keywordflow">if</span> (lvc) {</div>
+<div class="line"><a id="l00893" name="l00893"></a><span class="lineno">  893</span>        info.setVertexColor();</div>
+<div class="line"><a id="l00894" name="l00894"></a><span class="lineno">  894</span>    }</div>
+<div class="line"><a id="l00895" name="l00895"></a><span class="lineno">  895</span> </div>
+<div class="line"><a id="l00896" name="l00896"></a><span class="lineno">  896</span>    <span class="keywordtype">bool</span> lvt = loadGltfAttribute(</div>
+<div class="line"><a id="l00897" name="l00897"></a><span class="lineno">  897</span>        m,</div>
+<div class="line"><a id="l00898" name="l00898"></a><span class="lineno">  898</span>        firstVertex,</div>
+<div class="line"><a id="l00899" name="l00899"></a><span class="lineno">  899</span>        settings.enableOptionalComponents,</div>
+<div class="line"><a id="l00900" name="l00900"></a><span class="lineno">  900</span>        model,</div>
+<div class="line"><a id="l00901" name="l00901"></a><span class="lineno">  901</span>        p,</div>
+<div class="line"><a id="l00902" name="l00902"></a><span class="lineno">  902</span>        GltfAttrType::TEXCOORD_0);</div>
+<div class="line"><a id="l00903" name="l00903"></a><span class="lineno">  903</span>    <span class="keywordflow">if</span> (lvt) {</div>
+<div class="line"><a id="l00904" name="l00904"></a><span class="lineno">  904</span>        info.setVertexTexCoord();</div>
+<div class="line"><a id="l00905" name="l00905"></a><span class="lineno">  905</span>    }</div>
+<div class="line"><a id="l00906" name="l00906"></a><span class="lineno">  906</span> </div>
+<div class="line"><a id="l00907" name="l00907"></a><span class="lineno">  907</span>    <span class="keywordtype">bool</span> lvtan = loadGltfAttribute(</div>
+<div class="line"><a id="l00908" name="l00908"></a><span class="lineno">  908</span>        m,</div>
+<div class="line"><a id="l00909" name="l00909"></a><span class="lineno">  909</span>        firstVertex,</div>
+<div class="line"><a id="l00910" name="l00910"></a><span class="lineno">  910</span>        settings.enableOptionalComponents,</div>
+<div class="line"><a id="l00911" name="l00911"></a><span class="lineno">  911</span>        model,</div>
+<div class="line"><a id="l00912" name="l00912"></a><span class="lineno">  912</span>        p,</div>
+<div class="line"><a id="l00913" name="l00913"></a><span class="lineno">  913</span>        GltfAttrType::TANGENT);</div>
+<div class="line"><a id="l00914" name="l00914"></a><span class="lineno">  914</span>    <span class="keywordflow">if</span> (lvtan) {</div>
+<div class="line"><a id="l00915" name="l00915"></a><span class="lineno">  915</span>        info.setVertexTangent();</div>
+<div class="line"><a id="l00916" name="l00916"></a><span class="lineno">  916</span>    }</div>
+<div class="line"><a id="l00917" name="l00917"></a><span class="lineno">  917</span> </div>
+<div class="line"><a id="l00918" name="l00918"></a><span class="lineno">  918</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (HasVertexMaterialIndex&lt;MeshType&gt;) {</div>
+<div class="line"><a id="l00919" name="l00919"></a><span class="lineno">  919</span>        <span class="keywordflow">if</span> (settings.enableOptionalComponents) {</div>
+<div class="line"><a id="l00920" name="l00920"></a><span class="lineno">  920</span>            enableIfVertexMaterialIndexOptional(m);</div>
+<div class="line"><a id="l00921" name="l00921"></a><span class="lineno">  921</span>        }</div>
+<div class="line"><a id="l00922" name="l00922"></a><span class="lineno">  922</span>        <span class="keywordflow">if</span> (m.isVertexMaterialIndexAvailable()) {</div>
+<div class="line"><a id="l00923" name="l00923"></a><span class="lineno">  923</span>            uint vnum = m.vertexCount();</div>
+<div class="line"><a id="l00924" name="l00924"></a><span class="lineno">  924</span>            <span class="keywordflow">for</span> (uint v = firstVertex; v &lt; vnum; ++v) {</div>
+<div class="line"><a id="l00925" name="l00925"></a><span class="lineno">  925</span>                m.vertex(v).materialIndex() = materialId;</div>
+<div class="line"><a id="l00926" name="l00926"></a><span class="lineno">  926</span>            }</div>
+<div class="line"><a id="l00927" name="l00927"></a><span class="lineno">  927</span>            info.setVertexMaterialIndex();</div>
+<div class="line"><a id="l00928" name="l00928"></a><span class="lineno">  928</span>        }</div>
+<div class="line"><a id="l00929" name="l00929"></a><span class="lineno">  929</span>    }</div>
+<div class="line"><a id="l00930" name="l00930"></a><span class="lineno">  930</span> </div>
+<div class="line"><a id="l00931" name="l00931"></a><span class="lineno">  931</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (HasFaces&lt;MeshType&gt;) {</div>
+<div class="line"><a id="l00932" name="l00932"></a><span class="lineno">  932</span>        <span class="comment">// if primitive mode is GL_TRIANGLES</span></div>
+<div class="line"><a id="l00933" name="l00933"></a><span class="lineno">  933</span>        <span class="keywordflow">if</span> (p.mode == TINYGLTF_MODE_TRIANGLES) {</div>
+<div class="line"><a id="l00934" name="l00934"></a><span class="lineno">  934</span>            uint firstFace = m.faceCount();</div>
+<div class="line"><a id="l00935" name="l00935"></a><span class="lineno">  935</span>            <span class="keywordtype">bool</span> lti       = loadGltfAttribute(</div>
+<div class="line"><a id="l00936" name="l00936"></a><span class="lineno">  936</span>                m,</div>
+<div class="line"><a id="l00937" name="l00937"></a><span class="lineno">  937</span>                firstVertex,</div>
+<div class="line"><a id="l00938" name="l00938"></a><span class="lineno">  938</span>                settings.enableOptionalComponents,</div>
+<div class="line"><a id="l00939" name="l00939"></a><span class="lineno">  939</span>                model,</div>
+<div class="line"><a id="l00940" name="l00940"></a><span class="lineno">  940</span>                p,</div>
+<div class="line"><a id="l00941" name="l00941"></a><span class="lineno">  941</span>                GltfAttrType::TRI_INDICES);</div>
+<div class="line"><a id="l00942" name="l00942"></a><span class="lineno">  942</span>            <span class="keywordflow">if</span> (lti) {</div>
+<div class="line"><a id="l00943" name="l00943"></a><span class="lineno">  943</span>                info.setTriangleMesh();</div>
+<div class="line"><a id="l00944" name="l00944"></a><span class="lineno">  944</span>                info.setFaces();</div>
+<div class="line"><a id="l00945" name="l00945"></a><span class="lineno">  945</span>                info.setFaceVertexReferences();</div>
+<div class="line"><a id="l00946" name="l00946"></a><span class="lineno">  946</span>            }</div>
+<div class="line"><a id="l00947" name="l00947"></a><span class="lineno">  947</span>        }</div>
+<div class="line"><a id="l00948" name="l00948"></a><span class="lineno">  948</span>    }</div>
+<div class="line"><a id="l00949" name="l00949"></a><span class="lineno">  949</span> </div>
+<div class="line"><a id="l00950" name="l00950"></a><span class="lineno">  950</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (HasEdges&lt;MeshType&gt;) {</div>
+<div class="line"><a id="l00951" name="l00951"></a><span class="lineno">  951</span>        <span class="comment">// if primitive mode is GL_LINES, we can load edges</span></div>
+<div class="line"><a id="l00952" name="l00952"></a><span class="lineno">  952</span>        <span class="keywordflow">if</span> (p.mode == TINYGLTF_MODE_LINE) {</div>
+<div class="line"><a id="l00953" name="l00953"></a><span class="lineno">  953</span>            uint firstEdge = m.edgeCount();</div>
+<div class="line"><a id="l00954" name="l00954"></a><span class="lineno">  954</span>            <span class="keywordtype">bool</span> lti       = loadGltfAttribute(</div>
+<div class="line"><a id="l00955" name="l00955"></a><span class="lineno">  955</span>                m,</div>
+<div class="line"><a id="l00956" name="l00956"></a><span class="lineno">  956</span>                firstVertex,</div>
+<div class="line"><a id="l00957" name="l00957"></a><span class="lineno">  957</span>                settings.enableOptionalComponents,</div>
+<div class="line"><a id="l00958" name="l00958"></a><span class="lineno">  958</span>                model,</div>
+<div class="line"><a id="l00959" name="l00959"></a><span class="lineno">  959</span>                p,</div>
+<div class="line"><a id="l00960" name="l00960"></a><span class="lineno">  960</span>                GltfAttrType::LINE_INDICES);</div>
+<div class="line"><a id="l00961" name="l00961"></a><span class="lineno">  961</span>            <span class="keywordflow">if</span> (lti) {</div>
+<div class="line"><a id="l00962" name="l00962"></a><span class="lineno">  962</span>                info.setEdges();</div>
+<div class="line"><a id="l00963" name="l00963"></a><span class="lineno">  963</span>                info.setEdgeVertexReferences();</div>
+<div class="line"><a id="l00964" name="l00964"></a><span class="lineno">  964</span>            }</div>
+<div class="line"><a id="l00965" name="l00965"></a><span class="lineno">  965</span>        }</div>
+<div class="line"><a id="l00966" name="l00966"></a><span class="lineno">  966</span>    }</div>
+<div class="line"><a id="l00967" name="l00967"></a><span class="lineno">  967</span>}</div>
+<div class="line"><a id="l00968" name="l00968"></a><span class="lineno">  968</span></div>
+<div class="line"><a id="l00977" name="l00977"></a><span class="lineno">  977</span><span class="keyword">template</span>&lt;</div>
+<div class="line"><a id="l00978" name="l00978"></a><span class="lineno">  978</span>    MeshConcept     MeshType,</div>
+<div class="line"><a id="l00979" name="l00979"></a><span class="lineno">  979</span>    Matrix44Concept MatrixType,</div>
+<div class="line"><a id="l00980" name="l00980"></a><span class="lineno">  980</span>    LoggerConcept   LogType&gt;</div>
+<div class="line"><a id="l00981" name="l00981"></a><span class="lineno">  981</span><span class="keywordtype">void</span> gltfLoadMesh(</div>
+<div class="line"><a id="l00982" name="l00982"></a><span class="lineno">  982</span>    MeshType&amp;              m,</div>
+<div class="line"><a id="l00983" name="l00983"></a><span class="lineno">  983</span>    MeshInfo&amp;              info,</div>
+<div class="line"><a id="l00984" name="l00984"></a><span class="lineno">  984</span>    <span class="keyword">const</span> tinygltf::Mesh&amp;  tm,</div>
+<div class="line"><a id="l00985" name="l00985"></a><span class="lineno">  985</span>    <span class="keyword">const</span> tinygltf::Model&amp; model,</div>
+<div class="line"><a id="l00986" name="l00986"></a><span class="lineno">  986</span>    <span class="keyword">const</span> MatrixType&amp;      transf,</div>
+<div class="line"><a id="l00987" name="l00987"></a><span class="lineno">  987</span>    <span class="keyword">const</span> LoadSettings&amp;    settings,</div>
+<div class="line"><a id="l00988" name="l00988"></a><span class="lineno">  988</span>    LogType&amp;               log)</div>
+<div class="line"><a id="l00989" name="l00989"></a><span class="lineno">  989</span>{</div>
+<div class="line"><a id="l00990" name="l00990"></a><span class="lineno">  990</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (HasName&lt;MeshType&gt;) {</div>
+<div class="line"><a id="l00991" name="l00991"></a><span class="lineno">  991</span>        <span class="keywordflow">if</span> (!tm.name.empty()) {</div>
+<div class="line"><a id="l00992" name="l00992"></a><span class="lineno">  992</span>            m.name() = tm.name;</div>
+<div class="line"><a id="l00993" name="l00993"></a><span class="lineno">  993</span>        }</div>
+<div class="line"><a id="l00994" name="l00994"></a><span class="lineno">  994</span>    }</div>
+<div class="line"><a id="l00995" name="l00995"></a><span class="lineno">  995</span> </div>
+<div class="line"><a id="l00996" name="l00996"></a><span class="lineno">  996</span>    log.startProgress(<span class="stringliteral">&quot;Reading primitives&quot;</span>, tm.primitives.size());</div>
 <div class="line"><a id="l00997" name="l00997"></a><span class="lineno">  997</span> </div>
-<div class="line"><a id="l00998" name="l00998"></a><span class="lineno">  998</span>    log.startProgress(<span class="stringliteral">&quot;Reading primitives&quot;</span>, tm.primitives.size());</div>
-<div class="line"><a id="l00999" name="l00999"></a><span class="lineno">  999</span> </div>
-<div class="line"><a id="l01000" name="l01000"></a><span class="lineno"> 1000</span>    <span class="comment">// for each primitive, load it into the mesh</span></div>
-<div class="line"><a id="l01001" name="l01001"></a><span class="lineno"> 1001</span>    <span class="keywordflow">for</span> (uint i = 0; <span class="keyword">const</span> tinygltf::Primitive&amp; p : tm.primitives) {</div>
-<div class="line"><a id="l01002" name="l01002"></a><span class="lineno"> 1002</span>        loadGltfMeshPrimitive(m, info, model, p, settings, log);</div>
-<div class="line"><a id="l01003" name="l01003"></a><span class="lineno"> 1003</span>        log.progress(++i);</div>
-<div class="line"><a id="l01004" name="l01004"></a><span class="lineno"> 1004</span>    }</div>
+<div class="line"><a id="l00998" name="l00998"></a><span class="lineno">  998</span>    <span class="comment">// for each primitive, load it into the mesh</span></div>
+<div class="line"><a id="l00999" name="l00999"></a><span class="lineno">  999</span>    <span class="keywordflow">for</span> (uint i = 0; <span class="keyword">const</span> tinygltf::Primitive&amp; p : tm.primitives) {</div>
+<div class="line"><a id="l01000" name="l01000"></a><span class="lineno"> 1000</span>        loadGltfMeshPrimitive(m, info, model, p, settings, log);</div>
+<div class="line"><a id="l01001" name="l01001"></a><span class="lineno"> 1001</span>        log.progress(++i);</div>
+<div class="line"><a id="l01002" name="l01002"></a><span class="lineno"> 1002</span>    }</div>
+<div class="line"><a id="l01003" name="l01003"></a><span class="lineno"> 1003</span> </div>
+<div class="line"><a id="l01004" name="l01004"></a><span class="lineno"> 1004</span>    log.endProgress();</div>
 <div class="line"><a id="l01005" name="l01005"></a><span class="lineno"> 1005</span> </div>
-<div class="line"><a id="l01006" name="l01006"></a><span class="lineno"> 1006</span>    log.endProgress();</div>
-<div class="line"><a id="l01007" name="l01007"></a><span class="lineno"> 1007</span> </div>
-<div class="line"><a id="l01008" name="l01008"></a><span class="lineno"> 1008</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (HasTransformMatrix&lt;MeshType&gt;) {</div>
-<div class="line"><a id="l01009" name="l01009"></a><span class="lineno"> 1009</span>        m.transformMatrix() = transf;</div>
-<div class="line"><a id="l01010" name="l01010"></a><span class="lineno"> 1010</span>    }</div>
-<div class="line"><a id="l01011" name="l01011"></a><span class="lineno"> 1011</span>    <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l01012" name="l01012"></a><span class="lineno"> 1012</span>        <span class="comment">// if the mesh does not have a transform matrix, apply the</span></div>
-<div class="line"><a id="l01013" name="l01013"></a><span class="lineno"> 1013</span>        <span class="comment">// transformation matrix to the vertices</span></div>
-<div class="line"><a id="l01014" name="l01014"></a><span class="lineno"> 1014</span>        <a class="code hl_function" href="group__update.html#ga90d821ff0dab1c3c45fdfe82ce48448f">vcl::applyTransformMatrix</a>(m, transf);</div>
-<div class="line"><a id="l01015" name="l01015"></a><span class="lineno"> 1015</span>    }</div>
-<div class="line"><a id="l01016" name="l01016"></a><span class="lineno"> 1016</span> </div>
-<div class="line"><a id="l01017" name="l01017"></a><span class="lineno"> 1017</span>    log.log(</div>
-<div class="line"><a id="l01018" name="l01018"></a><span class="lineno"> 1018</span>        LogType::MESSAGE_LOG,</div>
-<div class="line"><a id="l01019" name="l01019"></a><span class="lineno"> 1019</span>        <span class="stringliteral">&quot;Loaded mesh &#39;{}&#39; with {} primitives.&quot;</span>,</div>
-<div class="line"><a id="l01020" name="l01020"></a><span class="lineno"> 1020</span>        tm.name,</div>
-<div class="line"><a id="l01021" name="l01021"></a><span class="lineno"> 1021</span>        tm.primitives.size());</div>
-<div class="line"><a id="l01022" name="l01022"></a><span class="lineno"> 1022</span>}</div>
+<div class="line"><a id="l01006" name="l01006"></a><span class="lineno"> 1006</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (HasTransformMatrix&lt;MeshType&gt;) {</div>
+<div class="line"><a id="l01007" name="l01007"></a><span class="lineno"> 1007</span>        m.transformMatrix() = transf;</div>
+<div class="line"><a id="l01008" name="l01008"></a><span class="lineno"> 1008</span>    }</div>
+<div class="line"><a id="l01009" name="l01009"></a><span class="lineno"> 1009</span>    <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l01010" name="l01010"></a><span class="lineno"> 1010</span>        <span class="comment">// if the mesh does not have a transform matrix, apply the</span></div>
+<div class="line"><a id="l01011" name="l01011"></a><span class="lineno"> 1011</span>        <span class="comment">// transformation matrix to the vertices</span></div>
+<div class="line"><a id="l01012" name="l01012"></a><span class="lineno"> 1012</span>        <a class="code hl_function" href="group__update.html#ga90d821ff0dab1c3c45fdfe82ce48448f">vcl::applyTransformMatrix</a>(m, transf);</div>
+<div class="line"><a id="l01013" name="l01013"></a><span class="lineno"> 1013</span>    }</div>
+<div class="line"><a id="l01014" name="l01014"></a><span class="lineno"> 1014</span> </div>
+<div class="line"><a id="l01015" name="l01015"></a><span class="lineno"> 1015</span>    log.log(</div>
+<div class="line"><a id="l01016" name="l01016"></a><span class="lineno"> 1016</span>        LogType::MESSAGE_LOG,</div>
+<div class="line"><a id="l01017" name="l01017"></a><span class="lineno"> 1017</span>        <span class="stringliteral">&quot;Loaded mesh &#39;{}&#39; with {} primitives.&quot;</span>,</div>
+<div class="line"><a id="l01018" name="l01018"></a><span class="lineno"> 1018</span>        tm.name,</div>
+<div class="line"><a id="l01019" name="l01019"></a><span class="lineno"> 1019</span>        tm.primitives.size());</div>
+<div class="line"><a id="l01020" name="l01020"></a><span class="lineno"> 1020</span>}</div>
+<div class="line"><a id="l01021" name="l01021"></a><span class="lineno"> 1021</span> </div>
+<div class="line"><a id="l01022" name="l01022"></a><span class="lineno"> 1022</span>} <span class="comment">// namespace vcl::detail</span></div>
 <div class="line"><a id="l01023" name="l01023"></a><span class="lineno"> 1023</span> </div>
-<div class="line"><a id="l01024" name="l01024"></a><span class="lineno"> 1024</span>} <span class="comment">// namespace vcl::detail</span></div>
-<div class="line"><a id="l01025" name="l01025"></a><span class="lineno"> 1025</span> </div>
-<div class="line"><a id="l01026" name="l01026"></a><span class="lineno"> 1026</span><span class="preprocessor">#endif </span><span class="comment">// VCL_IO_MESH_GLTF_DETAIL_LOAD_MESH_H</span></div>
+<div class="line"><a id="l01024" name="l01024"></a><span class="lineno"> 1024</span><span class="preprocessor">#endif </span><span class="comment">// VCL_IO_MESH_GLTF_DETAIL_LOAD_MESH_H</span></div>
 <div class="ttc" id="aclassvcl_1_1Material_html_a12db78645943e2a62e14e6e6a350c622"><div class="ttname"><a href="classvcl_1_1Material.html#a12db78645943e2a62e14e6e6a350c622">vcl::Material::TextureType</a></div><div class="ttdeci">TextureType</div><div class="ttdoc">Defines the types of textures used in the PBR material model.</div><div class="ttdef"><b>Definition</b> material.h:47</div></div>
 <div class="ttc" id="aclassvcl_1_1Material_html_a12db78645943e2a62e14e6e6a350c622a0df54c320628149300093da5e2ff693d"><div class="ttname"><a href="classvcl_1_1Material.html#a12db78645943e2a62e14e6e6a350c622a0df54c320628149300093da5e2ff693d">vcl::Material::TextureType::SPECULAR</a></div><div class="ttdeci">@ SPECULAR</div><div class="ttdoc">The specular texture. Stored in linear color space.</div><div class="ttdef"><b>Definition</b> material.h:63</div></div>
 <div class="ttc" id="aclassvcl_1_1Material_html_a12db78645943e2a62e14e6e6a350c622a1210f9bdb60f51a25a0de9e289c2546d"><div class="ttname"><a href="classvcl_1_1Material.html#a12db78645943e2a62e14e6e6a350c622a1210f9bdb60f51a25a0de9e289c2546d">vcl::Material::TextureType::CLEARCOAT_NORMAL</a></div><div class="ttdeci">@ CLEARCOAT_NORMAL</div><div class="ttdef"><b>Definition</b> material.h:60</div></div>
@@ -1158,10 +1166,10 @@ $(function(){initNavTree('gltf_2detail_2load__mesh_8h_source.html','',''); });
 <div class="ttc" id="aclassvcl_1_1TextureDescriptor_html_a9bcfed3214a7dd7130d97149288db4dbab50339a10e1de285ac99d4c3990b8693"><div class="ttname"><a href="classvcl_1_1TextureDescriptor.html#a9bcfed3214a7dd7130d97149288db4dbab50339a10e1de285ac99d4c3990b8693">vcl::TextureDescriptor::MagnificationFilter::NONE</a></div><div class="ttdeci">@ NONE</div><div class="ttdoc">No filter specified.</div><div class="ttdef"><b>Definition</b> texture_descriptor.h:56</div></div>
 <div class="ttc" id="aclassvcl_1_1TextureDescriptor_html_ae7756cc72dbb1d94a95a251072562396"><div class="ttname"><a href="classvcl_1_1TextureDescriptor.html#ae7756cc72dbb1d94a95a251072562396">vcl::TextureDescriptor::WrapMode</a></div><div class="ttdeci">WrapMode</div><div class="ttdoc">Defines the texture wrapping modes for S (U) and T (V) coordinates, following the glTF 2....</div><div class="ttdef"><b>Definition</b> texture_descriptor.h:66</div></div>
 <div class="ttc" id="aclassvcl_1_1TextureDescriptor_html_ae7756cc72dbb1d94a95a251072562396a5be68175be14dfaa080165456c2e9555"><div class="ttname"><a href="classvcl_1_1TextureDescriptor.html#ae7756cc72dbb1d94a95a251072562396a5be68175be14dfaa080165456c2e9555">vcl::TextureDescriptor::WrapMode::REPEAT</a></div><div class="ttdeci">@ REPEAT</div><div class="ttdoc">The texture repeats.</div><div class="ttdef"><b>Definition</b> texture_descriptor.h:67</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_ga416a1ba7d13e66d631aa764f2491c057"><div class="ttname"><a href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">vcl::IndexType</a></div><div class="ttdeci">typename detail::IndexTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type IndexType</div><div class="ttdoc">Extracts the index type (e.g. uint, uint64_t) from an Element, Container, or Mesh.</div><div class="ttdef"><b>Definition</b> traits.h:555</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_ga4ed5d19dcb3d2cba902177c3d59f35c9"><div class="ttname"><a href="group__mesh__traits.html#ga4ed5d19dcb3d2cba902177c3d59f35c9">vcl::NormalType</a></div><div class="ttdeci">typename detail::NormalTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type NormalType</div><div class="ttdoc">Extracts the normal vector type from a Vertex, a Face with face normal, or a Wedge proxy....</div><div class="ttdef"><b>Definition</b> traits.h:598</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_ga66329a8a9de2acd7eae3f86d9213138c"><div class="ttname"><a href="group__mesh__traits.html#ga66329a8a9de2acd7eae3f86d9213138c">vcl::TexCoordType</a></div><div class="ttdeci">typename detail::TexCoordTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type TexCoordType</div><div class="ttdoc">Extracts the texture coordinates type from a Vertex or a Wedge proxy. Not available on Face or Mesh t...</div><div class="ttdef"><b>Definition</b> traits.h:611</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_gae532b224f9433f1f087dec64f772c989"><div class="ttname"><a href="group__mesh__traits.html#gae532b224f9433f1f087dec64f772c989">vcl::PositionType</a></div><div class="ttdeci">typename detail::PositionTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type PositionType</div><div class="ttdoc">Extracts the 3D position type (e.g. Point3f, Point3d) from a Vertex or a Mesh.</div><div class="ttdef"><b>Definition</b> traits.h:575</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_ga416a1ba7d13e66d631aa764f2491c057"><div class="ttname"><a href="group__mesh__traits.html#ga416a1ba7d13e66d631aa764f2491c057">vcl::IndexType</a></div><div class="ttdeci">typename detail::IndexTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type IndexType</div><div class="ttdoc">Extracts the index type (e.g. uint, uint64_t) from an Element, Container, or Mesh.</div><div class="ttdef"><b>Definition</b> traits.h:557</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_ga4ed5d19dcb3d2cba902177c3d59f35c9"><div class="ttname"><a href="group__mesh__traits.html#ga4ed5d19dcb3d2cba902177c3d59f35c9">vcl::NormalType</a></div><div class="ttdeci">typename detail::NormalTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type NormalType</div><div class="ttdoc">Extracts the normal vector type from a Vertex, a Face with face normal, or a Wedge proxy....</div><div class="ttdef"><b>Definition</b> traits.h:600</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_ga66329a8a9de2acd7eae3f86d9213138c"><div class="ttname"><a href="group__mesh__traits.html#ga66329a8a9de2acd7eae3f86d9213138c">vcl::TexCoordType</a></div><div class="ttdeci">typename detail::TexCoordTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type TexCoordType</div><div class="ttdoc">Extracts the texture coordinates type from a Vertex or a Wedge proxy. Not available on Face or Mesh t...</div><div class="ttdef"><b>Definition</b> traits.h:613</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_gae532b224f9433f1f087dec64f772c989"><div class="ttname"><a href="group__mesh__traits.html#gae532b224f9433f1f087dec64f772c989">vcl::PositionType</a></div><div class="ttdeci">typename detail::PositionTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type PositionType</div><div class="ttdoc">Extracts the 3D position type (e.g. Point3f, Point3d) from a Vertex or a Mesh.</div><div class="ttdef"><b>Definition</b> traits.h:577</div></div>
 <div class="ttc" id="agroup__space__core_html_ga7f7888a90d7d5cd08e78d6ed5068150d"><div class="ttname"><a href="group__space__core.html#ga7f7888a90d7d5cd08e78d6ed5068150d">vcl::Point3f</a></div><div class="ttdeci">Point3&lt; float &gt; Point3f</div><div class="ttdoc">A convenience alias for a 3-dimensional Point with floating-point components.</div><div class="ttdef"><b>Definition</b> point.h:761</div></div>
 <div class="ttc" id="agroup__update_html_ga90d821ff0dab1c3c45fdfe82ce48448f"><div class="ttname"><a href="group__update.html#ga90d821ff0dab1c3c45fdfe82ce48448f">vcl::applyTransformMatrix</a></div><div class="ttdeci">void applyTransformMatrix(MeshType &amp;mesh, const Matrix44&lt; ScalarM &gt; &amp;matrix, bool updateNormals=true)</div><div class="ttdoc">Applies a 4x4 transformation matrix to the mesh.</div><div class="ttdef"><b>Definition</b> transform.h:116</div></div>
 </div><!-- fragment --></div><!-- contents -->

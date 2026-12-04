@@ -19,7 +19,7 @@ var classvcl_1_1Polygon =
     [ "end", "classvcl_1_1Polygon.html#ab5b9b737ffdc8048298b0aab0165379a", null ],
     [ "normal", "classvcl_1_1Polygon.html#a1682137a9e9d27da0544591a46e50fd8", null ],
     [ "normal", "classvcl_1_1Polygon.html#a22b9402ef7c2ba7d45cca8129cf4a656", null ],
-    [ "normal", "classvcl_1_1Polygon.html#ae92e900f75dd1bd410c61b9c096cd16b", null ],
+    [ "normal", "classvcl_1_1Polygon.html#adc322f975955746080a21ccd29daf06d", null ],
     [ "operator[]", "classvcl_1_1Polygon.html#a71f2763fb0875f07df485991e625c8b4", null ],
     [ "perimeter", "classvcl_1_1Polygon.html#aad184b1c19a28174f0aa002c52f191c3", null ],
     [ "perimeter", "classvcl_1_1Polygon.html#abd33f3286b47237e1ca42da5eb07daa9", null ],

@@ -1,6 +1,7 @@
 var classvcl_1_1Camera =
 [
     [ "aspectRatio", "classvcl_1_1Camera.html#a072850418561722e0918b043363106c2", null ],
+    [ "cast", "classvcl_1_1Camera.html#a92af51a099d0ad777489a21861124d65", null ],
     [ "center", "classvcl_1_1Camera.html#ac49c4ead9ac64b78210b1348ee118088", null ],
     [ "deserialize", "classvcl_1_1Camera.html#a30f4f8681fc715c13be1a2a10731898a", null ],
     [ "eye", "classvcl_1_1Camera.html#a0afe9d0531afa6591b41c7dba8f5f193", null ],

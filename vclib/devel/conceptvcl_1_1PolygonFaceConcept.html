@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -158,7 +168,7 @@ $(function(){initNavTree('conceptvcl_1_1PolygonFaceConcept.html','',''); });
 <div class="line">    <span class="keyword">requires</span> std::remove_cvref_t&lt;T&gt;::VERTEX_COUNT &lt; 0;</div>
 <div class="line">}</div>
 <div class="ttc" id="aconceptvcl_1_1FaceConcept_html"><div class="ttname"><a href="conceptvcl_1_1FaceConcept.html">vcl::FaceConcept</a></div><div class="ttdoc">Concept that checks whether a type T is a Face element.</div><div class="ttdef"><b>Definition</b> face.h:189</div></div>
-<div class="ttc" id="aconceptvcl_1_1PolygonFaceConcept_html"><div class="ttname"><a href="conceptvcl_1_1PolygonFaceConcept.html">vcl::PolygonFaceConcept</a></div><div class="ttdoc">Concept that checks whether a type T is a general polygon (dynamic size) Face element.</div><div class="ttdef"><b>Definition</b> element_concepts.h:66</div></div>
+<div class="ttc" id="aconceptvcl_1_1PolygonFaceConcept_html"><div class="ttname"><a href="conceptvcl_1_1PolygonFaceConcept.html">vcl::PolygonFaceConcept</a></div><div class="ttdoc">Concept that checks whether a type T is a general polygon (dynamic size) Face element.</div><div class="ttdef"><b>Definition</b> element_concepts.h:67</div></div>
 </div><!-- fragment --><a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Concept that checks whether a type T is a general polygon (dynamic size) Face element. </p>
 </div></div><!-- contents -->

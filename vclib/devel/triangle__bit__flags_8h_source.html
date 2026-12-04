@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -178,9 +188,9 @@ $(function(){initNavTree('triangle__bit__flags_8h_source.html','',''); });
 <div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        <span class="comment">// Faux edges: when representing polygonal meshes on triangle meshes,</span></div>
 <div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        <span class="comment">// some triangle edges can be marked as &quot;faux&quot;, meaning that they are</span></div>
 <div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        <span class="comment">// internal on the polygon</span></div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        FAUX0    = 3, <span class="comment">// bits [3, 5]</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        FAUX0 = 3, <span class="comment">// bits [3, 5]</span></div>
 <div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        <span class="comment">// Edge border</span></div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        BORDER0  = 6, <span class="comment">// bits [6, 8]</span></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        BORDER0 = 6, <span class="comment">// bits [6, 8]</span></div>
 <div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        <span class="comment">// Edge selection</span></div>
 <div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        EDGESEL0 = 9,  <span class="comment">// bits [9, 11]</span></div>
 <div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        EDGEVIS0 = 12, <span class="comment">// bits [12, 14]</span></div>
@@ -358,48 +368,51 @@ $(function(){initNavTree('triangle__bit__flags_8h_source.html','',''); });
 <div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span><span class="comment">/* Implementation of member functions */</span></div>
 <div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span> </div>
 <div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> OtherElement&gt;</div>
-<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span><span class="keywordtype">void</span> TriangleBitFlags::importFrom(<span class="keyword">this</span> <span class="keyword">auto</span>&amp;&amp; self, <span class="keyword">const</span> OtherElement&amp; other, <span class="keywordtype">bool</span>)</div>
-<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>{</div>
-<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (HasBitFlags&lt;OtherElement&gt;) {</div>
-<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span>        <span class="keyword">const</span> <span class="keywordtype">bool</span> wasDeleted = self.deleted();</div>
-<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span>        <span class="keyword">const</span> <span class="keywordtype">bool</span> isDeleted  = other.deleted();</div>
-<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>        self.resetBitFlags();</div>
-<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (HasTriangleBitFlags&lt;OtherElement&gt;) {</div>
-<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>            self.setUnderlyingBitFlags(other.underlyingBitFlags());</div>
-<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>            self.setDeleted(isDeleted);</div>
-<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span>        }</div>
-<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>        <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span><span class="keywordtype">void</span> TriangleBitFlags::importFrom(</div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>    <span class="keyword">this</span> <span class="keyword">auto</span>&amp;&amp;         self,</div>
+<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>    <span class="keyword">const</span> OtherElement&amp; other,</div>
+<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span>    <span class="keywordtype">bool</span>)</div>
+<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span>{</div>
+<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (HasBitFlags&lt;OtherElement&gt;) {</div>
+<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>        <span class="keyword">const</span> <span class="keywordtype">bool</span> wasDeleted = self.deleted();</div>
+<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>        <span class="keyword">const</span> <span class="keywordtype">bool</span> isDeleted  = other.deleted();</div>
+<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>        self.resetBitFlags();</div>
+<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (HasTriangleBitFlags&lt;OtherElement&gt;) {</div>
+<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>            self.setUnderlyingBitFlags(other.underlyingBitFlags());</div>
 <div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span>            self.setDeleted(isDeleted);</div>
-<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>            self.selected() = other.selected();</div>
-<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>            self.visited()  = other.visited();</div>
-<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span> </div>
-<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>            <span class="keyword">const</span> uint um =</div>
-<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>                std::min(<a class="code hl_variable" href="classvcl_1_1comp_1_1TriangleBitFlags.html#a1b0df5f7e85f7ba31c4f27bd29f8c06d">USER_BIT_COUNT</a>, (uint) OtherElement::USER_BIT_COUNT);</div>
-<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>            <span class="keywordflow">for</span> (uint i = 0; i &lt; um; ++i) {</div>
-<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>                self.userBit(i) = other.userBit(i);</div>
-<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>            }</div>
-<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>            <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (HasPolygonBitFlags&lt;OtherElement&gt;) {</div>
-<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>                <span class="keyword">const</span> uint numEdges = std::min(3u, (uint) other.edgeCount());</div>
-<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>                <span class="keywordflow">for</span> (uint i = 0; i &lt; numEdges; ++i) {</div>
-<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>                    self.edgeOnBorder(i) = other.edgeOnBorder(i);</div>
-<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>                    self.edgeSelected(i) = other.edgeSelected(i);</div>
-<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>                    self.edgeVisited(i)  = other.edgeVisited(i);</div>
-<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>                    self.edgeFaux(i)     = other.edgeFaux(i);</div>
-<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>                }</div>
-<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>            }</div>
-<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>        }</div>
-<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (CanAdjustContainerElemCount&lt;<span class="keyword">decltype</span>(self)&gt;) {</div>
-<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>            <span class="keywordflow">if</span> (self.isValid()) {</div>
-<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>                self.parentContainer().adjustElemCountOnDeletedChange(</div>
-<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>                    wasDeleted, isDeleted);</div>
-<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>            }</div>
-<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>        }</div>
-<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>    }</div>
-<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>}</div>
-<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span> </div>
-<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>} <span class="comment">// namespace vcl::comp</span></div>
-<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span> </div>
-<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span><span class="preprocessor">#endif </span><span class="comment">// VCL_MESH_COMPONENTS_TRIANGLE_BIT_FLAGS_H</span></div>
+<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>        }</div>
+<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>        <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>            self.setDeleted(isDeleted);</div>
+<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>            self.selected() = other.selected();</div>
+<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>            self.visited()  = other.visited();</div>
+<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span> </div>
+<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>            <span class="keyword">const</span> uint um =</div>
+<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>                std::min(<a class="code hl_variable" href="classvcl_1_1comp_1_1TriangleBitFlags.html#a1b0df5f7e85f7ba31c4f27bd29f8c06d">USER_BIT_COUNT</a>, (uint) OtherElement::USER_BIT_COUNT);</div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>            <span class="keywordflow">for</span> (uint i = 0; i &lt; um; ++i) {</div>
+<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>                self.userBit(i) = other.userBit(i);</div>
+<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>            }</div>
+<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>            <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (HasPolygonBitFlags&lt;OtherElement&gt;) {</div>
+<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>                <span class="keyword">const</span> uint numEdges = std::min(3u, (uint) other.edgeCount());</div>
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>                <span class="keywordflow">for</span> (uint i = 0; i &lt; numEdges; ++i) {</div>
+<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>                    self.edgeOnBorder(i) = other.edgeOnBorder(i);</div>
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>                    self.edgeSelected(i) = other.edgeSelected(i);</div>
+<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>                    self.edgeVisited(i)  = other.edgeVisited(i);</div>
+<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>                    self.edgeFaux(i)     = other.edgeFaux(i);</div>
+<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>                }</div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>            }</div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>        }</div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (CanAdjustContainerElemCount&lt;<span class="keyword">decltype</span>(self)&gt;) {</div>
+<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>            <span class="keywordflow">if</span> (self.isValid()) {</div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>                self.parentContainer().adjustElemCountOnDeletedChange(</div>
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>                    wasDeleted, isDeleted);</div>
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>            }</div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>        }</div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>    }</div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>}</div>
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span> </div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>} <span class="comment">// namespace vcl::comp</span></div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span> </div>
+<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span><span class="preprocessor">#endif </span><span class="comment">// VCL_MESH_COMPONENTS_TRIANGLE_BIT_FLAGS_H</span></div>
 <div class="ttc" id="aclassvcl_1_1comp_1_1Component_html"><div class="ttname"><a href="classvcl_1_1comp_1_1Component.html">vcl::comp::Component</a></div><div class="ttdoc">Base class for all components. It exposes the DataType (used by the container to build the tuple) and...</div><div class="ttdef"><b>Definition</b> component.h:40</div></div>
 <div class="ttc" id="aclassvcl_1_1comp_1_1TriangleBitFlags_html"><div class="ttname"><a href="classvcl_1_1comp_1_1TriangleBitFlags.html">vcl::comp::TriangleBitFlags</a></div><div class="ttdoc">The TriangleBitFlags class represents a collection of 32 bits that will be part of a Triangle of a Me...</div><div class="ttdef"><b>Definition</b> triangle_bit_flags.h:60</div></div>
 <div class="ttc" id="aclassvcl_1_1comp_1_1TriangleBitFlags_html_a028c3326d8111cc26c6b2a3fa5ef2300"><div class="ttname"><a href="classvcl_1_1comp_1_1TriangleBitFlags.html#a028c3326d8111cc26c6b2a3fa5ef2300">vcl::comp::TriangleBitFlags::exportFlagsToVCGFormat</a></div><div class="ttdeci">int exportFlagsToVCGFormat(this auto &amp;&amp;self)</div><div class="ttdoc">Returns the bit flags of this element in the format of the VCG library.</div><div class="ttdef"><b>Definition</b> triangle_bit_flags.h:271</div></div>

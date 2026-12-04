@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -233,7 +243,7 @@ $(function(){initNavTree('wedges_8h_source.html','',''); });
 <div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    bool)</div>
 <div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>{</div>
 <div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    static constexpr CompId COMP_ID = Base::COMPONENT_ID;</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    using ValueType               = typename Base::ValueType;</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    using ValueType                 = typename Base::ValueType;</div>
 <div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span> </div>
 <div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    if constexpr (HasComponent&lt;COMP_ID, OtherElement&gt;) {</div>
 <div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>        if (other.template isComponentAvailable&lt;COMP_ID&gt;()) {</div>
@@ -284,27 +294,27 @@ $(function(){initNavTree('wedges_8h_source.html','',''); });
 <div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>using WedgeNormals = WedgesNormals&lt;Point, N, OPT&gt;;</div>
 <div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span> </div>
 <div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span><span class="comment">// Triangle wedge aliases (N = 3)</span></div>
-<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>using TriangleWedgeColors          = WedgeColors&lt;3, false&gt;;</div>
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>using OptionalTriangleWedgeColors  = WedgeColors&lt;3, true&gt;;</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>using TriangleWedgeColors         = WedgeColors&lt;3, false&gt;;</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>using OptionalTriangleWedgeColors = WedgeColors&lt;3, true&gt;;</div>
 <div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span> </div>
 <div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>template&lt;typename Scalar = float, bool OPT = false&gt;</div>
 <div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>using TriangleWedgeTexCoords = WedgeTexCoords&lt;Scalar, 3, OPT&gt;;</div>
 <div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>template&lt;typename Scalar = float&gt;</div>
 <div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>using OptionalTriangleWedgeTexCoords = TriangleWedgeTexCoords&lt;Scalar, true&gt;;</div>
 <div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span> </div>
-<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>using TriangleWedgeTexCoordsf          = WedgeTexCoords&lt;float, 3, false&gt;;</div>
-<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>using OptionalTriangleWedgeTexCoordsf  = WedgeTexCoords&lt;float, 3, true&gt;;</div>
-<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>using TriangleWedgeTexCoordsd          = WedgeTexCoords&lt;double, 3, false&gt;;</div>
-<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>using OptionalTriangleWedgeTexCoordsd  = WedgeTexCoords&lt;double, 3, true&gt;;</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>using TriangleWedgeTexCoordsf         = WedgeTexCoords&lt;float, 3, false&gt;;</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>using OptionalTriangleWedgeTexCoordsf = WedgeTexCoords&lt;float, 3, true&gt;;</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>using TriangleWedgeTexCoordsd         = WedgeTexCoords&lt;double, 3, false&gt;;</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>using OptionalTriangleWedgeTexCoordsd = WedgeTexCoords&lt;double, 3, true&gt;;</div>
 <div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span> </div>
-<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>using TriangleWedgeNormals3f          = WedgeNormals&lt;Point3f, 3, false&gt;;</div>
-<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>using OptionalTriangleWedgeNormals3f  = WedgeNormals&lt;Point3f, 3, true&gt;;</div>
-<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>using TriangleWedgeNormals3d          = WedgeNormals&lt;Point3d, 3, false&gt;;</div>
-<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>using OptionalTriangleWedgeNormals3d  = WedgeNormals&lt;Point3d, 3, true&gt;;</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>using TriangleWedgeNormals3f         = WedgeNormals&lt;Point3f, 3, false&gt;;</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>using OptionalTriangleWedgeNormals3f = WedgeNormals&lt;Point3f, 3, true&gt;;</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>using TriangleWedgeNormals3d         = WedgeNormals&lt;Point3d, 3, false&gt;;</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>using OptionalTriangleWedgeNormals3d = WedgeNormals&lt;Point3d, 3, true&gt;;</div>
 <div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span> </div>
 <div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span><span class="comment">// Polygon wedge aliases (N = -1)</span></div>
-<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>using PolygonWedgeColors          = WedgeColors&lt;-1, false&gt;;</div>
-<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>using OptionalPolygonWedgeColors  = WedgeColors&lt;-1, true&gt;;</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>using PolygonWedgeColors         = WedgeColors&lt;-1, false&gt;;</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>using OptionalPolygonWedgeColors = WedgeColors&lt;-1, true&gt;;</div>
 <div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span> </div>
 <div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>template&lt;typename Scalar = float, bool OPT = false&gt;</div>
 <div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>using PolygonWedgeTexCoords = WedgeTexCoords&lt;Scalar, -1, OPT&gt;;</div>
@@ -325,7 +335,7 @@ $(function(){initNavTree('wedges_8h_source.html','',''); });
 <div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span> </div>
 <div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>#endif <span class="comment">// VCL_MESH_COMPONENTS_WEDGES_H</span></div>
 <div class="ttc" id="aclassvcl_1_1comp_1_1ContainerComponent_html"><div class="ttname"><a href="classvcl_1_1comp_1_1ContainerComponent.html">vcl::comp::ContainerComponent</a></div><div class="ttdoc">Base class for all components that store a collection of elements (statically sized with std::array i...</div><div class="ttdef"><b>Definition</b> container_component.h:61</div></div>
-<div class="ttc" id="aconceptvcl_1_1comp_1_1WedgeableComponent_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1WedgeableComponent.html">vcl::comp::WedgeableComponent</a></div><div class="ttdef"><b>Definition</b> wedge_traits.h:79</div></div>
+<div class="ttc" id="aconceptvcl_1_1comp_1_1WedgeableComponent_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1WedgeableComponent.html">vcl::comp::WedgeableComponent</a></div><div class="ttdef"><b>Definition</b> wedge_traits.h:83</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

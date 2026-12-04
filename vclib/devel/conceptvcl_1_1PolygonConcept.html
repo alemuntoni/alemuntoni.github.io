@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -158,7 +168,7 @@ $(function(){initNavTree('conceptvcl_1_1PolygonConcept.html','',''); });
 <div class="line">    std::remove_cvref_t&lt;T&gt;,</div>
 <div class="line">    <a class="code hl_class" href="classvcl_1_1Polygon.html">Polygon&lt;typename RemoveRef&lt;T&gt;::PointType</a>&gt;&gt;</div>
 <div class="ttc" id="aclassvcl_1_1Polygon_html"><div class="ttname"><a href="classvcl_1_1Polygon.html">vcl::Polygon</a></div><div class="ttdoc">The Polygon class represents a polygon in a N-dimensional Euclidean space.</div><div class="ttdef"><b>Definition</b> polygon.h:35</div></div>
-<div class="ttc" id="aconceptvcl_1_1PolygonConcept_html"><div class="ttname"><a href="conceptvcl_1_1PolygonConcept.html">vcl::PolygonConcept</a></div><div class="ttdoc">A concept representing a Polygon.</div><div class="ttdef"><b>Definition</b> polygon.h:601</div></div>
+<div class="ttc" id="aconceptvcl_1_1PolygonConcept_html"><div class="ttname"><a href="conceptvcl_1_1PolygonConcept.html">vcl::PolygonConcept</a></div><div class="ttdoc">A concept representing a Polygon.</div><div class="ttdef"><b>Definition</b> polygon.h:560</div></div>
 </div><!-- fragment --><a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A concept representing a Polygon. </p>
 <p>The concept is satisfied when <span class="tt">T</span> is a class that instantiates or derives from a Polygon class having any Point type.</p>

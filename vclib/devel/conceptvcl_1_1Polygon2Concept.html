@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -155,8 +165,8 @@ $(function(){initNavTree('conceptvcl_1_1Polygon2Concept.html','',''); });
 <h2 id="header-conceptdef" class="groupheader">Concept definition</h2>
 <div class="fragment"><div class="line"><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
 <div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="conceptvcl_1_1Polygon2Concept.html">vcl::Polygon2Concept</a> =  <a class="code hl_concept" href="conceptvcl_1_1PolygonConcept.html">PolygonConcept&lt;T&gt;</a> &amp;&amp; <a class="code hl_typedef" href="group__base.html#gad76f27240ab31344e6a219ddd5417570">RemoveRef&lt;T&gt;::DIM</a> == 2</div>
-<div class="ttc" id="aconceptvcl_1_1Polygon2Concept_html"><div class="ttname"><a href="conceptvcl_1_1Polygon2Concept.html">vcl::Polygon2Concept</a></div><div class="ttdoc">A concept representing a 2D Polygon.</div><div class="ttdef"><b>Definition</b> polygon.h:616</div></div>
-<div class="ttc" id="aconceptvcl_1_1PolygonConcept_html"><div class="ttname"><a href="conceptvcl_1_1PolygonConcept.html">vcl::PolygonConcept</a></div><div class="ttdoc">A concept representing a Polygon.</div><div class="ttdef"><b>Definition</b> polygon.h:601</div></div>
+<div class="ttc" id="aconceptvcl_1_1Polygon2Concept_html"><div class="ttname"><a href="conceptvcl_1_1Polygon2Concept.html">vcl::Polygon2Concept</a></div><div class="ttdoc">A concept representing a 2D Polygon.</div><div class="ttdef"><b>Definition</b> polygon.h:575</div></div>
+<div class="ttc" id="aconceptvcl_1_1PolygonConcept_html"><div class="ttname"><a href="conceptvcl_1_1PolygonConcept.html">vcl::PolygonConcept</a></div><div class="ttdoc">A concept representing a Polygon.</div><div class="ttdef"><b>Definition</b> polygon.h:560</div></div>
 <div class="ttc" id="agroup__base_html_gad76f27240ab31344e6a219ddd5417570"><div class="ttname"><a href="group__base.html#gad76f27240ab31344e6a219ddd5417570">vcl::RemoveRef</a></div><div class="ttdeci">std::remove_reference_t&lt; T &gt; RemoveRef</div><div class="ttdoc">Utility alias to get a type type without the reference. e.g. If T is int&amp;, the resulting type is int.</div><div class="ttdef"><b>Definition</b> pointers.h:40</div></div>
 </div><!-- fragment --><a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A concept representing a 2D Polygon. </p>

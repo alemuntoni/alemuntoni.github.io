@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -239,8 +249,8 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>notifyStateUpdated</b
 <tr class="memdesc:aa2ffac2281ebccfe507ae49f5c18190a inherit pro_methods_classvcl_1_1Editor"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the DPI scale of the window from the viewer.  <br /></td></tr>
 <tr class="memitem:a0e484c4cf07b13631f8540bbd3bf1289 inherit pro_methods_classvcl_1_1Editor" id="r_a0e484c4cf07b13631f8540bbd3bf1289"><td class="memItemLeft" align="right" valign="top">auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classvcl_1_1Editor.html#a0e484c4cf07b13631f8540bbd3bf1289">viewerProjectionMatrix</a> () const</td></tr>
 <tr class="memdesc:a0e484c4cf07b13631f8540bbd3bf1289 inherit pro_methods_classvcl_1_1Editor"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the current projection matrix from the viewer.  <br /></td></tr>
-<tr class="memitem:aaaf97e5573abc139d16b49322cf52ab2 inherit pro_methods_classvcl_1_1Editor" id="r_aaaf97e5573abc139d16b49322cf52ab2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classvcl_1_1Editor.html#aaaf97e5573abc139d16b49322cf52ab2">viewerReadIdRequest</a> (double x, double y, std::function&lt; void(uint)&gt; idCallback)</td></tr>
-<tr class="memdesc:aaaf97e5573abc139d16b49322cf52ab2 inherit pro_methods_classvcl_1_1Editor"><td class="mdescLeft">&#160;</td><td class="mdescRight">Requests the viewer to read the ID of the object at the given screen coordinates.  <br /></td></tr>
+<tr class="memitem:a971b5aac4ff3c0280bc93a14f55a72d4 inherit pro_methods_classvcl_1_1Editor" id="r_a971b5aac4ff3c0280bc93a14f55a72d4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classvcl_1_1Editor.html#a971b5aac4ff3c0280bc93a14f55a72d4">viewerReadElementIdRequest</a> (double x, double y, std::function&lt; void(ushort, ushort, uint)&gt; idCallback, uint radius=0)</td></tr>
+<tr class="memdesc:a971b5aac4ff3c0280bc93a14f55a72d4 inherit pro_methods_classvcl_1_1Editor"><td class="mdescLeft">&#160;</td><td class="mdescRight">Requests the viewer to read the Object ID, custom ID, and Element ID of the object at the given screen coordinates.  <br /></td></tr>
 <tr class="memitem:acc7e2bd61a059cc4f3a962587305af00 inherit pro_methods_classvcl_1_1Editor" id="r_acc7e2bd61a059cc4f3a962587305af00"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classvcl_1_1Editor.html#acc7e2bd61a059cc4f3a962587305af00">viewerRegisterGlobalAction</a> (const std::string &amp;<a class="el" href="classvcl_1_1Editor.html#a61cb5ba3113220515e3cf4ee5e49f79b">name</a>, std::pair&lt; Key::Enum, KeyModifiers &gt; defaultShortcut, std::function&lt; void()&gt; callback)</td></tr>
 <tr class="memdesc:acc7e2bd61a059cc4f3a962587305af00 inherit pro_methods_classvcl_1_1Editor"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers a global action in the viewer.  <br /></td></tr>
 <tr class="memitem:a4dd0f5810202574607f9d3ed88740a90 inherit pro_methods_classvcl_1_1Editor" id="r_a4dd0f5810202574607f9d3ed88740a90"><td class="memItemLeft" align="right" valign="top">

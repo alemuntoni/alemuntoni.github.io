@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -429,12 +439,12 @@ $(function(){initNavTree('triangle_8h_source.html','',''); });
 <div class="line"><a id="l00503" name="l00503"></a><span class="lineno">  503</span>                    (p2[0] - p0[0]) * (p1[1] - p0[1])) /</div>
 <div class="line"><a id="l00504" name="l00504"></a><span class="lineno">  504</span>                   2;</div>
 <div class="line"><a id="l00505" name="l00505"></a><span class="lineno">  505</span>        }</div>
-<div class="line"><a id="l00506" name="l00506"></a><span class="lineno">  506</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (DIM == 3) {</div>
+<div class="line"><a id="l00506" name="l00506"></a><span class="lineno">  506</span>        <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (DIM == 3) {</div>
 <div class="line"><a id="l00507" name="l00507"></a><span class="lineno">  507</span>            <span class="keywordflow">return</span> <a class="code hl_function" href="classvcl_1_1Triangle.html#a613d9fd7c03e0dc155ef0e6b4a51daae">normal</a>(p0, p1, p2).norm() / 2;</div>
 <div class="line"><a id="l00508" name="l00508"></a><span class="lineno">  508</span>        }</div>
 <div class="line"><a id="l00509" name="l00509"></a><span class="lineno">  509</span>        <span class="keywordflow">else</span> {</div>
 <div class="line"><a id="l00510" name="l00510"></a><span class="lineno">  510</span>            <span class="comment">// heron&#39;s formula</span></div>
-<div class="line"><a id="l00511" name="l00511"></a><span class="lineno">  511</span>            ScalarType s = <a class="code hl_function" href="classvcl_1_1Triangle.html#a37c71b10eff8e6f4c84c6db87167ceea">perimeter</a>() / 2;</div>
+<div class="line"><a id="l00511" name="l00511"></a><span class="lineno">  511</span>            ScalarType s = <a class="code hl_function" href="classvcl_1_1Triangle.html#a37c71b10eff8e6f4c84c6db87167ceea">perimeter</a>(p0, p1, p2) / 2;</div>
 <div class="line"><a id="l00512" name="l00512"></a><span class="lineno">  512</span>            <span class="keywordflow">return</span> std::sqrt(</div>
 <div class="line"><a id="l00513" name="l00513"></a><span class="lineno">  513</span>                s * (s - p0.dist(p1)) * (s - p1.dist(p2)) * (s - p2.dist(p0)));</div>
 <div class="line"><a id="l00514" name="l00514"></a><span class="lineno">  514</span>        }</div>
@@ -550,7 +560,7 @@ $(function(){initNavTree('triangle_8h_source.html','',''); });
 <div class="ttc" id="aclassvcl_1_1Triangle_html_aed318907ae59cec5b4eed9613a598cd1"><div class="ttname"><a href="classvcl_1_1Triangle.html#aed318907ae59cec5b4eed9613a598cd1">vcl::Triangle::barycentricCoordinates</a></div><div class="ttdeci">Point3&lt; ScalarType &gt; barycentricCoordinates(const PointT &amp;p) const</div><div class="ttdoc">Computes the barycentric coordinates of a point with respect to the triangle.</div><div class="ttdef"><b>Definition</b> triangle.h:175</div></div>
 <div class="ttc" id="aclassvcl_1_1Triangle_html_af2813942a878ae0ad877a63ae09fef0f"><div class="ttname"><a href="classvcl_1_1Triangle.html#af2813942a878ae0ad877a63ae09fef0f">vcl::Triangle::sideLength</a></div><div class="ttdeci">ScalarType sideLength(const PointT &amp;p0, const PointT &amp;p1, const PointT &amp;p2, uint i) const</div><div class="ttdoc">Returns the length of the i-th side of the triangle composed by the points p0, p1,...</div><div class="ttdef"><b>Definition</b> triangle.h:282</div></div>
 <div class="ttc" id="aclassvcl_1_1Triangle_html_afa6648cf35d36b84d2e9ce4cb2750046"><div class="ttname"><a href="classvcl_1_1Triangle.html#afa6648cf35d36b84d2e9ce4cb2750046">vcl::Triangle::qualityRadii</a></div><div class="ttdeci">static ScalarType qualityRadii(const PointT &amp;p0, const PointT &amp;p1, const PointT &amp;p2)</div><div class="ttdoc">Compute a shape quality measure of the triangle composed by points p0, p1, p2.</div><div class="ttdef"><b>Definition</b> triangle.h:570</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_gad26f6190556c13ddced02796ffbb6d1e"><div class="ttname"><a href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">vcl::ScalarType</a></div><div class="ttdeci">typename detail::ScalarTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ScalarType</div><div class="ttdoc">Extracts the fundamental scalar type (e.g. float, double) from a Vertex position, a Mesh,...</div><div class="ttdef"><b>Definition</b> traits.h:585</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_gad26f6190556c13ddced02796ffbb6d1e"><div class="ttname"><a href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">vcl::ScalarType</a></div><div class="ttdeci">typename detail::ScalarTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ScalarType</div><div class="ttdoc">Extracts the fundamental scalar type (e.g. float, double) from a Vertex position, a Mesh,...</div><div class="ttdef"><b>Definition</b> traits.h:587</div></div>
 <div class="ttc" id="agroup__space__core_html_ga00f4f7fa66273e0e1eba47c9ee3b4392"><div class="ttname"><a href="group__space__core.html#ga00f4f7fa66273e0e1eba47c9ee3b4392">vcl::Point3</a></div><div class="ttdeci">Point&lt; Scalar, 3 &gt; Point3</div><div class="ttdoc">A convenience alias for a 3-dimensional Point.</div><div class="ttdef"><b>Definition</b> point.h:738</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

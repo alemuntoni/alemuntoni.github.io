@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -252,7 +262,7 @@ $(function(){initNavTree('viewer__drawer__bgfx_8h_source.html','',''); });
 <div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    <span class="keywordtype">void</span> onDrawId(uint viewId)<span class="keyword"> override</span></div>
 <div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span><span class="keyword">    </span>{</div>
 <div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>        DrawObjectSettings settings;</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>        settings.objectId = Base::id();</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>        settings.objectId = 0;</div>
 <div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>        settings.viewId   = viewId;</div>
 <div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span> </div>
 <div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        setViewTransform(viewId);</div>

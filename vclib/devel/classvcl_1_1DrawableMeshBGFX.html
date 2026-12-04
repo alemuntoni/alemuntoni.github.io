@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -225,6 +235,8 @@ std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>info</b>
 Protected Member Functions</h2></td></tr>
 <tr class="memitem:a2f20362293d1c2b0fbeecd74ba77533b" id="r_a2f20362293d1c2b0fbeecd74ba77533b"><td class="memItemLeft" align="right" valign="top"><a id="a2f20362293d1c2b0fbeecd74ba77533b" name="a2f20362293d1c2b0fbeecd74ba77533b"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>bindUniforms</b> () const</td></tr>
+<tr class="memitem:a0cbf2228c2737152e6a6f8bda2af895b" id="r_a0cbf2228c2737152e6a6f8bda2af895b"><td class="memItemLeft" align="right" valign="top">bgfx::ProgramHandle&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0cbf2228c2737152e6a6f8bda2af895b">surfaceIdProgramSelector</a> () const</td></tr>
+<tr class="memdesc:a0cbf2228c2737152e6a6f8bda2af895b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selects the correct shader program for surface ID rendering.  <br /></td></tr>
 <tr class="memitem:abbd850aec20f7e979302af12bdf561c2" id="r_abbd850aec20f7e979302af12bdf561c2"><td class="memItemLeft" align="right" valign="top"><a id="abbd850aec20f7e979302af12bdf561c2" name="abbd850aec20f7e979302af12bdf561c2"></a>
 bgfx::ProgramHandle&#160;</td><td class="memItemRight" valign="bottom"><b>surfaceProgramSelector</b> () const</td></tr>
 <tr class="memitem:a15a7f76c3764d7e8a05a8739abca3d39" id="r_a15a7f76c3764d7e8a05a8739abca3d39"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a15a7f76c3764d7e8a05a8739abca3d39">updateAndBindMaterialUniforms</a> (uint chunkNumber) const</td></tr>
@@ -392,6 +404,7 @@ template&lt;MeshConcept MeshType&gt; </div>
 </div><div class="memdoc">
 
 <p>This member function should draw the object. It will be called on request when the renderer needs to draw the ID of the object. </p>
+<dl class="section note"><dt>Note</dt><dd><span class="tt">settings.objectId</span> (16-bit) is written into the lower 16 bits of the first 32-bit ID render target; implementations may pack an optional 16-bit custom ID in its upper 16 bits, and a 32-bit element ID in the second render target.</dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">settings</td><td>The settings to use to draw the object. </td></tr>
@@ -668,6 +681,37 @@ template&lt;MeshConcept MeshType&gt; </div>
 </div><div class="memdoc">
 
 <p>Reimplemented from <a class="el" href="classvcl_1_1AbstractDrawableMesh.html">vcl::AbstractDrawableMesh</a>.</p>
+
+</div>
+</div>
+<a id="a0cbf2228c2737152e6a6f8bda2af895b" name="a0cbf2228c2737152e6a6f8bda2af895b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0cbf2228c2737152e6a6f8bda2af895b">&#9670;&#160;</a></span>surfaceIdProgramSelector()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;MeshConcept MeshType&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bgfx::ProgramHandle <a class="el" href="classvcl_1_1DrawableMeshBGFX.html">vcl::DrawableMeshBGFX</a>&lt; MeshType &gt;::surfaceIdProgramSelector </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Selects the correct shader program for surface ID rendering. </p>
+<p>It chooses between trivial and non-trivial ID mapping based on the mesh render buffers configuration, ensuring correct mapping from primitive ID to face ID when rendering the mesh.</p>
+<dl class="section return"><dt>Returns</dt><dd>The appropriate BGFX program handle. </dd></dl>
 
 </div>
 </div>

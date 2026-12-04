@@ -181,6 +181,7 @@ var group__space__core =
     ] ],
     [ "vcl::Camera&lt; Scalar &gt;", "classvcl_1_1Camera.html", [
       [ "aspectRatio", "classvcl_1_1Camera.html#a072850418561722e0918b043363106c2", null ],
+      [ "cast", "classvcl_1_1Camera.html#a92af51a099d0ad777489a21861124d65", null ],
       [ "center", "classvcl_1_1Camera.html#ac49c4ead9ac64b78210b1348ee118088", null ],
       [ "deserialize", "classvcl_1_1Camera.html#a30f4f8681fc715c13be1a2a10731898a", null ],
       [ "eye", "classvcl_1_1Camera.html#a0afe9d0531afa6591b41c7dba8f5f193", null ],
@@ -481,7 +482,7 @@ var group__space__core =
       [ "end", "classvcl_1_1Polygon.html#ab5b9b737ffdc8048298b0aab0165379a", null ],
       [ "normal", "classvcl_1_1Polygon.html#a1682137a9e9d27da0544591a46e50fd8", null ],
       [ "normal", "classvcl_1_1Polygon.html#a22b9402ef7c2ba7d45cca8129cf4a656", null ],
-      [ "normal", "classvcl_1_1Polygon.html#ae92e900f75dd1bd410c61b9c096cd16b", null ],
+      [ "normal", "classvcl_1_1Polygon.html#adc322f975955746080a21ccd29daf06d", null ],
       [ "operator[]", "classvcl_1_1Polygon.html#a71f2763fb0875f07df485991e625c8b4", null ],
       [ "perimeter", "classvcl_1_1Polygon.html#aad184b1c19a28174f0aa002c52f191c3", null ],
       [ "perimeter", "classvcl_1_1Polygon.html#abd33f3286b47237e1ca42da5eb07daa9", null ],

@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -397,7 +407,7 @@ $(function(){initNavTree('histogram_8h_source.html','',''); });
 <div class="ttc" id="aclassvcl_1_1Histogram_html_adb0d96b179e6d7371fcc02e63b2032b1"><div class="ttname"><a href="classvcl_1_1Histogram.html#adb0d96b179e6d7371fcc02e63b2032b1">vcl::Histogram::average</a></div><div class="ttdeci">ScalarType average() const</div><div class="ttdoc">Returns the average of the data.</div><div class="ttdef"><b>Definition</b> histogram.h:251</div></div>
 <div class="ttc" id="aclassvcl_1_1Histogram_html_ae3f80f9f5c56dbd7add2a9cb94670af9"><div class="ttname"><a href="classvcl_1_1Histogram.html#ae3f80f9f5c56dbd7add2a9cb94670af9">vcl::Histogram::binIndex</a></div><div class="ttdeci">uint binIndex(ScalarType elem) const</div><div class="ttdoc">Returns the index of the bin which contains a given element.</div><div class="ttdef"><b>Definition</b> histogram.h:278</div></div>
 <div class="ttc" id="aclassvcl_1_1Histogram_html_ae8f7e83c3841cac4dbacb689d1bcbfeb"><div class="ttname"><a href="classvcl_1_1Histogram.html#ae8f7e83c3841cac4dbacb689d1bcbfeb">vcl::Histogram::valueCount</a></div><div class="ttdeci">ScalarType valueCount() const</div><div class="ttdoc">Number of values inserted in the histogram.</div><div class="ttdef"><b>Definition</b> histogram.h:147</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_gad26f6190556c13ddced02796ffbb6d1e"><div class="ttname"><a href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">vcl::ScalarType</a></div><div class="ttdeci">typename detail::ScalarTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ScalarType</div><div class="ttdoc">Extracts the fundamental scalar type (e.g. float, double) from a Vertex position, a Mesh,...</div><div class="ttdef"><b>Definition</b> traits.h:585</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_gad26f6190556c13ddced02796ffbb6d1e"><div class="ttname"><a href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">vcl::ScalarType</a></div><div class="ttdeci">typename detail::ScalarTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ScalarType</div><div class="ttdoc">Extracts the fundamental scalar type (e.g. float, double) from a Vertex position, a Mesh,...</div><div class="ttdef"><b>Definition</b> traits.h:587</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

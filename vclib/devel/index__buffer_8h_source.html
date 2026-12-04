@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -261,9 +271,9 @@ $(function(){initNavTree('index__buffer_8h_source.html','',''); });
 <div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>} <span class="comment">// namespace vcl</span></div>
 <div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span> </div>
 <div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span><span class="preprocessor">#endif </span><span class="comment">// VCL_BGFX_BUFFERS_INDEX_BUFFER_H</span></div>
-<div class="ttc" id="aclassvcl_1_1GenericBuffer_html_a43ce8a561af6d950b6f9cd089848b474"><div class="ttname"><a href="classvcl_1_1GenericBuffer.html#a43ce8a561af6d950b6f9cd089848b474">vcl::GenericBuffer&lt; bgfx::IndexBufferHandle &gt;::destroy</a></div><div class="ttdeci">void destroy()</div><div class="ttdef"><b>Definition</b> generic_buffer.h:44</div></div>
+<div class="ttc" id="aclassvcl_1_1GenericBuffer_html_a43ce8a561af6d950b6f9cd089848b474"><div class="ttname"><a href="classvcl_1_1GenericBuffer.html#a43ce8a561af6d950b6f9cd089848b474">vcl::GenericBuffer&lt; bgfx::IndexBufferHandle &gt;::destroy</a></div><div class="ttdeci">void destroy()</div><div class="ttdef"><b>Definition</b> generic_buffer.h:45</div></div>
 <div class="ttc" id="aclassvcl_1_1GenericBuffer_html_a5b91544706f2b378c20bf9c25cf70487"><div class="ttname"><a href="classvcl_1_1GenericBuffer.html#a5b91544706f2b378c20bf9c25cf70487">vcl::GenericBuffer&lt; bgfx::IndexBufferHandle &gt;::GenericBuffer</a></div><div class="ttdeci">GenericBuffer()=default</div></div>
-<div class="ttc" id="aclassvcl_1_1GenericBuffer_html_abc7ee65f855f1a2b9f9b410df309a19e"><div class="ttname"><a href="classvcl_1_1GenericBuffer.html#abc7ee65f855f1a2b9f9b410df309a19e">vcl::GenericBuffer&lt; bgfx::IndexBufferHandle &gt;::swap</a></div><div class="ttdeci">void swap(GenericBuffer &amp;other)</div><div class="ttdef"><b>Definition</b> generic_buffer.h:101</div></div>
+<div class="ttc" id="aclassvcl_1_1GenericBuffer_html_abc7ee65f855f1a2b9f9b410df309a19e"><div class="ttname"><a href="classvcl_1_1GenericBuffer.html#abc7ee65f855f1a2b9f9b410df309a19e">vcl::GenericBuffer&lt; bgfx::IndexBufferHandle &gt;::swap</a></div><div class="ttdeci">void swap(GenericBuffer &amp;other)</div><div class="ttdef"><b>Definition</b> generic_buffer.h:103</div></div>
 <div class="ttc" id="aclassvcl_1_1IndexBuffer_html_a00488ef9ff7c20f4a4132228ea78676b"><div class="ttname"><a href="classvcl_1_1IndexBuffer.html#a00488ef9ff7c20f4a4132228ea78676b">vcl::IndexBuffer::create</a></div><div class="ttdeci">void create(const void *bufferIndices, const uint bufferSize, PrimitiveType type, bgfx::Access::Enum access=bgfx::Access::Read, bgfx::ReleaseFn releaseFn=nullptr)</div><div class="ttdoc">Creates the index buffer and sets the data for rendering or compute.</div><div class="ttdef"><b>Definition</b> index_buffer.h:60</div></div>
 <div class="ttc" id="aclassvcl_1_1IndexBuffer_html_a3e8ee7881f3d3aac57dc387343016c16"><div class="ttname"><a href="classvcl_1_1IndexBuffer.html#a3e8ee7881f3d3aac57dc387343016c16">vcl::IndexBuffer::bind</a></div><div class="ttdeci">void bind(uint firstIndex, uint numIndices) const</div><div class="ttdoc">Bind a portion of the index buffer to the rendering pipeline.</div><div class="ttdef"><b>Definition</b> index_buffer.h:188</div></div>
 <div class="ttc" id="aclassvcl_1_1IndexBuffer_html_a4d5db5deffa748e0d1eea237ec59a1dd"><div class="ttname"><a href="classvcl_1_1IndexBuffer.html#a4d5db5deffa748e0d1eea237ec59a1dd">vcl::IndexBuffer::IndexBuffer</a></div><div class="ttdeci">IndexBuffer()=default</div><div class="ttdoc">Empty constructor.</div></div>

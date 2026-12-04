@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -354,57 +364,53 @@ $(function(){initNavTree('static__grid_8h_source.html','',''); });
 <div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span> </div>
 <div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span><span class="keyword">template</span>&lt;Po<span class="keywordtype">int</span>IteratorConcept It&gt;</div>
 <div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span><a class="code hl_class" href="classvcl_1_1StaticGrid.html">StaticGrid</a>(It, It) -&gt; <a class="code hl_class" href="classvcl_1_1StaticGrid.html">StaticGrid</a>&lt;</div>
-<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>    <a class="code hl_class" href="classvcl_1_1RegularGrid.html">RegularGrid</a>&lt;</div>
-<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>        <span class="keyword">typename</span> It::value_type::ScalarType,</div>
-<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>        It::value_type::DIM&gt;,</div>
-<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>    <span class="keyword">typename</span> It::value_type&gt;;</div>
-<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span> </div>
-<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span><span class="keyword">template</span>&lt;Po<span class="keywordtype">int</span>IteratorConcept It, <span class="keyword">typename</span> F&gt;</div>
-<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span><a class="code hl_class" href="classvcl_1_1StaticGrid.html">StaticGrid</a>(It, It, F) -&gt; <a class="code hl_class" href="classvcl_1_1StaticGrid.html">StaticGrid</a>&lt;</div>
-<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>    <a class="code hl_class" href="classvcl_1_1RegularGrid.html">RegularGrid</a>&lt;</div>
-<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>        <span class="keyword">typename</span> It::value_type::ScalarType,</div>
-<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>        It::value_type::DIM&gt;,</div>
-<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>    <span class="keyword">typename</span> It::value_type&gt;;</div>
-<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span> </div>
-<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span><span class="keyword">template</span>&lt;Range Rng&gt;</div>
-<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>    <span class="keyword">requires</span> <a class="code hl_concept" href="conceptvcl_1_1PointConcept.html">PointConcept&lt;std::ranges::range_value_t&lt;Rng&gt;</a>&gt;</div>
-<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span><a class="code hl_class" href="classvcl_1_1StaticGrid.html">StaticGrid</a>(Rng) -&gt; <a class="code hl_class" href="classvcl_1_1StaticGrid.html">StaticGrid</a>&lt;</div>
-<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>    <a class="code hl_class" href="classvcl_1_1RegularGrid.html">RegularGrid</a>&lt;</div>
-<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>        <span class="keyword">typename</span> std::ranges::range_value_t&lt;Rng&gt;::ScalarType,</div>
-<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>        std::ranges::range_value_t&lt;Rng&gt;::DIM&gt;,</div>
-<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>    std::ranges::range_value_t&lt;Rng&gt;&gt;;</div>
-<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span> </div>
-<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span><span class="keyword">template</span>&lt;Range Rng, <span class="keyword">typename</span> F&gt;</div>
-<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>    <span class="keyword">requires</span> <a class="code hl_concept" href="conceptvcl_1_1PointConcept.html">PointConcept&lt;std::ranges::range_value_t&lt;Rng&gt;</a>&gt;</div>
-<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span><a class="code hl_class" href="classvcl_1_1StaticGrid.html">StaticGrid</a>(Rng, F) -&gt; <a class="code hl_class" href="classvcl_1_1StaticGrid.html">StaticGrid</a>&lt;</div>
-<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>    <a class="code hl_class" href="classvcl_1_1RegularGrid.html">RegularGrid</a>&lt;</div>
-<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>        <span class="keyword">typename</span> std::ranges::range_value_t&lt;Rng&gt;::ScalarType,</div>
-<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>        std::ranges::range_value_t&lt;Rng&gt;::DIM&gt;,</div>
-<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>    std::ranges::range_value_t&lt;Rng&gt;&gt;;</div>
-<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span> </div>
-<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span><span class="keyword">template</span>&lt;VertexRangeConcept Rng&gt;</div>
-<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span><a class="code hl_class" href="classvcl_1_1StaticGrid.html">StaticGrid</a>(Rng) -&gt; <a class="code hl_class" href="classvcl_1_1StaticGrid.html">StaticGrid</a>&lt;</div>
-<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>    RegularGrid3&lt;ScalarType&lt;std::ranges::range_value_t&lt;Rng&gt;&gt;&gt;,</div>
-<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>    std::ranges::range_value_t&lt;Rng&gt;&gt;;</div>
-<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span> </div>
-<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span><span class="keyword">template</span>&lt;VertexRangeConcept Rng, <span class="keyword">typename</span> F&gt;</div>
-<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span><a class="code hl_class" href="classvcl_1_1StaticGrid.html">StaticGrid</a>(Rng, F) -&gt; <a class="code hl_class" href="classvcl_1_1StaticGrid.html">StaticGrid</a>&lt;</div>
-<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>    RegularGrid3&lt;ScalarType&lt;std::ranges::range_value_t&lt;Rng&gt;&gt;&gt;,</div>
-<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>    std::ranges::range_value_t&lt;Rng&gt;&gt;;</div>
-<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span> </div>
-<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span><span class="keyword">template</span>&lt;FaceRangeConcept Rng&gt;</div>
-<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span><a class="code hl_class" href="classvcl_1_1StaticGrid.html">StaticGrid</a>(Rng) -&gt; <a class="code hl_class" href="classvcl_1_1StaticGrid.html">StaticGrid</a>&lt;</div>
-<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>    RegularGrid3&lt;ScalarType&lt;std::ranges::range_value_t&lt;Rng&gt;&gt;&gt;,</div>
-<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>    std::ranges::range_value_t&lt;Rng&gt;&gt;;</div>
-<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span> </div>
-<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span><span class="keyword">template</span>&lt;FaceRangeConcept Rng, <span class="keyword">typename</span> F&gt;</div>
-<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span><a class="code hl_class" href="classvcl_1_1StaticGrid.html">StaticGrid</a>(Rng, F) -&gt; <a class="code hl_class" href="classvcl_1_1StaticGrid.html">StaticGrid</a>&lt;</div>
-<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>    RegularGrid3&lt;ScalarType&lt;std::ranges::range_value_t&lt;Rng&gt;&gt;&gt;,</div>
-<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>    std::ranges::range_value_t&lt;Rng&gt;&gt;;</div>
-<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span> </div>
-<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>} <span class="comment">// namespace vcl</span></div>
-<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span> </div>
-<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span><span class="preprocessor">#endif </span><span class="comment">// VCL_SPACE_COMPLEX_GRID_STATIC_GRID_H</span></div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>    <a class="code hl_class" href="classvcl_1_1RegularGrid.html">RegularGrid&lt;typename It::value_type::ScalarType, It::value_type::DIM&gt;</a>,</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>    <span class="keyword">typename</span> It::value_type&gt;;</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span> </div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span><span class="keyword">template</span>&lt;Po<span class="keywordtype">int</span>IteratorConcept It, <span class="keyword">typename</span> F&gt;</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span><a class="code hl_class" href="classvcl_1_1StaticGrid.html">StaticGrid</a>(It, It, F) -&gt; <a class="code hl_class" href="classvcl_1_1StaticGrid.html">StaticGrid</a>&lt;</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>    <a class="code hl_class" href="classvcl_1_1RegularGrid.html">RegularGrid&lt;typename It::value_type::ScalarType, It::value_type::DIM&gt;</a>,</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>    <span class="keyword">typename</span> It::value_type&gt;;</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span> </div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span><span class="keyword">template</span>&lt;Range Rng&gt;</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span><span class="keyword">requires</span> <a class="code hl_concept" href="conceptvcl_1_1PointConcept.html">PointConcept&lt;std::ranges::range_value_t&lt;Rng&gt;</a>&gt;</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span><a class="code hl_class" href="classvcl_1_1StaticGrid.html">StaticGrid</a>(Rng) -&gt; <a class="code hl_class" href="classvcl_1_1StaticGrid.html">StaticGrid</a>&lt;</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>    <a class="code hl_class" href="classvcl_1_1RegularGrid.html">RegularGrid</a>&lt;</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>        <span class="keyword">typename</span> std::ranges::range_value_t&lt;Rng&gt;::ScalarType,</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>        std::ranges::range_value_t&lt;Rng&gt;::DIM&gt;,</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>    std::ranges::range_value_t&lt;Rng&gt;&gt;;</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span> </div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span><span class="keyword">template</span>&lt;Range Rng, <span class="keyword">typename</span> F&gt;</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span><span class="keyword">requires</span> <a class="code hl_concept" href="conceptvcl_1_1PointConcept.html">PointConcept&lt;std::ranges::range_value_t&lt;Rng&gt;</a>&gt;</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span><a class="code hl_class" href="classvcl_1_1StaticGrid.html">StaticGrid</a>(Rng, F) -&gt; <a class="code hl_class" href="classvcl_1_1StaticGrid.html">StaticGrid</a>&lt;</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>    <a class="code hl_class" href="classvcl_1_1RegularGrid.html">RegularGrid</a>&lt;</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>        <span class="keyword">typename</span> std::ranges::range_value_t&lt;Rng&gt;::ScalarType,</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>        std::ranges::range_value_t&lt;Rng&gt;::DIM&gt;,</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>    std::ranges::range_value_t&lt;Rng&gt;&gt;;</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span> </div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span><span class="keyword">template</span>&lt;VertexRangeConcept Rng&gt;</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span><a class="code hl_class" href="classvcl_1_1StaticGrid.html">StaticGrid</a>(Rng) -&gt; <a class="code hl_class" href="classvcl_1_1StaticGrid.html">StaticGrid</a>&lt;</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>    RegularGrid3&lt;ScalarType&lt;std::ranges::range_value_t&lt;Rng&gt;&gt;&gt;,</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>    std::ranges::range_value_t&lt;Rng&gt;&gt;;</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span> </div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span><span class="keyword">template</span>&lt;VertexRangeConcept Rng, <span class="keyword">typename</span> F&gt;</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span><a class="code hl_class" href="classvcl_1_1StaticGrid.html">StaticGrid</a>(Rng, F) -&gt; <a class="code hl_class" href="classvcl_1_1StaticGrid.html">StaticGrid</a>&lt;</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>    RegularGrid3&lt;ScalarType&lt;std::ranges::range_value_t&lt;Rng&gt;&gt;&gt;,</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>    std::ranges::range_value_t&lt;Rng&gt;&gt;;</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span> </div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span><span class="keyword">template</span>&lt;FaceRangeConcept Rng&gt;</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span><a class="code hl_class" href="classvcl_1_1StaticGrid.html">StaticGrid</a>(Rng) -&gt; <a class="code hl_class" href="classvcl_1_1StaticGrid.html">StaticGrid</a>&lt;</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>    RegularGrid3&lt;ScalarType&lt;std::ranges::range_value_t&lt;Rng&gt;&gt;&gt;,</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>    std::ranges::range_value_t&lt;Rng&gt;&gt;;</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span> </div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span><span class="keyword">template</span>&lt;FaceRangeConcept Rng, <span class="keyword">typename</span> F&gt;</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span><a class="code hl_class" href="classvcl_1_1StaticGrid.html">StaticGrid</a>(Rng, F) -&gt; <a class="code hl_class" href="classvcl_1_1StaticGrid.html">StaticGrid</a>&lt;</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>    RegularGrid3&lt;ScalarType&lt;std::ranges::range_value_t&lt;Rng&gt;&gt;&gt;,</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>    std::ranges::range_value_t&lt;Rng&gt;&gt;;</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span> </div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>} <span class="comment">// namespace vcl</span></div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span> </div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span><span class="preprocessor">#endif </span><span class="comment">// VCL_SPACE_COMPLEX_GRID_STATIC_GRID_H</span></div>
 <div class="ttc" id="aclassvcl_1_1AbstractGrid_html_a1d8a2322d29a23cad8da0741449ca897"><div class="ttname"><a href="classvcl_1_1AbstractGrid.html#a1d8a2322d29a23cad8da0741449ca897">vcl::AbstractGrid::IntersectsCellFunction</a></div><div class="ttdeci">std::function&lt; bool( const typename GridType::BBoxType &amp;, const RemoveCVRefAndPointer&lt; ValueType &gt; &amp;)&gt; IntersectsCellFunction</div><div class="ttdoc">The IntersectsCellFunction type is a std::function that takes as input a bounding box and a value,...</div><div class="ttdef"><b>Definition</b> abstract_grid.h:97</div></div>
 <div class="ttc" id="aclassvcl_1_1AbstractGrid_html_a466f65ed116331817969b733556d1581"><div class="ttname"><a href="classvcl_1_1AbstractGrid.html#a466f65ed116331817969b733556d1581">vcl::AbstractGrid::AbstractGrid</a></div><div class="ttdeci">AbstractGrid()</div><div class="ttdoc">Empty constructor, creates an usable AbstractGrid, since the Grid is not initialized.</div><div class="ttdef"><b>Definition</b> abstract_grid.h:654</div></div>
 <div class="ttc" id="aclassvcl_1_1AbstractGrid_html_aaa2c35da96c4405ab4ed522602f0d573"><div class="ttname"><a href="classvcl_1_1AbstractGrid.html#aaa2c35da96c4405ab4ed522602f0d573">vcl::AbstractGrid::eraseAllInCell</a></div><div class="ttdeci">bool eraseAllInCell(this auto &amp;&amp;self, const KeyType &amp;k)</div><div class="ttdoc">Erases all elements in the cell at the given key position.</div><div class="ttdef"><b>Definition</b> abstract_grid.h:304</div></div>

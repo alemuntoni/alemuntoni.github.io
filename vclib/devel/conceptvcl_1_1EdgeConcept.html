@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -159,10 +169,10 @@ $(function(){initNavTree('conceptvcl_1_1EdgeConcept.html','',''); });
 <div class="line">    <a class="code hl_concept" href="conceptvcl_1_1comp_1_1HasBitFlags.html">comp::HasBitFlags</a>&lt;<span class="keyword">typename</span> std::remove_cvref_t&lt;T&gt;::Components&gt; &amp;&amp;</div>
 <div class="line">    <a class="code hl_concept" href="conceptvcl_1_1comp_1_1HasVertexReferences.html">comp::HasVertexReferences</a>&lt;<span class="keyword">typename</span> std::remove_cvref_t&lt;T&gt;::Components&gt; &amp;&amp;</div>
 <div class="line">    (std::remove_cvref_t&lt;T&gt;::VERTEX_COUNT == 2)</div>
-<div class="ttc" id="aconceptvcl_1_1EdgeConcept_html"><div class="ttname"><a href="conceptvcl_1_1EdgeConcept.html">vcl::EdgeConcept</a></div><div class="ttdoc">Concept that checks whether a type T is an Edge element.</div><div class="ttdef"><b>Definition</b> edge.h:137</div></div>
-<div class="ttc" id="aconceptvcl_1_1ElementConcept_html"><div class="ttname"><a href="conceptvcl_1_1ElementConcept.html">vcl::ElementConcept</a></div><div class="ttdoc">Concept that checks whether a type T is an Element proxy.</div><div class="ttdef"><b>Definition</b> element_proxy.h:373</div></div>
+<div class="ttc" id="aconceptvcl_1_1EdgeConcept_html"><div class="ttname"><a href="conceptvcl_1_1EdgeConcept.html">vcl::EdgeConcept</a></div><div class="ttdoc">Concept that checks whether a type T is an Edge element.</div><div class="ttdef"><b>Definition</b> edge.h:135</div></div>
+<div class="ttc" id="aconceptvcl_1_1ElementConcept_html"><div class="ttname"><a href="conceptvcl_1_1ElementConcept.html">vcl::ElementConcept</a></div><div class="ttdoc">Concept that checks whether a type T is an Element proxy.</div><div class="ttdef"><b>Definition</b> element_proxy.h:371</div></div>
 <div class="ttc" id="aconceptvcl_1_1comp_1_1HasBitFlags_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasBitFlags.html">vcl::comp::HasBitFlags</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> bit_flags_concepts.h:41</div></div>
-<div class="ttc" id="aconceptvcl_1_1comp_1_1HasVertexReferences_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasVertexReferences.html">vcl::comp::HasVertexReferences</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> vertex_references.h:564</div></div>
+<div class="ttc" id="aconceptvcl_1_1comp_1_1HasVertexReferences_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasVertexReferences.html">vcl::comp::HasVertexReferences</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> vertex_references.h:565</div></div>
 </div><!-- fragment --><a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Concept that checks whether a type T is an Edge element. </p>
 </div></div><!-- contents -->

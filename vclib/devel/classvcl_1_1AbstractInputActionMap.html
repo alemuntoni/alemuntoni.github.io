@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -157,21 +167,23 @@ Inheritance diagram for vcl::AbstractInputActionMap:</div>
 <div class="dyncontent">
 <div class="center"><img src="classvcl_1_1AbstractInputActionMap__inherit__graph.png" border="0" usemap="#avcl_1_1AbstractInputActionMap_inherit__map" loading="lazy" alt="Inheritance graph"/></div>
 <map name="avcl_1_1AbstractInputActionMap_inherit__map" id="avcl_1_1AbstractInputActionMap_inherit__map">
-<area shape="rect" title="Base polymorphic interface for action maps." alt="" coords="5,297,210,325"/>
-<area shape="rect" href="classvcl_1_1InputActionMap.html" title=" " alt="" coords="273,5,481,67"/>
-<area shape="poly" title=" " alt="" coords="117,282,137,237,167,182,207,126,256,77,276,65,273,69,259,81,211,129,172,185,142,240,122,284"/>
-<area shape="rect" title=" " alt="" coords="258,92,496,170"/>
-<area shape="poly" title=" " alt="" coords="131,284,186,233,256,181,281,169,277,172,259,185,190,237,135,287"/>
-<area shape="rect" href="classvcl_1_1InputActionMap.html" title=" " alt="" coords="271,195,482,256"/>
-<area shape="poly" title=" " alt="" coords="167,289,279,255,276,259,170,294"/>
-<area shape="rect" href="classvcl_1_1InputActionMap.html" title=" " alt="" coords="265,280,488,342"/>
-<area shape="poly" title=" " alt="" coords="224,308,267,310,262,312,226,313"/>
-<area shape="rect" title=" " alt="" coords="288,366,466,445"/>
-<area shape="poly" title=" " alt="" coords="163,328,290,373,285,376,164,333"/>
-<area shape="rect" title=" " alt="" coords="289,469,465,548"/>
-<area shape="poly" title=" " alt="" coords="130,334,187,393,222,425,259,454,291,474,285,474,256,458,218,429,183,397,130,339"/>
-<area shape="rect" href="classvcl_1_1InputActionMap.html" title="A map that associates specific Input events to Action identifiers." alt="" coords="302,571,452,616"/>
-<area shape="poly" title=" " alt="" coords="119,337,139,386,169,445,209,505,233,533,259,557,280,569,304,581,298,580,277,574,256,561,229,537,204,509,164,448,135,388,118,342"/>
+<area shape="rect" title="Base polymorphic interface for action maps." alt="" coords="5,323,210,351"/>
+<area shape="rect" href="classvcl_1_1InputActionMap.html" title=" " alt="" coords="258,5,497,50"/>
+<area shape="poly" title=" " alt="" coords="114,307,131,254,160,188,201,119,227,88,256,60,277,49,274,53,259,64,231,91,206,122,165,190,136,256,119,309"/>
+<area shape="rect" href="classvcl_1_1InputActionMap.html" title=" " alt="" coords="270,74,485,136"/>
+<area shape="poly" title=" " alt="" coords="121,308,174,228,212,184,256,146,278,134,274,138,259,150,216,188,178,232,126,311"/>
+<area shape="rect" title=" " alt="" coords="258,160,496,239"/>
+<area shape="poly" title=" " alt="" coords="143,313,256,249,284,238,281,241,259,254,147,317"/>
+<area shape="rect" href="classvcl_1_1InputActionMap.html" title=" " alt="" coords="272,264,483,325"/>
+<area shape="poly" title=" " alt="" coords="213,318,273,309,269,313,215,322"/>
+<area shape="rect" href="classvcl_1_1InputActionMap.html" title=" " alt="" coords="266,349,489,410"/>
+<area shape="poly" title=" " alt="" coords="214,351,268,361,263,363,215,356"/>
+<area shape="rect" title=" " alt="" coords="289,435,466,514"/>
+<area shape="poly" title=" " alt="" coords="145,357,259,420,291,436,286,438,256,425,145,362"/>
+<area shape="rect" title=" " alt="" coords="289,538,466,616"/>
+<area shape="poly" title=" " alt="" coords="125,362,180,441,217,484,259,523,291,544,286,545,256,527,213,488,176,444,124,367"/>
+<area shape="rect" href="classvcl_1_1InputActionMap.html" title="A map that associates specific Input events to Action identifiers." alt="" coords="302,640,452,685"/>
+<area shape="poly" title=" " alt="" coords="116,363,134,420,162,491,204,564,230,597,259,626,280,639,305,651,299,650,277,644,256,630,226,600,199,567,158,493,129,422,115,368"/>
 </map>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
@@ -237,7 +249,7 @@ Public Member Functions</h2></td></tr>
 <p>Implementations should return a vector of <span class="tt"><a class="el" href="structvcl_1_1AbstractInputActionMap_1_1ActionInfo.html" title="A Data Transfer Object (DTO) containing string-based information about a registered action....">ActionInfo</a></span> describing each action. The <span class="tt">inputs</span> vector in <span class="tt"><a class="el" href="structvcl_1_1AbstractInputActionMap_1_1ActionInfo.html" title="A Data Transfer Object (DTO) containing string-based information about a registered action....">ActionInfo</a></span> should represent the current physical inputs bound to the action, or be empty if no input is currently bound.</p>
 <dl class="section return"><dt>Returns</dt><dd>A vector containing the information for all registered actions. </dd></dl>
 
-<p>Implemented in <a class="el" href="classvcl_1_1InputActionMap.html#a1eb563384a60df224b25e51d997fd026">vcl::InputActionMap&lt; Input, ActionID &gt;</a>, <a class="el" href="classvcl_1_1InputActionMap.html#a1eb563384a60df224b25e51d997fd026">vcl::InputActionMap&lt; MouseInput, MeshSelectorAction &gt;</a>, <a class="el" href="classvcl_1_1InputActionMap.html#a1eb563384a60df224b25e51d997fd026">vcl::InputActionMap&lt; MouseInput, SelectionDragAction &gt;</a>, and <a class="el" href="classvcl_1_1InputActionMap.html#a1eb563384a60df224b25e51d997fd026">vcl::InputActionMap&lt; MouseInput, TrackballMotionType &gt;</a>.</p>
+<p>Implemented in <a class="el" href="classvcl_1_1InputActionMap.html#a1eb563384a60df224b25e51d997fd026">vcl::InputActionMap&lt; Input, ActionID &gt;</a>, <a class="el" href="classvcl_1_1InputActionMap.html#a1eb563384a60df224b25e51d997fd026">vcl::InputActionMap&lt; MouseInput, InfoEditorAction &gt;</a>, <a class="el" href="classvcl_1_1InputActionMap.html#a1eb563384a60df224b25e51d997fd026">vcl::InputActionMap&lt; MouseInput, ObjectSelectorAction &gt;</a>, <a class="el" href="classvcl_1_1InputActionMap.html#a1eb563384a60df224b25e51d997fd026">vcl::InputActionMap&lt; MouseInput, SelectionDragAction &gt;</a>, and <a class="el" href="classvcl_1_1InputActionMap.html#a1eb563384a60df224b25e51d997fd026">vcl::InputActionMap&lt; MouseInput, TrackballMotionType &gt;</a>.</p>
 
 </div>
 </div>
@@ -266,7 +278,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Returns the type of physical input this map accepts. This is used by the UI to filter incoming events when listening for a new shortcut. </p>
 
-<p>Implemented in <a class="el" href="classvcl_1_1InputActionMap.html#acca1330d2c70311dbe1395a61bd9996b">vcl::InputActionMap&lt; Input, ActionID &gt;</a>, <a class="el" href="classvcl_1_1InputActionMap.html#acca1330d2c70311dbe1395a61bd9996b">vcl::InputActionMap&lt; MouseInput, MeshSelectorAction &gt;</a>, <a class="el" href="classvcl_1_1InputActionMap.html#acca1330d2c70311dbe1395a61bd9996b">vcl::InputActionMap&lt; MouseInput, SelectionDragAction &gt;</a>, and <a class="el" href="classvcl_1_1InputActionMap.html#acca1330d2c70311dbe1395a61bd9996b">vcl::InputActionMap&lt; MouseInput, TrackballMotionType &gt;</a>.</p>
+<p>Implemented in <a class="el" href="classvcl_1_1InputActionMap.html#acca1330d2c70311dbe1395a61bd9996b">vcl::InputActionMap&lt; Input, ActionID &gt;</a>, <a class="el" href="classvcl_1_1InputActionMap.html#acca1330d2c70311dbe1395a61bd9996b">vcl::InputActionMap&lt; MouseInput, InfoEditorAction &gt;</a>, <a class="el" href="classvcl_1_1InputActionMap.html#acca1330d2c70311dbe1395a61bd9996b">vcl::InputActionMap&lt; MouseInput, ObjectSelectorAction &gt;</a>, <a class="el" href="classvcl_1_1InputActionMap.html#acca1330d2c70311dbe1395a61bd9996b">vcl::InputActionMap&lt; MouseInput, SelectionDragAction &gt;</a>, and <a class="el" href="classvcl_1_1InputActionMap.html#acca1330d2c70311dbe1395a61bd9996b">vcl::InputActionMap&lt; MouseInput, TrackballMotionType &gt;</a>.</p>
 
 </div>
 </div>
@@ -295,7 +307,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Loads the bindings from a JSON object. </p>
 
-<p>Implemented in <a class="el" href="classvcl_1_1InputActionMap.html#a6a752d07d56469493df0eab72e018cb8">vcl::InputActionMap&lt; Input, ActionID &gt;</a>, <a class="el" href="classvcl_1_1InputActionMap.html#a6a752d07d56469493df0eab72e018cb8">vcl::InputActionMap&lt; MouseInput, MeshSelectorAction &gt;</a>, <a class="el" href="classvcl_1_1InputActionMap.html#a6a752d07d56469493df0eab72e018cb8">vcl::InputActionMap&lt; MouseInput, SelectionDragAction &gt;</a>, and <a class="el" href="classvcl_1_1InputActionMap.html#a6a752d07d56469493df0eab72e018cb8">vcl::InputActionMap&lt; MouseInput, TrackballMotionType &gt;</a>.</p>
+<p>Implemented in <a class="el" href="classvcl_1_1InputActionMap.html#a6a752d07d56469493df0eab72e018cb8">vcl::InputActionMap&lt; Input, ActionID &gt;</a>, <a class="el" href="classvcl_1_1InputActionMap.html#a6a752d07d56469493df0eab72e018cb8">vcl::InputActionMap&lt; MouseInput, InfoEditorAction &gt;</a>, <a class="el" href="classvcl_1_1InputActionMap.html#a6a752d07d56469493df0eab72e018cb8">vcl::InputActionMap&lt; MouseInput, ObjectSelectorAction &gt;</a>, <a class="el" href="classvcl_1_1InputActionMap.html#a6a752d07d56469493df0eab72e018cb8">vcl::InputActionMap&lt; MouseInput, SelectionDragAction &gt;</a>, and <a class="el" href="classvcl_1_1InputActionMap.html#a6a752d07d56469493df0eab72e018cb8">vcl::InputActionMap&lt; MouseInput, TrackballMotionType &gt;</a>.</p>
 
 </div>
 </div>
@@ -326,7 +338,7 @@ Public Member Functions</h2></td></tr>
 <p>This name is typically used by the UI to group related actions (e.g., "Viewer Actions", "Mouse Bindings").</p>
 <dl class="section return"><dt>Returns</dt><dd>The name of the map as a string. </dd></dl>
 
-<p>Implemented in <a class="el" href="classvcl_1_1InputActionMap.html#a3a96b3262ec6ab96e7bb2965d6119812">vcl::InputActionMap&lt; Input, ActionID &gt;</a>, <a class="el" href="classvcl_1_1InputActionMap.html#a3a96b3262ec6ab96e7bb2965d6119812">vcl::InputActionMap&lt; MouseInput, MeshSelectorAction &gt;</a>, <a class="el" href="classvcl_1_1InputActionMap.html#a3a96b3262ec6ab96e7bb2965d6119812">vcl::InputActionMap&lt; MouseInput, SelectionDragAction &gt;</a>, and <a class="el" href="classvcl_1_1InputActionMap.html#a3a96b3262ec6ab96e7bb2965d6119812">vcl::InputActionMap&lt; MouseInput, TrackballMotionType &gt;</a>.</p>
+<p>Implemented in <a class="el" href="classvcl_1_1InputActionMap.html#a3a96b3262ec6ab96e7bb2965d6119812">vcl::InputActionMap&lt; Input, ActionID &gt;</a>, <a class="el" href="classvcl_1_1InputActionMap.html#a3a96b3262ec6ab96e7bb2965d6119812">vcl::InputActionMap&lt; MouseInput, InfoEditorAction &gt;</a>, <a class="el" href="classvcl_1_1InputActionMap.html#a3a96b3262ec6ab96e7bb2965d6119812">vcl::InputActionMap&lt; MouseInput, ObjectSelectorAction &gt;</a>, <a class="el" href="classvcl_1_1InputActionMap.html#a3a96b3262ec6ab96e7bb2965d6119812">vcl::InputActionMap&lt; MouseInput, SelectionDragAction &gt;</a>, and <a class="el" href="classvcl_1_1InputActionMap.html#a3a96b3262ec6ab96e7bb2965d6119812">vcl::InputActionMap&lt; MouseInput, TrackballMotionType &gt;</a>.</p>
 
 </div>
 </div>
@@ -355,7 +367,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Restores all bindings in the map to their original default values. </p>
 
-<p>Implemented in <a class="el" href="classvcl_1_1InputActionMap.html#ae863e07766fcb6fecb9deaf3f1d9dca1">vcl::InputActionMap&lt; Input, ActionID &gt;</a>, <a class="el" href="classvcl_1_1InputActionMap.html#ae863e07766fcb6fecb9deaf3f1d9dca1">vcl::InputActionMap&lt; MouseInput, MeshSelectorAction &gt;</a>, <a class="el" href="classvcl_1_1InputActionMap.html#ae863e07766fcb6fecb9deaf3f1d9dca1">vcl::InputActionMap&lt; MouseInput, SelectionDragAction &gt;</a>, and <a class="el" href="classvcl_1_1InputActionMap.html#ae863e07766fcb6fecb9deaf3f1d9dca1">vcl::InputActionMap&lt; MouseInput, TrackballMotionType &gt;</a>.</p>
+<p>Implemented in <a class="el" href="classvcl_1_1InputActionMap.html#ae863e07766fcb6fecb9deaf3f1d9dca1">vcl::InputActionMap&lt; Input, ActionID &gt;</a>, <a class="el" href="classvcl_1_1InputActionMap.html#ae863e07766fcb6fecb9deaf3f1d9dca1">vcl::InputActionMap&lt; MouseInput, InfoEditorAction &gt;</a>, <a class="el" href="classvcl_1_1InputActionMap.html#ae863e07766fcb6fecb9deaf3f1d9dca1">vcl::InputActionMap&lt; MouseInput, ObjectSelectorAction &gt;</a>, <a class="el" href="classvcl_1_1InputActionMap.html#ae863e07766fcb6fecb9deaf3f1d9dca1">vcl::InputActionMap&lt; MouseInput, SelectionDragAction &gt;</a>, and <a class="el" href="classvcl_1_1InputActionMap.html#ae863e07766fcb6fecb9deaf3f1d9dca1">vcl::InputActionMap&lt; MouseInput, TrackballMotionType &gt;</a>.</p>
 
 </div>
 </div>
@@ -384,7 +396,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Saves the bindings to a JSON object. </p>
 
-<p>Implemented in <a class="el" href="classvcl_1_1InputActionMap.html#ac5e37e1fa28192850d3df10f8f557f52">vcl::InputActionMap&lt; Input, ActionID &gt;</a>, <a class="el" href="classvcl_1_1InputActionMap.html#ac5e37e1fa28192850d3df10f8f557f52">vcl::InputActionMap&lt; MouseInput, MeshSelectorAction &gt;</a>, <a class="el" href="classvcl_1_1InputActionMap.html#ac5e37e1fa28192850d3df10f8f557f52">vcl::InputActionMap&lt; MouseInput, SelectionDragAction &gt;</a>, and <a class="el" href="classvcl_1_1InputActionMap.html#ac5e37e1fa28192850d3df10f8f557f52">vcl::InputActionMap&lt; MouseInput, TrackballMotionType &gt;</a>.</p>
+<p>Implemented in <a class="el" href="classvcl_1_1InputActionMap.html#ac5e37e1fa28192850d3df10f8f557f52">vcl::InputActionMap&lt; Input, ActionID &gt;</a>, <a class="el" href="classvcl_1_1InputActionMap.html#ac5e37e1fa28192850d3df10f8f557f52">vcl::InputActionMap&lt; MouseInput, InfoEditorAction &gt;</a>, <a class="el" href="classvcl_1_1InputActionMap.html#ac5e37e1fa28192850d3df10f8f557f52">vcl::InputActionMap&lt; MouseInput, ObjectSelectorAction &gt;</a>, <a class="el" href="classvcl_1_1InputActionMap.html#ac5e37e1fa28192850d3df10f8f557f52">vcl::InputActionMap&lt; MouseInput, SelectionDragAction &gt;</a>, and <a class="el" href="classvcl_1_1InputActionMap.html#ac5e37e1fa28192850d3df10f8f557f52">vcl::InputActionMap&lt; MouseInput, TrackballMotionType &gt;</a>.</p>
 
 </div>
 </div>
@@ -425,7 +437,7 @@ Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p>Implemented in <a class="el" href="classvcl_1_1InputActionMap.html#a816474073b32cfc01eacb15559ea83ac">vcl::InputActionMap&lt; Input, ActionID &gt;</a>, <a class="el" href="classvcl_1_1InputActionMap.html#a816474073b32cfc01eacb15559ea83ac">vcl::InputActionMap&lt; MouseInput, MeshSelectorAction &gt;</a>, <a class="el" href="classvcl_1_1InputActionMap.html#a816474073b32cfc01eacb15559ea83ac">vcl::InputActionMap&lt; MouseInput, SelectionDragAction &gt;</a>, and <a class="el" href="classvcl_1_1InputActionMap.html#a816474073b32cfc01eacb15559ea83ac">vcl::InputActionMap&lt; MouseInput, TrackballMotionType &gt;</a>.</p>
+<p>Implemented in <a class="el" href="classvcl_1_1InputActionMap.html#a816474073b32cfc01eacb15559ea83ac">vcl::InputActionMap&lt; Input, ActionID &gt;</a>, <a class="el" href="classvcl_1_1InputActionMap.html#a816474073b32cfc01eacb15559ea83ac">vcl::InputActionMap&lt; MouseInput, InfoEditorAction &gt;</a>, <a class="el" href="classvcl_1_1InputActionMap.html#a816474073b32cfc01eacb15559ea83ac">vcl::InputActionMap&lt; MouseInput, ObjectSelectorAction &gt;</a>, <a class="el" href="classvcl_1_1InputActionMap.html#a816474073b32cfc01eacb15559ea83ac">vcl::InputActionMap&lt; MouseInput, SelectionDragAction &gt;</a>, and <a class="el" href="classvcl_1_1InputActionMap.html#a816474073b32cfc01eacb15559ea83ac">vcl::InputActionMap&lt; MouseInput, TrackballMotionType &gt;</a>.</p>
 
 </div>
 </div>

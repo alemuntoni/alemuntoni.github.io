@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -151,8 +161,8 @@ $(function(){initNavTree('conceptvcl_1_1HasVertexTexCoord.html','',''); });
 <div class="fragment"><div class="line"><span class="keyword">template</span>&lt;<span class="keyword">typename</span> M&gt;</div>
 <div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="conceptvcl_1_1HasVertexTexCoord.html">vcl::HasVertexTexCoord</a> = </div>
 <div class="line">    <a class="code hl_concept" href="conceptvcl_1_1HasElementComponent.html">HasElementComponent&lt;M, ElemId::VERTEX, CompId::TEX_COORD&gt;</a></div>
-<div class="ttc" id="aconceptvcl_1_1HasElementComponent_html"><div class="ttname"><a href="conceptvcl_1_1HasElementComponent.html">vcl::HasElementComponent</a></div><div class="ttdoc">Concept that checks whether a Mesh has a container for the given ELEM_ID with the given component COM...</div><div class="ttdef"><b>Definition</b> base.h:80</div></div>
-<div class="ttc" id="aconceptvcl_1_1HasVertexTexCoord_html"><div class="ttname"><a href="conceptvcl_1_1HasVertexTexCoord.html">vcl::HasVertexTexCoord</a></div><div class="ttdef"><b>Definition</b> vertex.h:39</div></div>
+<div class="ttc" id="aconceptvcl_1_1HasElementComponent_html"><div class="ttname"><a href="conceptvcl_1_1HasElementComponent.html">vcl::HasElementComponent</a></div><div class="ttdoc">Concept that checks whether a Mesh has a container for the given ELEM_ID with the given component COM...</div><div class="ttdef"><b>Definition</b> base.h:81</div></div>
+<div class="ttc" id="aconceptvcl_1_1HasVertexTexCoord_html"><div class="ttname"><a href="conceptvcl_1_1HasVertexTexCoord.html">vcl::HasVertexTexCoord</a></div><div class="ttdef"><b>Definition</b> vertex.h:38</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

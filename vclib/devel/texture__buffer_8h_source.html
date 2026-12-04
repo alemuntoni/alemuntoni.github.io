@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -219,9 +229,9 @@ $(function(){initNavTree('texture__buffer_8h_source.html','',''); });
 <div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>} <span class="comment">// namespace vcl</span></div>
 <div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span> </div>
 <div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span><span class="preprocessor">#endif </span><span class="comment">// VCL_BGFX_BUFFERS_TEXTURE_BUFFER_H</span></div>
-<div class="ttc" id="aclassvcl_1_1GenericBuffer_html_a43ce8a561af6d950b6f9cd089848b474"><div class="ttname"><a href="classvcl_1_1GenericBuffer.html#a43ce8a561af6d950b6f9cd089848b474">vcl::GenericBuffer&lt; bgfx::TextureHandle &gt;::destroy</a></div><div class="ttdeci">void destroy()</div><div class="ttdef"><b>Definition</b> generic_buffer.h:44</div></div>
+<div class="ttc" id="aclassvcl_1_1GenericBuffer_html_a43ce8a561af6d950b6f9cd089848b474"><div class="ttname"><a href="classvcl_1_1GenericBuffer.html#a43ce8a561af6d950b6f9cd089848b474">vcl::GenericBuffer&lt; bgfx::TextureHandle &gt;::destroy</a></div><div class="ttdeci">void destroy()</div><div class="ttdef"><b>Definition</b> generic_buffer.h:45</div></div>
 <div class="ttc" id="aclassvcl_1_1GenericBuffer_html_a5b91544706f2b378c20bf9c25cf70487"><div class="ttname"><a href="classvcl_1_1GenericBuffer.html#a5b91544706f2b378c20bf9c25cf70487">vcl::GenericBuffer&lt; bgfx::TextureHandle &gt;::GenericBuffer</a></div><div class="ttdeci">GenericBuffer()=default</div></div>
-<div class="ttc" id="aclassvcl_1_1GenericBuffer_html_abc7ee65f855f1a2b9f9b410df309a19e"><div class="ttname"><a href="classvcl_1_1GenericBuffer.html#abc7ee65f855f1a2b9f9b410df309a19e">vcl::GenericBuffer&lt; bgfx::TextureHandle &gt;::swap</a></div><div class="ttdeci">void swap(GenericBuffer &amp;other)</div><div class="ttdef"><b>Definition</b> generic_buffer.h:101</div></div>
+<div class="ttc" id="aclassvcl_1_1GenericBuffer_html_abc7ee65f855f1a2b9f9b410df309a19e"><div class="ttname"><a href="classvcl_1_1GenericBuffer.html#abc7ee65f855f1a2b9f9b410df309a19e">vcl::GenericBuffer&lt; bgfx::TextureHandle &gt;::swap</a></div><div class="ttdeci">void swap(GenericBuffer &amp;other)</div><div class="ttdef"><b>Definition</b> generic_buffer.h:103</div></div>
 <div class="ttc" id="aclassvcl_1_1TextureBuffer_html"><div class="ttname"><a href="classvcl_1_1TextureBuffer.html">vcl::TextureBuffer</a></div><div class="ttdef"><b>Definition</b> texture_buffer.h:16</div></div>
 <div class="ttc" id="aclassvcl_1_1TextureBuffer_html_a810184e3fd6516d63936ac3b924fabae"><div class="ttname"><a href="classvcl_1_1TextureBuffer.html#a810184e3fd6516d63936ac3b924fabae">vcl::TextureBuffer::bind</a></div><div class="ttdeci">void bind(uint stage, bgfx::Access::Enum access=bgfx::Access::Read, uint8_t mipLevel=0) const</div><div class="ttdoc">Bind the texture buffer to the compute shader.</div><div class="ttdef"><b>Definition</b> texture_buffer.h:82</div></div>
 <div class="ttc" id="aclassvcl_1_1TextureBuffer_html_accc7cf8450d0671fc5fbf38ea0b54252"><div class="ttname"><a href="classvcl_1_1TextureBuffer.html#accc7cf8450d0671fc5fbf38ea0b54252">vcl::TextureBuffer::create</a></div><div class="ttdeci">void create(ushort width, ushort height, bgfx::TextureFormat::Enum format, uint64_t flags=BGFX_TEXTURE_NONE, bool hasMips=false, uint nLayers=1, const bgfx::Memory *data=nullptr)</div><div class="ttdoc">Creates the texture buffer and sets the data (if given) for compute shaders.</div><div class="ttdef"><b>Definition</b> texture_buffer.h:53</div></div>

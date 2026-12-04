@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -188,26 +198,27 @@ $(function(){initNavTree('type__name_8h_source.html','',''); });
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        name += <span class="stringliteral">&quot;Mesh&quot;</span>;</div>
 <div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    }</div>
 <div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (std::same_as&lt;typename MeshType::Vertex::IndexType, uint64_t&gt;) {</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>        name += <span class="stringliteral">&quot;64&quot;</span>;</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    }</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (std::same_as&lt;ScalarType, float&gt;)</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        name += <span class="stringliteral">&quot;f&quot;</span>;</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keywordflow">return</span> name;</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>}</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (std::</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>                      same_as&lt;typename MeshType::Vertex::IndexType, uint64_t&gt;) {</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        name += <span class="stringliteral">&quot;64&quot;</span>;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    }</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (std::same_as&lt;ScalarType, float&gt;)</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        name += <span class="stringliteral">&quot;f&quot;</span>;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keywordflow">return</span> name;</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>}</div>
 </div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>} <span class="comment">// namespace vcl</span></div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><span class="preprocessor">#endif </span><span class="comment">// VCL_ALGORITHMS_MESH_TYPE_NAME_H</span></div>
-<div class="ttc" id="aconceptvcl_1_1HasEdges_html"><div class="ttname"><a href="conceptvcl_1_1HasEdges.html">vcl::HasEdges</a></div><div class="ttdoc">Concept that checks whether a Mesh has an EdgeContainer.</div><div class="ttdef"><b>Definition</b> base.h:54</div></div>
-<div class="ttc" id="aconceptvcl_1_1HasFaces_html"><div class="ttname"><a href="conceptvcl_1_1HasFaces.html">vcl::HasFaces</a></div><div class="ttdoc">Concept that checks whether a Mesh has a FaceContainer.</div><div class="ttdef"><b>Definition</b> base.h:47</div></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>} <span class="comment">// namespace vcl</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="preprocessor">#endif </span><span class="comment">// VCL_ALGORITHMS_MESH_TYPE_NAME_H</span></div>
+<div class="ttc" id="aconceptvcl_1_1HasEdges_html"><div class="ttname"><a href="conceptvcl_1_1HasEdges.html">vcl::HasEdges</a></div><div class="ttdoc">Concept that checks whether a Mesh has an EdgeContainer.</div><div class="ttdef"><b>Definition</b> base.h:55</div></div>
+<div class="ttc" id="aconceptvcl_1_1HasFaces_html"><div class="ttname"><a href="conceptvcl_1_1HasFaces.html">vcl::HasFaces</a></div><div class="ttdoc">Concept that checks whether a Mesh has a FaceContainer.</div><div class="ttdef"><b>Definition</b> base.h:48</div></div>
 <div class="ttc" id="aconceptvcl_1_1HasQuads_html"><div class="ttname"><a href="conceptvcl_1_1HasQuads.html">vcl::HasQuads</a></div><div class="ttdoc">Concept that checks whether a Mesh has quadrilateral faces.</div><div class="ttdef"><b>Definition</b> face.h:34</div></div>
 <div class="ttc" id="aconceptvcl_1_1HasTriangles_html"><div class="ttname"><a href="conceptvcl_1_1HasTriangles.html">vcl::HasTriangles</a></div><div class="ttdoc">Concept that checks whether a Mesh has triangular faces.</div><div class="ttdef"><b>Definition</b> face.h:24</div></div>
 <div class="ttc" id="agroup__algorithms__mesh_html_ga69869e18ffd99dbfe36823b9d4a5b1f4"><div class="ttname"><a href="group__algorithms__mesh.html#ga69869e18ffd99dbfe36823b9d4a5b1f4">vcl::meshTypeName</a></div><div class="ttdeci">constexpr std::string meshTypeName()</div><div class="ttdoc">Returns the name of the mesh type as a string.</div><div class="ttdef"><b>Definition</b> type_name.h:22</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_gad26f6190556c13ddced02796ffbb6d1e"><div class="ttname"><a href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">vcl::ScalarType</a></div><div class="ttdeci">typename detail::ScalarTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ScalarType</div><div class="ttdoc">Extracts the fundamental scalar type (e.g. float, double) from a Vertex position, a Mesh,...</div><div class="ttdef"><b>Definition</b> traits.h:585</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_gad26f6190556c13ddced02796ffbb6d1e"><div class="ttname"><a href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">vcl::ScalarType</a></div><div class="ttdeci">typename detail::ScalarTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ScalarType</div><div class="ttdoc">Extracts the fundamental scalar type (e.g. float, double) from a Vertex position, a Mesh,...</div><div class="ttdef"><b>Definition</b> traits.h:587</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

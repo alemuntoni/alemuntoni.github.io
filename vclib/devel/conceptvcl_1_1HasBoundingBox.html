@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -151,7 +161,7 @@ $(function(){initNavTree('conceptvcl_1_1HasBoundingBox.html','',''); });
 <div class="fragment"><div class="line"><span class="keyword">template</span>&lt;<span class="keyword">typename</span> M&gt;</div>
 <div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="conceptvcl_1_1HasBoundingBox.html">vcl::HasBoundingBox</a> =  <a class="code hl_concept" href="conceptvcl_1_1mesh_1_1HasBoundingBox.html">mesh::HasBoundingBox&lt;M&gt;</a></div>
 <div class="ttc" id="aconceptvcl_1_1HasBoundingBox_html"><div class="ttname"><a href="conceptvcl_1_1HasBoundingBox.html">vcl::HasBoundingBox</a></div><div class="ttdef"><b>Definition</b> mesh.h:23</div></div>
-<div class="ttc" id="aconceptvcl_1_1mesh_1_1HasBoundingBox_html"><div class="ttname"><a href="conceptvcl_1_1mesh_1_1HasBoundingBox.html">vcl::mesh::HasBoundingBox</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> bounding_box.h:113</div></div>
+<div class="ttc" id="aconceptvcl_1_1mesh_1_1HasBoundingBox_html"><div class="ttname"><a href="conceptvcl_1_1mesh_1_1HasBoundingBox.html">vcl::mesh::HasBoundingBox</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> bounding_box.h:105</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

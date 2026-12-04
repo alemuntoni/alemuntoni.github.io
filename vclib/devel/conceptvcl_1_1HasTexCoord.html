@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -154,9 +164,9 @@ $(function(){initNavTree('conceptvcl_1_1HasTexCoord.html','',''); });
 <p><code>#include &lt;<a class="el" href="element__concepts_8h_source.html">vclib/mesh/requirements/element_concepts.h</a>&gt;</code></p>
 <h2 id="header-conceptdef" class="groupheader">Concept definition</h2>
 <div class="fragment"><div class="line"><span class="keyword">template</span>&lt;<span class="keyword">typename</span> E&gt;</div>
-<div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="conceptvcl_1_1HasTexCoord.html">vcl::HasTexCoord</a> = </div>
-<div class="line">    <a class="code hl_concept" href="conceptvcl_1_1comp_1_1HasTexCoord.html">comp::HasTexCoord&lt;E&gt;</a> || (WedgeConcept&lt;E&gt; &amp;&amp; <span class="keyword">requires</span> (E&amp; e) { e.texCoord(); })</div>
-<div class="ttc" id="aconceptvcl_1_1HasTexCoord_html"><div class="ttname"><a href="conceptvcl_1_1HasTexCoord.html">vcl::HasTexCoord</a></div><div class="ttdoc">Checks whether an Element or component list has the TexCoord component.</div><div class="ttdef"><b>Definition</b> element_concepts.h:115</div></div>
+<div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="conceptvcl_1_1HasTexCoord.html">vcl::HasTexCoord</a> =  <a class="code hl_concept" href="conceptvcl_1_1comp_1_1HasTexCoord.html">comp::HasTexCoord&lt;E&gt;</a> ||</div>
+<div class="line">                      (WedgeConcept&lt;E&gt; &amp;&amp; <span class="keyword">requires</span> (E&amp; e) { e.texCoord(); })</div>
+<div class="ttc" id="aconceptvcl_1_1HasTexCoord_html"><div class="ttname"><a href="conceptvcl_1_1HasTexCoord.html">vcl::HasTexCoord</a></div><div class="ttdoc">Checks whether an Element or component list has the TexCoord component.</div><div class="ttdef"><b>Definition</b> element_concepts.h:118</div></div>
 <div class="ttc" id="aconceptvcl_1_1comp_1_1HasTexCoord_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasTexCoord.html">vcl::comp::HasTexCoord</a></div><div class="ttdoc">A concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> tex_coord.h:79</div></div>
 </div><!-- fragment --><a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Checks whether an Element or component list has the TexCoord component. </p>

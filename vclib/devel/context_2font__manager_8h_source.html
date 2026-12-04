@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -161,70 +171,85 @@ $(function(){initNavTree('context_2font__manager_8h_source.html','',''); });
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;vclib/bgfx/text/font/font_manager.h&gt;</span></div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;vclib/bgfx/text/text_manager.h&gt;</span></div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;map&gt;</span></div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;string&gt;</span></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">namespace </span>vcl {</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span></div>
-<div class="foldopen" id="foldopen00028" data-start="{" data-end="};">
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="classvcl_1_1FontManager.html">   28</a></span><span class="keyword">class </span><a class="code hl_function" href="classvcl_1_1FontManager.html#aec4e6c3d89c9f9fbdd66531d47bfbc5c">FontManager</a></div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>{</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <span class="keyword">friend</span> TextManager;</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span></div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="classvcl_1_1FontManager.html#a5619a3c3fd7f6cc008398e2bae5ae9e6">   33</a></span>    bgfx::FontManager <a class="code hl_variable" href="classvcl_1_1FontManager.html#a5619a3c3fd7f6cc008398e2bae5ae9e6">mFontManager</a>;</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span></div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="classvcl_1_1FontManager.html#a85948977b61e82b6bd7efd06a0decd12">   36</a></span>    std::map&lt;std::string, bgfx::TrueTypeHandle&gt; <a class="code hl_variable" href="classvcl_1_1FontManager.html#a85948977b61e82b6bd7efd06a0decd12">mTTMap</a>;</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span></div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="classvcl_1_1FontManager.html#a2b462217a4528876479d7c7fcadcd627">   40</a></span>    std::map&lt;std::pair&lt;std::string, uint16_t&gt;, bgfx::FontHandle&gt; <a class="code hl_variable" href="classvcl_1_1FontManager.html#a2b462217a4528876479d7c7fcadcd627">mFontMap</a>;</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <a class="code hl_function" href="classvcl_1_1FontManager.html#aec4e6c3d89c9f9fbdd66531d47bfbc5c">FontManager</a>();</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span></div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <a class="code hl_function" href="classvcl_1_1FontManager.html#a1ba78804865ce6de7d9924dad3bb002b">~FontManager</a>();</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <a class="code hl_function" href="classvcl_1_1FontManager.html#aec4e6c3d89c9f9fbdd66531d47bfbc5c">FontManager</a>(<span class="keyword">const</span> <a class="code hl_function" href="classvcl_1_1FontManager.html#aec4e6c3d89c9f9fbdd66531d47bfbc5c">FontManager</a>&amp;)            = <span class="keyword">delete</span>;</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <a class="code hl_function" href="classvcl_1_1FontManager.html#aec4e6c3d89c9f9fbdd66531d47bfbc5c">FontManager</a>&amp; operator=(<span class="keyword">const</span> <a class="code hl_function" href="classvcl_1_1FontManager.html#aec4e6c3d89c9f9fbdd66531d47bfbc5c">FontManager</a>&amp;) = <span class="keyword">delete</span>;</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <a class="code hl_function" href="classvcl_1_1FontManager.html#aec4e6c3d89c9f9fbdd66531d47bfbc5c">FontManager</a>(<a class="code hl_function" href="classvcl_1_1FontManager.html#aec4e6c3d89c9f9fbdd66531d47bfbc5c">FontManager</a>&amp;&amp;)                 = <span class="keyword">delete</span>;</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <a class="code hl_function" href="classvcl_1_1FontManager.html#aec4e6c3d89c9f9fbdd66531d47bfbc5c">FontManager</a>&amp; operator=(<a class="code hl_function" href="classvcl_1_1FontManager.html#aec4e6c3d89c9f9fbdd66531d47bfbc5c">FontManager</a>&amp;&amp;)      = <span class="keyword">delete</span>;</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span></div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1FontManager.html#acd893b2c6f181ffaff8fb26bde7e3866">loadFont</a>(VclFont::Enum font);</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span></div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1FontManager.html#acd893b2c6f181ffaff8fb26bde7e3866">loadFont</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structvcl_1_1FontData.html">FontData</a>&amp; fd, <span class="keyword">const</span> std::string&amp; fontName);</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span></div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1FontManager.html#acd893b2c6f181ffaff8fb26bde7e3866">loadFont</a>(<span class="keyword">const</span> std::string&amp; filePath, <span class="keyword">const</span> std::string&amp; fontName);</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span></div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    bgfx::FontHandle <a class="code hl_function" href="classvcl_1_1FontManager.html#a7153738286d775c6d4e77e8f6980adf8">getFontHandle</a>(VclFont::Enum font, uint16_t fontSize);</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span></div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    bgfx::FontHandle <a class="code hl_function" href="classvcl_1_1FontManager.html#a7153738286d775c6d4e77e8f6980adf8">getFontHandle</a>(</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        <span class="keyword">const</span> std::string&amp; fontName,</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        uint16_t           fontSize);</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span> </div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    bgfx::FontManager&amp; <a class="code hl_function" href="classvcl_1_1FontManager.html#ae5c0ecd78b3c0c25cd356cac5ed2acb8">getBGFXFontManager</a>();</div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span></div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    <span class="keyword">static</span> bgfx::TrueTypeHandle <a class="code hl_function" href="classvcl_1_1FontManager.html#a86e859c6ddd6f8db10d70cae6c8ba00b">loadTtf</a>(</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>        bgfx::FontManager&amp; fontManager,</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        <span class="keyword">const</span> <span class="keywordtype">char</span>*        filePath);</div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span></div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    <span class="keyword">static</span> bgfx::TrueTypeHandle <a class="code hl_function" href="classvcl_1_1FontManager.html#a86e859c6ddd6f8db10d70cae6c8ba00b">loadTtf</a>(</div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>        bgfx::FontManager&amp; fontManager,</div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>        <span class="keyword">const</span> uint8_t*     data,</div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>        std::size_t        size);</div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>};</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;list&gt;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;map&gt;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &lt;utility&gt;</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="keyword">namespace </span>vcl {</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span></div>
+<div class="foldopen" id="foldopen00031" data-start="{" data-end="};">
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="classvcl_1_1FontManager.html">   31</a></span><span class="keyword">class </span><a class="code hl_function" href="classvcl_1_1FontManager.html#aec4e6c3d89c9f9fbdd66531d47bfbc5c">FontManager</a></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>{</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <span class="keyword">friend</span> TextManager;</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keyword">using </span>FontKey = std::pair&lt;std::string, uint16_t&gt;;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="keyword">inline</span> <span class="keyword">static</span> <span class="keyword">constexpr</span> uint32_t    BASE_SDF_FONT_SIZE      = 48;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="keyword">inline</span> <span class="keyword">static</span> <span class="keyword">constexpr</span> uint16_t    SDF_GLYPH_PADDING       = 8;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="keyword">inline</span> <span class="keyword">static</span> <span class="keyword">constexpr</span> std::size_t MAX_CACHED_SCALED_FONTS = 32;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="classvcl_1_1FontManager.html#a5619a3c3fd7f6cc008398e2bae5ae9e6">   42</a></span>    bgfx::FontManager <a class="code hl_variable" href="classvcl_1_1FontManager.html#a5619a3c3fd7f6cc008398e2bae5ae9e6">mFontManager</a>;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="classvcl_1_1FontManager.html#a85948977b61e82b6bd7efd06a0decd12">   45</a></span>    std::map&lt;std::string, bgfx::TrueTypeHandle&gt; <a class="code hl_variable" href="classvcl_1_1FontManager.html#a85948977b61e82b6bd7efd06a0decd12">mTTMap</a>;</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="classvcl_1_1FontManager.html#a077e506969c4b1058a974072fd4f2d20">   48</a></span>    std::map&lt;std::string, bgfx::FontHandle&gt; <a class="code hl_variable" href="classvcl_1_1FontManager.html#a077e506969c4b1058a974072fd4f2d20">mBaseFontMap</a>;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="classvcl_1_1FontManager.html#ad6044b428e8a577c58661aaceb4cd791">   51</a></span>    std::list&lt;FontKey&gt; <a class="code hl_variable" href="classvcl_1_1FontManager.html#ad6044b428e8a577c58661aaceb4cd791">mFontLRU</a>;</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    std::map&lt;FontKey, std::pair&lt;bgfx::FontHandle, std::list&lt;FontKey&gt;::iterator&gt;&gt;</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="classvcl_1_1FontManager.html#ae227ec2793c72a809bed640f2c1dbc47">   56</a></span>        <a class="code hl_variable" href="classvcl_1_1FontManager.html#ae227ec2793c72a809bed640f2c1dbc47">mFontMap</a>;</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <a class="code hl_function" href="classvcl_1_1FontManager.html#aec4e6c3d89c9f9fbdd66531d47bfbc5c">FontManager</a>();</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <a class="code hl_function" href="classvcl_1_1FontManager.html#a1ba78804865ce6de7d9924dad3bb002b">~FontManager</a>();</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span> </div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <a class="code hl_function" href="classvcl_1_1FontManager.html#aec4e6c3d89c9f9fbdd66531d47bfbc5c">FontManager</a>(<span class="keyword">const</span> <a class="code hl_function" href="classvcl_1_1FontManager.html#aec4e6c3d89c9f9fbdd66531d47bfbc5c">FontManager</a>&amp;)            = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <a class="code hl_function" href="classvcl_1_1FontManager.html#aec4e6c3d89c9f9fbdd66531d47bfbc5c">FontManager</a>&amp; operator=(<span class="keyword">const</span> <a class="code hl_function" href="classvcl_1_1FontManager.html#aec4e6c3d89c9f9fbdd66531d47bfbc5c">FontManager</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <a class="code hl_function" href="classvcl_1_1FontManager.html#aec4e6c3d89c9f9fbdd66531d47bfbc5c">FontManager</a>(<a class="code hl_function" href="classvcl_1_1FontManager.html#aec4e6c3d89c9f9fbdd66531d47bfbc5c">FontManager</a>&amp;&amp;)                 = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <a class="code hl_function" href="classvcl_1_1FontManager.html#aec4e6c3d89c9f9fbdd66531d47bfbc5c">FontManager</a>&amp; operator=(<a class="code hl_function" href="classvcl_1_1FontManager.html#aec4e6c3d89c9f9fbdd66531d47bfbc5c">FontManager</a>&amp;&amp;)      = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span></div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1FontManager.html#acd893b2c6f181ffaff8fb26bde7e3866">loadFont</a>(VclFont::Enum font);</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span></div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1FontManager.html#acd893b2c6f181ffaff8fb26bde7e3866">loadFont</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structvcl_1_1FontData.html">FontData</a>&amp; fd, <span class="keyword">const</span> std::string&amp; fontName);</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span></div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1FontManager.html#acd893b2c6f181ffaff8fb26bde7e3866">loadFont</a>(<span class="keyword">const</span> std::string&amp; filePath, <span class="keyword">const</span> std::string&amp; fontName);</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span></div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    bgfx::FontHandle <a class="code hl_function" href="classvcl_1_1FontManager.html#a7153738286d775c6d4e77e8f6980adf8">getFontHandle</a>(VclFont::Enum font, uint16_t fontSize);</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span></div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    bgfx::FontHandle <a class="code hl_function" href="classvcl_1_1FontManager.html#a7153738286d775c6d4e77e8f6980adf8">getFontHandle</a>(</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>        <span class="keyword">const</span> std::string&amp; fontName,</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>        uint16_t           fontSize);</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span> </div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    bgfx::FontManager&amp; <a class="code hl_function" href="classvcl_1_1FontManager.html#ae5c0ecd78b3c0c25cd356cac5ed2acb8">getBGFXFontManager</a>();</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span></div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    <span class="keyword">static</span> bgfx::TrueTypeHandle <a class="code hl_function" href="classvcl_1_1FontManager.html#a86e859c6ddd6f8db10d70cae6c8ba00b">loadTtf</a>(</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>        bgfx::FontManager&amp; fontManager,</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>        <span class="keyword">const</span> <span class="keywordtype">char</span>*        filePath);</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span></div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    <span class="keyword">static</span> bgfx::TrueTypeHandle <a class="code hl_function" href="classvcl_1_1FontManager.html#a86e859c6ddd6f8db10d70cae6c8ba00b">loadTtf</a>(</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>        bgfx::FontManager&amp; fontManager,</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>        <span class="keyword">const</span> uint8_t*     data,</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>        std::size_t        size);</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>};</div>
 </div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span> </div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>} <span class="comment">// namespace vcl</span></div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span> </div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span><span class="preprocessor">#endif </span><span class="comment">// VCL_BGFX_CONTEXT_FONT_MANAGER_H</span></div>
-<div class="ttc" id="aclassvcl_1_1FontManager_html_a1ba78804865ce6de7d9924dad3bb002b"><div class="ttname"><a href="classvcl_1_1FontManager.html#a1ba78804865ce6de7d9924dad3bb002b">vcl::FontManager::~FontManager</a></div><div class="ttdeci">~FontManager()</div><div class="ttdoc">Destructor. Destroys all cached font handles and TrueType font handles.</div><div class="ttdef"><b>Definition</b> font_manager.cpp:19</div></div>
-<div class="ttc" id="aclassvcl_1_1FontManager_html_a2b462217a4528876479d7c7fcadcd627"><div class="ttname"><a href="classvcl_1_1FontManager.html#a2b462217a4528876479d7c7fcadcd627">vcl::FontManager::mFontMap</a></div><div class="ttdeci">std::map&lt; std::pair&lt; std::string, uint16_t &gt;, bgfx::FontHandle &gt; mFontMap</div><div class="ttdef"><b>Definition</b> font_manager.h:40</div></div>
-<div class="ttc" id="aclassvcl_1_1FontManager_html_a5619a3c3fd7f6cc008398e2bae5ae9e6"><div class="ttname"><a href="classvcl_1_1FontManager.html#a5619a3c3fd7f6cc008398e2bae5ae9e6">vcl::FontManager::mFontManager</a></div><div class="ttdeci">bgfx::FontManager mFontManager</div><div class="ttdoc">The underlying bgfx font manager.</div><div class="ttdef"><b>Definition</b> font_manager.h:33</div></div>
-<div class="ttc" id="aclassvcl_1_1FontManager_html_a7153738286d775c6d4e77e8f6980adf8"><div class="ttname"><a href="classvcl_1_1FontManager.html#a7153738286d775c6d4e77e8f6980adf8">vcl::FontManager::getFontHandle</a></div><div class="ttdeci">bgfx::FontHandle getFontHandle(VclFont::Enum font, uint16_t fontSize)</div><div class="ttdoc">Retrieves the bgfx font handle for a predefined embedded font at a specific pixel size.</div><div class="ttdef"><b>Definition</b> font_manager.cpp:62</div></div>
-<div class="ttc" id="aclassvcl_1_1FontManager_html_a85948977b61e82b6bd7efd06a0decd12"><div class="ttname"><a href="classvcl_1_1FontManager.html#a85948977b61e82b6bd7efd06a0decd12">vcl::FontManager::mTTMap</a></div><div class="ttdeci">std::map&lt; std::string, bgfx::TrueTypeHandle &gt; mTTMap</div><div class="ttdoc">Map caching loaded TrueType font handles by font name.</div><div class="ttdef"><b>Definition</b> font_manager.h:36</div></div>
-<div class="ttc" id="aclassvcl_1_1FontManager_html_a86e859c6ddd6f8db10d70cae6c8ba00b"><div class="ttname"><a href="classvcl_1_1FontManager.html#a86e859c6ddd6f8db10d70cae6c8ba00b">vcl::FontManager::loadTtf</a></div><div class="ttdeci">static bgfx::TrueTypeHandle loadTtf(bgfx::FontManager &amp;fontManager, const char *filePath)</div><div class="ttdoc">Helper to load a TrueType font from a file path.</div><div class="ttdef"><b>Definition</b> font_manager.cpp:101</div></div>
-<div class="ttc" id="aclassvcl_1_1FontManager_html_acd893b2c6f181ffaff8fb26bde7e3866"><div class="ttname"><a href="classvcl_1_1FontManager.html#acd893b2c6f181ffaff8fb26bde7e3866">vcl::FontManager::loadFont</a></div><div class="ttdeci">void loadFont(VclFont::Enum font)</div><div class="ttdoc">Loads an embedded font.</div><div class="ttdef"><b>Definition</b> font_manager.cpp:29</div></div>
-<div class="ttc" id="aclassvcl_1_1FontManager_html_ae5c0ecd78b3c0c25cd356cac5ed2acb8"><div class="ttname"><a href="classvcl_1_1FontManager.html#ae5c0ecd78b3c0c25cd356cac5ed2acb8">vcl::FontManager::getBGFXFontManager</a></div><div class="ttdeci">bgfx::FontManager &amp; getBGFXFontManager()</div><div class="ttdoc">Retrieves the reference to the underlying bgfx font manager.</div><div class="ttdef"><b>Definition</b> font_manager.cpp:96</div></div>
-<div class="ttc" id="aclassvcl_1_1FontManager_html_aec4e6c3d89c9f9fbdd66531d47bfbc5c"><div class="ttname"><a href="classvcl_1_1FontManager.html#aec4e6c3d89c9f9fbdd66531d47bfbc5c">vcl::FontManager::FontManager</a></div><div class="ttdeci">FontManager()</div><div class="ttdoc">Constructs a FontManager.</div><div class="ttdef"><b>Definition</b> font_manager.cpp:15</div></div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span> </div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>} <span class="comment">// namespace vcl</span></div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span> </div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span><span class="preprocessor">#endif </span><span class="comment">// VCL_BGFX_CONTEXT_FONT_MANAGER_H</span></div>
+<div class="ttc" id="aclassvcl_1_1FontManager_html_a077e506969c4b1058a974072fd4f2d20"><div class="ttname"><a href="classvcl_1_1FontManager.html#a077e506969c4b1058a974072fd4f2d20">vcl::FontManager::mBaseFontMap</a></div><div class="ttdeci">std::map&lt; std::string, bgfx::FontHandle &gt; mBaseFontMap</div><div class="ttdoc">Map caching base SDF bgfx font handles by font name.</div><div class="ttdef"><b>Definition</b> font_manager.h:48</div></div>
+<div class="ttc" id="aclassvcl_1_1FontManager_html_a1ba78804865ce6de7d9924dad3bb002b"><div class="ttname"><a href="classvcl_1_1FontManager.html#a1ba78804865ce6de7d9924dad3bb002b">vcl::FontManager::~FontManager</a></div><div class="ttdeci">~FontManager()</div><div class="ttdoc">Destructor. Destroys all cached font handles and TrueType font handles.</div><div class="ttdef"><b>Definition</b> font_manager.cpp:20</div></div>
+<div class="ttc" id="aclassvcl_1_1FontManager_html_a5619a3c3fd7f6cc008398e2bae5ae9e6"><div class="ttname"><a href="classvcl_1_1FontManager.html#a5619a3c3fd7f6cc008398e2bae5ae9e6">vcl::FontManager::mFontManager</a></div><div class="ttdeci">bgfx::FontManager mFontManager</div><div class="ttdoc">The underlying bgfx font manager.</div><div class="ttdef"><b>Definition</b> font_manager.h:42</div></div>
+<div class="ttc" id="aclassvcl_1_1FontManager_html_a7153738286d775c6d4e77e8f6980adf8"><div class="ttname"><a href="classvcl_1_1FontManager.html#a7153738286d775c6d4e77e8f6980adf8">vcl::FontManager::getFontHandle</a></div><div class="ttdeci">bgfx::FontHandle getFontHandle(VclFont::Enum font, uint16_t fontSize)</div><div class="ttdoc">Retrieves the bgfx font handle for a predefined embedded font at a specific pixel size.</div><div class="ttdef"><b>Definition</b> font_manager.cpp:66</div></div>
+<div class="ttc" id="aclassvcl_1_1FontManager_html_a85948977b61e82b6bd7efd06a0decd12"><div class="ttname"><a href="classvcl_1_1FontManager.html#a85948977b61e82b6bd7efd06a0decd12">vcl::FontManager::mTTMap</a></div><div class="ttdeci">std::map&lt; std::string, bgfx::TrueTypeHandle &gt; mTTMap</div><div class="ttdoc">Map caching loaded TrueType font handles by font name.</div><div class="ttdef"><b>Definition</b> font_manager.h:45</div></div>
+<div class="ttc" id="aclassvcl_1_1FontManager_html_a86e859c6ddd6f8db10d70cae6c8ba00b"><div class="ttname"><a href="classvcl_1_1FontManager.html#a86e859c6ddd6f8db10d70cae6c8ba00b">vcl::FontManager::loadTtf</a></div><div class="ttdeci">static bgfx::TrueTypeHandle loadTtf(bgfx::FontManager &amp;fontManager, const char *filePath)</div><div class="ttdoc">Helper to load a TrueType font from a file path.</div><div class="ttdef"><b>Definition</b> font_manager.cpp:124</div></div>
+<div class="ttc" id="aclassvcl_1_1FontManager_html_acd893b2c6f181ffaff8fb26bde7e3866"><div class="ttname"><a href="classvcl_1_1FontManager.html#acd893b2c6f181ffaff8fb26bde7e3866">vcl::FontManager::loadFont</a></div><div class="ttdeci">void loadFont(VclFont::Enum font)</div><div class="ttdoc">Loads an embedded font.</div><div class="ttdef"><b>Definition</b> font_manager.cpp:33</div></div>
+<div class="ttc" id="aclassvcl_1_1FontManager_html_ad6044b428e8a577c58661aaceb4cd791"><div class="ttname"><a href="classvcl_1_1FontManager.html#ad6044b428e8a577c58661aaceb4cd791">vcl::FontManager::mFontLRU</a></div><div class="ttdeci">std::list&lt; FontKey &gt; mFontLRU</div><div class="ttdoc">LRU list of cached scaled font keys (most recently used at front).</div><div class="ttdef"><b>Definition</b> font_manager.h:51</div></div>
+<div class="ttc" id="aclassvcl_1_1FontManager_html_ae227ec2793c72a809bed640f2c1dbc47"><div class="ttname"><a href="classvcl_1_1FontManager.html#ae227ec2793c72a809bed640f2c1dbc47">vcl::FontManager::mFontMap</a></div><div class="ttdeci">std::map&lt; FontKey, std::pair&lt; bgfx::FontHandle, std::list&lt; FontKey &gt;::iterator &gt; &gt; mFontMap</div><div class="ttdef"><b>Definition</b> font_manager.h:56</div></div>
+<div class="ttc" id="aclassvcl_1_1FontManager_html_ae5c0ecd78b3c0c25cd356cac5ed2acb8"><div class="ttname"><a href="classvcl_1_1FontManager.html#ae5c0ecd78b3c0c25cd356cac5ed2acb8">vcl::FontManager::getBGFXFontManager</a></div><div class="ttdeci">bgfx::FontManager &amp; getBGFXFontManager()</div><div class="ttdoc">Retrieves the reference to the underlying bgfx font manager.</div><div class="ttdef"><b>Definition</b> font_manager.cpp:119</div></div>
+<div class="ttc" id="aclassvcl_1_1FontManager_html_aec4e6c3d89c9f9fbdd66531d47bfbc5c"><div class="ttname"><a href="classvcl_1_1FontManager.html#aec4e6c3d89c9f9fbdd66531d47bfbc5c">vcl::FontManager::FontManager</a></div><div class="ttdeci">FontManager()</div><div class="ttdoc">Constructs a FontManager.</div><div class="ttdef"><b>Definition</b> font_manager.cpp:16</div></div>
 <div class="ttc" id="astructvcl_1_1FontData_html"><div class="ttname"><a href="structvcl_1_1FontData.html">vcl::FontData</a></div><div class="ttdef"><b>Definition</b> embedded_font.h:18</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -203,6 +213,7 @@ $(function(){initNavTree('functions_f.html','',''); });
 <li>FontManager()&#160;:&#160;<a class="el" href="classvcl_1_1FontManager.html#aec4e6c3d89c9f9fbdd66531d47bfbc5c">vcl::FontManager</a></li>
 <li>Format&#160;:&#160;<a class="el" href="classvcl_1_1Color.html#a51d1c2a5b8ce06d43362026194a14523">vcl::Color</a></li>
 <li>fovDeg()&#160;:&#160;<a class="el" href="classvcl_1_1TrackBall.html#a5f2aef8862d221fcd420ac70beb1e774">vcl::TrackBall&lt; Scalar &gt;</a></li>
+<li>frame()&#160;:&#160;<a class="el" href="classvcl_1_1TextView.html#a9ad9499e63972f89b4b9f8b79d3ec5ca">vcl::TextView</a></li>
 <li>FrameBuffer()&#160;:&#160;<a class="el" href="classvcl_1_1FrameBuffer.html#ad2a2eaafb7393c79299c98d6df1ac4c6">vcl::FrameBuffer</a></li>
 <li>fromNormal()&#160;:&#160;<a class="el" href="classvcl_1_1OrthoBasis.html#a06658c998d9c705d0b99f3e30c4bc999">vcl::OrthoBasis&lt; Scalar, N &gt;</a>, <a class="el" href="classvcl_1_1OrthoFrame.html#a66db0f86aba289827ad098a3c5f85808">vcl::OrthoFrame&lt; Scalar, N &gt;</a></li>
 <li>front()&#160;:&#160;<a class="el" href="classvcl_1_1Vector.html#aec223e93f439d208bf1222ca34366da7">vcl::Vector&lt; T, N &gt;</a></li>

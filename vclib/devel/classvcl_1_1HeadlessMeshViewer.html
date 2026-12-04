@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -160,6 +170,8 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>ViewerType</b> = Vie
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
+<tr class="memitem:ab8ad97a5f32b697a81bc00e0625c9633" id="r_ab8ad97a5f32b697a81bc00e0625c9633"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classvcl_1_1Color.html">Color</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab8ad97a5f32b697a81bc00e0625c9633">backgroundColor</a> () const</td></tr>
+<tr class="memdesc:ab8ad97a5f32b697a81bc00e0625c9633"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieves the current background color.  <br /></td></tr>
 <tr class="memitem:a04b126fcbd7a0d66e700fed526e9aeef" id="r_a04b126fcbd7a0d66e700fed526e9aeef"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classvcl_1_1Camera.html">Camera</a>&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a04b126fcbd7a0d66e700fed526e9aeef">camera</a> () const</td></tr>
 <tr class="memdesc:a04b126fcbd7a0d66e700fed526e9aeef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieves the current camera object.  <br /></td></tr>
 <tr class="memitem:a1aa5d6d603621798e085ffdd15284616" id="r_a1aa5d6d603621798e085ffdd15284616"><td class="memItemLeft" align="right" valign="top"><a id="a1aa5d6d603621798e085ffdd15284616" name="a1aa5d6d603621798e085ffdd15284616"></a>
@@ -190,6 +202,8 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>fitView</b> ()</td></
 <tr class="memdesc:a6f93d8caa071598f14f7437410d23c66"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserts a drawable object at a specific position in the scene.  <br /></td></tr>
 <tr class="memitem:a0032fb114863fade9827639d8050f44c" id="r_a0032fb114863fade9827639d8050f44c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0032fb114863fade9827639d8050f44c">insertDrawableObject</a> (uint pos, std::shared_ptr&lt; <a class="el" href="classvcl_1_1DrawableObject.html">vcl::DrawableObject</a> &gt; obj)</td></tr>
 <tr class="memdesc:a0032fb114863fade9827639d8050f44c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserts a shared_ptr to a drawable object at a specific position in the scene.  <br /></td></tr>
+<tr class="memitem:ae35840e03c8323d60a6a5b172c68e861" id="r_ae35840e03c8323d60a6a5b172c68e861"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classvcl_1_1DirectionalLight.html">DirectionalLight</a>&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae35840e03c8323d60a6a5b172c68e861">light</a> () const</td></tr>
+<tr class="memdesc:ae35840e03c8323d60a6a5b172c68e861"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieves the current directional light.  <br /></td></tr>
 <tr class="memitem:a4f0732e3282bf6cf56a94f28111e296a" id="r_a4f0732e3282bf6cf56a94f28111e296a"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="conceptvcl_1_1DrawableObjectConcept.html">vcl::DrawableObjectConcept</a> ObjType&gt; </td></tr>
 <tr class="memitem:a4f0732e3282bf6cf56a94f28111e296a template"><td class="memItemLeft" align="right" valign="top">uint&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4f0732e3282bf6cf56a94f28111e296a">pushDrawableObject</a> (ObjType &amp;&amp;obj)</td></tr>
 <tr class="memdesc:a4f0732e3282bf6cf56a94f28111e296a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a drawable object to the end of the scene.  <br /></td></tr>
@@ -207,19 +221,31 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>refreshEditors</b> ()
 <tr class="memdesc:a1bb9a9f0ca16667230791036a4b3e208"><td class="mdescLeft">&#160;</td><td class="mdescRight">Refreshes the active editors. <br /></td></tr>
 <tr class="memitem:ae662c3a1ffd860d24784b908387678ba" id="r_ae662c3a1ffd860d24784b908387678ba"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae662c3a1ffd860d24784b908387678ba">removeDrawableObject</a> (uint id)</td></tr>
 <tr class="memdesc:ae662c3a1ffd860d24784b908387678ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes a drawable object from the scene by its ID.  <br /></td></tr>
+<tr class="memitem:a983cb6d3a8d9868a5b263dfc94734e29" id="r_a983cb6d3a8d9868a5b263dfc94734e29"><td class="memItemLeft" align="right" valign="top"><a id="a983cb6d3a8d9868a5b263dfc94734e29" name="a983cb6d3a8d9868a5b263dfc94734e29"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>resetCamera</b> ()</td></tr>
+<tr class="memdesc:a983cb6d3a8d9868a5b263dfc94734e29"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resets the camera/trackball to the fitted scene state. <br /></td></tr>
+<tr class="memitem:ad0fc5dd6636258816d651ba7f6ea4285" id="r_ad0fc5dd6636258816d651ba7f6ea4285"><td class="memItemLeft" align="right" valign="top"><a id="ad0fc5dd6636258816d651ba7f6ea4285" name="ad0fc5dd6636258816d651ba7f6ea4285"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>resetDirectionalLight</b> ()</td></tr>
+<tr class="memdesc:ad0fc5dd6636258816d651ba7f6ea4285"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resets the directional light to its default direction. <br /></td></tr>
 <tr class="memitem:af8343a4392857e2668d140ce0ef3b9ec" id="r_af8343a4392857e2668d140ce0ef3b9ec"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af8343a4392857e2668d140ce0ef3b9ec">resize</a> (uint <a class="el" href="#a9391e82200ad1ec6f106ff41e42865fa">width</a>, uint <a class="el" href="#a0bfec12541b109c8f2d12cf8a307f952">height</a>)</td></tr>
 <tr class="memdesc:af8343a4392857e2668d140ce0ef3b9ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resizes the canvas.  <br /></td></tr>
-<tr class="memitem:aa3c3263f09c3a2e8c15136e57a9486ba" id="r_aa3c3263f09c3a2e8c15136e57a9486ba"><td class="memItemLeft" align="right" valign="top"><a id="aa3c3263f09c3a2e8c15136e57a9486ba" name="aa3c3263f09c3a2e8c15136e57a9486ba"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>screenshot</b> (const std::string &amp;filename)</td></tr>
-<tr class="memdesc:aa3c3263f09c3a2e8c15136e57a9486ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Requests a screenshot and saves it to a file. Auto-concludes by running the render loop. <br /></td></tr>
-<tr class="memitem:a94787e53fb7cab7b8195078d2badaae4" id="r_a94787e53fb7cab7b8195078d2badaae4"><td class="memItemLeft" align="right" valign="top"><a id="a94787e53fb7cab7b8195078d2badaae4" name="a94787e53fb7cab7b8195078d2badaae4"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>screenshot</b> (<a class="el" href="classvcl_1_1Image.html">vcl::Image</a> &amp;image)</td></tr>
-<tr class="memdesc:a94787e53fb7cab7b8195078d2badaae4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Requests a screenshot and saves it to a <a class="el" href="classvcl_1_1Image.html" title="A class for representing and manipulating 2D images.">vcl::Image</a>. Auto-concludes by running the render loop. <br /></td></tr>
+<tr class="memitem:a3f09d225e2ac72dc335d424a48975136" id="r_a3f09d225e2ac72dc335d424a48975136"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3f09d225e2ac72dc335d424a48975136">screenshot</a> (const std::string &amp;filename, uint multiplier=1)</td></tr>
+<tr class="memdesc:a3f09d225e2ac72dc335d424a48975136"><td class="mdescLeft">&#160;</td><td class="mdescRight">Requests a screenshot and saves it to a file. Auto-concludes by running the render loop.  <br /></td></tr>
+<tr class="memitem:a7afaf459092b4e8f45c34e0baf5acfa1" id="r_a7afaf459092b4e8f45c34e0baf5acfa1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classvcl_1_1Image.html">vcl::Image</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7afaf459092b4e8f45c34e0baf5acfa1">screenshot</a> (uint multiplier=1)</td></tr>
+<tr class="memdesc:a7afaf459092b4e8f45c34e0baf5acfa1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Requests a screenshot and returns it as a <a class="el" href="classvcl_1_1Image.html" title="A class for representing and manipulating 2D images.">vcl::Image</a>. Auto-concludes by running the render loop.  <br /></td></tr>
+<tr class="memitem:a46d06d909a12aa2f51fadd559d83c0a0" id="r_a46d06d909a12aa2f51fadd559d83c0a0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a46d06d909a12aa2f51fadd559d83c0a0">screenshot</a> (<a class="el" href="classvcl_1_1Image.html">vcl::Image</a> &amp;image, uint multiplier=1)</td></tr>
+<tr class="memdesc:a46d06d909a12aa2f51fadd559d83c0a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Requests a screenshot and saves it to a <a class="el" href="classvcl_1_1Image.html" title="A class for representing and manipulating 2D images.">vcl::Image</a>. Auto-concludes by running the render loop.  <br /></td></tr>
 <tr class="memitem:acf4e2833f0f8f9fc4116d251a741ee3b" id="r_acf4e2833f0f8f9fc4116d251a741ee3b"><td class="memItemLeft" align="right" valign="top"><a id="acf4e2833f0f8f9fc4116d251a741ee3b" name="acf4e2833f0f8f9fc4116d251a741ee3b"></a>
 uint&#160;</td><td class="memItemRight" valign="bottom"><b>selectedDrawableObject</b> () const</td></tr>
 <tr class="memdesc:acf4e2833f0f8f9fc4116d251a741ee3b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the ID of the currently selected drawable object. <br /></td></tr>
+<tr class="memitem:a86c0872645e676d2fa2f5e0cf769b0e4" id="r_a86c0872645e676d2fa2f5e0cf769b0e4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a86c0872645e676d2fa2f5e0cf769b0e4">setBackgroundColor</a> (const <a class="el" href="classvcl_1_1Color.html">Color</a> &amp;color)</td></tr>
+<tr class="memdesc:a86c0872645e676d2fa2f5e0cf769b0e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the background color.  <br /></td></tr>
 <tr class="memitem:a362059573c94b1cc471cfbe86e408a20" id="r_a362059573c94b1cc471cfbe86e408a20"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a362059573c94b1cc471cfbe86e408a20">setCamera</a> (const <a class="el" href="classvcl_1_1Camera.html">Camera</a>&lt; float &gt; &amp;c)</td></tr>
 <tr class="memdesc:a362059573c94b1cc471cfbe86e408a20"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the camera.  <br /></td></tr>
+<tr class="memitem:a132e96711104935ccbe34c20d46a5748" id="r_a132e96711104935ccbe34c20d46a5748"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a132e96711104935ccbe34c20d46a5748">setLightDirection</a> (const <a class="el" href="group__space__core.html#ga7f7888a90d7d5cd08e78d6ed5068150d">Point3f</a> &amp;direction)</td></tr>
+<tr class="memdesc:a132e96711104935ccbe34c20d46a5748"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the directional light direction.  <br /></td></tr>
+<tr class="memitem:abf237457a5b8deedc40bb8d277440bf7" id="r_abf237457a5b8deedc40bb8d277440bf7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abf237457a5b8deedc40bb8d277440bf7">setPanorama</a> (const std::string &amp;panorama)</td></tr>
+<tr class="memdesc:abf237457a5b8deedc40bb8d277440bf7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the panorama environment map path.  <br /></td></tr>
 <tr class="memitem:a59209e07f06d9e7233f8f5b10204be22" id="r_a59209e07f06d9e7233f8f5b10204be22"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a59209e07f06d9e7233f8f5b10204be22">setViewerSettings</a> (const <a class="el" href="structvcl_1_1ViewerSettings.html">ViewerSettings</a> &amp;settings)</td></tr>
 <tr class="memdesc:a59209e07f06d9e7233f8f5b10204be22"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the viewer settings.  <br /></td></tr>
 <tr class="memitem:a3ede2f4342085dea5da8971aaa666619" id="r_a3ede2f4342085dea5da8971aaa666619"><td class="memItemLeft" align="right" valign="top"><a id="a3ede2f4342085dea5da8971aaa666619" name="a3ede2f4342085dea5da8971aaa666619"></a>
@@ -258,6 +284,8 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>simulateSetModifiers<
 <tr class="memdesc:a9f6a18f31623a2fc44ee04ffb4f547f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rolls the trackball around the camera view axis.  <br /></td></tr>
 <tr class="memitem:ad57818cbdd5b25da37a4da502fede352" id="r_ad57818cbdd5b25da37a4da502fede352"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad57818cbdd5b25da37a4da502fede352">trackballRotate</a> (const <a class="el" href="group__space__core.html#ga7f7888a90d7d5cd08e78d6ed5068150d">Point3f</a> &amp;axis, float angleRad)</td></tr>
 <tr class="memdesc:ad57818cbdd5b25da37a4da502fede352"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rotates the trackball around an arbitrary axis.  <br /></td></tr>
+<tr class="memitem:aa6b9b22da97808c08953e43b671a705c" id="r_aa6b9b22da97808c08953e43b671a705c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa6b9b22da97808c08953e43b671a705c">trackballRotateLight</a> (const <a class="el" href="group__space__core.html#ga7f7888a90d7d5cd08e78d6ed5068150d">Point3f</a> &amp;axis, float angleRad)</td></tr>
+<tr class="memdesc:aa6b9b22da97808c08953e43b671a705c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rotates the directional light around an arbitrary axis.  <br /></td></tr>
 <tr class="memitem:a8b611f48a33fb735ae2321862c8fc465" id="r_a8b611f48a33fb735ae2321862c8fc465"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8b611f48a33fb735ae2321862c8fc465">trackballZoom</a> (float factor)</td></tr>
 <tr class="memdesc:a8b611f48a33fb735ae2321862c8fc465"><td class="mdescLeft">&#160;</td><td class="mdescRight">Changes the current zoom (scale) of the trackball.  <br /></td></tr>
 <tr class="memitem:a10a3b719ff77aad30699b6cb5b4b7fb9" id="r_a10a3b719ff77aad30699b6cb5b4b7fb9"><td class="memItemLeft" align="right" valign="top"><a id="a10a3b719ff77aad30699b6cb5b4b7fb9" name="a10a3b719ff77aad30699b6cb5b4b7fb9"></a>
@@ -307,6 +335,34 @@ ViewerApp&#160;</td><td class="memItemRight" valign="bottom"><b>mApp</b></td></t
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="ab8ad97a5f32b697a81bc00e0625c9633" name="ab8ad97a5f32b697a81bc00e0625c9633"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab8ad97a5f32b697a81bc00e0625c9633">&#9670;&#160;</a></span>backgroundColor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classvcl_1_1Color.html">Color</a> &amp; vcl::HeadlessMeshViewer::backgroundColor </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Retrieves the current background color. </p>
+<dl class="section return"><dt>Returns</dt><dd>The current background color. </dd></dl>
+
+</div>
+</div>
 <a id="a04b126fcbd7a0d66e700fed526e9aeef" name="a04b126fcbd7a0d66e700fed526e9aeef"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a04b126fcbd7a0d66e700fed526e9aeef">&#9670;&#160;</a></span>camera()</h2>
 
@@ -506,6 +562,34 @@ template&lt;<a class="el" href="conceptvcl_1_1DrawableObjectConcept.html">vcl::D
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>True if the insertion was successful, false otherwise. </dd></dl>
+
+</div>
+</div>
+<a id="ae35840e03c8323d60a6a5b172c68e861" name="ae35840e03c8323d60a6a5b172c68e861"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae35840e03c8323d60a6a5b172c68e861">&#9670;&#160;</a></span>light()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classvcl_1_1DirectionalLight.html">DirectionalLight</a>&lt; float &gt; vcl::HeadlessMeshViewer::light </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Retrieves the current directional light. </p>
+<dl class="section return"><dt>Returns</dt><dd>The directional light. </dd></dl>
 
 </div>
 </div>
@@ -723,6 +807,151 @@ template&lt;template&lt; typename &gt; typename EditorT&gt; </div>
 
 </div>
 </div>
+<a id="a3f09d225e2ac72dc335d424a48975136" name="a3f09d225e2ac72dc335d424a48975136"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f09d225e2ac72dc335d424a48975136">&#9670;&#160;</a></span>screenshot() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool vcl::HeadlessMeshViewer::screenshot </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>filename</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint</td>          <td class="paramname"><span class="paramname"><em>multiplier</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Requests a screenshot and saves it to a file. Auto-concludes by running the render loop. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">filename</td><td>The filename where the screenshot will be saved. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">multiplier</td><td>The resolution multiplier applied to the canvas. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True if the screenshot was successfully requested, false otherwise. </dd></dl>
+
+</div>
+</div>
+<a id="a7afaf459092b4e8f45c34e0baf5acfa1" name="a7afaf459092b4e8f45c34e0baf5acfa1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7afaf459092b4e8f45c34e0baf5acfa1">&#9670;&#160;</a></span>screenshot() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classvcl_1_1Image.html">vcl::Image</a> vcl::HeadlessMeshViewer::screenshot </td>
+          <td>(</td>
+          <td class="paramtype">uint</td>          <td class="paramname"><span class="paramname"><em>multiplier</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Requests a screenshot and returns it as a <a class="el" href="classvcl_1_1Image.html" title="A class for representing and manipulating 2D images.">vcl::Image</a>. Auto-concludes by running the render loop. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">multiplier</td><td>The resolution multiplier applied to the canvas. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The captured screenshot image (null if the request failed). </dd></dl>
+
+</div>
+</div>
+<a id="a46d06d909a12aa2f51fadd559d83c0a0" name="a46d06d909a12aa2f51fadd559d83c0a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a46d06d909a12aa2f51fadd559d83c0a0">&#9670;&#160;</a></span>screenshot() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool vcl::HeadlessMeshViewer::screenshot </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classvcl_1_1Image.html">vcl::Image</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>image</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint</td>          <td class="paramname"><span class="paramname"><em>multiplier</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Requests a screenshot and saves it to a <a class="el" href="classvcl_1_1Image.html" title="A class for representing and manipulating 2D images.">vcl::Image</a>. Auto-concludes by running the render loop. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">image</td><td>The image where the screenshot will be stored. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">multiplier</td><td>The resolution multiplier applied to the canvas. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True if the screenshot was successfully requested, false otherwise. </dd></dl>
+
+</div>
+</div>
+<a id="a86c0872645e676d2fa2f5e0cf769b0e4" name="a86c0872645e676d2fa2f5e0cf769b0e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86c0872645e676d2fa2f5e0cf769b0e4">&#9670;&#160;</a></span>setBackgroundColor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void vcl::HeadlessMeshViewer::setBackgroundColor </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classvcl_1_1Color.html">Color</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>color</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the background color. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">color</td><td>The new background color. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a362059573c94b1cc471cfbe86e408a20" name="a362059573c94b1cc471cfbe86e408a20"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a362059573c94b1cc471cfbe86e408a20">&#9670;&#160;</a></span>setCamera()</h2>
 
@@ -750,6 +979,72 @@ template&lt;template&lt; typename &gt; typename EditorT&gt; </div>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">c</td><td>The new camera object. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a132e96711104935ccbe34c20d46a5748" name="a132e96711104935ccbe34c20d46a5748"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a132e96711104935ccbe34c20d46a5748">&#9670;&#160;</a></span>setLightDirection()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void vcl::HeadlessMeshViewer::setLightDirection </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group__space__core.html#ga7f7888a90d7d5cd08e78d6ed5068150d">Point3f</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>direction</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the directional light direction. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">direction</td><td>The new light direction vector. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="abf237457a5b8deedc40bb8d277440bf7" name="abf237457a5b8deedc40bb8d277440bf7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf237457a5b8deedc40bb8d277440bf7">&#9670;&#160;</a></span>setPanorama()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void vcl::HeadlessMeshViewer::setPanorama </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>panorama</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the panorama environment map path. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">panorama</td><td>Path to the panorama image file. </td></tr>
   </table>
   </dd>
 </dl>
@@ -883,6 +1178,44 @@ template&lt;template&lt; typename &gt; typename EditorT&gt; </div>
 </div><div class="memdoc">
 
 <p>Rotates the trackball around an arbitrary axis. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">axis</td><td>Rotation axis. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">angleRad</td><td>Rotation angle in radians. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aa6b9b22da97808c08953e43b671a705c" name="aa6b9b22da97808c08953e43b671a705c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa6b9b22da97808c08953e43b671a705c">&#9670;&#160;</a></span>trackballRotateLight()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void vcl::HeadlessMeshViewer::trackballRotateLight </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group__space__core.html#ga7f7888a90d7d5cd08e78d6ed5068150d">Point3f</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>axis</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>angleRad</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Rotates the directional light around an arbitrary axis. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">axis</td><td>Rotation axis. </td></tr>

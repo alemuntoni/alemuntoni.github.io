@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -171,7 +181,7 @@ template&lt;<a class="el" href="group__base.html#ga2ccdc01c2b1b9d73bc34b9cf0aac4
 <div class="line">        First,</div>
 <div class="line">        <span class="keyword">typename</span> <a class="code hl_struct" href="structvcl_1_1comp_1_1ComponentType.html">ComponentType</a>&lt;COMP_ID, <a class="code hl_struct" href="structvcl_1_1TypeWrapper.html">vcl::TypeWrapper</a>&lt;Rest...&gt;&gt;::type&gt;</div>
 <div class="ttc" id="astructvcl_1_1TypeWrapper_html"><div class="ttname"><a href="structvcl_1_1TypeWrapper.html">vcl::TypeWrapper</a></div><div class="ttdoc">A simple structure that wraps a list of variadic templates, without instantiating anything....</div><div class="ttdef"><b>Definition</b> type_wrapper.h:24</div></div>
-<div class="ttc" id="astructvcl_1_1comp_1_1ComponentType_html"><div class="ttname"><a href="structvcl_1_1comp_1_1ComponentType.html">vcl::comp::ComponentType</a></div><div class="ttdoc">Trait to extract the Component type with the given COMP_ID from a TypeWrapper or from an object that ...</div><div class="ttdef"><b>Definition</b> component_predicates.h:186</div></div>
+<div class="ttc" id="astructvcl_1_1comp_1_1ComponentType_html"><div class="ttname"><a href="structvcl_1_1comp_1_1ComponentType.html">vcl::comp::ComponentType</a></div><div class="ttdoc">Trait to extract the Component type with the given COMP_ID from a TypeWrapper or from an object that ...</div><div class="ttdef"><b>Definition</b> component_predicates.h:204</div></div>
 </div><!-- fragment -->
 </div>
 </div>

@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -169,7 +179,7 @@ Public Types</h2></td></tr>
 using&#160;</td><td class="memItemRight" valign="bottom"><b>Components</b> = typename ContainerType::Components</td></tr>
 <tr class="memitem:adbfe75037d5300a529ed25e8933e3105" id="r_adbfe75037d5300a529ed25e8933e3105"><td class="memItemLeft" align="right" valign="top"><a id="adbfe75037d5300a529ed25e8933e3105" name="adbfe75037d5300a529ed25e8933e3105"></a>
 using&#160;</td><td class="memItemRight" valign="bottom"><b>ContainerType</b> = std::remove_cv_t&lt;Container&gt;</td></tr>
-<tr class="memitem:a39f2fb56c381e115ba36952fc83bf2b6" id="r_a39f2fb56c381e115ba36952fc83bf2b6"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a39f2fb56c381e115ba36952fc83bf2b6">ElementType</a></td></tr>
+<tr class="memitem:a1b664bcde5d1aa5bda80d441c7d3e2e5" id="r_a1b664bcde5d1aa5bda80d441c7d3e2e5"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1b664bcde5d1aa5bda80d441c7d3e2e5">ElementType</a></td></tr>
 <tr class="memitem:a6597ed638abb3b219c901cfa617ccdac" id="r_a6597ed638abb3b219c901cfa617ccdac"><td class="memItemLeft" align="right" valign="top"><a id="a6597ed638abb3b219c901cfa617ccdac" name="a6597ed638abb3b219c901cfa617ccdac"></a>
 using&#160;</td><td class="memItemRight" valign="bottom"><b>IndexType</b> = typename ContainerType::IndexType</td></tr>
 <tr class="memitem:ad9be1dfd321fc029b36d0b3341eff1a6" id="r_ad9be1dfd321fc029b36d0b3341eff1a6"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad9be1dfd321fc029b36d0b3341eff1a6">Iterator</a></td></tr>
@@ -181,10 +191,10 @@ Iterator&#160;</td><td class="memItemRight" valign="bottom"><b>begin</b> () cons
 <tr class="memitem:a94144c20596e3b2a1032efff0db8eb5c" id="r_a94144c20596e3b2a1032efff0db8eb5c"><td class="memItemLeft" align="right" valign="top"><a id="a94144c20596e3b2a1032efff0db8eb5c" name="a94144c20596e3b2a1032efff0db8eb5c"></a>
 auto&#160;</td><td class="memItemRight" valign="bottom"><b>colors</b> () const</td></tr>
 <tr class="memdesc:a94144c20596e3b2a1032efff0db8eb5c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a <a class="el" href="classvcl_1_1mesh_1_1ComponentView.html" title="A view over a single component column in an ElementContainer.">ComponentView</a> over the colors of the elements. <br /></td></tr>
-<tr class="memitem:a43447fae31e367469be0eb3dc77dea6a" id="r_a43447fae31e367469be0eb3dc77dea6a"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="group__base.html#ga2ccdc01c2b1b9d73bc34b9cf0aac4cc3">CompId</a> COMP_ID&gt; <br />
-requires comp::HasComponent&lt;COMP_ID, Container&gt; &amp;&amp; (comp::IsAttributeComponent&lt;COMP_ID&gt; || (COMP_ID == CompId::VERTEX_REFERENCES &amp;&amp; comp::HasStaticVertexReferences&lt;Container&gt;))</td></tr>
-<tr class="memitem:a43447fae31e367469be0eb3dc77dea6a template"><td class="memItemLeft" align="right" valign="top">auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a43447fae31e367469be0eb3dc77dea6a">component</a> () const</td></tr>
-<tr class="memdesc:a43447fae31e367469be0eb3dc77dea6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generic access to a <a class="el" href="classvcl_1_1mesh_1_1ComponentView.html" title="A view over a single component column in an ElementContainer.">ComponentView</a> for a specific COMP_ID.  <br /></td></tr>
+<tr class="memitem:a9a8b4dea0cb15d3f5418771a78845239" id="r_a9a8b4dea0cb15d3f5418771a78845239"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="group__base.html#ga2ccdc01c2b1b9d73bc34b9cf0aac4cc3">CompId</a> COMP_ID&gt; <br />
+requires comp::HasComponent&lt;COMP_ID, Container&gt; &amp;&amp; (comp::IsAttributeComponent&lt;COMP_ID&gt; || (COMP_ID == CompId::VERTEX_REFERENCES &amp;&amp; comp::HasStaticVertexReferences&lt;Container&gt;) )</td></tr>
+<tr class="memitem:a9a8b4dea0cb15d3f5418771a78845239 template"><td class="memItemLeft" align="right" valign="top">auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9a8b4dea0cb15d3f5418771a78845239">component</a> () const</td></tr>
+<tr class="memdesc:a9a8b4dea0cb15d3f5418771a78845239"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generic access to a <a class="el" href="classvcl_1_1mesh_1_1ComponentView.html" title="A view over a single component column in an ElementContainer.">ComponentView</a> for a specific COMP_ID.  <br /></td></tr>
 <tr class="memitem:a573b0c27deba626b317426c9e77e0922" id="r_a573b0c27deba626b317426c9e77e0922"><td class="memItemLeft" align="right" valign="top"><a id="a573b0c27deba626b317426c9e77e0922" name="a573b0c27deba626b317426c9e77e0922"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>disableAllOptionalComponents</b> () const</td></tr>
 <tr class="memitem:a1577133e8f2d845c2279f2133481d9d7" id="r_a1577133e8f2d845c2279f2133481d9d7"><td class="memTemplParams" colspan="2"><a id="a1577133e8f2d845c2279f2133481d9d7" name="a1577133e8f2d845c2279f2133481d9d7"></a>
@@ -260,8 +270,8 @@ class vcl::mesh::ElementContainerProxy&lt; Container &gt;</div><p>Proxy view ove
   </dd>
 </dl>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
-<a id="a39f2fb56c381e115ba36952fc83bf2b6" name="a39f2fb56c381e115ba36952fc83bf2b6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a39f2fb56c381e115ba36952fc83bf2b6">&#9670;&#160;</a></span>ElementType</h2>
+<a id="a1b664bcde5d1aa5bda80d441c7d3e2e5" name="a1b664bcde5d1aa5bda80d441c7d3e2e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b664bcde5d1aa5bda80d441c7d3e2e5">&#9670;&#160;</a></span>ElementType</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -274,9 +284,9 @@ template&lt;typename Container&gt; </div>
       </table>
 </div><div class="memdoc">
 <b>Initial value:</b><div class="fragment"><div class="line"> std::conditional_t&lt;</div>
-<div class="line">        std::is_const_v&lt;Container&gt;,</div>
-<div class="line">        <span class="keyword">typename</span> ContainerType::ConstElementType,</div>
-<div class="line">        <span class="keyword">typename</span> ContainerType::ElementType&gt;</div>
+<div class="line">          std::is_const_v&lt;Container&gt;,</div>
+<div class="line">          <span class="keyword">typename</span> ContainerType::ConstElementType,</div>
+<div class="line">          <span class="keyword">typename</span> ContainerType::ElementType&gt;</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -301,8 +311,8 @@ template&lt;typename Container&gt; </div>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a43447fae31e367469be0eb3dc77dea6a" name="a43447fae31e367469be0eb3dc77dea6a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a43447fae31e367469be0eb3dc77dea6a">&#9670;&#160;</a></span>component()</h2>
+<a id="a9a8b4dea0cb15d3f5418771a78845239" name="a9a8b4dea0cb15d3f5418771a78845239"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a8b4dea0cb15d3f5418771a78845239">&#9670;&#160;</a></span>component()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -310,7 +320,7 @@ template&lt;typename Container&gt; </div>
 template&lt;typename Container&gt; </div>
 <div class="memtemplate">
 template&lt;<a class="el" href="group__base.html#ga2ccdc01c2b1b9d73bc34b9cf0aac4cc3">CompId</a> COMP_ID&gt; <br />
-requires comp::HasComponent&lt;COMP_ID, Container&gt; &amp;&amp; (comp::IsAttributeComponent&lt;COMP_ID&gt; || (COMP_ID == CompId::VERTEX_REFERENCES &amp;&amp; comp::HasStaticVertexReferences&lt;Container&gt;))</div>
+requires comp::HasComponent&lt;COMP_ID, Container&gt; &amp;&amp; (comp::IsAttributeComponent&lt;COMP_ID&gt; || (COMP_ID == CompId::VERTEX_REFERENCES &amp;&amp; comp::HasStaticVertexReferences&lt;Container&gt;) )</div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">

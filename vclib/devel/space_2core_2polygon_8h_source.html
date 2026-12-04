@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -269,245 +279,204 @@ $(function(){initNavTree('space_2core_2polygon_8h_source.html','',''); });
 <div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>        std::is_same_v&lt;typename Iterator::value_type, PointT&gt; &amp;&amp;</div>
 <div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>        PointT::DIM == 3)</div>
 <div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>    {</div>
-<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="classvcl_1_1Polygon.html#acdca33790071b2a74bbfd21322fea4dc">begin</a> == <a class="code hl_function" href="classvcl_1_1Polygon.html#ab5b9b737ffdc8048298b0aab0165379a">end</a>) {</div>
-<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>            <span class="keywordflow">return</span> PointT::Zero();</div>
-<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>        }</div>
-<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span> </div>
-<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>        <span class="keyword">const</span> <span class="keyword">auto</span> first = *<a class="code hl_function" href="classvcl_1_1Polygon.html#acdca33790071b2a74bbfd21322fea4dc">begin</a>;</div>
-<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>        <span class="keyword">auto</span>       prev  = first;</div>
-<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>        <span class="keyword">auto</span>       it    = <a class="code hl_function" href="classvcl_1_1Polygon.html#acdca33790071b2a74bbfd21322fea4dc">begin</a>;</div>
-<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>        ++it;</div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>        <span class="comment">// compute the sum of normals for each triplet of consecutive points</span></div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>        PointT sum;</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>        sum.setZero();</div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span> i = <a class="code hl_function" href="classvcl_1_1Polygon.html#acdca33790071b2a74bbfd21322fea4dc">begin</a>; i != <a class="code hl_function" href="classvcl_1_1Polygon.html#ab5b9b737ffdc8048298b0aab0165379a">end</a>; ++i) {</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>            <span class="keyword">auto</span> i1 = i;</div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>            ++i1;</div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>            <span class="keywordflow">if</span> (i1 == <a class="code hl_function" href="classvcl_1_1Polygon.html#ab5b9b737ffdc8048298b0aab0165379a">end</a>)</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>                i1 = <a class="code hl_function" href="classvcl_1_1Polygon.html#acdca33790071b2a74bbfd21322fea4dc">begin</a>;</div>
 <div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span> </div>
-<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>        <span class="keywordflow">if</span> (it == <a class="code hl_function" href="classvcl_1_1Polygon.html#ab5b9b737ffdc8048298b0aab0165379a">end</a>) {</div>
-<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>            <span class="keywordflow">return</span> PointT::Zero();</div>
-<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>        }</div>
-<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span> </div>
-<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>        <span class="keyword">const</span> <span class="keyword">auto</span> second = *it;</div>
-<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>        ++it;</div>
-<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>        <span class="keywordflow">if</span> (it == <a class="code hl_function" href="classvcl_1_1Polygon.html#ab5b9b737ffdc8048298b0aab0165379a">end</a>) {</div>
-<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>            <span class="keywordflow">return</span> PointT::Zero();</div>
-<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>        }</div>
-<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span> </div>
-<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>        <span class="keyword">const</span> <span class="keyword">auto</span> third = *it;</div>
-<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>        ++it;</div>
-<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>        <span class="keywordflow">if</span> (it == <a class="code hl_function" href="classvcl_1_1Polygon.html#ab5b9b737ffdc8048298b0aab0165379a">end</a>) {</div>
-<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>            PointT <a class="code hl_function" href="classvcl_1_1Polygon.html#a1682137a9e9d27da0544591a46e50fd8">normal</a> = (second - first).cross(third - first);</div>
-<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>            <a class="code hl_function" href="classvcl_1_1Polygon.html#a1682137a9e9d27da0544591a46e50fd8">normal</a>.normalize();</div>
-<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>            <span class="keywordflow">return</span> <a class="code hl_function" href="classvcl_1_1Polygon.html#a1682137a9e9d27da0544591a46e50fd8">normal</a>;</div>
-<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>        }</div>
-<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span> </div>
-<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>        <span class="keyword">const</span> <span class="keyword">auto</span> fourth = *it;</div>
-<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>        ++it;</div>
-<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>        <span class="keywordflow">if</span> (it == <a class="code hl_function" href="classvcl_1_1Polygon.html#ab5b9b737ffdc8048298b0aab0165379a">end</a>) {</div>
-<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>            PointT <a class="code hl_function" href="classvcl_1_1Polygon.html#a1682137a9e9d27da0544591a46e50fd8">normal</a> = (third - first).cross(fourth - second);</div>
-<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>            <a class="code hl_function" href="classvcl_1_1Polygon.html#a1682137a9e9d27da0544591a46e50fd8">normal</a>.normalize();</div>
-<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>            <span class="keywordflow">return</span> <a class="code hl_function" href="classvcl_1_1Polygon.html#a1682137a9e9d27da0544591a46e50fd8">normal</a>;</div>
-<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>        }</div>
-<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span> </div>
-<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>        PointT sum;</div>
-<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>        sum.setZero();</div>
-<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span> </div>
-<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>        <span class="keyword">const</span> <span class="keyword">auto</span> addNewellEdge = [&amp;sum](<span class="keyword">const</span> PointT&amp; a, <span class="keyword">const</span> PointT&amp; b) {</div>
-<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>            sum[0] += (a[1] - b[1]) * (a[2] + b[2]);</div>
-<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>            sum[1] += (a[2] - b[2]) * (a[0] + b[0]);</div>
-<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>            sum[2] += (a[0] - b[0]) * (a[1] + b[1]);</div>
-<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>        };</div>
-<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span> </div>
-<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>        addNewellEdge(first, second);</div>
-<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>        addNewellEdge(second, third);</div>
-<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>        addNewellEdge(third, fourth);</div>
-<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span> </div>
-<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>        prev = fourth;</div>
-<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>        <span class="keywordflow">for</span> (; it != <a class="code hl_function" href="classvcl_1_1Polygon.html#ab5b9b737ffdc8048298b0aab0165379a">end</a>; ++it) {</div>
-<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>            <span class="keyword">const</span> <span class="keyword">auto</span> curr = *it;</div>
-<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>            addNewellEdge(prev, curr);</div>
-<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>            prev = curr;</div>
-<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>        }</div>
-<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span> </div>
-<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>        addNewellEdge(prev, first);</div>
-<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span> </div>
-<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>        sum.normalize();</div>
-<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span>        <span class="keywordflow">return</span> sum;</div>
-<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>    }</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>            <span class="keyword">auto</span> i2 = i1;</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>            ++i2;</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>            <span class="keywordflow">if</span> (i2 == <a class="code hl_function" href="classvcl_1_1Polygon.html#ab5b9b737ffdc8048298b0aab0165379a">end</a>)</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>                i2 = <a class="code hl_function" href="classvcl_1_1Polygon.html#acdca33790071b2a74bbfd21322fea4dc">begin</a>;</div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span> </div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>            sum += (*i1 - *i).cross(*i2 - *i);</div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>        }</div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>        sum.normalize();</div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>        <span class="keywordflow">return</span> sum;</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>    }</div>
 </div>
-<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span></div>
-<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>    <span class="keyword">template</span>&lt;Range R&gt;</div>
-<div class="foldopen" id="foldopen00326" data-start="{" data-end="}">
-<div class="line"><a id="l00326" name="l00326"></a><span class="lineno"><a class="line" href="classvcl_1_1Polygon.html#ae92e900f75dd1bd410c61b9c096cd16b">  326</a></span>    <span class="keyword">static</span> PointT <a class="code hl_function" href="classvcl_1_1Polygon.html#ae92e900f75dd1bd410c61b9c096cd16b">normal</a>(R&amp;&amp; range)</div>
-<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>    {</div>
-<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="classvcl_1_1Polygon.html#a1682137a9e9d27da0544591a46e50fd8">normal</a>(std::ranges::begin(range), std::ranges::end(range));</div>
-<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>    }</div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span></div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>    <span class="keyword">template</span>&lt;Range R&gt;</div>
+<div class="foldopen" id="foldopen00285" data-start="{" data-end="}">
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno"><a class="line" href="classvcl_1_1Polygon.html#adc322f975955746080a21ccd29daf06d">  285</a></span>    <span class="keyword">static</span> PointT <a class="code hl_function" href="classvcl_1_1Polygon.html#adc322f975955746080a21ccd29daf06d">normal</a>(R&amp;&amp; range) <span class="keyword">requires</span> (PointT::DIM == 3)</div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>    {</div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="classvcl_1_1Polygon.html#a1682137a9e9d27da0544591a46e50fd8">normal</a>(std::ranges::begin(range), std::ranges::end(range));</div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>    }</div>
 </div>
-<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span></div>
-<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> Iterator&gt;</div>
-<div class="foldopen" id="foldopen00344" data-start="{" data-end="}">
-<div class="line"><a id="l00344" name="l00344"></a><span class="lineno"><a class="line" href="classvcl_1_1Polygon.html#a04b576363d56144188dbd52db6a04da5">  344</a></span>    <span class="keyword">static</span> PointT <a class="code hl_function" href="classvcl_1_1Polygon.html#a04b576363d56144188dbd52db6a04da5">barycenter</a>(<a class="code hl_typedef" href="classvcl_1_1Polygon.html#ac0ea7f48e105c69627c40d6f28a932af">Iterator</a> <a class="code hl_function" href="classvcl_1_1Polygon.html#acdca33790071b2a74bbfd21322fea4dc">begin</a>, <a class="code hl_typedef" href="classvcl_1_1Polygon.html#ac0ea7f48e105c69627c40d6f28a932af">Iterator</a> <a class="code hl_function" href="classvcl_1_1Polygon.html#ab5b9b737ffdc8048298b0aab0165379a">end</a>)</div>
-<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>        <span class="keyword">requires</span> (std::is_same_v&lt;typename Iterator::value_type, PointT&gt;)</div>
-<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>    {</div>
-<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>        PointT bar;</div>
-<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>        bar.setZero();</div>
-<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span> </div>
-<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>        uint cnt = 0;</div>
-<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>        <span class="keywordflow">for</span> (; <a class="code hl_function" href="classvcl_1_1Polygon.html#acdca33790071b2a74bbfd21322fea4dc">begin</a> != <a class="code hl_function" href="classvcl_1_1Polygon.html#ab5b9b737ffdc8048298b0aab0165379a">end</a>; ++<a class="code hl_function" href="classvcl_1_1Polygon.html#acdca33790071b2a74bbfd21322fea4dc">begin</a>) {</div>
-<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>            bar += *<a class="code hl_function" href="classvcl_1_1Polygon.html#acdca33790071b2a74bbfd21322fea4dc">begin</a>;</div>
-<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>            ++cnt;</div>
-<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>        }</div>
-<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span> </div>
-<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>        assert(cnt);</div>
-<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span> </div>
-<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>        <span class="keywordflow">return</span> bar / cnt;</div>
-<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>    }</div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span></div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> Iterator&gt;</div>
+<div class="foldopen" id="foldopen00303" data-start="{" data-end="}">
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno"><a class="line" href="classvcl_1_1Polygon.html#a04b576363d56144188dbd52db6a04da5">  303</a></span>    <span class="keyword">static</span> PointT <a class="code hl_function" href="classvcl_1_1Polygon.html#a04b576363d56144188dbd52db6a04da5">barycenter</a>(<a class="code hl_typedef" href="classvcl_1_1Polygon.html#ac0ea7f48e105c69627c40d6f28a932af">Iterator</a> <a class="code hl_function" href="classvcl_1_1Polygon.html#acdca33790071b2a74bbfd21322fea4dc">begin</a>, <a class="code hl_typedef" href="classvcl_1_1Polygon.html#ac0ea7f48e105c69627c40d6f28a932af">Iterator</a> <a class="code hl_function" href="classvcl_1_1Polygon.html#ab5b9b737ffdc8048298b0aab0165379a">end</a>)</div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>        <span class="keyword">requires</span> (std::is_same_v&lt;typename Iterator::value_type, PointT&gt;)</div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>    {</div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>        PointT bar;</div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>        bar.setZero();</div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span> </div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>        uint cnt = 0;</div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>        <span class="keywordflow">for</span> (; <a class="code hl_function" href="classvcl_1_1Polygon.html#acdca33790071b2a74bbfd21322fea4dc">begin</a> != <a class="code hl_function" href="classvcl_1_1Polygon.html#ab5b9b737ffdc8048298b0aab0165379a">end</a>; ++<a class="code hl_function" href="classvcl_1_1Polygon.html#acdca33790071b2a74bbfd21322fea4dc">begin</a>) {</div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>            bar += *<a class="code hl_function" href="classvcl_1_1Polygon.html#acdca33790071b2a74bbfd21322fea4dc">begin</a>;</div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>            ++cnt;</div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>        }</div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span> </div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span>        assert(cnt);</div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span> </div>
+<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>        <span class="keywordflow">return</span> bar / cnt;</div>
+<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span>    }</div>
 </div>
-<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span></div>
-<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span>    <span class="keyword">template</span>&lt;Range R&gt;</div>
-<div class="foldopen" id="foldopen00369" data-start="{" data-end="}">
-<div class="line"><a id="l00369" name="l00369"></a><span class="lineno"><a class="line" href="classvcl_1_1Polygon.html#a40280e658f93d9c97fd334c8f1e14fa2">  369</a></span>    <span class="keyword">static</span> PointT <a class="code hl_function" href="classvcl_1_1Polygon.html#a40280e658f93d9c97fd334c8f1e14fa2">barycenter</a>(R&amp;&amp; range)</div>
-<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span>    {</div>
-<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="classvcl_1_1Polygon.html#a78df2129a24b0d596ba49d4ec6b1d307">barycenter</a>(std::ranges::begin(range), std::ranges::end(range));</div>
-<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span>    }</div>
+<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span></div>
+<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>    <span class="keyword">template</span>&lt;Range R&gt;</div>
+<div class="foldopen" id="foldopen00328" data-start="{" data-end="}">
+<div class="line"><a id="l00328" name="l00328"></a><span class="lineno"><a class="line" href="classvcl_1_1Polygon.html#a40280e658f93d9c97fd334c8f1e14fa2">  328</a></span>    <span class="keyword">static</span> PointT <a class="code hl_function" href="classvcl_1_1Polygon.html#a40280e658f93d9c97fd334c8f1e14fa2">barycenter</a>(R&amp;&amp; range)</div>
+<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>    {</div>
+<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="classvcl_1_1Polygon.html#a78df2129a24b0d596ba49d4ec6b1d307">barycenter</a>(std::ranges::begin(range), std::ranges::end(range));</div>
+<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>    }</div>
 </div>
-<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span></div>
-<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> Iterator, <span class="keyword">typename</span> WIterator&gt;</div>
-<div class="foldopen" id="foldopen00392" data-start="{" data-end="}">
-<div class="line"><a id="l00392" name="l00392"></a><span class="lineno"><a class="line" href="classvcl_1_1Polygon.html#a158d3e8bc83bf7d7a16c96ab34e41cd5">  392</a></span>    <span class="keyword">static</span> PointT <a class="code hl_function" href="classvcl_1_1Polygon.html#a158d3e8bc83bf7d7a16c96ab34e41cd5">weightedBarycenter</a>(</div>
-<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span>        <a class="code hl_typedef" href="classvcl_1_1Polygon.html#ac0ea7f48e105c69627c40d6f28a932af">Iterator</a>  <a class="code hl_function" href="classvcl_1_1Polygon.html#acdca33790071b2a74bbfd21322fea4dc">begin</a>,</div>
-<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span>        <a class="code hl_typedef" href="classvcl_1_1Polygon.html#ac0ea7f48e105c69627c40d6f28a932af">Iterator</a>  <a class="code hl_function" href="classvcl_1_1Polygon.html#ab5b9b737ffdc8048298b0aab0165379a">end</a>,</div>
-<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span>        WIterator wBegin)</div>
-<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span>        <span class="keyword">requires</span> (std::is_same_v&lt;typename Iterator::value_type, PointT&gt;)</div>
-<div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span>    {</div>
-<div class="line"><a id="l00398" name="l00398"></a><span class="lineno">  398</span>        <span class="keyword">using </span><a class="code hl_typedef" href="classvcl_1_1Polygon.html#a4245c311368314026faf3c717658dd0d">ScalarType</a> = WIterator::value_type;</div>
-<div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span> </div>
-<div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span>        PointT bar;</div>
-<div class="line"><a id="l00401" name="l00401"></a><span class="lineno">  401</span>        bar.setZero();</div>
-<div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span>        <a class="code hl_typedef" href="classvcl_1_1Polygon.html#a4245c311368314026faf3c717658dd0d">ScalarType</a> wSum = 0;</div>
-<div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span> </div>
-<div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span>        <span class="keywordflow">for</span> (; <a class="code hl_function" href="classvcl_1_1Polygon.html#acdca33790071b2a74bbfd21322fea4dc">begin</a> != <a class="code hl_function" href="classvcl_1_1Polygon.html#ab5b9b737ffdc8048298b0aab0165379a">end</a>; ++<a class="code hl_function" href="classvcl_1_1Polygon.html#acdca33790071b2a74bbfd21322fea4dc">begin</a>, ++wBegin) {</div>
-<div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span>            bar += *<a class="code hl_function" href="classvcl_1_1Polygon.html#acdca33790071b2a74bbfd21322fea4dc">begin</a> * *wBegin;</div>
-<div class="line"><a id="l00406" name="l00406"></a><span class="lineno">  406</span>            wSum += *wBegin;</div>
-<div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span>        }</div>
-<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span> </div>
-<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span>        <span class="keywordflow">return</span> bar / wSum;</div>
-<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span>    }</div>
+<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span></div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> Iterator, <span class="keyword">typename</span> WIterator&gt;</div>
+<div class="foldopen" id="foldopen00351" data-start="{" data-end="}">
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno"><a class="line" href="classvcl_1_1Polygon.html#a158d3e8bc83bf7d7a16c96ab34e41cd5">  351</a></span>    <span class="keyword">static</span> PointT <a class="code hl_function" href="classvcl_1_1Polygon.html#a158d3e8bc83bf7d7a16c96ab34e41cd5">weightedBarycenter</a>(</div>
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>        <a class="code hl_typedef" href="classvcl_1_1Polygon.html#ac0ea7f48e105c69627c40d6f28a932af">Iterator</a>  <a class="code hl_function" href="classvcl_1_1Polygon.html#acdca33790071b2a74bbfd21322fea4dc">begin</a>,</div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>        <a class="code hl_typedef" href="classvcl_1_1Polygon.html#ac0ea7f48e105c69627c40d6f28a932af">Iterator</a>  <a class="code hl_function" href="classvcl_1_1Polygon.html#ab5b9b737ffdc8048298b0aab0165379a">end</a>,</div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>        WIterator wBegin)</div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>        <span class="keyword">requires</span> (std::is_same_v&lt;typename Iterator::value_type, PointT&gt;)</div>
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>    {</div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>        <span class="keyword">using </span><a class="code hl_typedef" href="classvcl_1_1Polygon.html#a4245c311368314026faf3c717658dd0d">ScalarType</a> = WIterator::value_type;</div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span> </div>
+<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>        PointT bar;</div>
+<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>        bar.setZero();</div>
+<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>        <a class="code hl_typedef" href="classvcl_1_1Polygon.html#a4245c311368314026faf3c717658dd0d">ScalarType</a> wSum = 0;</div>
+<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span> </div>
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>        <span class="keywordflow">for</span> (; <a class="code hl_function" href="classvcl_1_1Polygon.html#acdca33790071b2a74bbfd21322fea4dc">begin</a> != <a class="code hl_function" href="classvcl_1_1Polygon.html#ab5b9b737ffdc8048298b0aab0165379a">end</a>; ++<a class="code hl_function" href="classvcl_1_1Polygon.html#acdca33790071b2a74bbfd21322fea4dc">begin</a>, ++wBegin) {</div>
+<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>            bar += *<a class="code hl_function" href="classvcl_1_1Polygon.html#acdca33790071b2a74bbfd21322fea4dc">begin</a> * *wBegin;</div>
+<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>            wSum += *wBegin;</div>
+<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>        }</div>
+<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span> </div>
+<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span>        <span class="keywordflow">return</span> bar / wSum;</div>
+<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span>    }</div>
 </div>
-<div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span></div>
-<div class="line"><a id="l00421" name="l00421"></a><span class="lineno">  421</span>    <span class="keyword">template</span>&lt;Range Rp, Range Rw&gt;</div>
-<div class="foldopen" id="foldopen00422" data-start="{" data-end="}">
-<div class="line"><a id="l00422" name="l00422"></a><span class="lineno"><a class="line" href="classvcl_1_1Polygon.html#a35254874a269ff6492e9ee03344e1c42">  422</a></span>    <span class="keyword">static</span> PointT <a class="code hl_function" href="classvcl_1_1Polygon.html#a35254874a269ff6492e9ee03344e1c42">weightedBarycenter</a>(Rp&amp;&amp; rPolygon, Rw&amp;&amp; rWeights)</div>
-<div class="line"><a id="l00423" name="l00423"></a><span class="lineno">  423</span>    {</div>
-<div class="line"><a id="l00424" name="l00424"></a><span class="lineno">  424</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="classvcl_1_1Polygon.html#a0bc895ea5b18a2811890d94f291ead91">weightedBarycenter</a>(</div>
-<div class="line"><a id="l00425" name="l00425"></a><span class="lineno">  425</span>            std::ranges::begin(rPolygon),</div>
-<div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span>            std::ranges::end(rPolygon),</div>
-<div class="line"><a id="l00427" name="l00427"></a><span class="lineno">  427</span>            std::ranges::begin(rWeights));</div>
-<div class="line"><a id="l00428" name="l00428"></a><span class="lineno">  428</span>    }</div>
+<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span></div>
+<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span>    <span class="keyword">template</span>&lt;Range Rp, Range Rw&gt;</div>
+<div class="foldopen" id="foldopen00381" data-start="{" data-end="}">
+<div class="line"><a id="l00381" name="l00381"></a><span class="lineno"><a class="line" href="classvcl_1_1Polygon.html#a35254874a269ff6492e9ee03344e1c42">  381</a></span>    <span class="keyword">static</span> PointT <a class="code hl_function" href="classvcl_1_1Polygon.html#a35254874a269ff6492e9ee03344e1c42">weightedBarycenter</a>(Rp&amp;&amp; rPolygon, Rw&amp;&amp; rWeights)</div>
+<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span>    {</div>
+<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="classvcl_1_1Polygon.html#a0bc895ea5b18a2811890d94f291ead91">weightedBarycenter</a>(</div>
+<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span>            std::ranges::begin(rPolygon),</div>
+<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span>            std::ranges::end(rPolygon),</div>
+<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span>            std::ranges::begin(rWeights));</div>
+<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span>    }</div>
 </div>
-<div class="line"><a id="l00429" name="l00429"></a><span class="lineno">  429</span></div>
-<div class="line"><a id="l00449" name="l00449"></a><span class="lineno">  449</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> Iterator&gt;</div>
-<div class="foldopen" id="foldopen00450" data-start="{" data-end="}">
-<div class="line"><a id="l00450" name="l00450"></a><span class="lineno"><a class="line" href="classvcl_1_1Polygon.html#abd33f3286b47237e1ca42da5eb07daa9">  450</a></span>    <span class="keyword">static</span> <a class="code hl_typedef" href="classvcl_1_1Polygon.html#a4245c311368314026faf3c717658dd0d">ScalarType</a> <a class="code hl_function" href="classvcl_1_1Polygon.html#abd33f3286b47237e1ca42da5eb07daa9">perimeter</a>(<a class="code hl_typedef" href="classvcl_1_1Polygon.html#ac0ea7f48e105c69627c40d6f28a932af">Iterator</a> <a class="code hl_function" href="classvcl_1_1Polygon.html#acdca33790071b2a74bbfd21322fea4dc">begin</a>, <a class="code hl_typedef" href="classvcl_1_1Polygon.html#ac0ea7f48e105c69627c40d6f28a932af">Iterator</a> <a class="code hl_function" href="classvcl_1_1Polygon.html#ab5b9b737ffdc8048298b0aab0165379a">end</a>)</div>
-<div class="line"><a id="l00451" name="l00451"></a><span class="lineno">  451</span>        <span class="keyword">requires</span> (std::is_same_v&lt;typename Iterator::value_type, PointT&gt;)</div>
-<div class="line"><a id="l00452" name="l00452"></a><span class="lineno">  452</span>    {</div>
-<div class="line"><a id="l00453" name="l00453"></a><span class="lineno">  453</span>        <span class="keyword">using </span>Scalar = PointType::ScalarType;</div>
-<div class="line"><a id="l00454" name="l00454"></a><span class="lineno">  454</span> </div>
-<div class="line"><a id="l00455" name="l00455"></a><span class="lineno">  455</span>        Scalar per = 0;</div>
-<div class="line"><a id="l00456" name="l00456"></a><span class="lineno">  456</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span> i = <a class="code hl_function" href="classvcl_1_1Polygon.html#acdca33790071b2a74bbfd21322fea4dc">begin</a>; i != <a class="code hl_function" href="classvcl_1_1Polygon.html#ab5b9b737ffdc8048298b0aab0165379a">end</a>; ++i) {</div>
-<div class="line"><a id="l00457" name="l00457"></a><span class="lineno">  457</span>            <span class="keyword">const</span> PointT&amp; p0 = *i;</div>
-<div class="line"><a id="l00458" name="l00458"></a><span class="lineno">  458</span>            <span class="keyword">auto</span>          i1 = i;</div>
-<div class="line"><a id="l00459" name="l00459"></a><span class="lineno">  459</span>            ++i1;</div>
-<div class="line"><a id="l00460" name="l00460"></a><span class="lineno">  460</span>            <span class="keywordflow">if</span> (i1 == <a class="code hl_function" href="classvcl_1_1Polygon.html#ab5b9b737ffdc8048298b0aab0165379a">end</a>)</div>
-<div class="line"><a id="l00461" name="l00461"></a><span class="lineno">  461</span>                i1 = <a class="code hl_function" href="classvcl_1_1Polygon.html#acdca33790071b2a74bbfd21322fea4dc">begin</a>;</div>
-<div class="line"><a id="l00462" name="l00462"></a><span class="lineno">  462</span>            <span class="keyword">const</span> PointT&amp; p1 = *i1;</div>
-<div class="line"><a id="l00463" name="l00463"></a><span class="lineno">  463</span>            per += p0.dist(p1);</div>
-<div class="line"><a id="l00464" name="l00464"></a><span class="lineno">  464</span>        }</div>
-<div class="line"><a id="l00465" name="l00465"></a><span class="lineno">  465</span>        <span class="keywordflow">return</span> per;</div>
-<div class="line"><a id="l00466" name="l00466"></a><span class="lineno">  466</span>    }</div>
+<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span></div>
+<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> Iterator&gt;</div>
+<div class="foldopen" id="foldopen00409" data-start="{" data-end="}">
+<div class="line"><a id="l00409" name="l00409"></a><span class="lineno"><a class="line" href="classvcl_1_1Polygon.html#abd33f3286b47237e1ca42da5eb07daa9">  409</a></span>    <span class="keyword">static</span> <a class="code hl_typedef" href="classvcl_1_1Polygon.html#a4245c311368314026faf3c717658dd0d">ScalarType</a> <a class="code hl_function" href="classvcl_1_1Polygon.html#abd33f3286b47237e1ca42da5eb07daa9">perimeter</a>(<a class="code hl_typedef" href="classvcl_1_1Polygon.html#ac0ea7f48e105c69627c40d6f28a932af">Iterator</a> <a class="code hl_function" href="classvcl_1_1Polygon.html#acdca33790071b2a74bbfd21322fea4dc">begin</a>, <a class="code hl_typedef" href="classvcl_1_1Polygon.html#ac0ea7f48e105c69627c40d6f28a932af">Iterator</a> <a class="code hl_function" href="classvcl_1_1Polygon.html#ab5b9b737ffdc8048298b0aab0165379a">end</a>)</div>
+<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span>        <span class="keyword">requires</span> (std::is_same_v&lt;typename Iterator::value_type, PointT&gt;)</div>
+<div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span>    {</div>
+<div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span>        <span class="keyword">using </span>Scalar = PointType::ScalarType;</div>
+<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span> </div>
+<div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span>        Scalar per = 0;</div>
+<div class="line"><a id="l00415" name="l00415"></a><span class="lineno">  415</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span> i = <a class="code hl_function" href="classvcl_1_1Polygon.html#acdca33790071b2a74bbfd21322fea4dc">begin</a>; i != <a class="code hl_function" href="classvcl_1_1Polygon.html#ab5b9b737ffdc8048298b0aab0165379a">end</a>; ++i) {</div>
+<div class="line"><a id="l00416" name="l00416"></a><span class="lineno">  416</span>            <span class="keyword">const</span> PointT&amp; p0 = *i;</div>
+<div class="line"><a id="l00417" name="l00417"></a><span class="lineno">  417</span>            <span class="keyword">auto</span>          i1 = i;</div>
+<div class="line"><a id="l00418" name="l00418"></a><span class="lineno">  418</span>            ++i1;</div>
+<div class="line"><a id="l00419" name="l00419"></a><span class="lineno">  419</span>            <span class="keywordflow">if</span> (i1 == <a class="code hl_function" href="classvcl_1_1Polygon.html#ab5b9b737ffdc8048298b0aab0165379a">end</a>)</div>
+<div class="line"><a id="l00420" name="l00420"></a><span class="lineno">  420</span>                i1 = <a class="code hl_function" href="classvcl_1_1Polygon.html#acdca33790071b2a74bbfd21322fea4dc">begin</a>;</div>
+<div class="line"><a id="l00421" name="l00421"></a><span class="lineno">  421</span>            <span class="keyword">const</span> PointT&amp; p1 = *i1;</div>
+<div class="line"><a id="l00422" name="l00422"></a><span class="lineno">  422</span>            per += p0.dist(p1);</div>
+<div class="line"><a id="l00423" name="l00423"></a><span class="lineno">  423</span>        }</div>
+<div class="line"><a id="l00424" name="l00424"></a><span class="lineno">  424</span>        <span class="keywordflow">return</span> per;</div>
+<div class="line"><a id="l00425" name="l00425"></a><span class="lineno">  425</span>    }</div>
 </div>
-<div class="line"><a id="l00467" name="l00467"></a><span class="lineno">  467</span></div>
-<div class="line"><a id="l00475" name="l00475"></a><span class="lineno">  475</span>    <span class="keyword">template</span>&lt;Range R&gt;</div>
-<div class="foldopen" id="foldopen00476" data-start="{" data-end="}">
-<div class="line"><a id="l00476" name="l00476"></a><span class="lineno"><a class="line" href="classvcl_1_1Polygon.html#a11dbf16c9623beba55324bc4fa980674">  476</a></span>    <span class="keyword">static</span> <a class="code hl_typedef" href="classvcl_1_1Polygon.html#a4245c311368314026faf3c717658dd0d">ScalarType</a> <a class="code hl_function" href="classvcl_1_1Polygon.html#a11dbf16c9623beba55324bc4fa980674">perimeter</a>(R&amp;&amp; range)</div>
-<div class="line"><a id="l00477" name="l00477"></a><span class="lineno">  477</span>    {</div>
-<div class="line"><a id="l00478" name="l00478"></a><span class="lineno">  478</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="classvcl_1_1Polygon.html#aad184b1c19a28174f0aa002c52f191c3">perimeter</a>(std::ranges::begin(range), std::ranges::end(range));</div>
-<div class="line"><a id="l00479" name="l00479"></a><span class="lineno">  479</span>    }</div>
+<div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span></div>
+<div class="line"><a id="l00434" name="l00434"></a><span class="lineno">  434</span>    <span class="keyword">template</span>&lt;Range R&gt;</div>
+<div class="foldopen" id="foldopen00435" data-start="{" data-end="}">
+<div class="line"><a id="l00435" name="l00435"></a><span class="lineno"><a class="line" href="classvcl_1_1Polygon.html#a11dbf16c9623beba55324bc4fa980674">  435</a></span>    <span class="keyword">static</span> <a class="code hl_typedef" href="classvcl_1_1Polygon.html#a4245c311368314026faf3c717658dd0d">ScalarType</a> <a class="code hl_function" href="classvcl_1_1Polygon.html#a11dbf16c9623beba55324bc4fa980674">perimeter</a>(R&amp;&amp; range)</div>
+<div class="line"><a id="l00436" name="l00436"></a><span class="lineno">  436</span>    {</div>
+<div class="line"><a id="l00437" name="l00437"></a><span class="lineno">  437</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="classvcl_1_1Polygon.html#aad184b1c19a28174f0aa002c52f191c3">perimeter</a>(std::ranges::begin(range), std::ranges::end(range));</div>
+<div class="line"><a id="l00438" name="l00438"></a><span class="lineno">  438</span>    }</div>
 </div>
-<div class="line"><a id="l00480" name="l00480"></a><span class="lineno">  480</span></div>
-<div class="line"><a id="l00497" name="l00497"></a><span class="lineno">  497</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> Iterator&gt;</div>
-<div class="foldopen" id="foldopen00498" data-start="{" data-end="}">
-<div class="line"><a id="l00498" name="l00498"></a><span class="lineno"><a class="line" href="classvcl_1_1Polygon.html#a3839929a3d13beb958707cea2590eb2e">  498</a></span>    <span class="keyword">static</span> <a class="code hl_typedef" href="classvcl_1_1Polygon.html#a4245c311368314026faf3c717658dd0d">ScalarType</a> <a class="code hl_function" href="classvcl_1_1Polygon.html#a3839929a3d13beb958707cea2590eb2e">area</a>(<a class="code hl_typedef" href="classvcl_1_1Polygon.html#ac0ea7f48e105c69627c40d6f28a932af">Iterator</a> <a class="code hl_function" href="classvcl_1_1Polygon.html#acdca33790071b2a74bbfd21322fea4dc">begin</a>, <a class="code hl_typedef" href="classvcl_1_1Polygon.html#ac0ea7f48e105c69627c40d6f28a932af">Iterator</a> <a class="code hl_function" href="classvcl_1_1Polygon.html#ab5b9b737ffdc8048298b0aab0165379a">end</a>)</div>
-<div class="line"><a id="l00499" name="l00499"></a><span class="lineno">  499</span>        <span class="keyword">requires</span> (std::is_same_v&lt;typename Iterator::value_type, PointT&gt;)</div>
-<div class="line"><a id="l00500" name="l00500"></a><span class="lineno">  500</span>    {</div>
-<div class="line"><a id="l00501" name="l00501"></a><span class="lineno">  501</span>        <span class="keyword">using </span>Scalar = PointType::ScalarType;</div>
-<div class="line"><a id="l00502" name="l00502"></a><span class="lineno">  502</span> </div>
-<div class="line"><a id="l00503" name="l00503"></a><span class="lineno">  503</span>        <a class="code hl_typedef" href="classvcl_1_1Polygon.html#a848028ffd06ddd245c1b83e07909e490">PointType</a> bar  = <a class="code hl_function" href="classvcl_1_1Polygon.html#a78df2129a24b0d596ba49d4ec6b1d307">barycenter</a>(<a class="code hl_function" href="classvcl_1_1Polygon.html#acdca33790071b2a74bbfd21322fea4dc">begin</a>, <a class="code hl_function" href="classvcl_1_1Polygon.html#ab5b9b737ffdc8048298b0aab0165379a">end</a>);</div>
-<div class="line"><a id="l00504" name="l00504"></a><span class="lineno">  504</span>        Scalar    <a class="code hl_function" href="classvcl_1_1Polygon.html#a8ccca4d884d5b4e4d70a7cf2debc87e8">area</a> = 0;</div>
-<div class="line"><a id="l00505" name="l00505"></a><span class="lineno">  505</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span> i = <a class="code hl_function" href="classvcl_1_1Polygon.html#acdca33790071b2a74bbfd21322fea4dc">begin</a>; i != <a class="code hl_function" href="classvcl_1_1Polygon.html#ab5b9b737ffdc8048298b0aab0165379a">end</a>; ++i) {</div>
-<div class="line"><a id="l00506" name="l00506"></a><span class="lineno">  506</span>            <span class="keyword">const</span> PointT&amp; p0 = *i;</div>
-<div class="line"><a id="l00507" name="l00507"></a><span class="lineno">  507</span>            <span class="keyword">auto</span>          i1 = i;</div>
-<div class="line"><a id="l00508" name="l00508"></a><span class="lineno">  508</span>            ++i1;</div>
-<div class="line"><a id="l00509" name="l00509"></a><span class="lineno">  509</span>            <span class="keywordflow">if</span> (i1 == <a class="code hl_function" href="classvcl_1_1Polygon.html#ab5b9b737ffdc8048298b0aab0165379a">end</a>)</div>
-<div class="line"><a id="l00510" name="l00510"></a><span class="lineno">  510</span>                i1 = <a class="code hl_function" href="classvcl_1_1Polygon.html#acdca33790071b2a74bbfd21322fea4dc">begin</a>;</div>
-<div class="line"><a id="l00511" name="l00511"></a><span class="lineno">  511</span>            <span class="keyword">const</span> PointT&amp; p1 = *i1;</div>
-<div class="line"><a id="l00512" name="l00512"></a><span class="lineno">  512</span> </div>
-<div class="line"><a id="l00513" name="l00513"></a><span class="lineno">  513</span>            <a class="code hl_function" href="classvcl_1_1Polygon.html#a8ccca4d884d5b4e4d70a7cf2debc87e8">area</a> += <a class="code hl_function" href="classvcl_1_1Triangle.html#a0170ec5bd9c19bca717743e7617f05e4">Triangle&lt;PointT&gt;::area</a>(p0, p1, bar);</div>
-<div class="line"><a id="l00514" name="l00514"></a><span class="lineno">  514</span>        }</div>
-<div class="line"><a id="l00515" name="l00515"></a><span class="lineno">  515</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="classvcl_1_1Polygon.html#a8ccca4d884d5b4e4d70a7cf2debc87e8">area</a>;</div>
-<div class="line"><a id="l00516" name="l00516"></a><span class="lineno">  516</span>    }</div>
+<div class="line"><a id="l00439" name="l00439"></a><span class="lineno">  439</span></div>
+<div class="line"><a id="l00456" name="l00456"></a><span class="lineno">  456</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> Iterator&gt;</div>
+<div class="foldopen" id="foldopen00457" data-start="{" data-end="}">
+<div class="line"><a id="l00457" name="l00457"></a><span class="lineno"><a class="line" href="classvcl_1_1Polygon.html#a3839929a3d13beb958707cea2590eb2e">  457</a></span>    <span class="keyword">static</span> <a class="code hl_typedef" href="classvcl_1_1Polygon.html#a4245c311368314026faf3c717658dd0d">ScalarType</a> <a class="code hl_function" href="classvcl_1_1Polygon.html#a3839929a3d13beb958707cea2590eb2e">area</a>(<a class="code hl_typedef" href="classvcl_1_1Polygon.html#ac0ea7f48e105c69627c40d6f28a932af">Iterator</a> <a class="code hl_function" href="classvcl_1_1Polygon.html#acdca33790071b2a74bbfd21322fea4dc">begin</a>, <a class="code hl_typedef" href="classvcl_1_1Polygon.html#ac0ea7f48e105c69627c40d6f28a932af">Iterator</a> <a class="code hl_function" href="classvcl_1_1Polygon.html#ab5b9b737ffdc8048298b0aab0165379a">end</a>)</div>
+<div class="line"><a id="l00458" name="l00458"></a><span class="lineno">  458</span>        <span class="keyword">requires</span> (std::is_same_v&lt;typename Iterator::value_type, PointT&gt;)</div>
+<div class="line"><a id="l00459" name="l00459"></a><span class="lineno">  459</span>    {</div>
+<div class="line"><a id="l00460" name="l00460"></a><span class="lineno">  460</span>        <span class="keyword">using </span>Scalar = PointType::ScalarType;</div>
+<div class="line"><a id="l00461" name="l00461"></a><span class="lineno">  461</span> </div>
+<div class="line"><a id="l00462" name="l00462"></a><span class="lineno">  462</span>        <a class="code hl_typedef" href="classvcl_1_1Polygon.html#a848028ffd06ddd245c1b83e07909e490">PointType</a> bar  = <a class="code hl_function" href="classvcl_1_1Polygon.html#a78df2129a24b0d596ba49d4ec6b1d307">barycenter</a>(<a class="code hl_function" href="classvcl_1_1Polygon.html#acdca33790071b2a74bbfd21322fea4dc">begin</a>, <a class="code hl_function" href="classvcl_1_1Polygon.html#ab5b9b737ffdc8048298b0aab0165379a">end</a>);</div>
+<div class="line"><a id="l00463" name="l00463"></a><span class="lineno">  463</span>        Scalar    <a class="code hl_function" href="classvcl_1_1Polygon.html#a8ccca4d884d5b4e4d70a7cf2debc87e8">area</a> = 0;</div>
+<div class="line"><a id="l00464" name="l00464"></a><span class="lineno">  464</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span> i = <a class="code hl_function" href="classvcl_1_1Polygon.html#acdca33790071b2a74bbfd21322fea4dc">begin</a>; i != <a class="code hl_function" href="classvcl_1_1Polygon.html#ab5b9b737ffdc8048298b0aab0165379a">end</a>; ++i) {</div>
+<div class="line"><a id="l00465" name="l00465"></a><span class="lineno">  465</span>            <span class="keyword">const</span> PointT&amp; p0 = *i;</div>
+<div class="line"><a id="l00466" name="l00466"></a><span class="lineno">  466</span>            <span class="keyword">auto</span>          i1 = i;</div>
+<div class="line"><a id="l00467" name="l00467"></a><span class="lineno">  467</span>            ++i1;</div>
+<div class="line"><a id="l00468" name="l00468"></a><span class="lineno">  468</span>            <span class="keywordflow">if</span> (i1 == <a class="code hl_function" href="classvcl_1_1Polygon.html#ab5b9b737ffdc8048298b0aab0165379a">end</a>)</div>
+<div class="line"><a id="l00469" name="l00469"></a><span class="lineno">  469</span>                i1 = <a class="code hl_function" href="classvcl_1_1Polygon.html#acdca33790071b2a74bbfd21322fea4dc">begin</a>;</div>
+<div class="line"><a id="l00470" name="l00470"></a><span class="lineno">  470</span>            <span class="keyword">const</span> PointT&amp; p1 = *i1;</div>
+<div class="line"><a id="l00471" name="l00471"></a><span class="lineno">  471</span> </div>
+<div class="line"><a id="l00472" name="l00472"></a><span class="lineno">  472</span>            <a class="code hl_function" href="classvcl_1_1Polygon.html#a8ccca4d884d5b4e4d70a7cf2debc87e8">area</a> += <a class="code hl_function" href="classvcl_1_1Triangle.html#a0170ec5bd9c19bca717743e7617f05e4">Triangle&lt;PointT&gt;::area</a>(p0, p1, bar);</div>
+<div class="line"><a id="l00473" name="l00473"></a><span class="lineno">  473</span>        }</div>
+<div class="line"><a id="l00474" name="l00474"></a><span class="lineno">  474</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="classvcl_1_1Polygon.html#a8ccca4d884d5b4e4d70a7cf2debc87e8">area</a>;</div>
+<div class="line"><a id="l00475" name="l00475"></a><span class="lineno">  475</span>    }</div>
 </div>
-<div class="line"><a id="l00517" name="l00517"></a><span class="lineno">  517</span></div>
-<div class="line"><a id="l00525" name="l00525"></a><span class="lineno">  525</span>    <span class="keyword">template</span>&lt;Range R&gt;</div>
-<div class="foldopen" id="foldopen00526" data-start="{" data-end="}">
-<div class="line"><a id="l00526" name="l00526"></a><span class="lineno"><a class="line" href="classvcl_1_1Polygon.html#ad57560e117e6c027169dee1967691b5c">  526</a></span>    <span class="keyword">static</span> <a class="code hl_typedef" href="classvcl_1_1Polygon.html#a4245c311368314026faf3c717658dd0d">ScalarType</a> <a class="code hl_function" href="classvcl_1_1Polygon.html#ad57560e117e6c027169dee1967691b5c">area</a>(R&amp;&amp; range)</div>
-<div class="line"><a id="l00527" name="l00527"></a><span class="lineno">  527</span>    {</div>
-<div class="line"><a id="l00528" name="l00528"></a><span class="lineno">  528</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="classvcl_1_1Polygon.html#a8ccca4d884d5b4e4d70a7cf2debc87e8">area</a>(std::ranges::begin(range), std::ranges::end(range));</div>
-<div class="line"><a id="l00529" name="l00529"></a><span class="lineno">  529</span>    }</div>
+<div class="line"><a id="l00476" name="l00476"></a><span class="lineno">  476</span></div>
+<div class="line"><a id="l00484" name="l00484"></a><span class="lineno">  484</span>    <span class="keyword">template</span>&lt;Range R&gt;</div>
+<div class="foldopen" id="foldopen00485" data-start="{" data-end="}">
+<div class="line"><a id="l00485" name="l00485"></a><span class="lineno"><a class="line" href="classvcl_1_1Polygon.html#ad57560e117e6c027169dee1967691b5c">  485</a></span>    <span class="keyword">static</span> <a class="code hl_typedef" href="classvcl_1_1Polygon.html#a4245c311368314026faf3c717658dd0d">ScalarType</a> <a class="code hl_function" href="classvcl_1_1Polygon.html#ad57560e117e6c027169dee1967691b5c">area</a>(R&amp;&amp; range)</div>
+<div class="line"><a id="l00486" name="l00486"></a><span class="lineno">  486</span>    {</div>
+<div class="line"><a id="l00487" name="l00487"></a><span class="lineno">  487</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="classvcl_1_1Polygon.html#a8ccca4d884d5b4e4d70a7cf2debc87e8">area</a>(std::ranges::begin(range), std::ranges::end(range));</div>
+<div class="line"><a id="l00488" name="l00488"></a><span class="lineno">  488</span>    }</div>
 </div>
-<div class="line"><a id="l00530" name="l00530"></a><span class="lineno">  530</span>};</div>
+<div class="line"><a id="l00489" name="l00489"></a><span class="lineno">  489</span>};</div>
 </div>
-<div class="line"><a id="l00531" name="l00531"></a><span class="lineno">  531</span> </div>
-<div class="line"><a id="l00532" name="l00532"></a><span class="lineno">  532</span><span class="comment">/* Specialization Aliases */</span></div>
-<div class="line"><a id="l00533" name="l00533"></a><span class="lineno">  533</span></div>
-<div class="line"><a id="l00542" name="l00542"></a><span class="lineno">  542</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> Scalar&gt;</div>
-<div class="line"><a id="l00543" name="l00543"></a><span class="lineno"><a class="line" href="group__space__core.html#ga83ab58460b61a52cb0a3f9293570a7ad">  543</a></span><span class="keyword">using </span><a class="code hl_typedef" href="group__space__core.html#ga83ab58460b61a52cb0a3f9293570a7ad">Polygon2</a> = <a class="code hl_class" href="classvcl_1_1Polygon.html">Polygon&lt;Point2&lt;Scalar&gt;</a>&gt;;</div>
-<div class="line"><a id="l00544" name="l00544"></a><span class="lineno">  544</span></div>
-<div class="line"><a id="l00551" name="l00551"></a><span class="lineno"><a class="line" href="group__space__core.html#ga4722929e905b5a6b3149af790df53d5f">  551</a></span><span class="keyword">using </span><a class="code hl_typedef" href="group__space__core.html#ga4722929e905b5a6b3149af790df53d5f">Polygon2f</a> = <a class="code hl_class" href="classvcl_1_1Polygon.html">Polygon&lt;Point2f&gt;</a>;</div>
-<div class="line"><a id="l00552" name="l00552"></a><span class="lineno">  552</span></div>
-<div class="line"><a id="l00559" name="l00559"></a><span class="lineno"><a class="line" href="group__space__core.html#gaf7ea69f0b7137e127e45490e45f59d2e">  559</a></span><span class="keyword">using </span><a class="code hl_typedef" href="group__space__core.html#gaf7ea69f0b7137e127e45490e45f59d2e">Polygon2d</a> = <a class="code hl_class" href="classvcl_1_1Polygon.html">Polygon&lt;Point2d&gt;</a>;</div>
-<div class="line"><a id="l00560" name="l00560"></a><span class="lineno">  560</span></div>
-<div class="line"><a id="l00569" name="l00569"></a><span class="lineno">  569</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> Scalar&gt;</div>
-<div class="line"><a id="l00570" name="l00570"></a><span class="lineno"><a class="line" href="group__space__core.html#ga80a7a5aba736f0056caed13256ea4562">  570</a></span><span class="keyword">using </span><a class="code hl_typedef" href="group__space__core.html#ga80a7a5aba736f0056caed13256ea4562">Polygon3</a> = <a class="code hl_class" href="classvcl_1_1Polygon.html">Polygon&lt;Point3&lt;Scalar&gt;</a>&gt;;</div>
-<div class="line"><a id="l00571" name="l00571"></a><span class="lineno">  571</span></div>
-<div class="line"><a id="l00578" name="l00578"></a><span class="lineno"><a class="line" href="group__space__core.html#ga4d94d23a24fe98893361e5bc992d5d0a">  578</a></span><span class="keyword">using </span><a class="code hl_typedef" href="group__space__core.html#ga4d94d23a24fe98893361e5bc992d5d0a">Polygon3f</a> = <a class="code hl_class" href="classvcl_1_1Polygon.html">Polygon&lt;Point3f&gt;</a>;</div>
-<div class="line"><a id="l00579" name="l00579"></a><span class="lineno">  579</span></div>
-<div class="line"><a id="l00586" name="l00586"></a><span class="lineno"><a class="line" href="group__space__core.html#gaa6b9980dab184b3ac2577b05b5d06cd8">  586</a></span><span class="keyword">using </span><a class="code hl_typedef" href="group__space__core.html#gaa6b9980dab184b3ac2577b05b5d06cd8">Polygon3d</a> = <a class="code hl_class" href="classvcl_1_1Polygon.html">Polygon&lt;Point3d&gt;</a>;</div>
-<div class="line"><a id="l00587" name="l00587"></a><span class="lineno">  587</span> </div>
-<div class="line"><a id="l00588" name="l00588"></a><span class="lineno">  588</span><span class="comment">/* Concepts */</span></div>
-<div class="line"><a id="l00589" name="l00589"></a><span class="lineno">  589</span></div>
-<div class="line"><a id="l00600" name="l00600"></a><span class="lineno">  600</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l00601" name="l00601"></a><span class="lineno"><a class="line" href="conceptvcl_1_1PolygonConcept.html">  601</a></span><span class="keyword">concept </span><a class="code hl_concept" href="conceptvcl_1_1PolygonConcept.html">PolygonConcept</a> = std::derived_from&lt; <span class="comment">// same type or derived type</span></div>
-<div class="line"><a id="l00602" name="l00602"></a><span class="lineno">  602</span>    std::remove_cvref_t&lt;T&gt;,</div>
-<div class="line"><a id="l00603" name="l00603"></a><span class="lineno">  603</span>    <a class="code hl_class" href="classvcl_1_1Polygon.html">Polygon&lt;typename RemoveRef&lt;T&gt;::PointType</a>&gt;&gt;;</div>
-<div class="line"><a id="l00604" name="l00604"></a><span class="lineno">  604</span></div>
-<div class="line"><a id="l00615" name="l00615"></a><span class="lineno">  615</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l00616" name="l00616"></a><span class="lineno"><a class="line" href="conceptvcl_1_1Polygon2Concept.html">  616</a></span><span class="keyword">concept </span><a class="code hl_concept" href="conceptvcl_1_1Polygon2Concept.html">Polygon2Concept</a> = <a class="code hl_concept" href="conceptvcl_1_1PolygonConcept.html">PolygonConcept&lt;T&gt;</a> &amp;&amp; <a class="code hl_typedef" href="group__base.html#gad76f27240ab31344e6a219ddd5417570">RemoveRef&lt;T&gt;::DIM</a> == 2;</div>
-<div class="line"><a id="l00617" name="l00617"></a><span class="lineno">  617</span></div>
-<div class="line"><a id="l00628" name="l00628"></a><span class="lineno">  628</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l00629" name="l00629"></a><span class="lineno"><a class="line" href="conceptvcl_1_1Polygon3Concept.html">  629</a></span><span class="keyword">concept </span><a class="code hl_concept" href="conceptvcl_1_1Polygon3Concept.html">Polygon3Concept</a> = <a class="code hl_concept" href="conceptvcl_1_1PolygonConcept.html">PolygonConcept&lt;T&gt;</a> &amp;&amp; <a class="code hl_typedef" href="group__base.html#gad76f27240ab31344e6a219ddd5417570">RemoveRef&lt;T&gt;::DIM</a> == 3;</div>
-<div class="line"><a id="l00630" name="l00630"></a><span class="lineno">  630</span> </div>
-<div class="line"><a id="l00631" name="l00631"></a><span class="lineno">  631</span>} <span class="comment">// namespace vcl</span></div>
-<div class="line"><a id="l00632" name="l00632"></a><span class="lineno">  632</span> </div>
-<div class="line"><a id="l00633" name="l00633"></a><span class="lineno">  633</span><span class="preprocessor">#endif </span><span class="comment">// VCL_SPACE_CORE_POLYGON_H</span></div>
+<div class="line"><a id="l00490" name="l00490"></a><span class="lineno">  490</span> </div>
+<div class="line"><a id="l00491" name="l00491"></a><span class="lineno">  491</span><span class="comment">/* Specialization Aliases */</span></div>
+<div class="line"><a id="l00492" name="l00492"></a><span class="lineno">  492</span></div>
+<div class="line"><a id="l00501" name="l00501"></a><span class="lineno">  501</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> Scalar&gt;</div>
+<div class="line"><a id="l00502" name="l00502"></a><span class="lineno"><a class="line" href="group__space__core.html#ga83ab58460b61a52cb0a3f9293570a7ad">  502</a></span><span class="keyword">using </span><a class="code hl_typedef" href="group__space__core.html#ga83ab58460b61a52cb0a3f9293570a7ad">Polygon2</a> = <a class="code hl_class" href="classvcl_1_1Polygon.html">Polygon&lt;Point2&lt;Scalar&gt;</a>&gt;;</div>
+<div class="line"><a id="l00503" name="l00503"></a><span class="lineno">  503</span></div>
+<div class="line"><a id="l00510" name="l00510"></a><span class="lineno"><a class="line" href="group__space__core.html#ga4722929e905b5a6b3149af790df53d5f">  510</a></span><span class="keyword">using </span><a class="code hl_typedef" href="group__space__core.html#ga4722929e905b5a6b3149af790df53d5f">Polygon2f</a> = <a class="code hl_class" href="classvcl_1_1Polygon.html">Polygon&lt;Point2f&gt;</a>;</div>
+<div class="line"><a id="l00511" name="l00511"></a><span class="lineno">  511</span></div>
+<div class="line"><a id="l00518" name="l00518"></a><span class="lineno"><a class="line" href="group__space__core.html#gaf7ea69f0b7137e127e45490e45f59d2e">  518</a></span><span class="keyword">using </span><a class="code hl_typedef" href="group__space__core.html#gaf7ea69f0b7137e127e45490e45f59d2e">Polygon2d</a> = <a class="code hl_class" href="classvcl_1_1Polygon.html">Polygon&lt;Point2d&gt;</a>;</div>
+<div class="line"><a id="l00519" name="l00519"></a><span class="lineno">  519</span></div>
+<div class="line"><a id="l00528" name="l00528"></a><span class="lineno">  528</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> Scalar&gt;</div>
+<div class="line"><a id="l00529" name="l00529"></a><span class="lineno"><a class="line" href="group__space__core.html#ga80a7a5aba736f0056caed13256ea4562">  529</a></span><span class="keyword">using </span><a class="code hl_typedef" href="group__space__core.html#ga80a7a5aba736f0056caed13256ea4562">Polygon3</a> = <a class="code hl_class" href="classvcl_1_1Polygon.html">Polygon&lt;Point3&lt;Scalar&gt;</a>&gt;;</div>
+<div class="line"><a id="l00530" name="l00530"></a><span class="lineno">  530</span></div>
+<div class="line"><a id="l00537" name="l00537"></a><span class="lineno"><a class="line" href="group__space__core.html#ga4d94d23a24fe98893361e5bc992d5d0a">  537</a></span><span class="keyword">using </span><a class="code hl_typedef" href="group__space__core.html#ga4d94d23a24fe98893361e5bc992d5d0a">Polygon3f</a> = <a class="code hl_class" href="classvcl_1_1Polygon.html">Polygon&lt;Point3f&gt;</a>;</div>
+<div class="line"><a id="l00538" name="l00538"></a><span class="lineno">  538</span></div>
+<div class="line"><a id="l00545" name="l00545"></a><span class="lineno"><a class="line" href="group__space__core.html#gaa6b9980dab184b3ac2577b05b5d06cd8">  545</a></span><span class="keyword">using </span><a class="code hl_typedef" href="group__space__core.html#gaa6b9980dab184b3ac2577b05b5d06cd8">Polygon3d</a> = <a class="code hl_class" href="classvcl_1_1Polygon.html">Polygon&lt;Point3d&gt;</a>;</div>
+<div class="line"><a id="l00546" name="l00546"></a><span class="lineno">  546</span> </div>
+<div class="line"><a id="l00547" name="l00547"></a><span class="lineno">  547</span><span class="comment">/* Concepts */</span></div>
+<div class="line"><a id="l00548" name="l00548"></a><span class="lineno">  548</span></div>
+<div class="line"><a id="l00559" name="l00559"></a><span class="lineno">  559</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00560" name="l00560"></a><span class="lineno"><a class="line" href="conceptvcl_1_1PolygonConcept.html">  560</a></span><span class="keyword">concept </span><a class="code hl_concept" href="conceptvcl_1_1PolygonConcept.html">PolygonConcept</a> = std::derived_from&lt; <span class="comment">// same type or derived type</span></div>
+<div class="line"><a id="l00561" name="l00561"></a><span class="lineno">  561</span>    std::remove_cvref_t&lt;T&gt;,</div>
+<div class="line"><a id="l00562" name="l00562"></a><span class="lineno">  562</span>    <a class="code hl_class" href="classvcl_1_1Polygon.html">Polygon&lt;typename RemoveRef&lt;T&gt;::PointType</a>&gt;&gt;;</div>
+<div class="line"><a id="l00563" name="l00563"></a><span class="lineno">  563</span></div>
+<div class="line"><a id="l00574" name="l00574"></a><span class="lineno">  574</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00575" name="l00575"></a><span class="lineno"><a class="line" href="conceptvcl_1_1Polygon2Concept.html">  575</a></span><span class="keyword">concept </span><a class="code hl_concept" href="conceptvcl_1_1Polygon2Concept.html">Polygon2Concept</a> = <a class="code hl_concept" href="conceptvcl_1_1PolygonConcept.html">PolygonConcept&lt;T&gt;</a> &amp;&amp; <a class="code hl_typedef" href="group__base.html#gad76f27240ab31344e6a219ddd5417570">RemoveRef&lt;T&gt;::DIM</a> == 2;</div>
+<div class="line"><a id="l00576" name="l00576"></a><span class="lineno">  576</span></div>
+<div class="line"><a id="l00587" name="l00587"></a><span class="lineno">  587</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00588" name="l00588"></a><span class="lineno"><a class="line" href="conceptvcl_1_1Polygon3Concept.html">  588</a></span><span class="keyword">concept </span><a class="code hl_concept" href="conceptvcl_1_1Polygon3Concept.html">Polygon3Concept</a> = <a class="code hl_concept" href="conceptvcl_1_1PolygonConcept.html">PolygonConcept&lt;T&gt;</a> &amp;&amp; <a class="code hl_typedef" href="group__base.html#gad76f27240ab31344e6a219ddd5417570">RemoveRef&lt;T&gt;::DIM</a> == 3;</div>
+<div class="line"><a id="l00589" name="l00589"></a><span class="lineno">  589</span> </div>
+<div class="line"><a id="l00590" name="l00590"></a><span class="lineno">  590</span>} <span class="comment">// namespace vcl</span></div>
+<div class="line"><a id="l00591" name="l00591"></a><span class="lineno">  591</span> </div>
+<div class="line"><a id="l00592" name="l00592"></a><span class="lineno">  592</span><span class="preprocessor">#endif </span><span class="comment">// VCL_SPACE_CORE_POLYGON_H</span></div>
 <div class="ttc" id="aclassvcl_1_1Polygon_html"><div class="ttname"><a href="classvcl_1_1Polygon.html">vcl::Polygon</a></div><div class="ttdoc">The Polygon class represents a polygon in a N-dimensional Euclidean space.</div><div class="ttdef"><b>Definition</b> polygon.h:35</div></div>
-<div class="ttc" id="aclassvcl_1_1Polygon_html_a04b576363d56144188dbd52db6a04da5"><div class="ttname"><a href="classvcl_1_1Polygon.html#a04b576363d56144188dbd52db6a04da5">vcl::Polygon::barycenter</a></div><div class="ttdeci">static PointT barycenter(Iterator begin, Iterator end)</div><div class="ttdoc">Computes the barycenter of a container of points iterated between the iterators begin and end,...</div><div class="ttdef"><b>Definition</b> polygon.h:344</div></div>
+<div class="ttc" id="aclassvcl_1_1Polygon_html_a04b576363d56144188dbd52db6a04da5"><div class="ttname"><a href="classvcl_1_1Polygon.html#a04b576363d56144188dbd52db6a04da5">vcl::Polygon::barycenter</a></div><div class="ttdeci">static PointT barycenter(Iterator begin, Iterator end)</div><div class="ttdoc">Computes the barycenter of a container of points iterated between the iterators begin and end,...</div><div class="ttdef"><b>Definition</b> polygon.h:303</div></div>
 <div class="ttc" id="aclassvcl_1_1Polygon_html_a050d2409a41e0dbfbfaa9601a6ddda3d"><div class="ttname"><a href="classvcl_1_1Polygon.html#a050d2409a41e0dbfbfaa9601a6ddda3d">vcl::Polygon::size</a></div><div class="ttdeci">uint size() const</div><div class="ttdoc">Returns the number of points that define the polygon.</div><div class="ttdef"><b>Definition</b> polygon.h:98</div></div>
 <div class="ttc" id="aclassvcl_1_1Polygon_html_a0bc895ea5b18a2811890d94f291ead91"><div class="ttname"><a href="classvcl_1_1Polygon.html#a0bc895ea5b18a2811890d94f291ead91">vcl::Polygon::weightedBarycenter</a></div><div class="ttdeci">PointT weightedBarycenter(WIterator wBegin) const</div><div class="ttdoc">Computes the weighted barycenter of the polygon.</div><div class="ttdef"><b>Definition</b> polygon.h:196</div></div>
-<div class="ttc" id="aclassvcl_1_1Polygon_html_a11dbf16c9623beba55324bc4fa980674"><div class="ttname"><a href="classvcl_1_1Polygon.html#a11dbf16c9623beba55324bc4fa980674">vcl::Polygon::perimeter</a></div><div class="ttdeci">static ScalarType perimeter(R &amp;&amp;range)</div><div class="ttdoc">Calculates the perimeter of a polygon defined by a range of points.</div><div class="ttdef"><b>Definition</b> polygon.h:476</div></div>
+<div class="ttc" id="aclassvcl_1_1Polygon_html_a11dbf16c9623beba55324bc4fa980674"><div class="ttname"><a href="classvcl_1_1Polygon.html#a11dbf16c9623beba55324bc4fa980674">vcl::Polygon::perimeter</a></div><div class="ttdeci">static ScalarType perimeter(R &amp;&amp;range)</div><div class="ttdoc">Calculates the perimeter of a polygon defined by a range of points.</div><div class="ttdef"><b>Definition</b> polygon.h:435</div></div>
 <div class="ttc" id="aclassvcl_1_1Polygon_html_a13c475e2e5dd71cd2b78cac8c374f8ef"><div class="ttname"><a href="classvcl_1_1Polygon.html#a13c475e2e5dd71cd2b78cac8c374f8ef">vcl::Polygon::Polygon</a></div><div class="ttdeci">Polygon(Iterator begin, Iterator end)</div><div class="ttdoc">Construct a new Polygon object from a range of points.</div><div class="ttdef"><b>Definition</b> polygon.h:75</div></div>
-<div class="ttc" id="aclassvcl_1_1Polygon_html_a158d3e8bc83bf7d7a16c96ab34e41cd5"><div class="ttname"><a href="classvcl_1_1Polygon.html#a158d3e8bc83bf7d7a16c96ab34e41cd5">vcl::Polygon::weightedBarycenter</a></div><div class="ttdeci">static PointT weightedBarycenter(Iterator begin, Iterator end, WIterator wBegin)</div><div class="ttdoc">Computes the weighted barycenter of a container of 3D points iterated between the iterators begin and...</div><div class="ttdef"><b>Definition</b> polygon.h:392</div></div>
+<div class="ttc" id="aclassvcl_1_1Polygon_html_a158d3e8bc83bf7d7a16c96ab34e41cd5"><div class="ttname"><a href="classvcl_1_1Polygon.html#a158d3e8bc83bf7d7a16c96ab34e41cd5">vcl::Polygon::weightedBarycenter</a></div><div class="ttdeci">static PointT weightedBarycenter(Iterator begin, Iterator end, WIterator wBegin)</div><div class="ttdoc">Computes the weighted barycenter of a container of 3D points iterated between the iterators begin and...</div><div class="ttdef"><b>Definition</b> polygon.h:351</div></div>
 <div class="ttc" id="aclassvcl_1_1Polygon_html_a1682137a9e9d27da0544591a46e50fd8"><div class="ttname"><a href="classvcl_1_1Polygon.html#a1682137a9e9d27da0544591a46e50fd8">vcl::Polygon::normal</a></div><div class="ttdeci">PointT normal() const</div><div class="ttdoc">Computes the normal of the polygon.</div><div class="ttdef"><b>Definition</b> polygon.h:168</div></div>
 <div class="ttc" id="aclassvcl_1_1Polygon_html_a22b9402ef7c2ba7d45cca8129cf4a656"><div class="ttname"><a href="classvcl_1_1Polygon.html#a22b9402ef7c2ba7d45cca8129cf4a656">vcl::Polygon::normal</a></div><div class="ttdeci">static PointT normal(Iterator begin, Iterator end)</div><div class="ttdoc">Computes the normal of a container of 3D points iterated between the iterators begin and end,...</div><div class="ttdef"><b>Definition</b> polygon.h:253</div></div>
-<div class="ttc" id="aclassvcl_1_1Polygon_html_a35254874a269ff6492e9ee03344e1c42"><div class="ttname"><a href="classvcl_1_1Polygon.html#a35254874a269ff6492e9ee03344e1c42">vcl::Polygon::weightedBarycenter</a></div><div class="ttdeci">static PointT weightedBarycenter(Rp &amp;&amp;rPolygon, Rw &amp;&amp;rWeights)</div><div class="ttdoc">Computes the weighted barycenter of a container of 3D points iterated between the iterators begin and...</div><div class="ttdef"><b>Definition</b> polygon.h:422</div></div>
-<div class="ttc" id="aclassvcl_1_1Polygon_html_a3839929a3d13beb958707cea2590eb2e"><div class="ttname"><a href="classvcl_1_1Polygon.html#a3839929a3d13beb958707cea2590eb2e">vcl::Polygon::area</a></div><div class="ttdeci">static ScalarType area(Iterator begin, Iterator end)</div><div class="ttdoc">Calculates the area of a polygon. This function works also with simple triangles, but it is less effi...</div><div class="ttdef"><b>Definition</b> polygon.h:498</div></div>
+<div class="ttc" id="aclassvcl_1_1Polygon_html_a35254874a269ff6492e9ee03344e1c42"><div class="ttname"><a href="classvcl_1_1Polygon.html#a35254874a269ff6492e9ee03344e1c42">vcl::Polygon::weightedBarycenter</a></div><div class="ttdeci">static PointT weightedBarycenter(Rp &amp;&amp;rPolygon, Rw &amp;&amp;rWeights)</div><div class="ttdoc">Computes the weighted barycenter of a container of 3D points iterated between the iterators begin and...</div><div class="ttdef"><b>Definition</b> polygon.h:381</div></div>
+<div class="ttc" id="aclassvcl_1_1Polygon_html_a3839929a3d13beb958707cea2590eb2e"><div class="ttname"><a href="classvcl_1_1Polygon.html#a3839929a3d13beb958707cea2590eb2e">vcl::Polygon::area</a></div><div class="ttdeci">static ScalarType area(Iterator begin, Iterator end)</div><div class="ttdoc">Calculates the area of a polygon. This function works also with simple triangles, but it is less effi...</div><div class="ttdef"><b>Definition</b> polygon.h:457</div></div>
 <div class="ttc" id="aclassvcl_1_1Polygon_html_a3ce245066feee7a1a40f56938fb400a7"><div class="ttname"><a href="classvcl_1_1Polygon.html#a3ce245066feee7a1a40f56938fb400a7">vcl::Polygon&lt; Point2&lt; Scalar &gt; &gt;::point</a></div><div class="ttdeci">decltype(auto) point(this auto &amp;&amp;self, uint i)</div><div class="ttdef"><b>Definition</b> polygon.h:138</div></div>
-<div class="ttc" id="aclassvcl_1_1Polygon_html_a40280e658f93d9c97fd334c8f1e14fa2"><div class="ttname"><a href="classvcl_1_1Polygon.html#a40280e658f93d9c97fd334c8f1e14fa2">vcl::Polygon::barycenter</a></div><div class="ttdeci">static PointT barycenter(R &amp;&amp;range)</div><div class="ttdoc">Computes the barycenter of a container of points iterated between the iterators begin and end,...</div><div class="ttdef"><b>Definition</b> polygon.h:369</div></div>
+<div class="ttc" id="aclassvcl_1_1Polygon_html_a40280e658f93d9c97fd334c8f1e14fa2"><div class="ttname"><a href="classvcl_1_1Polygon.html#a40280e658f93d9c97fd334c8f1e14fa2">vcl::Polygon::barycenter</a></div><div class="ttdeci">static PointT barycenter(R &amp;&amp;range)</div><div class="ttdoc">Computes the barycenter of a container of points iterated between the iterators begin and end,...</div><div class="ttdef"><b>Definition</b> polygon.h:328</div></div>
 <div class="ttc" id="aclassvcl_1_1Polygon_html_a4245c311368314026faf3c717658dd0d"><div class="ttname"><a href="classvcl_1_1Polygon.html#a4245c311368314026faf3c717658dd0d">vcl::Polygon::ScalarType</a></div><div class="ttdeci">PointT::ScalarType ScalarType</div><div class="ttdoc">The scalar type of the points that define the polygon.</div><div class="ttdef"><b>Definition</b> polygon.h:40</div></div>
 <div class="ttc" id="aclassvcl_1_1Polygon_html_a65e78cf9a1c1f15ba10f26cf029fa88a"><div class="ttname"><a href="classvcl_1_1Polygon.html#a65e78cf9a1c1f15ba10f26cf029fa88a">vcl::Polygon::resize</a></div><div class="ttdeci">void resize(uint n)</div><div class="ttdoc">Resizes the polygon to contain n points.</div><div class="ttdef"><b>Definition</b> polygon.h:105</div></div>
 <div class="ttc" id="aclassvcl_1_1Polygon_html_a6e88391cc973cbfbbb53eb5e508a634b"><div class="ttname"><a href="classvcl_1_1Polygon.html#a6e88391cc973cbfbbb53eb5e508a634b">vcl::Polygon::sideLength</a></div><div class="ttdeci">ScalarType sideLength(uint i) const</div><div class="ttdoc">Returns the side length of the i-th side of the polygon.</div><div class="ttdef"><b>Definition</b> polygon.h:152</div></div>
@@ -520,28 +489,28 @@ $(function(){initNavTree('space_2core_2polygon_8h_source.html','',''); });
 <div class="ttc" id="aclassvcl_1_1Polygon_html_aae4cfaec3b6c19525e63c5e21d2e0f53"><div class="ttname"><a href="classvcl_1_1Polygon.html#aae4cfaec3b6c19525e63c5e21d2e0f53">vcl::Polygon::reserve</a></div><div class="ttdeci">void reserve(uint n)</div><div class="ttdoc">Reserves space for n points in the polygon.</div><div class="ttdef"><b>Definition</b> polygon.h:112</div></div>
 <div class="ttc" id="aclassvcl_1_1Polygon_html_ab3b942bf2569ba117d5cbc7e0770487f"><div class="ttname"><a href="classvcl_1_1Polygon.html#ab3b942bf2569ba117d5cbc7e0770487f">vcl::Polygon::Polygon</a></div><div class="ttdeci">Polygon(std::initializer_list&lt; PointT &gt; points)</div><div class="ttdoc">Construct a new Polygon object from an initializer list of points.</div><div class="ttdef"><b>Definition</b> polygon.h:64</div></div>
 <div class="ttc" id="aclassvcl_1_1Polygon_html_ab5b9b737ffdc8048298b0aab0165379a"><div class="ttname"><a href="classvcl_1_1Polygon.html#ab5b9b737ffdc8048298b0aab0165379a">vcl::Polygon&lt; Point2&lt; Scalar &gt; &gt;::end</a></div><div class="ttdeci">auto end(this auto &amp;&amp;self)</div><div class="ttdef"><b>Definition</b> polygon.h:234</div></div>
-<div class="ttc" id="aclassvcl_1_1Polygon_html_abd33f3286b47237e1ca42da5eb07daa9"><div class="ttname"><a href="classvcl_1_1Polygon.html#abd33f3286b47237e1ca42da5eb07daa9">vcl::Polygon::perimeter</a></div><div class="ttdeci">static ScalarType perimeter(Iterator begin, Iterator end)</div><div class="ttdoc">Calculates the perimeter of a polygon defined by a range of points.</div><div class="ttdef"><b>Definition</b> polygon.h:450</div></div>
+<div class="ttc" id="aclassvcl_1_1Polygon_html_abd33f3286b47237e1ca42da5eb07daa9"><div class="ttname"><a href="classvcl_1_1Polygon.html#abd33f3286b47237e1ca42da5eb07daa9">vcl::Polygon::perimeter</a></div><div class="ttdeci">static ScalarType perimeter(Iterator begin, Iterator end)</div><div class="ttdoc">Calculates the perimeter of a polygon defined by a range of points.</div><div class="ttdef"><b>Definition</b> polygon.h:409</div></div>
 <div class="ttc" id="aclassvcl_1_1Polygon_html_abea34a5356293732aa35b93b168d40f1"><div class="ttname"><a href="classvcl_1_1Polygon.html#abea34a5356293732aa35b93b168d40f1">vcl::Polygon::pushBack</a></div><div class="ttdeci">void pushBack(const PointT &amp;point)</div><div class="ttdoc">Adds a point to the back of the polygon.</div><div class="ttdef"><b>Definition</b> polygon.h:124</div></div>
 <div class="ttc" id="aclassvcl_1_1Polygon_html_ac0ea7f48e105c69627c40d6f28a932af"><div class="ttname"><a href="classvcl_1_1Polygon.html#ac0ea7f48e105c69627c40d6f28a932af">vcl::Polygon::Iterator</a></div><div class="ttdeci">typename std::vector&lt; PointT &gt;::iterator Iterator</div><div class="ttdoc">The iterator type of the polygon.</div><div class="ttdef"><b>Definition</b> polygon.h:46</div></div>
 <div class="ttc" id="aclassvcl_1_1Polygon_html_acdca33790071b2a74bbfd21322fea4dc"><div class="ttname"><a href="classvcl_1_1Polygon.html#acdca33790071b2a74bbfd21322fea4dc">vcl::Polygon&lt; Point2&lt; Scalar &gt; &gt;::begin</a></div><div class="ttdeci">auto begin(this auto &amp;&amp;self)</div><div class="ttdef"><b>Definition</b> polygon.h:229</div></div>
 <div class="ttc" id="aclassvcl_1_1Polygon_html_acf3da0614d075542e6f8f19f8e0ae6de"><div class="ttname"><a href="classvcl_1_1Polygon.html#acf3da0614d075542e6f8f19f8e0ae6de">vcl::Polygon::Polygon</a></div><div class="ttdeci">Polygon()</div><div class="ttdoc">Construct a new empty Polygon object.</div><div class="ttdef"><b>Definition</b> polygon.h:57</div></div>
 <div class="ttc" id="aclassvcl_1_1Polygon_html_ad3535064fce282779a2167f4a8f2acbf"><div class="ttname"><a href="classvcl_1_1Polygon.html#ad3535064fce282779a2167f4a8f2acbf">vcl::Polygon::pushBack</a></div><div class="ttdeci">void pushBack(PointT &amp;&amp;point)</div><div class="ttdoc">Adds a point to the back of the polygon.</div><div class="ttdef"><b>Definition</b> polygon.h:131</div></div>
-<div class="ttc" id="aclassvcl_1_1Polygon_html_ad57560e117e6c027169dee1967691b5c"><div class="ttname"><a href="classvcl_1_1Polygon.html#ad57560e117e6c027169dee1967691b5c">vcl::Polygon::area</a></div><div class="ttdeci">static ScalarType area(R &amp;&amp;range)</div><div class="ttdoc">Calculates the area of a polygon. This function works also with simple triangles, but it is less effi...</div><div class="ttdef"><b>Definition</b> polygon.h:526</div></div>
+<div class="ttc" id="aclassvcl_1_1Polygon_html_ad57560e117e6c027169dee1967691b5c"><div class="ttname"><a href="classvcl_1_1Polygon.html#ad57560e117e6c027169dee1967691b5c">vcl::Polygon::area</a></div><div class="ttdeci">static ScalarType area(R &amp;&amp;range)</div><div class="ttdoc">Calculates the area of a polygon. This function works also with simple triangles, but it is less effi...</div><div class="ttdef"><b>Definition</b> polygon.h:485</div></div>
+<div class="ttc" id="aclassvcl_1_1Polygon_html_adc322f975955746080a21ccd29daf06d"><div class="ttname"><a href="classvcl_1_1Polygon.html#adc322f975955746080a21ccd29daf06d">vcl::Polygon::normal</a></div><div class="ttdeci">static PointT normal(R &amp;&amp;range)</div><div class="ttdoc">Computes the normal of a container of 3D points iterated between the iterators begin and end,...</div><div class="ttdef"><b>Definition</b> polygon.h:285</div></div>
 <div class="ttc" id="aclassvcl_1_1Polygon_html_add10001ada05a465daf633b6aba52f9f"><div class="ttname"><a href="classvcl_1_1Polygon.html#add10001ada05a465daf633b6aba52f9f">vcl::Polygon&lt; Point2&lt; Scalar &gt; &gt;::DIM</a></div><div class="ttdeci">static const uint DIM</div><div class="ttdef"><b>Definition</b> polygon.h:52</div></div>
-<div class="ttc" id="aclassvcl_1_1Polygon_html_ae92e900f75dd1bd410c61b9c096cd16b"><div class="ttname"><a href="classvcl_1_1Polygon.html#ae92e900f75dd1bd410c61b9c096cd16b">vcl::Polygon::normal</a></div><div class="ttdeci">static PointT normal(R &amp;&amp;range)</div><div class="ttdoc">Computes the normal of a container of 3D points iterated between the iterators begin and end,...</div><div class="ttdef"><b>Definition</b> polygon.h:326</div></div>
 <div class="ttc" id="aclassvcl_1_1Polygon_html_afd6a37e7d0773354e137c12ab9c53380"><div class="ttname"><a href="classvcl_1_1Polygon.html#afd6a37e7d0773354e137c12ab9c53380">vcl::Polygon::Polygon</a></div><div class="ttdeci">Polygon(R &amp;&amp;range)</div><div class="ttdoc">Construct a new Polygon object from a range of points.</div><div class="ttdef"><b>Definition</b> polygon.h:88</div></div>
 <div class="ttc" id="aclassvcl_1_1Triangle_html_a0170ec5bd9c19bca717743e7617f05e4"><div class="ttname"><a href="classvcl_1_1Triangle.html#a0170ec5bd9c19bca717743e7617f05e4">vcl::Triangle::area</a></div><div class="ttdeci">ScalarType area() const</div><div class="ttdoc">Computes the area of the triangle.</div><div class="ttdef"><b>Definition</b> triangle.h:213</div></div>
 <div class="ttc" id="aconceptvcl_1_1InputRange_html"><div class="ttname"><a href="conceptvcl_1_1InputRange.html">vcl::InputRange</a></div><div class="ttdoc">Utility concept that is evaluated true the Range R is an Input Range and has a value_type that is con...</div><div class="ttdef"><b>Definition</b> range.h:84</div></div>
-<div class="ttc" id="aconceptvcl_1_1Polygon2Concept_html"><div class="ttname"><a href="conceptvcl_1_1Polygon2Concept.html">vcl::Polygon2Concept</a></div><div class="ttdoc">A concept representing a 2D Polygon.</div><div class="ttdef"><b>Definition</b> polygon.h:616</div></div>
-<div class="ttc" id="aconceptvcl_1_1Polygon3Concept_html"><div class="ttname"><a href="conceptvcl_1_1Polygon3Concept.html">vcl::Polygon3Concept</a></div><div class="ttdoc">A concept representing a 3D Polygon.</div><div class="ttdef"><b>Definition</b> polygon.h:629</div></div>
-<div class="ttc" id="aconceptvcl_1_1PolygonConcept_html"><div class="ttname"><a href="conceptvcl_1_1PolygonConcept.html">vcl::PolygonConcept</a></div><div class="ttdoc">A concept representing a Polygon.</div><div class="ttdef"><b>Definition</b> polygon.h:601</div></div>
+<div class="ttc" id="aconceptvcl_1_1Polygon2Concept_html"><div class="ttname"><a href="conceptvcl_1_1Polygon2Concept.html">vcl::Polygon2Concept</a></div><div class="ttdoc">A concept representing a 2D Polygon.</div><div class="ttdef"><b>Definition</b> polygon.h:575</div></div>
+<div class="ttc" id="aconceptvcl_1_1Polygon3Concept_html"><div class="ttname"><a href="conceptvcl_1_1Polygon3Concept.html">vcl::Polygon3Concept</a></div><div class="ttdoc">A concept representing a 3D Polygon.</div><div class="ttdef"><b>Definition</b> polygon.h:588</div></div>
+<div class="ttc" id="aconceptvcl_1_1PolygonConcept_html"><div class="ttname"><a href="conceptvcl_1_1PolygonConcept.html">vcl::PolygonConcept</a></div><div class="ttdoc">A concept representing a Polygon.</div><div class="ttdef"><b>Definition</b> polygon.h:560</div></div>
 <div class="ttc" id="agroup__base_html_gad76f27240ab31344e6a219ddd5417570"><div class="ttname"><a href="group__base.html#gad76f27240ab31344e6a219ddd5417570">vcl::RemoveRef</a></div><div class="ttdeci">std::remove_reference_t&lt; T &gt; RemoveRef</div><div class="ttdoc">Utility alias to get a type type without the reference. e.g. If T is int&amp;, the resulting type is int.</div><div class="ttdef"><b>Definition</b> pointers.h:40</div></div>
-<div class="ttc" id="agroup__space__core_html_ga4722929e905b5a6b3149af790df53d5f"><div class="ttname"><a href="group__space__core.html#ga4722929e905b5a6b3149af790df53d5f">vcl::Polygon2f</a></div><div class="ttdeci">Polygon&lt; Point2f &gt; Polygon2f</div><div class="ttdoc">A convenience alias for a 2D polygon with single precision floating point coordinates.</div><div class="ttdef"><b>Definition</b> polygon.h:551</div></div>
-<div class="ttc" id="agroup__space__core_html_ga4d94d23a24fe98893361e5bc992d5d0a"><div class="ttname"><a href="group__space__core.html#ga4d94d23a24fe98893361e5bc992d5d0a">vcl::Polygon3f</a></div><div class="ttdeci">Polygon&lt; Point3f &gt; Polygon3f</div><div class="ttdoc">A convenience alias for a 3D polygon with single precision floating point coordinates.</div><div class="ttdef"><b>Definition</b> polygon.h:578</div></div>
-<div class="ttc" id="agroup__space__core_html_ga80a7a5aba736f0056caed13256ea4562"><div class="ttname"><a href="group__space__core.html#ga80a7a5aba736f0056caed13256ea4562">vcl::Polygon3</a></div><div class="ttdeci">Polygon&lt; Point3&lt; Scalar &gt; &gt; Polygon3</div><div class="ttdoc">A convenience alias for a 3D polygon.</div><div class="ttdef"><b>Definition</b> polygon.h:570</div></div>
-<div class="ttc" id="agroup__space__core_html_ga83ab58460b61a52cb0a3f9293570a7ad"><div class="ttname"><a href="group__space__core.html#ga83ab58460b61a52cb0a3f9293570a7ad">vcl::Polygon2</a></div><div class="ttdeci">Polygon&lt; Point2&lt; Scalar &gt; &gt; Polygon2</div><div class="ttdoc">A convenience alias for a 2D polygon.</div><div class="ttdef"><b>Definition</b> polygon.h:543</div></div>
-<div class="ttc" id="agroup__space__core_html_gaa6b9980dab184b3ac2577b05b5d06cd8"><div class="ttname"><a href="group__space__core.html#gaa6b9980dab184b3ac2577b05b5d06cd8">vcl::Polygon3d</a></div><div class="ttdeci">Polygon&lt; Point3d &gt; Polygon3d</div><div class="ttdoc">A convenience alias for a 3D polygon with double precision floating point coordinates.</div><div class="ttdef"><b>Definition</b> polygon.h:586</div></div>
-<div class="ttc" id="agroup__space__core_html_gaf7ea69f0b7137e127e45490e45f59d2e"><div class="ttname"><a href="group__space__core.html#gaf7ea69f0b7137e127e45490e45f59d2e">vcl::Polygon2d</a></div><div class="ttdeci">Polygon&lt; Point2d &gt; Polygon2d</div><div class="ttdoc">A convenience alias for a 2D polygon with double precision floating point coordinates.</div><div class="ttdef"><b>Definition</b> polygon.h:559</div></div>
+<div class="ttc" id="agroup__space__core_html_ga4722929e905b5a6b3149af790df53d5f"><div class="ttname"><a href="group__space__core.html#ga4722929e905b5a6b3149af790df53d5f">vcl::Polygon2f</a></div><div class="ttdeci">Polygon&lt; Point2f &gt; Polygon2f</div><div class="ttdoc">A convenience alias for a 2D polygon with single precision floating point coordinates.</div><div class="ttdef"><b>Definition</b> polygon.h:510</div></div>
+<div class="ttc" id="agroup__space__core_html_ga4d94d23a24fe98893361e5bc992d5d0a"><div class="ttname"><a href="group__space__core.html#ga4d94d23a24fe98893361e5bc992d5d0a">vcl::Polygon3f</a></div><div class="ttdeci">Polygon&lt; Point3f &gt; Polygon3f</div><div class="ttdoc">A convenience alias for a 3D polygon with single precision floating point coordinates.</div><div class="ttdef"><b>Definition</b> polygon.h:537</div></div>
+<div class="ttc" id="agroup__space__core_html_ga80a7a5aba736f0056caed13256ea4562"><div class="ttname"><a href="group__space__core.html#ga80a7a5aba736f0056caed13256ea4562">vcl::Polygon3</a></div><div class="ttdeci">Polygon&lt; Point3&lt; Scalar &gt; &gt; Polygon3</div><div class="ttdoc">A convenience alias for a 3D polygon.</div><div class="ttdef"><b>Definition</b> polygon.h:529</div></div>
+<div class="ttc" id="agroup__space__core_html_ga83ab58460b61a52cb0a3f9293570a7ad"><div class="ttname"><a href="group__space__core.html#ga83ab58460b61a52cb0a3f9293570a7ad">vcl::Polygon2</a></div><div class="ttdeci">Polygon&lt; Point2&lt; Scalar &gt; &gt; Polygon2</div><div class="ttdoc">A convenience alias for a 2D polygon.</div><div class="ttdef"><b>Definition</b> polygon.h:502</div></div>
+<div class="ttc" id="agroup__space__core_html_gaa6b9980dab184b3ac2577b05b5d06cd8"><div class="ttname"><a href="group__space__core.html#gaa6b9980dab184b3ac2577b05b5d06cd8">vcl::Polygon3d</a></div><div class="ttdeci">Polygon&lt; Point3d &gt; Polygon3d</div><div class="ttdoc">A convenience alias for a 3D polygon with double precision floating point coordinates.</div><div class="ttdef"><b>Definition</b> polygon.h:545</div></div>
+<div class="ttc" id="agroup__space__core_html_gaf7ea69f0b7137e127e45490e45f59d2e"><div class="ttname"><a href="group__space__core.html#gaf7ea69f0b7137e127e45490e45f59d2e">vcl::Polygon2d</a></div><div class="ttdeci">Polygon&lt; Point2d &gt; Polygon2d</div><div class="ttdoc">A convenience alias for a 2D polygon with double precision floating point coordinates.</div><div class="ttdef"><b>Definition</b> polygon.h:518</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

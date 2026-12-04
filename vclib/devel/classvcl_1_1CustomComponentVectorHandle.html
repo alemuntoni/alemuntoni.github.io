@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -162,10 +172,10 @@ Classes</h2></td></tr>
 Public Types</h2></td></tr>
 <tr class="memitem:a05a37dd155e935b803a8d05d69b9b7cf" id="r_a05a37dd155e935b803a8d05d69b9b7cf"><td class="memItemLeft" align="right" valign="top"><a id="a05a37dd155e935b803a8d05d69b9b7cf" name="a05a37dd155e935b803a8d05d69b9b7cf"></a>
 using&#160;</td><td class="memItemRight" valign="bottom"><b>ConstIterator</b> = std::ranges::iterator_t&lt;ConstViewType&gt;</td></tr>
-<tr class="memitem:a490540c62104e35beefc25e59a7d8aba" id="r_a490540c62104e35beefc25e59a7d8aba"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a490540c62104e35beefc25e59a7d8aba">ConstViewType</a></td></tr>
+<tr class="memitem:a83caa346422e4b8ec7165112a644359b" id="r_a83caa346422e4b8ec7165112a644359b"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a83caa346422e4b8ec7165112a644359b">ConstViewType</a></td></tr>
 <tr class="memitem:aa4cbc431b8013a6622f0115fd42ebcbf" id="r_aa4cbc431b8013a6622f0115fd42ebcbf"><td class="memItemLeft" align="right" valign="top"><a id="aa4cbc431b8013a6622f0115fd42ebcbf" name="aa4cbc431b8013a6622f0115fd42ebcbf"></a>
 using&#160;</td><td class="memItemRight" valign="bottom"><b>Iterator</b> = std::ranges::iterator_t&lt;ViewType&gt;</td></tr>
-<tr class="memitem:a9b806f1f97ebfe682e8eba9a7eeb2996" id="r_a9b806f1f97ebfe682e8eba9a7eeb2996"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9b806f1f97ebfe682e8eba9a7eeb2996">ViewType</a></td></tr>
+<tr class="memitem:a73944ba77c5c7e0007cd5b5c769c4d35" id="r_a73944ba77c5c7e0007cd5b5c769c4d35"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a73944ba77c5c7e0007cd5b5c769c4d35">ViewType</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -230,8 +240,8 @@ If the Element Container is modified after the creation of a <a class="el" href=
   </dd>
 </dl>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
-<a id="a490540c62104e35beefc25e59a7d8aba" name="a490540c62104e35beefc25e59a7d8aba"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a490540c62104e35beefc25e59a7d8aba">&#9670;&#160;</a></span>ConstViewType</h2>
+<a id="a83caa346422e4b8ec7165112a644359b" name="a83caa346422e4b8ec7165112a644359b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a83caa346422e4b8ec7165112a644359b">&#9670;&#160;</a></span>ConstViewType</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -243,15 +253,14 @@ template&lt;typename T&gt; </div>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Initial value:</b><div class="fragment"><div class="line"> <span class="keyword">decltype</span>(</div>
-<div class="line">        std::declval&lt;const std::vector&lt;std::reference_wrapper&lt;T&gt;&gt;&amp;&gt;() |</div>
-<div class="line">        std::views::transform(<a class="code hl_struct" href="structvcl_1_1CustomComponentVectorHandle_1_1ConstUnwrap.html">ConstUnwrap</a>{}))</div>
-<div class="ttc" id="astructvcl_1_1CustomComponentVectorHandle_1_1ConstUnwrap_html"><div class="ttname"><a href="structvcl_1_1CustomComponentVectorHandle_1_1ConstUnwrap.html">vcl::CustomComponentVectorHandle::ConstUnwrap</a></div><div class="ttdef"><b>Definition</b> custom_component_vector_handle.h:55</div></div>
+<b>Initial value:</b><div class="fragment"><div class="line"> </div>
+<div class="line">        <span class="keyword">decltype</span>(std::declval&lt;const std::vector&lt;std::reference_wrapper&lt;T&gt;&gt;&amp;&gt;() | std::views::transform(<a class="code hl_struct" href="structvcl_1_1CustomComponentVectorHandle_1_1ConstUnwrap.html">ConstUnwrap</a> {}))</div>
+<div class="ttc" id="astructvcl_1_1CustomComponentVectorHandle_1_1ConstUnwrap_html"><div class="ttname"><a href="structvcl_1_1CustomComponentVectorHandle_1_1ConstUnwrap.html">vcl::CustomComponentVectorHandle::ConstUnwrap</a></div><div class="ttdef"><b>Definition</b> custom_component_vector_handle.h:57</div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a9b806f1f97ebfe682e8eba9a7eeb2996" name="a9b806f1f97ebfe682e8eba9a7eeb2996"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9b806f1f97ebfe682e8eba9a7eeb2996">&#9670;&#160;</a></span>ViewType</h2>
+<a id="a73944ba77c5c7e0007cd5b5c769c4d35" name="a73944ba77c5c7e0007cd5b5c769c4d35"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73944ba77c5c7e0007cd5b5c769c4d35">&#9670;&#160;</a></span>ViewType</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -263,10 +272,9 @@ template&lt;typename T&gt; </div>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Initial value:</b><div class="fragment"><div class="line"> <span class="keyword">decltype</span>(</div>
-<div class="line">        std::declval&lt;std::vector&lt;std::reference_wrapper&lt;T&gt;&gt;&amp;&gt;() |</div>
-<div class="line">        std::views::transform(<a class="code hl_struct" href="structvcl_1_1CustomComponentVectorHandle_1_1Unwrap.html">Unwrap</a>{}))</div>
-<div class="ttc" id="astructvcl_1_1CustomComponentVectorHandle_1_1Unwrap_html"><div class="ttname"><a href="structvcl_1_1CustomComponentVectorHandle_1_1Unwrap.html">vcl::CustomComponentVectorHandle::Unwrap</a></div><div class="ttdef"><b>Definition</b> custom_component_vector_handle.h:48</div></div>
+<b>Initial value:</b><div class="fragment"><div class="line"> </div>
+<div class="line">        <span class="keyword">decltype</span>(std::declval&lt;std::vector&lt;std::reference_wrapper&lt;T&gt;&gt;&amp;&gt;() | std::views::transform(<a class="code hl_struct" href="structvcl_1_1CustomComponentVectorHandle_1_1Unwrap.html">Unwrap</a> {}))</div>
+<div class="ttc" id="astructvcl_1_1CustomComponentVectorHandle_1_1Unwrap_html"><div class="ttname"><a href="structvcl_1_1CustomComponentVectorHandle_1_1Unwrap.html">vcl::CustomComponentVectorHandle::Unwrap</a></div><div class="ttdef"><b>Definition</b> custom_component_vector_handle.h:49</div></div>
 </div><!-- fragment -->
 </div>
 </div>

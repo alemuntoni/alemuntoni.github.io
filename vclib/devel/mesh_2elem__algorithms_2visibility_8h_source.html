@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -221,7 +231,7 @@ $(function(){initNavTree('mesh_2elem__algorithms_2visibility_8h_source.html','',
 <div class="ttc" id="agroup__algorithms__core_html_ga394b096177019cfacda94eb16ae1fdc2"><div class="ttname"><a href="group__algorithms__core.html#ga394b096177019cfacda94eb16ae1fdc2">vcl::halfSpaceDeterminant</a></div><div class="ttdeci">auto halfSpaceDeterminant(const PointType &amp;p0, const PointType &amp;p1, const PointType &amp;p2, const PointType &amp;p)</div><div class="ttdoc">Compute the determinant of the half-space defined by the triangle (p1, p2, p3) and the point p.</div><div class="ttdef"><b>Definition</b> visibility.h:32</div></div>
 <div class="ttc" id="agroup__algorithms__core_html_ga3e71eff214deaf0c9f9e33f828326a89"><div class="ttname"><a href="group__algorithms__core.html#ga3e71eff214deaf0c9f9e33f828326a89">vcl::facePointVisibility</a></div><div class="ttdeci">bool facePointVisibility(const FaceType &amp;face, const PointType &amp;point)</div><div class="ttdoc">Checks if a point is visible from a face, i.e., if the point is in the half-space defined by the face...</div><div class="ttdef"><b>Definition</b> visibility.h:76</div></div>
 <div class="ttc" id="agroup__core__polygon_html_ga09503104d504cadeface5469ba0c1053"><div class="ttname"><a href="group__core__polygon.html#ga09503104d504cadeface5469ba0c1053">vcl::faceNormal</a></div><div class="ttdeci">auto faceNormal(const FaceType &amp;f)</div><div class="ttdoc">Computes the normal of a face, without modifying the face. Works both for triangle and polygonal face...</div><div class="ttdef"><b>Definition</b> geometry.h:32</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_ga2deeef46ec88fece56163d5c3fcdee49"><div class="ttname"><a href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">vcl::FaceType</a></div><div class="ttdeci">typename detail::FaceTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type FaceType</div><div class="ttdoc">Extracts the Face proxy type from a FaceMesh, a Wedge, or a Face itself.</div><div class="ttdef"><b>Definition</b> traits.h:510</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_ga2deeef46ec88fece56163d5c3fcdee49"><div class="ttname"><a href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">vcl::FaceType</a></div><div class="ttdeci">typename detail::FaceTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type FaceType</div><div class="ttdoc">Extracts the Face proxy type from a FaceMesh, a Wedge, or a Face itself.</div><div class="ttdef"><b>Definition</b> traits.h:512</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

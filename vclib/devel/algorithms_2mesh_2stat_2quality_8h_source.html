@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -285,8 +295,8 @@ $(function(){initNavTree('algorithms_2mesh_2stat_2quality_8h_source.html','','')
 <div class="ttc" id="agroup__base_html_ga45d99c06ee2cb1cd9434fd0e86a1a413"><div class="ttname"><a href="group__base.html#ga45d99c06ee2cb1cd9434fd0e86a1a413">vcl::max</a></div><div class="ttdeci">constexpr auto max(const T &amp;p1, const T &amp;p2)</div><div class="ttdoc">Returns the maximum between the two parameters.</div><div class="ttdef"><b>Definition</b> min_max.h:66</div></div>
 <div class="ttc" id="agroup__base_html_ga7da4c4b0342d3a5f906db63db504bea7"><div class="ttname"><a href="group__base.html#ga7da4c4b0342d3a5f906db63db504bea7">vcl::isDegenerate</a></div><div class="ttdeci">bool isDegenerate(Scalar number)</div><div class="ttdoc">Checks if a floating point number is degenerate.</div><div class="ttdef"><b>Definition</b> math.h:28</div></div>
 <div class="ttc" id="agroup__base_html_gae6c5f005182de34972bb2430132acb8f"><div class="ttname"><a href="group__base.html#gae6c5f005182de34972bb2430132acb8f">vcl::min</a></div><div class="ttdeci">constexpr auto min(const T &amp;p1, const T &amp;p2)</div><div class="ttdoc">Returns the minimum between the two parameters.</div><div class="ttdef"><b>Definition</b> min_max.h:25</div></div>
-<div class="ttc" id="agroup__mesh__contracts_html_gade9201426eb47f109b13b9f20b8edee3"><div class="ttname"><a href="group__mesh__contracts.html#gade9201426eb47f109b13b9f20b8edee3">vcl::requireElementComponent</a></div><div class="ttdeci">void requireElementComponent(const MeshType &amp;m)</div><div class="ttdoc">Asserts that the mesh has the element ELEM_ID with component COMP_ID, and that it is available (enabl...</div><div class="ttdef"><b>Definition</b> contracts.h:222</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_ga3e4d3910ffdfe614f2b11e797623d1a1"><div class="ttname"><a href="group__mesh__traits.html#ga3e4d3910ffdfe614f2b11e797623d1a1">vcl::VertexType</a></div><div class="ttdeci">typename detail::VertexTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type VertexType</div><div class="ttdoc">Extracts the Vertex proxy type from a Mesh, a Face, an Edge, a Wedge, or a Vertex itself.</div><div class="ttdef"><b>Definition</b> traits.h:490</div></div>
+<div class="ttc" id="agroup__mesh__contracts_html_gade9201426eb47f109b13b9f20b8edee3"><div class="ttname"><a href="group__mesh__contracts.html#gade9201426eb47f109b13b9f20b8edee3">vcl::requireElementComponent</a></div><div class="ttdeci">void requireElementComponent(const MeshType &amp;m)</div><div class="ttdoc">Asserts that the mesh has the element ELEM_ID with component COMP_ID, and that it is available (enabl...</div><div class="ttdef"><b>Definition</b> contracts.h:225</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_ga3e4d3910ffdfe614f2b11e797623d1a1"><div class="ttname"><a href="group__mesh__traits.html#ga3e4d3910ffdfe614f2b11e797623d1a1">vcl::VertexType</a></div><div class="ttdeci">typename detail::VertexTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type VertexType</div><div class="ttdoc">Extracts the Vertex proxy type from a Mesh, a Face, an Edge, a Wedge, or a Vertex itself.</div><div class="ttdef"><b>Definition</b> traits.h:492</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

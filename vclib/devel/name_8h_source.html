@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -214,7 +224,7 @@ $(function(){initNavTree('name_8h_source.html','',''); });
 <div class="ttc" id="aclassvcl_1_1comp_1_1Component_html"><div class="ttname"><a href="classvcl_1_1comp_1_1Component.html">vcl::comp::Component</a></div><div class="ttdoc">Base class for all components. It exposes the DataType (used by the container to build the tuple) and...</div><div class="ttdef"><b>Definition</b> component.h:40</div></div>
 <div class="ttc" id="aclassvcl_1_1mesh_1_1Name_html_a1781b91c5e5d28cbbff4ff9e2ff2768c"><div class="ttname"><a href="classvcl_1_1mesh_1_1Name.html#a1781b91c5e5d28cbbff4ff9e2ff2768c">vcl::mesh::Name::Name</a></div><div class="ttdeci">Name()=default</div><div class="ttdoc">Initializes an empty name.</div></div>
 <div class="ttc" id="aclassvcl_1_1mesh_1_1Name_html_a1bfe22813edd581b87259a0a66b61bca"><div class="ttname"><a href="classvcl_1_1mesh_1_1Name.html#a1bfe22813edd581b87259a0a66b61bca">vcl::mesh::Name::name</a></div><div class="ttdeci">decltype(auto) name(this auto &amp;&amp;self)</div><div class="ttdoc">Returns the name of this object.</div><div class="ttdef"><b>Definition</b> name.h:55</div></div>
-<div class="ttc" id="aconceptvcl_1_1comp_1_1HasComponent_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasComponent.html">vcl::comp::HasComponent</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> component_predicates.h:119</div></div>
+<div class="ttc" id="aconceptvcl_1_1comp_1_1HasComponent_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasComponent.html">vcl::comp::HasComponent</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> component_predicates.h:137</div></div>
 <div class="ttc" id="aconceptvcl_1_1mesh_1_1HasName_html"><div class="ttname"><a href="conceptvcl_1_1mesh_1_1HasName.html">vcl::mesh::HasName</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> name.h:77</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

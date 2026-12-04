@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -291,9 +301,9 @@ $(function(){initNavTree('vertex__buffer_8h_source.html','',''); });
 <div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>} <span class="comment">// namespace vcl</span></div>
 <div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span> </div>
 <div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span><span class="preprocessor">#endif </span><span class="comment">// VCL_BGFX_BUFFERS_VERTEX_BUFFER_H</span></div>
-<div class="ttc" id="aclassvcl_1_1GenericBuffer_html_a43ce8a561af6d950b6f9cd089848b474"><div class="ttname"><a href="classvcl_1_1GenericBuffer.html#a43ce8a561af6d950b6f9cd089848b474">vcl::GenericBuffer&lt; bgfx::VertexBufferHandle &gt;::destroy</a></div><div class="ttdeci">void destroy()</div><div class="ttdef"><b>Definition</b> generic_buffer.h:44</div></div>
+<div class="ttc" id="aclassvcl_1_1GenericBuffer_html_a43ce8a561af6d950b6f9cd089848b474"><div class="ttname"><a href="classvcl_1_1GenericBuffer.html#a43ce8a561af6d950b6f9cd089848b474">vcl::GenericBuffer&lt; bgfx::VertexBufferHandle &gt;::destroy</a></div><div class="ttdeci">void destroy()</div><div class="ttdef"><b>Definition</b> generic_buffer.h:45</div></div>
 <div class="ttc" id="aclassvcl_1_1GenericBuffer_html_a5b91544706f2b378c20bf9c25cf70487"><div class="ttname"><a href="classvcl_1_1GenericBuffer.html#a5b91544706f2b378c20bf9c25cf70487">vcl::GenericBuffer&lt; bgfx::VertexBufferHandle &gt;::GenericBuffer</a></div><div class="ttdeci">GenericBuffer()=default</div></div>
-<div class="ttc" id="aclassvcl_1_1GenericBuffer_html_abc7ee65f855f1a2b9f9b410df309a19e"><div class="ttname"><a href="classvcl_1_1GenericBuffer.html#abc7ee65f855f1a2b9f9b410df309a19e">vcl::GenericBuffer&lt; bgfx::VertexBufferHandle &gt;::swap</a></div><div class="ttdeci">void swap(GenericBuffer &amp;other)</div><div class="ttdef"><b>Definition</b> generic_buffer.h:101</div></div>
+<div class="ttc" id="aclassvcl_1_1GenericBuffer_html_abc7ee65f855f1a2b9f9b410df309a19e"><div class="ttname"><a href="classvcl_1_1GenericBuffer.html#abc7ee65f855f1a2b9f9b410df309a19e">vcl::GenericBuffer&lt; bgfx::VertexBufferHandle &gt;::swap</a></div><div class="ttdeci">void swap(GenericBuffer &amp;other)</div><div class="ttdef"><b>Definition</b> generic_buffer.h:103</div></div>
 <div class="ttc" id="aclassvcl_1_1VertexBuffer_html_a0d79ffe94597a7b4ed49fcb0cb25d787"><div class="ttname"><a href="classvcl_1_1VertexBuffer.html#a0d79ffe94597a7b4ed49fcb0cb25d787">vcl::VertexBuffer::bindCompute</a></div><div class="ttdeci">void bindCompute(uint stage, bgfx::Access::Enum access=bgfx::Access::Read) const</div><div class="ttdoc">Bind the vertex buffer to the compute shader.</div><div class="ttdef"><b>Definition</b> vertex_buffer.h:233</div></div>
 <div class="ttc" id="aclassvcl_1_1VertexBuffer_html_a0e291aab4b569748bea0450d70f663d9"><div class="ttname"><a href="classvcl_1_1VertexBuffer.html#a0e291aab4b569748bea0450d70f663d9">vcl::VertexBuffer::VertexBuffer</a></div><div class="ttdeci">VertexBuffer()=default</div><div class="ttdoc">Empty constructor.</div></div>
 <div class="ttc" id="aclassvcl_1_1VertexBuffer_html_a3d9544306ac8b5b1cce2d459c101aecc"><div class="ttname"><a href="classvcl_1_1VertexBuffer.html#a3d9544306ac8b5b1cce2d459c101aecc">vcl::VertexBuffer::create</a></div><div class="ttdeci">void create(const bgfx::Memory *data, const bgfx::VertexLayout &amp;layout, uint64_t flags=BGFX_BUFFER_NONE)</div><div class="ttdoc">Creates the vertex buffer and sets the data.</div><div class="ttdef"><b>Definition</b> vertex_buffer.h:195</div></div>

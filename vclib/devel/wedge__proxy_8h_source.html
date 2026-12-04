@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -316,12 +326,12 @@ $(function(){initNavTree('wedge__proxy_8h_source.html','',''); });
 <div class="ttc" id="aclassvcl_1_1comp_1_1WedgeProxy_html_aa9a56e84f06943bab45a331e0eef8e4a"><div class="ttname"><a href="classvcl_1_1comp_1_1WedgeProxy.html#aa9a56e84f06943bab45a331e0eef8e4a">vcl::comp::WedgeProxy::vertex</a></div><div class="ttdeci">decltype(auto) vertex(this auto &amp;&amp;self)</div><div class="ttdoc">Returns a proxy/reference to the vertex associated with this wedge corner.</div><div class="ttdef"><b>Definition</b> wedge_proxy.h:122</div></div>
 <div class="ttc" id="aclassvcl_1_1comp_1_1WedgeProxy_html_ac467c37dd8ddf67d7a816f54b4c3d52e"><div class="ttname"><a href="classvcl_1_1comp_1_1WedgeProxy.html#ac467c37dd8ddf67d7a816f54b4c3d52e">vcl::comp::WedgeProxy::index</a></div><div class="ttdeci">uint index() const</div><div class="ttdoc">Returns the 0-based local corner/position index of this wedge in the face (uint).</div><div class="ttdef"><b>Definition</b> wedge_proxy.h:111</div></div>
 <div class="ttc" id="aclassvcl_1_1comp_1_1WedgeProxy_html_adce8eee0c4a2fb6d4a7ed3467b37358b"><div class="ttname"><a href="classvcl_1_1comp_1_1WedgeProxy.html#adce8eee0c4a2fb6d4a7ed3467b37358b">vcl::comp::WedgeProxy::parentFace</a></div><div class="ttdeci">decltype(auto) parentFace(this auto &amp;&amp;self)</div><div class="ttdoc">Returns a reference to the parent face.</div><div class="ttdef"><b>Definition</b> wedge_proxy.h:116</div></div>
-<div class="ttc" id="aconceptvcl_1_1comp_1_1HasWedgeColors_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasWedgeColors.html">vcl::comp::HasWedgeColors</a></div><div class="ttdef"><b>Definition</b> wedge_traits.h:100</div></div>
-<div class="ttc" id="aconceptvcl_1_1comp_1_1HasWedgeNormals_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasWedgeNormals.html">vcl::comp::HasWedgeNormals</a></div><div class="ttdef"><b>Definition</b> wedge_traits.h:114</div></div>
-<div class="ttc" id="aconceptvcl_1_1comp_1_1HasWedgeTexCoords_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasWedgeTexCoords.html">vcl::comp::HasWedgeTexCoords</a></div><div class="ttdef"><b>Definition</b> wedge_traits.h:107</div></div>
+<div class="ttc" id="aconceptvcl_1_1comp_1_1HasWedgeColors_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasWedgeColors.html">vcl::comp::HasWedgeColors</a></div><div class="ttdef"><b>Definition</b> wedge_traits.h:104</div></div>
+<div class="ttc" id="aconceptvcl_1_1comp_1_1HasWedgeNormals_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasWedgeNormals.html">vcl::comp::HasWedgeNormals</a></div><div class="ttdef"><b>Definition</b> wedge_traits.h:118</div></div>
+<div class="ttc" id="aconceptvcl_1_1comp_1_1HasWedgeTexCoords_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasWedgeTexCoords.html">vcl::comp::HasWedgeTexCoords</a></div><div class="ttdef"><b>Definition</b> wedge_traits.h:111</div></div>
 <div class="ttc" id="aconceptvcl_1_1comp_1_1WedgeConcept_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1WedgeConcept.html">vcl::comp::WedgeConcept</a></div><div class="ttdoc">Concept that checks whether a type T is an instance of WedgeProxy.</div><div class="ttdef"><b>Definition</b> wedge_proxy.h:208</div></div>
 <div class="ttc" id="agroup__base_html_ga905ec16eb62a94008bcd859a22a92481"><div class="ttname"><a href="group__base.html#ga905ec16eb62a94008bcd859a22a92481">vcl::IsSpecializationOfV</a></div><div class="ttdeci">constexpr bool IsSpecializationOfV</div><div class="ttdoc">Alias for IsSpecializationOf trait.</div><div class="ttdef"><b>Definition</b> variadic_templates.h:232</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_ga2deeef46ec88fece56163d5c3fcdee49"><div class="ttname"><a href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">vcl::FaceType</a></div><div class="ttdeci">typename detail::FaceTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type FaceType</div><div class="ttdoc">Extracts the Face proxy type from a FaceMesh, a Wedge, or a Face itself.</div><div class="ttdef"><b>Definition</b> traits.h:510</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_ga2deeef46ec88fece56163d5c3fcdee49"><div class="ttname"><a href="group__mesh__traits.html#ga2deeef46ec88fece56163d5c3fcdee49">vcl::FaceType</a></div><div class="ttdeci">typename detail::FaceTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type FaceType</div><div class="ttdoc">Extracts the Face proxy type from a FaceMesh, a Wedge, or a Face itself.</div><div class="ttdef"><b>Definition</b> traits.h:512</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

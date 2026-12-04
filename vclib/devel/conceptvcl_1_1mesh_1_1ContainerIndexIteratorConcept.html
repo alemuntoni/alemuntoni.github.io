@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -155,7 +165,7 @@ $(function(){initNavTree('conceptvcl_1_1mesh_1_1ContainerIndexIteratorConcept.ht
 <h2 id="header-conceptdef" class="groupheader">Concept definition</h2>
 <div class="fragment"><div class="line"><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
 <div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="conceptvcl_1_1mesh_1_1ContainerIndexIteratorConcept.html">vcl::mesh::ContainerIndexIteratorConcept</a> = </div>
-<div class="line">    (!std::integral&lt;T&gt;) &amp;&amp; <span class="keyword">requires</span>(<span class="keyword">const</span> T&amp; it) {</div>
+<div class="line">    (!std::integral&lt;T&gt;) &amp;&amp; <span class="keyword">requires</span> (<span class="keyword">const</span> T&amp; it) {</div>
 <div class="line">        it.index();</div>
 <div class="line">        it.parentContainer();</div>
 <div class="line">    }</div>

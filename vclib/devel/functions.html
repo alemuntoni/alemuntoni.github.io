@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -148,7 +158,7 @@ $(function(){initNavTree('functions.html','',''); });
 
 <h3 class="doxsection"><a id="index_a" name="index_a"></a>- a -</h3><ul>
 <li>AbstractGrid()&#160;:&#160;<a class="el" href="classvcl_1_1AbstractGrid.html#a466f65ed116331817969b733556d1581">vcl::AbstractGrid&lt; GridType, ValueType &gt;</a></li>
-<li>actionMaps()&#160;:&#160;<a class="el" href="structvcl_1_1EditorSettings.html#a56f7f127c33a94f73a0a350c0019c66d">vcl::EditorSettings</a>, <a class="el" href="structvcl_1_1MeshSelectorEditorSettings.html#a3b5a6e3d2c0a5c05bd738106563c6ade">vcl::MeshSelectorEditorSettings</a>, <a class="el" href="structvcl_1_1SelectionEditorSettings.html#a4b250c46180e16a9e2c40503896e1ebd">vcl::SelectionEditorSettings</a>, <a class="el" href="structvcl_1_1TrackballSettings.html#a775e0474c5c030e51b8ff9d13d871a4b">vcl::TrackballSettings</a>, <a class="el" href="structvcl_1_1ViewerSettings.html#aa907ea9df40a407a4dfa8c1621462f96">vcl::ViewerSettings</a></li>
+<li>actionMaps()&#160;:&#160;<a class="el" href="structvcl_1_1EditorSettings.html#a56f7f127c33a94f73a0a350c0019c66d">vcl::EditorSettings</a>, <a class="el" href="structvcl_1_1InfoEditorSettings.html#a9edf54665b3a7898a10446ff8af29a2b">vcl::InfoEditorSettings</a>, <a class="el" href="structvcl_1_1ObjectSelectorEditorSettings.html#a724e91bf5a94a2e528657b9e56bd0e63">vcl::ObjectSelectorEditorSettings</a>, <a class="el" href="structvcl_1_1SelectionEditorSettings.html#a4b250c46180e16a9e2c40503896e1ebd">vcl::SelectionEditorSettings</a>, <a class="el" href="structvcl_1_1TrackballSettings.html#a775e0474c5c030e51b8ff9d13d871a4b">vcl::TrackballSettings</a>, <a class="el" href="structvcl_1_1ViewerSettings.html#aa907ea9df40a407a4dfa8c1621462f96">vcl::ViewerSettings</a></li>
 <li>actions()&#160;:&#160;<a class="el" href="classvcl_1_1AbstractInputActionMap.html#a7856292911b67dd0401b73aa323e816f">vcl::AbstractInputActionMap</a>, <a class="el" href="classvcl_1_1InputActionMap.html#a1eb563384a60df224b25e51d997fd026">vcl::InputActionMap&lt; Input, ActionID &gt;</a></li>
 <li>adaptCurrentViewToCenter()&#160;:&#160;<a class="el" href="classvcl_1_1TrackBall.html#ae6828f88e30d13dd3ead6e9a72ea6d63">vcl::TrackBall&lt; Scalar &gt;</a></li>
 <li>add()&#160;:&#160;<a class="el" href="classvcl_1_1Box.html#a6c157599d2c281d1c74a1e7c7b8f3fd7">vcl::Box&lt; PointT &gt;</a>, <a class="el" href="classvcl_1_1Distribution.html#ab4660ec1d2bed6a3bc09caca89e05a62">vcl::Distribution&lt; Scalar &gt;</a>, <a class="el" href="classvcl_1_1Mesh.html#aa2943753945345a49bdab4f8a2d42703">vcl::Mesh&lt; Args &gt;</a>, <a class="el" href="classvcl_1_1PointSampler.html#a0b6d3f0df94a92521609afba500e3e1f">vcl::PointSampler&lt; PointT &gt;</a></li>
@@ -210,6 +220,8 @@ $(function(){initNavTree('functions.html','',''); });
 <li>anisotropyStrength()&#160;:&#160;<a class="el" href="classvcl_1_1Material.html#a8d15948ea4c0de3060be2ad0cee0d8d4">vcl::Material</a></li>
 <li>any()&#160;:&#160;<a class="el" href="classvcl_1_1BitSet.html#a0b191de97e959d6bcd1eb76977257c27">vcl::BitSet&lt; T, MSB &gt;</a></li>
 <li>append()&#160;:&#160;<a class="el" href="classvcl_1_1Mesh.html#a420a64be40b1da452e785540c2481fdc">vcl::Mesh&lt; Args &gt;</a>, <a class="el" href="classvcl_1_1mesh_1_1ElementContainer.html#acdde92f698f2a51f27e07fe00ee813d9">vcl::mesh::ElementContainer&lt; ComponentList, ParentMesh, Index, Element &gt;</a></li>
+<li>appendStaticText()&#160;:&#160;<a class="el" href="classvcl_1_1TextManager.html#a7ca60e8d6b2c1434a54a1e97736cb875">vcl::TextManager</a>, <a class="el" href="classvcl_1_1TextView.html#a0b61ca683cdcac6432619f12f4d2f252">vcl::TextView</a></li>
+<li>appendTransientText()&#160;:&#160;<a class="el" href="classvcl_1_1TextManager.html#a50f65432aa54e89d1fdefe74717334ae">vcl::TextManager</a>, <a class="el" href="classvcl_1_1TextView.html#a2ed6702987606520e232a6755e06f4ac">vcl::TextView</a></li>
 <li>applyAtomicMotion()&#160;:&#160;<a class="el" href="classvcl_1_1TrackBall.html#a90fe08c80cf01bc6b65bd13ace8cabb5">vcl::TrackBall&lt; Scalar &gt;</a></li>
 <li>applySettings()&#160;:&#160;<a class="el" href="classvcl_1_1qt_1_1EditorSettingsTabImpl.html#ad7971ca2f63bc33a2d569b212d67d65f">vcl::qt::EditorSettingsTabImpl&lt; EditorType, SettingsFrameType &gt;</a>, <a class="el" href="classvcl_1_1qt_1_1MeshRenderSettingsTabImpl.html#a894f6310400373497ce551b340d61c94">vcl::qt::MeshRenderSettingsTabImpl</a>, <a class="el" href="classvcl_1_1qt_1_1SettingsDialogTab.html#a2d93a767443f457ccdc6cec5d2e5e638">vcl::qt::SettingsDialogTab</a>, <a class="el" href="classvcl_1_1qt_1_1ShortcutsSettingsTab.html#a9473a0f59e759876eeda3f37f7bc8d22">vcl::qt::ShortcutsSettingsTab</a>, <a class="el" href="classvcl_1_1qt_1_1ViewerSettingsTabImpl.html#a7535e158803764329ce3a7e4377d0177">vcl::qt::ViewerSettingsTabImpl</a></li>
 <li>area()&#160;:&#160;<a class="el" href="classvcl_1_1Polygon.html#a8ccca4d884d5b4e4d70a7cf2debc87e8">vcl::Polygon&lt; PointT &gt;</a>, <a class="el" href="classvcl_1_1Triangle.html#a0170ec5bd9c19bca717743e7617f05e4">vcl::Triangle&lt; PointT &gt;</a>, <a class="el" href="classvcl_1_1TriangleWrapper.html#a61b15f85af91e5bb80e0e254fe82b2cd">vcl::TriangleWrapper&lt; PointT &gt;</a></li>

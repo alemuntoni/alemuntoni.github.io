@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -368,7 +378,7 @@ $(function(){initNavTree('drawable__lines_8h_source.html','',''); });
 <div class="ttc" id="aclassvcl_1_1DrawableLines_html_ade0d55f311b4afaacc992a2d999220e4"><div class="ttname"><a href="classvcl_1_1DrawableLines.html#ade0d55f311b4afaacc992a2d999220e4">vcl::DrawableLines::isVisible</a></div><div class="ttdeci">bool isVisible() const override</div><div class="ttdoc">This member function is used to check if the object is visible.</div><div class="ttdef"><b>Definition</b> drawable_lines.h:225</div></div>
 <div class="ttc" id="aclassvcl_1_1DrawableLines_html_ae26cccf5a79af0c148526a4d1c8dab41"><div class="ttname"><a href="classvcl_1_1DrawableLines.html#ae26cccf5a79af0c148526a4d1c8dab41">vcl::DrawableLines::setVertices</a></div><div class="ttdeci">void setVertices(R &amp;&amp;verts)</div><div class="ttdoc">Sets line coordinates from a range of 3D points and stores a local copy.</div><div class="ttdef"><b>Definition</b> drawable_lines.h:133</div></div>
 <div class="ttc" id="aclassvcl_1_1DrawableLines_html_aff5f4990dff6083ff13cb14a2376cd13"><div class="ttname"><a href="classvcl_1_1DrawableLines.html#aff5f4990dff6083ff13cb14a2376cd13">vcl::DrawableLines::indexCount</a></div><div class="ttdeci">uint indexCount() const</div><div class="ttdoc">Returns the number of indices in the line set.</div><div class="ttdef"><b>Definition</b> drawable_lines.h:237</div></div>
-<div class="ttc" id="aclassvcl_1_1DrawableObject_html_a02d15a9a9869a0d72397cd15b54e0f68"><div class="ttname"><a href="classvcl_1_1DrawableObject.html#a02d15a9a9869a0d72397cd15b54e0f68">vcl::DrawableObject::swap</a></div><div class="ttdeci">void swap(DrawableObject &amp;other)</div><div class="ttdoc">Utility swap function that allows to swap the content of two DrawableObject instances.</div><div class="ttdef"><b>Definition</b> drawable_object.h:131</div></div>
+<div class="ttc" id="aclassvcl_1_1DrawableObject_html_a02d15a9a9869a0d72397cd15b54e0f68"><div class="ttname"><a href="classvcl_1_1DrawableObject.html#a02d15a9a9869a0d72397cd15b54e0f68">vcl::DrawableObject::swap</a></div><div class="ttdeci">void swap(DrawableObject &amp;other)</div><div class="ttdoc">Utility swap function that allows to swap the content of two DrawableObject instances.</div><div class="ttdef"><b>Definition</b> drawable_object.h:136</div></div>
 <div class="ttc" id="aclassvcl_1_1DrawableObject_html_af859a3bc1ba66ce1d9287f0a8d852396"><div class="ttname"><a href="classvcl_1_1DrawableObject.html#af859a3bc1ba66ce1d9287f0a8d852396">vcl::DrawableObject::DrawableObject</a></div><div class="ttdeci">DrawableObject()=default</div><div class="ttdoc">Empty constructor.</div></div>
 <div class="ttc" id="aclassvcl_1_1Lines_html_a033d5e3f85b97e1c27bbc82d241318e9"><div class="ttname"><a href="classvcl_1_1Lines.html#a033d5e3f85b97e1c27bbc82d241318e9">vcl::Lines::setIndices</a></div><div class="ttdeci">void setIndices(R &amp;&amp;indices)</div><div class="ttdoc">Sets line indices from a range of unsigned integers.</div><div class="ttdef"><b>Definition</b> lines.h:289</div></div>
 <div class="ttc" id="aclassvcl_1_1Lines_html_a08b402841f1e9575707316b32c5c61c5"><div class="ttname"><a href="classvcl_1_1Lines.html#a08b402841f1e9575707316b32c5c61c5">vcl::Lines::setShading</a></div><div class="ttdeci">void setShading(Shading shading)</div><div class="ttdoc">Sets the shading mode for line rendering.</div><div class="ttdef"><b>Definition</b> lines.h:583</div></div>

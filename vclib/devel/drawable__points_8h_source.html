@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -301,7 +311,7 @@ $(function(){initNavTree('drawable__points_8h_source.html','',''); });
 <div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>} <span class="comment">// namespace vcl</span></div>
 <div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span> </div>
 <div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span><span class="preprocessor">#endif </span><span class="comment">// VCL_BGFX_DRAWABLE_DRAWABLE_POINTS_H</span></div>
-<div class="ttc" id="aclassvcl_1_1DrawableObject_html_a02d15a9a9869a0d72397cd15b54e0f68"><div class="ttname"><a href="classvcl_1_1DrawableObject.html#a02d15a9a9869a0d72397cd15b54e0f68">vcl::DrawableObject::swap</a></div><div class="ttdeci">void swap(DrawableObject &amp;other)</div><div class="ttdoc">Utility swap function that allows to swap the content of two DrawableObject instances.</div><div class="ttdef"><b>Definition</b> drawable_object.h:131</div></div>
+<div class="ttc" id="aclassvcl_1_1DrawableObject_html_a02d15a9a9869a0d72397cd15b54e0f68"><div class="ttname"><a href="classvcl_1_1DrawableObject.html#a02d15a9a9869a0d72397cd15b54e0f68">vcl::DrawableObject::swap</a></div><div class="ttdeci">void swap(DrawableObject &amp;other)</div><div class="ttdoc">Utility swap function that allows to swap the content of two DrawableObject instances.</div><div class="ttdef"><b>Definition</b> drawable_object.h:136</div></div>
 <div class="ttc" id="aclassvcl_1_1DrawableObject_html_af859a3bc1ba66ce1d9287f0a8d852396"><div class="ttname"><a href="classvcl_1_1DrawableObject.html#af859a3bc1ba66ce1d9287f0a8d852396">vcl::DrawableObject::DrawableObject</a></div><div class="ttdeci">DrawableObject()=default</div><div class="ttdoc">Empty constructor.</div></div>
 <div class="ttc" id="aclassvcl_1_1DrawablePoints_html"><div class="ttname"><a href="classvcl_1_1DrawablePoints.html">vcl::DrawablePoints</a></div><div class="ttdoc">A DrawableObject that renders a set of 3D points.</div><div class="ttdef"><b>Definition</b> drawable_points.h:30</div></div>
 <div class="ttc" id="aclassvcl_1_1DrawablePoints_html_a101e75a9878d6fb679c8f5d3399ca97b"><div class="ttname"><a href="classvcl_1_1DrawablePoints.html#a101e75a9878d6fb679c8f5d3399ca97b">vcl::DrawablePoints::setVertexColors</a></div><div class="ttdeci">void setVertexColors(R &amp;&amp;vertColors)</div><div class="ttdoc">Sets per-point colors from a range of Colors and stores a local copy.</div><div class="ttdef"><b>Definition</b> drawable_points.h:143</div></div>

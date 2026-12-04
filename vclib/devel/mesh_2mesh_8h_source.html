@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -190,8 +200,8 @@ $(function(){initNavTree('mesh_2mesh_8h_source.html','',''); });
 <div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        mesh::detail::FindContainer&lt;ElemId::VERTEX, Rebound&lt;Args&gt;...&gt;::found,</div>
 <div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        <span class="stringliteral">&quot;A Mesh must have a VertexContainer.&quot;</span>);</div>
 <div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <span class="keyword">using </span>VertexContainerType =</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        <span class="keyword">typename</span> mesh::detail::FindContainer&lt;ElemId::VERTEX, Rebound&lt;Args&gt;...&gt;<a class="code hl_class" href="structvcl_1_1FilterTypesByCondition.html">::type</a>;</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <span class="keyword">using </span>VertexContainerType = <span class="keyword">typename</span> mesh::detail::</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        FindContainer&lt;ElemId::VERTEX, Rebound&lt;Args&gt;...&gt;<a class="code hl_class" href="structvcl_1_1FilterTypesByCondition.html">::type</a>;</div>
 <div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
 <div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T, <span class="keyword">typename</span> ExpectedIndex&gt;</div>
 <div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> ContainerIndexMatches = []() {</div>
@@ -619,13 +629,12 @@ $(function(){initNavTree('mesh_2mesh_8h_source.html','',''); });
 <div class="line"><a id="l00884" name="l00884"></a><span class="lineno">  884</span>    }</div>
 </div>
 <div class="line"><a id="l00885" name="l00885"></a><span class="lineno">  885</span></div>
-<div class="line"><a id="l00905" name="l00905"></a><span class="lineno">  905</span>    <span class="keyword">template</span>&lt;ElemId ELEM_ID&gt;</div>
-<div class="foldopen" id="foldopen00906" data-start="{" data-end="}">
-<div class="line"><a id="l00906" name="l00906"></a><span class="lineno"><a class="line" href="classvcl_1_1Mesh.html#af858b5c6242e0dcc1e003114cfdd8a13">  906</a></span>    <span class="keyword">decltype</span>(<span class="keyword">auto</span>) <a class="code hl_function" href="classvcl_1_1Mesh.html#af858b5c6242e0dcc1e003114cfdd8a13">elements</a>(</div>
-<div class="line"><a id="l00907" name="l00907"></a><span class="lineno">  907</span>        <span class="keyword">this</span> <span class="keyword">auto</span>&amp;&amp; self,</div>
-<div class="line"><a id="l00908" name="l00908"></a><span class="lineno">  908</span>        IndexType   begin,</div>
-<div class="line"><a id="l00909" name="l00909"></a><span class="lineno">  909</span>        IndexType   end = <a class="code hl_variable" href="classvcl_1_1Mesh.html#a39266dd11d7b5935bc7430d0e578716b">NULL_INDEX</a>)</div>
-<div class="line"><a id="l00910" name="l00910"></a><span class="lineno">  910</span>        <span class="keyword">requires</span> (<a class="code hl_function" href="classvcl_1_1Mesh.html#af76409bf09afd6f60e6bb8f15ee21dc0">hasContainerOf&lt;ELEM_ID&gt;</a>())</div>
+<div class="line"><a id="l00906" name="l00906"></a><span class="lineno">  906</span>    <span class="keyword">template</span>&lt;ElemId ELEM_ID&gt;</div>
+<div class="foldopen" id="foldopen00907" data-start="{" data-end="}">
+<div class="line"><a id="l00907" name="l00907"></a><span class="lineno"><a class="line" href="classvcl_1_1Mesh.html#af858b5c6242e0dcc1e003114cfdd8a13">  907</a></span>    <span class="keyword">decltype</span>(<span class="keyword">auto</span>) <a class="code hl_function" href="classvcl_1_1Mesh.html#af858b5c6242e0dcc1e003114cfdd8a13">elements</a>(</div>
+<div class="line"><a id="l00908" name="l00908"></a><span class="lineno">  908</span>        <span class="keyword">this</span> <span class="keyword">auto</span>&amp;&amp; self,</div>
+<div class="line"><a id="l00909" name="l00909"></a><span class="lineno">  909</span>        IndexType   begin,</div>
+<div class="line"><a id="l00910" name="l00910"></a><span class="lineno">  910</span>        IndexType   end = <a class="code hl_variable" href="classvcl_1_1Mesh.html#a39266dd11d7b5935bc7430d0e578716b">NULL_INDEX</a>) <span class="keyword">requires</span> (<a class="code hl_function" href="classvcl_1_1Mesh.html#af76409bf09afd6f60e6bb8f15ee21dc0">hasContainerOf&lt;ELEM_ID&gt;</a>())</div>
 <div class="line"><a id="l00911" name="l00911"></a><span class="lineno">  911</span>    {</div>
 <div class="line"><a id="l00912" name="l00912"></a><span class="lineno">  912</span>        <span class="keywordflow">return</span> self.ContainerType&lt;ELEM_ID&gt;::elements(begin, end);</div>
 <div class="line"><a id="l00913" name="l00913"></a><span class="lineno">  913</span>    }</div>
@@ -636,213 +645,213 @@ $(function(){initNavTree('mesh_2mesh_8h_source.html','',''); });
 <div class="line"><a id="l00929" name="l00929"></a><span class="lineno"><a class="line" href="classvcl_1_1Mesh.html#afeef572ee3fb2ee54ec27bec1b4c9bd1">  929</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classvcl_1_1Mesh.html#afeef572ee3fb2ee54ec27bec1b4c9bd1">isElementComponentAvailable</a>() const</div>
 <div class="line"><a id="l00930" name="l00930"></a><span class="lineno">  930</span>        requires (<a class="code hl_function" href="classvcl_1_1Mesh.html#af76409bf09afd6f60e6bb8f15ee21dc0">hasContainerOf</a>&lt;ELEM_ID&gt;())</div>
 <div class="line"><a id="l00931" name="l00931"></a><span class="lineno">  931</span>    {</div>
-<div class="line"><a id="l00932" name="l00932"></a><span class="lineno">  932</span>        <span class="keywordflow">return</span> <a class="code hl_typedef" href="classvcl_1_1Mesh.html#acc708efbff8304b6948eef5a4c460c7d">ContainerType&lt;ELEM_ID&gt;::template</a> isComponentAvailable&lt;</div>
-<div class="line"><a id="l00933" name="l00933"></a><span class="lineno">  933</span>            COMP_ID&gt;();</div>
-<div class="line"><a id="l00934" name="l00934"></a><span class="lineno">  934</span>    }</div>
+<div class="line"><a id="l00932" name="l00932"></a><span class="lineno">  932</span>        <span class="keywordflow">return</span> <a class="code hl_typedef" href="classvcl_1_1Mesh.html#acc708efbff8304b6948eef5a4c460c7d">ContainerType&lt;ELEM_ID&gt;::template</a> isComponentAvailable&lt;COMP_ID&gt;();</div>
+<div class="line"><a id="l00933" name="l00933"></a><span class="lineno">  933</span>    }</div>
 </div>
-<div class="line"><a id="l00935" name="l00935"></a><span class="lineno">  935</span></div>
-<div class="line"><a id="l00947" name="l00947"></a><span class="lineno">  947</span>    <span class="keyword">template</span>&lt;ElemId ELEM_ID, CompId COMP_ID&gt;</div>
-<div class="foldopen" id="foldopen00948" data-start="{" data-end="}">
-<div class="line"><a id="l00948" name="l00948"></a><span class="lineno"><a class="line" href="classvcl_1_1Mesh.html#a42b8192a1d83dc164e1b88fc5f4a8111">  948</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1Mesh.html#a42b8192a1d83dc164e1b88fc5f4a8111">enableElementComponent</a>()</div>
-<div class="line"><a id="l00949" name="l00949"></a><span class="lineno">  949</span>        <span class="keyword">requires</span> (<a class="code hl_function" href="classvcl_1_1Mesh.html#a89137b2fac36f7d6761ecb8b68264d50">hasElementOptionalComponent&lt;ELEM_ID, COMP_ID&gt;</a>())</div>
-<div class="line"><a id="l00950" name="l00950"></a><span class="lineno">  950</span>    {</div>
-<div class="line"><a id="l00951" name="l00951"></a><span class="lineno">  951</span>        <a class="code hl_typedef" href="classvcl_1_1Mesh.html#acc708efbff8304b6948eef5a4c460c7d">ContainerType&lt;ELEM_ID&gt;::template</a> enableOptionalComponent&lt;COMP_ID&gt;();</div>
-<div class="line"><a id="l00952" name="l00952"></a><span class="lineno">  952</span>    }</div>
+<div class="line"><a id="l00934" name="l00934"></a><span class="lineno">  934</span></div>
+<div class="line"><a id="l00946" name="l00946"></a><span class="lineno">  946</span>    <span class="keyword">template</span>&lt;ElemId ELEM_ID, CompId COMP_ID&gt;</div>
+<div class="foldopen" id="foldopen00947" data-start="{" data-end="}">
+<div class="line"><a id="l00947" name="l00947"></a><span class="lineno"><a class="line" href="classvcl_1_1Mesh.html#a42b8192a1d83dc164e1b88fc5f4a8111">  947</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1Mesh.html#a42b8192a1d83dc164e1b88fc5f4a8111">enableElementComponent</a>()</div>
+<div class="line"><a id="l00948" name="l00948"></a><span class="lineno">  948</span>        <span class="keyword">requires</span> (<a class="code hl_function" href="classvcl_1_1Mesh.html#a89137b2fac36f7d6761ecb8b68264d50">hasElementOptionalComponent&lt;ELEM_ID, COMP_ID&gt;</a>())</div>
+<div class="line"><a id="l00949" name="l00949"></a><span class="lineno">  949</span>    {</div>
+<div class="line"><a id="l00950" name="l00950"></a><span class="lineno">  950</span>        <a class="code hl_typedef" href="classvcl_1_1Mesh.html#acc708efbff8304b6948eef5a4c460c7d">ContainerType&lt;ELEM_ID&gt;::template</a> enableOptionalComponent&lt;COMP_ID&gt;();</div>
+<div class="line"><a id="l00951" name="l00951"></a><span class="lineno">  951</span>    }</div>
 </div>
-<div class="line"><a id="l00953" name="l00953"></a><span class="lineno">  953</span></div>
-<div class="line"><a id="l00965" name="l00965"></a><span class="lineno">  965</span>    <span class="keyword">template</span>&lt;ElemId ELEM_ID, CompId COMP_ID&gt;</div>
-<div class="foldopen" id="foldopen00966" data-start="{" data-end="}">
-<div class="line"><a id="l00966" name="l00966"></a><span class="lineno"><a class="line" href="classvcl_1_1Mesh.html#acccbe3147f097043507facb12f923140">  966</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1Mesh.html#acccbe3147f097043507facb12f923140">disableElementComponent</a>()</div>
-<div class="line"><a id="l00967" name="l00967"></a><span class="lineno">  967</span>        <span class="keyword">requires</span> (<a class="code hl_function" href="classvcl_1_1Mesh.html#a89137b2fac36f7d6761ecb8b68264d50">hasElementOptionalComponent&lt;ELEM_ID, COMP_ID&gt;</a>())</div>
-<div class="line"><a id="l00968" name="l00968"></a><span class="lineno">  968</span>    {</div>
-<div class="line"><a id="l00969" name="l00969"></a><span class="lineno">  969</span>        <a class="code hl_typedef" href="classvcl_1_1Mesh.html#acc708efbff8304b6948eef5a4c460c7d">ContainerType&lt;ELEM_ID&gt;::template</a> disableOptionalComponent&lt;COMP_ID&gt;();</div>
-<div class="line"><a id="l00970" name="l00970"></a><span class="lineno">  970</span>    }</div>
+<div class="line"><a id="l00952" name="l00952"></a><span class="lineno">  952</span></div>
+<div class="line"><a id="l00964" name="l00964"></a><span class="lineno">  964</span>    <span class="keyword">template</span>&lt;ElemId ELEM_ID, CompId COMP_ID&gt;</div>
+<div class="foldopen" id="foldopen00965" data-start="{" data-end="}">
+<div class="line"><a id="l00965" name="l00965"></a><span class="lineno"><a class="line" href="classvcl_1_1Mesh.html#acccbe3147f097043507facb12f923140">  965</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1Mesh.html#acccbe3147f097043507facb12f923140">disableElementComponent</a>()</div>
+<div class="line"><a id="l00966" name="l00966"></a><span class="lineno">  966</span>        <span class="keyword">requires</span> (<a class="code hl_function" href="classvcl_1_1Mesh.html#a89137b2fac36f7d6761ecb8b68264d50">hasElementOptionalComponent&lt;ELEM_ID, COMP_ID&gt;</a>())</div>
+<div class="line"><a id="l00967" name="l00967"></a><span class="lineno">  967</span>    {</div>
+<div class="line"><a id="l00968" name="l00968"></a><span class="lineno">  968</span>        <a class="code hl_typedef" href="classvcl_1_1Mesh.html#acc708efbff8304b6948eef5a4c460c7d">ContainerType&lt;ELEM_ID&gt;::template</a> disableOptionalComponent&lt;COMP_ID&gt;();</div>
+<div class="line"><a id="l00969" name="l00969"></a><span class="lineno">  969</span>    }</div>
 </div>
-<div class="line"><a id="l00971" name="l00971"></a><span class="lineno">  971</span> </div>
-<div class="line"><a id="l00972" name="l00972"></a><span class="lineno">  972</span>    <span class="keyword">template</span>&lt;ElemId ELEM_ID&gt;</div>
-<div class="line"><a id="l00973" name="l00973"></a><span class="lineno">  973</span>    <span class="keywordtype">void</span> enableAllElementOptionalComponents()</div>
-<div class="line"><a id="l00974" name="l00974"></a><span class="lineno">  974</span>        <span class="keyword">requires</span> (<a class="code hl_function" href="classvcl_1_1Mesh.html#af76409bf09afd6f60e6bb8f15ee21dc0">hasContainerOf&lt;ELEM_ID&gt;</a>())</div>
-<div class="line"><a id="l00975" name="l00975"></a><span class="lineno">  975</span>    {</div>
-<div class="line"><a id="l00976" name="l00976"></a><span class="lineno">  976</span>        ContainerType&lt;ELEM_ID&gt;::enableAllOptionalComponents();</div>
-<div class="line"><a id="l00977" name="l00977"></a><span class="lineno">  977</span>    }</div>
-<div class="line"><a id="l00978" name="l00978"></a><span class="lineno">  978</span> </div>
-<div class="line"><a id="l00979" name="l00979"></a><span class="lineno">  979</span>    <span class="keyword">template</span>&lt;ElemId ELEM_ID&gt;</div>
-<div class="line"><a id="l00980" name="l00980"></a><span class="lineno">  980</span>    <span class="keywordtype">void</span> disableAllElementOptionalComponents()</div>
-<div class="line"><a id="l00981" name="l00981"></a><span class="lineno">  981</span>        <span class="keyword">requires</span> (<a class="code hl_function" href="classvcl_1_1Mesh.html#af76409bf09afd6f60e6bb8f15ee21dc0">hasContainerOf&lt;ELEM_ID&gt;</a>())</div>
-<div class="line"><a id="l00982" name="l00982"></a><span class="lineno">  982</span>    {</div>
-<div class="line"><a id="l00983" name="l00983"></a><span class="lineno">  983</span>        ContainerType&lt;ELEM_ID&gt;::disableAllOptionalComponents();</div>
-<div class="line"><a id="l00984" name="l00984"></a><span class="lineno">  984</span>    }</div>
-<div class="line"><a id="l00985" name="l00985"></a><span class="lineno">  985</span></div>
-<div class="line"><a id="l01002" name="l01002"></a><span class="lineno"> 1002</span>    <span class="keyword">template</span>&lt;ElemId ELEM_ID&gt;</div>
-<div class="foldopen" id="foldopen01003" data-start="{" data-end="}">
-<div class="line"><a id="l01003" name="l01003"></a><span class="lineno"><a class="line" href="classvcl_1_1Mesh.html#afc3058fc57eebf67b2da024270823fb8"> 1003</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classvcl_1_1Mesh.html#afc3058fc57eebf67b2da024270823fb8">hasElementCustomComponent</a>(<span class="keyword">const</span> std::string&amp; name) <span class="keyword">const</span></div>
-<div class="line"><a id="l01004" name="l01004"></a><span class="lineno"> 1004</span>        <span class="keyword">requires</span> (<a class="code hl_function" href="classvcl_1_1Mesh.html#a7d0840e67b91bd20317a51e7a1295c11">hasElementComponent&lt;ELEM_ID, CompId::CUSTOM_COMPONENTS&gt;</a>())</div>
-<div class="line"><a id="l01005" name="l01005"></a><span class="lineno"> 1005</span>    {</div>
-<div class="line"><a id="l01006" name="l01006"></a><span class="lineno"> 1006</span>        <span class="keywordflow">return</span> <a class="code hl_typedef" href="classvcl_1_1Mesh.html#acc708efbff8304b6948eef5a4c460c7d">ContainerType&lt;ELEM_ID&gt;::hasElemCustomComponent</a>(name);</div>
-<div class="line"><a id="l01007" name="l01007"></a><span class="lineno"> 1007</span>    }</div>
+<div class="line"><a id="l00970" name="l00970"></a><span class="lineno">  970</span> </div>
+<div class="line"><a id="l00971" name="l00971"></a><span class="lineno">  971</span>    <span class="keyword">template</span>&lt;ElemId ELEM_ID&gt;</div>
+<div class="line"><a id="l00972" name="l00972"></a><span class="lineno">  972</span>    <span class="keywordtype">void</span> enableAllElementOptionalComponents()</div>
+<div class="line"><a id="l00973" name="l00973"></a><span class="lineno">  973</span>        <span class="keyword">requires</span> (<a class="code hl_function" href="classvcl_1_1Mesh.html#af76409bf09afd6f60e6bb8f15ee21dc0">hasContainerOf&lt;ELEM_ID&gt;</a>())</div>
+<div class="line"><a id="l00974" name="l00974"></a><span class="lineno">  974</span>    {</div>
+<div class="line"><a id="l00975" name="l00975"></a><span class="lineno">  975</span>        ContainerType&lt;ELEM_ID&gt;::enableAllOptionalComponents();</div>
+<div class="line"><a id="l00976" name="l00976"></a><span class="lineno">  976</span>    }</div>
+<div class="line"><a id="l00977" name="l00977"></a><span class="lineno">  977</span> </div>
+<div class="line"><a id="l00978" name="l00978"></a><span class="lineno">  978</span>    <span class="keyword">template</span>&lt;ElemId ELEM_ID&gt;</div>
+<div class="line"><a id="l00979" name="l00979"></a><span class="lineno">  979</span>    <span class="keywordtype">void</span> disableAllElementOptionalComponents()</div>
+<div class="line"><a id="l00980" name="l00980"></a><span class="lineno">  980</span>        <span class="keyword">requires</span> (<a class="code hl_function" href="classvcl_1_1Mesh.html#af76409bf09afd6f60e6bb8f15ee21dc0">hasContainerOf&lt;ELEM_ID&gt;</a>())</div>
+<div class="line"><a id="l00981" name="l00981"></a><span class="lineno">  981</span>    {</div>
+<div class="line"><a id="l00982" name="l00982"></a><span class="lineno">  982</span>        ContainerType&lt;ELEM_ID&gt;::disableAllOptionalComponents();</div>
+<div class="line"><a id="l00983" name="l00983"></a><span class="lineno">  983</span>    }</div>
+<div class="line"><a id="l00984" name="l00984"></a><span class="lineno">  984</span></div>
+<div class="line"><a id="l01001" name="l01001"></a><span class="lineno"> 1001</span>    <span class="keyword">template</span>&lt;ElemId ELEM_ID&gt;</div>
+<div class="foldopen" id="foldopen01002" data-start="{" data-end="}">
+<div class="line"><a id="l01002" name="l01002"></a><span class="lineno"><a class="line" href="classvcl_1_1Mesh.html#afc3058fc57eebf67b2da024270823fb8"> 1002</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classvcl_1_1Mesh.html#afc3058fc57eebf67b2da024270823fb8">hasElementCustomComponent</a>(<span class="keyword">const</span> std::string&amp; name) <span class="keyword">const</span></div>
+<div class="line"><a id="l01003" name="l01003"></a><span class="lineno"> 1003</span>        <span class="keyword">requires</span> (<a class="code hl_function" href="classvcl_1_1Mesh.html#a7d0840e67b91bd20317a51e7a1295c11">hasElementComponent&lt;ELEM_ID, CompId::CUSTOM_COMPONENTS&gt;</a>())</div>
+<div class="line"><a id="l01004" name="l01004"></a><span class="lineno"> 1004</span>    {</div>
+<div class="line"><a id="l01005" name="l01005"></a><span class="lineno"> 1005</span>        <span class="keywordflow">return</span> <a class="code hl_typedef" href="classvcl_1_1Mesh.html#acc708efbff8304b6948eef5a4c460c7d">ContainerType&lt;ELEM_ID&gt;::hasElemCustomComponent</a>(name);</div>
+<div class="line"><a id="l01006" name="l01006"></a><span class="lineno"> 1006</span>    }</div>
 </div>
-<div class="line"><a id="l01008" name="l01008"></a><span class="lineno"> 1008</span></div>
-<div class="line"><a id="l01021" name="l01021"></a><span class="lineno"> 1021</span>    <span class="keyword">template</span>&lt;ElemId ELEM_ID&gt;</div>
-<div class="foldopen" id="foldopen01022" data-start="{" data-end="}">
-<div class="line"><a id="l01022" name="l01022"></a><span class="lineno"><a class="line" href="classvcl_1_1Mesh.html#a20704390a8df4cc8d0e7bf0afe29dfeb"> 1022</a></span>    std::vector&lt;std::string&gt; <a class="code hl_function" href="classvcl_1_1Mesh.html#a20704390a8df4cc8d0e7bf0afe29dfeb">elementCustomComponentNames</a>() const</div>
-<div class="line"><a id="l01023" name="l01023"></a><span class="lineno"> 1023</span>        requires (<a class="code hl_function" href="classvcl_1_1Mesh.html#a7d0840e67b91bd20317a51e7a1295c11">hasElementComponent</a>&lt;ELEM_ID, <a class="code hl_enumeration" href="group__base.html#ga2ccdc01c2b1b9d73bc34b9cf0aac4cc3">CompId</a>::CUSTOM_COMPONENTS&gt;())</div>
-<div class="line"><a id="l01024" name="l01024"></a><span class="lineno"> 1024</span>    {</div>
-<div class="line"><a id="l01025" name="l01025"></a><span class="lineno"> 1025</span>        <span class="keywordflow">return</span> <a class="code hl_typedef" href="classvcl_1_1Mesh.html#acc708efbff8304b6948eef5a4c460c7d">ContainerType&lt;ELEM_ID&gt;::elemCustomComponentNames</a>();</div>
-<div class="line"><a id="l01026" name="l01026"></a><span class="lineno"> 1026</span>    }</div>
+<div class="line"><a id="l01007" name="l01007"></a><span class="lineno"> 1007</span></div>
+<div class="line"><a id="l01020" name="l01020"></a><span class="lineno"> 1020</span>    <span class="keyword">template</span>&lt;ElemId ELEM_ID&gt;</div>
+<div class="foldopen" id="foldopen01021" data-start="{" data-end="}">
+<div class="line"><a id="l01021" name="l01021"></a><span class="lineno"><a class="line" href="classvcl_1_1Mesh.html#a20704390a8df4cc8d0e7bf0afe29dfeb"> 1021</a></span>    std::vector&lt;std::string&gt; <a class="code hl_function" href="classvcl_1_1Mesh.html#a20704390a8df4cc8d0e7bf0afe29dfeb">elementCustomComponentNames</a>() const</div>
+<div class="line"><a id="l01022" name="l01022"></a><span class="lineno"> 1022</span>        requires (<a class="code hl_function" href="classvcl_1_1Mesh.html#a7d0840e67b91bd20317a51e7a1295c11">hasElementComponent</a>&lt;ELEM_ID, <a class="code hl_enumeration" href="group__base.html#ga2ccdc01c2b1b9d73bc34b9cf0aac4cc3">CompId</a>::CUSTOM_COMPONENTS&gt;())</div>
+<div class="line"><a id="l01023" name="l01023"></a><span class="lineno"> 1023</span>    {</div>
+<div class="line"><a id="l01024" name="l01024"></a><span class="lineno"> 1024</span>        <span class="keywordflow">return</span> <a class="code hl_typedef" href="classvcl_1_1Mesh.html#acc708efbff8304b6948eef5a4c460c7d">ContainerType&lt;ELEM_ID&gt;::elemCustomComponentNames</a>();</div>
+<div class="line"><a id="l01025" name="l01025"></a><span class="lineno"> 1025</span>    }</div>
 </div>
-<div class="line"><a id="l01027" name="l01027"></a><span class="lineno"> 1027</span></div>
-<div class="line"><a id="l01042" name="l01042"></a><span class="lineno"> 1042</span>    <span class="keyword">template</span>&lt;ElemId ELEM_ID, <span class="keyword">typename</span> K&gt;</div>
-<div class="foldopen" id="foldopen01043" data-start="{" data-end="}">
-<div class="line"><a id="l01043" name="l01043"></a><span class="lineno"><a class="line" href="classvcl_1_1Mesh.html#a908342b7d5828c0f9b7aefc9789830b0"> 1043</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classvcl_1_1Mesh.html#a908342b7d5828c0f9b7aefc9789830b0">isElementCustomComponentOfType</a>(<span class="keyword">const</span> std::string&amp; name) <span class="keyword">const</span></div>
-<div class="line"><a id="l01044" name="l01044"></a><span class="lineno"> 1044</span>        <span class="keyword">requires</span> (<a class="code hl_function" href="classvcl_1_1Mesh.html#a7d0840e67b91bd20317a51e7a1295c11">hasElementComponent&lt;ELEM_ID, CompId::CUSTOM_COMPONENTS&gt;</a>())</div>
-<div class="line"><a id="l01045" name="l01045"></a><span class="lineno"> 1045</span>    {</div>
-<div class="line"><a id="l01046" name="l01046"></a><span class="lineno"> 1046</span>        <span class="keywordflow">return</span> <a class="code hl_typedef" href="classvcl_1_1Mesh.html#acc708efbff8304b6948eef5a4c460c7d">ContainerType&lt;ELEM_ID&gt;::template</a> isElemCustomComponentOfType&lt;K&gt;(</div>
-<div class="line"><a id="l01047" name="l01047"></a><span class="lineno"> 1047</span>            name);</div>
-<div class="line"><a id="l01048" name="l01048"></a><span class="lineno"> 1048</span>    }</div>
+<div class="line"><a id="l01026" name="l01026"></a><span class="lineno"> 1026</span></div>
+<div class="line"><a id="l01041" name="l01041"></a><span class="lineno"> 1041</span>    <span class="keyword">template</span>&lt;ElemId ELEM_ID, <span class="keyword">typename</span> K&gt;</div>
+<div class="foldopen" id="foldopen01042" data-start="{" data-end="}">
+<div class="line"><a id="l01042" name="l01042"></a><span class="lineno"><a class="line" href="classvcl_1_1Mesh.html#a908342b7d5828c0f9b7aefc9789830b0"> 1042</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classvcl_1_1Mesh.html#a908342b7d5828c0f9b7aefc9789830b0">isElementCustomComponentOfType</a>(<span class="keyword">const</span> std::string&amp; name) <span class="keyword">const</span></div>
+<div class="line"><a id="l01043" name="l01043"></a><span class="lineno"> 1043</span>        <span class="keyword">requires</span> (<a class="code hl_function" href="classvcl_1_1Mesh.html#a7d0840e67b91bd20317a51e7a1295c11">hasElementComponent&lt;ELEM_ID, CompId::CUSTOM_COMPONENTS&gt;</a>())</div>
+<div class="line"><a id="l01044" name="l01044"></a><span class="lineno"> 1044</span>    {</div>
+<div class="line"><a id="l01045" name="l01045"></a><span class="lineno"> 1045</span>        <span class="keywordflow">return</span> <a class="code hl_typedef" href="classvcl_1_1Mesh.html#acc708efbff8304b6948eef5a4c460c7d">ContainerType&lt;ELEM_ID&gt;::template</a> isElemCustomComponentOfType&lt;K&gt;(</div>
+<div class="line"><a id="l01046" name="l01046"></a><span class="lineno"> 1046</span>            name);</div>
+<div class="line"><a id="l01047" name="l01047"></a><span class="lineno"> 1047</span>    }</div>
 </div>
-<div class="line"><a id="l01049" name="l01049"></a><span class="lineno"> 1049</span></div>
-<div class="line"><a id="l01063" name="l01063"></a><span class="lineno"> 1063</span>    <span class="keyword">template</span>&lt;ElemId ELEM_ID&gt;</div>
-<div class="foldopen" id="foldopen01064" data-start="{" data-end="}">
-<div class="line"><a id="l01064" name="l01064"></a><span class="lineno"><a class="line" href="classvcl_1_1Mesh.html#a3bea0e2333d3ae58c6728c073bc244df"> 1064</a></span>    std::type_index <a class="code hl_function" href="classvcl_1_1Mesh.html#a3bea0e2333d3ae58c6728c073bc244df">elementCustomComponentType</a>(<span class="keyword">const</span> std::string&amp; name) <span class="keyword">const</span></div>
-<div class="line"><a id="l01065" name="l01065"></a><span class="lineno"> 1065</span>        <span class="keyword">requires</span> (<a class="code hl_function" href="classvcl_1_1Mesh.html#a7d0840e67b91bd20317a51e7a1295c11">hasElementComponent&lt;ELEM_ID, CompId::CUSTOM_COMPONENTS&gt;</a>())</div>
-<div class="line"><a id="l01066" name="l01066"></a><span class="lineno"> 1066</span>    {</div>
-<div class="line"><a id="l01067" name="l01067"></a><span class="lineno"> 1067</span>        <span class="keywordflow">return</span> <a class="code hl_typedef" href="classvcl_1_1Mesh.html#acc708efbff8304b6948eef5a4c460c7d">ContainerType&lt;ELEM_ID&gt;::elemCustomComponentType</a>(name);</div>
-<div class="line"><a id="l01068" name="l01068"></a><span class="lineno"> 1068</span>    }</div>
+<div class="line"><a id="l01048" name="l01048"></a><span class="lineno"> 1048</span></div>
+<div class="line"><a id="l01062" name="l01062"></a><span class="lineno"> 1062</span>    <span class="keyword">template</span>&lt;ElemId ELEM_ID&gt;</div>
+<div class="foldopen" id="foldopen01063" data-start="{" data-end="}">
+<div class="line"><a id="l01063" name="l01063"></a><span class="lineno"><a class="line" href="classvcl_1_1Mesh.html#a3bea0e2333d3ae58c6728c073bc244df"> 1063</a></span>    std::type_index <a class="code hl_function" href="classvcl_1_1Mesh.html#a3bea0e2333d3ae58c6728c073bc244df">elementCustomComponentType</a>(<span class="keyword">const</span> std::string&amp; name) <span class="keyword">const</span></div>
+<div class="line"><a id="l01064" name="l01064"></a><span class="lineno"> 1064</span>        <span class="keyword">requires</span> (<a class="code hl_function" href="classvcl_1_1Mesh.html#a7d0840e67b91bd20317a51e7a1295c11">hasElementComponent&lt;ELEM_ID, CompId::CUSTOM_COMPONENTS&gt;</a>())</div>
+<div class="line"><a id="l01065" name="l01065"></a><span class="lineno"> 1065</span>    {</div>
+<div class="line"><a id="l01066" name="l01066"></a><span class="lineno"> 1066</span>        <span class="keywordflow">return</span> <a class="code hl_typedef" href="classvcl_1_1Mesh.html#acc708efbff8304b6948eef5a4c460c7d">ContainerType&lt;ELEM_ID&gt;::elemCustomComponentType</a>(name);</div>
+<div class="line"><a id="l01067" name="l01067"></a><span class="lineno"> 1067</span>    }</div>
 </div>
-<div class="line"><a id="l01069" name="l01069"></a><span class="lineno"> 1069</span></div>
-<div class="line"><a id="l01083" name="l01083"></a><span class="lineno"> 1083</span>    <span class="keyword">template</span>&lt;ElemId ELEM_ID, <span class="keyword">typename</span> K&gt;</div>
-<div class="foldopen" id="foldopen01084" data-start="{" data-end="}">
-<div class="line"><a id="l01084" name="l01084"></a><span class="lineno"><a class="line" href="classvcl_1_1Mesh.html#acd4f8ddfc7432a63bbe3465417648a5d"> 1084</a></span>    std::vector&lt;std::string&gt; <a class="code hl_function" href="classvcl_1_1Mesh.html#acd4f8ddfc7432a63bbe3465417648a5d">elementCustomComponentNamesOfType</a>() const</div>
-<div class="line"><a id="l01085" name="l01085"></a><span class="lineno"> 1085</span>        requires (<a class="code hl_function" href="classvcl_1_1Mesh.html#a7d0840e67b91bd20317a51e7a1295c11">hasElementComponent</a>&lt;ELEM_ID, <a class="code hl_enumeration" href="group__base.html#ga2ccdc01c2b1b9d73bc34b9cf0aac4cc3">CompId</a>::CUSTOM_COMPONENTS&gt;())</div>
-<div class="line"><a id="l01086" name="l01086"></a><span class="lineno"> 1086</span>    {</div>
-<div class="line"><a id="l01087" name="l01087"></a><span class="lineno"> 1087</span>        <span class="keywordflow">return</span> <a class="code hl_typedef" href="classvcl_1_1Mesh.html#acc708efbff8304b6948eef5a4c460c7d">ContainerType&lt;ELEM_ID&gt;::template</a> elemCustomComponentNamesOfType&lt;</div>
-<div class="line"><a id="l01088" name="l01088"></a><span class="lineno"> 1088</span>            K&gt;();</div>
-<div class="line"><a id="l01089" name="l01089"></a><span class="lineno"> 1089</span>    }</div>
+<div class="line"><a id="l01068" name="l01068"></a><span class="lineno"> 1068</span></div>
+<div class="line"><a id="l01082" name="l01082"></a><span class="lineno"> 1082</span>    <span class="keyword">template</span>&lt;ElemId ELEM_ID, <span class="keyword">typename</span> K&gt;</div>
+<div class="foldopen" id="foldopen01083" data-start="{" data-end="}">
+<div class="line"><a id="l01083" name="l01083"></a><span class="lineno"><a class="line" href="classvcl_1_1Mesh.html#acd4f8ddfc7432a63bbe3465417648a5d"> 1083</a></span>    std::vector&lt;std::string&gt; <a class="code hl_function" href="classvcl_1_1Mesh.html#acd4f8ddfc7432a63bbe3465417648a5d">elementCustomComponentNamesOfType</a>() const</div>
+<div class="line"><a id="l01084" name="l01084"></a><span class="lineno"> 1084</span>        requires (<a class="code hl_function" href="classvcl_1_1Mesh.html#a7d0840e67b91bd20317a51e7a1295c11">hasElementComponent</a>&lt;ELEM_ID, <a class="code hl_enumeration" href="group__base.html#ga2ccdc01c2b1b9d73bc34b9cf0aac4cc3">CompId</a>::CUSTOM_COMPONENTS&gt;())</div>
+<div class="line"><a id="l01085" name="l01085"></a><span class="lineno"> 1085</span>    {</div>
+<div class="line"><a id="l01086" name="l01086"></a><span class="lineno"> 1086</span>        <span class="keywordflow">return</span> <a class="code hl_typedef" href="classvcl_1_1Mesh.html#acc708efbff8304b6948eef5a4c460c7d">ContainerType&lt;ELEM_ID&gt;::template</a> elemCustomComponentNamesOfType&lt;</div>
+<div class="line"><a id="l01087" name="l01087"></a><span class="lineno"> 1087</span>            K&gt;();</div>
+<div class="line"><a id="l01088" name="l01088"></a><span class="lineno"> 1088</span>    }</div>
 </div>
-<div class="line"><a id="l01090" name="l01090"></a><span class="lineno"> 1090</span></div>
-<div class="line"><a id="l01103" name="l01103"></a><span class="lineno"> 1103</span>    <span class="keyword">template</span>&lt;ElemId ELEM_ID, <span class="keyword">typename</span> K&gt;</div>
-<div class="foldopen" id="foldopen01104" data-start="{" data-end="}">
-<div class="line"><a id="l01104" name="l01104"></a><span class="lineno"><a class="line" href="classvcl_1_1Mesh.html#abf8421d39a58649bbe450e25a109a16b"> 1104</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1Mesh.html#abf8421d39a58649bbe450e25a109a16b">addElementCustomComponent</a>(<span class="keyword">const</span> std::string&amp; name)</div>
-<div class="line"><a id="l01105" name="l01105"></a><span class="lineno"> 1105</span>        <span class="keyword">requires</span> (<a class="code hl_function" href="classvcl_1_1Mesh.html#a7d0840e67b91bd20317a51e7a1295c11">hasElementComponent&lt;ELEM_ID, CompId::CUSTOM_COMPONENTS&gt;</a>())</div>
-<div class="line"><a id="l01106" name="l01106"></a><span class="lineno"> 1106</span>    {</div>
-<div class="line"><a id="l01107" name="l01107"></a><span class="lineno"> 1107</span>        <a class="code hl_typedef" href="classvcl_1_1Mesh.html#acc708efbff8304b6948eef5a4c460c7d">ContainerType&lt;ELEM_ID&gt;::template</a> addElemCustomComponent&lt;K&gt;(name);</div>
-<div class="line"><a id="l01108" name="l01108"></a><span class="lineno"> 1108</span>    }</div>
+<div class="line"><a id="l01089" name="l01089"></a><span class="lineno"> 1089</span></div>
+<div class="line"><a id="l01102" name="l01102"></a><span class="lineno"> 1102</span>    <span class="keyword">template</span>&lt;ElemId ELEM_ID, <span class="keyword">typename</span> K&gt;</div>
+<div class="foldopen" id="foldopen01103" data-start="{" data-end="}">
+<div class="line"><a id="l01103" name="l01103"></a><span class="lineno"><a class="line" href="classvcl_1_1Mesh.html#abf8421d39a58649bbe450e25a109a16b"> 1103</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1Mesh.html#abf8421d39a58649bbe450e25a109a16b">addElementCustomComponent</a>(<span class="keyword">const</span> std::string&amp; name)</div>
+<div class="line"><a id="l01104" name="l01104"></a><span class="lineno"> 1104</span>        <span class="keyword">requires</span> (<a class="code hl_function" href="classvcl_1_1Mesh.html#a7d0840e67b91bd20317a51e7a1295c11">hasElementComponent&lt;ELEM_ID, CompId::CUSTOM_COMPONENTS&gt;</a>())</div>
+<div class="line"><a id="l01105" name="l01105"></a><span class="lineno"> 1105</span>    {</div>
+<div class="line"><a id="l01106" name="l01106"></a><span class="lineno"> 1106</span>        <a class="code hl_typedef" href="classvcl_1_1Mesh.html#acc708efbff8304b6948eef5a4c460c7d">ContainerType&lt;ELEM_ID&gt;::template</a> addElemCustomComponent&lt;K&gt;(name);</div>
+<div class="line"><a id="l01107" name="l01107"></a><span class="lineno"> 1107</span>    }</div>
 </div>
-<div class="line"><a id="l01109" name="l01109"></a><span class="lineno"> 1109</span></div>
-<div class="line"><a id="l01121" name="l01121"></a><span class="lineno"> 1121</span>    <span class="keyword">template</span>&lt;ElemId ELEM_ID&gt;</div>
-<div class="foldopen" id="foldopen01122" data-start="{" data-end="}">
-<div class="line"><a id="l01122" name="l01122"></a><span class="lineno"><a class="line" href="classvcl_1_1Mesh.html#a82a0a307f5148f7c97771601d4ed4432"> 1122</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1Mesh.html#a82a0a307f5148f7c97771601d4ed4432">deleteElementCustomComponent</a>(<span class="keyword">const</span> std::string&amp; name)</div>
-<div class="line"><a id="l01123" name="l01123"></a><span class="lineno"> 1123</span>        <span class="keyword">requires</span> (<a class="code hl_function" href="classvcl_1_1Mesh.html#a7d0840e67b91bd20317a51e7a1295c11">hasElementComponent&lt;ELEM_ID, CompId::CUSTOM_COMPONENTS&gt;</a>())</div>
-<div class="line"><a id="l01124" name="l01124"></a><span class="lineno"> 1124</span>    {</div>
-<div class="line"><a id="l01125" name="l01125"></a><span class="lineno"> 1125</span>        <a class="code hl_typedef" href="classvcl_1_1Mesh.html#acc708efbff8304b6948eef5a4c460c7d">ContainerType&lt;ELEM_ID&gt;::deleteElemCustomComponent</a>(name);</div>
-<div class="line"><a id="l01126" name="l01126"></a><span class="lineno"> 1126</span>    }</div>
+<div class="line"><a id="l01108" name="l01108"></a><span class="lineno"> 1108</span></div>
+<div class="line"><a id="l01120" name="l01120"></a><span class="lineno"> 1120</span>    <span class="keyword">template</span>&lt;ElemId ELEM_ID&gt;</div>
+<div class="foldopen" id="foldopen01121" data-start="{" data-end="}">
+<div class="line"><a id="l01121" name="l01121"></a><span class="lineno"><a class="line" href="classvcl_1_1Mesh.html#a82a0a307f5148f7c97771601d4ed4432"> 1121</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1Mesh.html#a82a0a307f5148f7c97771601d4ed4432">deleteElementCustomComponent</a>(<span class="keyword">const</span> std::string&amp; name)</div>
+<div class="line"><a id="l01122" name="l01122"></a><span class="lineno"> 1122</span>        <span class="keyword">requires</span> (<a class="code hl_function" href="classvcl_1_1Mesh.html#a7d0840e67b91bd20317a51e7a1295c11">hasElementComponent&lt;ELEM_ID, CompId::CUSTOM_COMPONENTS&gt;</a>())</div>
+<div class="line"><a id="l01123" name="l01123"></a><span class="lineno"> 1123</span>    {</div>
+<div class="line"><a id="l01124" name="l01124"></a><span class="lineno"> 1124</span>        <a class="code hl_typedef" href="classvcl_1_1Mesh.html#acc708efbff8304b6948eef5a4c460c7d">ContainerType&lt;ELEM_ID&gt;::deleteElemCustomComponent</a>(name);</div>
+<div class="line"><a id="l01125" name="l01125"></a><span class="lineno"> 1125</span>    }</div>
 </div>
-<div class="line"><a id="l01127" name="l01127"></a><span class="lineno"> 1127</span></div>
-<div class="line"><a id="l01169" name="l01169"></a><span class="lineno"> 1169</span>    <span class="keyword">template</span>&lt;ElemId ELEM_ID, <span class="keyword">typename</span> K&gt;</div>
-<div class="foldopen" id="foldopen01170" data-start="{" data-end="}">
-<div class="line"><a id="l01170" name="l01170"></a><span class="lineno"><a class="line" href="classvcl_1_1Mesh.html#ae710eca6c86b4bf41f9c374592939f31"> 1170</a></span>    <span class="keyword">decltype</span>(<span class="keyword">auto</span>) <a class="code hl_function" href="classvcl_1_1Mesh.html#ae710eca6c86b4bf41f9c374592939f31">elementCustomComponentVectorHandle</a>(</div>
-<div class="line"><a id="l01171" name="l01171"></a><span class="lineno"> 1171</span>        <span class="keyword">this</span> <span class="keyword">auto</span>&amp;&amp;        self,</div>
-<div class="line"><a id="l01172" name="l01172"></a><span class="lineno"> 1172</span>        <span class="keyword">const</span> std::string&amp; name)</div>
-<div class="line"><a id="l01173" name="l01173"></a><span class="lineno"> 1173</span>        <span class="keyword">requires</span> (<a class="code hl_function" href="classvcl_1_1Mesh.html#a7d0840e67b91bd20317a51e7a1295c11">hasElementComponent&lt;ELEM_ID, CompId::CUSTOM_COMPONENTS&gt;</a>())</div>
-<div class="line"><a id="l01174" name="l01174"></a><span class="lineno"> 1174</span>    {</div>
-<div class="line"><a id="l01175" name="l01175"></a><span class="lineno"> 1175</span>        <span class="keywordflow">return</span> self</div>
-<div class="line"><a id="l01176" name="l01176"></a><span class="lineno"> 1176</span>            .ContainerType&lt;ELEM_ID&gt;::template customComponentVectorHandle&lt;K&gt;(</div>
-<div class="line"><a id="l01177" name="l01177"></a><span class="lineno"> 1177</span>                name);</div>
-<div class="line"><a id="l01178" name="l01178"></a><span class="lineno"> 1178</span>    }</div>
+<div class="line"><a id="l01126" name="l01126"></a><span class="lineno"> 1126</span></div>
+<div class="line"><a id="l01168" name="l01168"></a><span class="lineno"> 1168</span>    <span class="keyword">template</span>&lt;ElemId ELEM_ID, <span class="keyword">typename</span> K&gt;</div>
+<div class="foldopen" id="foldopen01169" data-start="{" data-end="}">
+<div class="line"><a id="l01169" name="l01169"></a><span class="lineno"><a class="line" href="classvcl_1_1Mesh.html#ae710eca6c86b4bf41f9c374592939f31"> 1169</a></span>    <span class="keyword">decltype</span>(<span class="keyword">auto</span>) <a class="code hl_function" href="classvcl_1_1Mesh.html#ae710eca6c86b4bf41f9c374592939f31">elementCustomComponentVectorHandle</a>(</div>
+<div class="line"><a id="l01170" name="l01170"></a><span class="lineno"> 1170</span>        <span class="keyword">this</span> <span class="keyword">auto</span>&amp;&amp;        self,</div>
+<div class="line"><a id="l01171" name="l01171"></a><span class="lineno"> 1171</span>        <span class="keyword">const</span> std::string&amp; name)</div>
+<div class="line"><a id="l01172" name="l01172"></a><span class="lineno"> 1172</span>        <span class="keyword">requires</span> (<a class="code hl_function" href="classvcl_1_1Mesh.html#a7d0840e67b91bd20317a51e7a1295c11">hasElementComponent&lt;ELEM_ID, CompId::CUSTOM_COMPONENTS&gt;</a>())</div>
+<div class="line"><a id="l01173" name="l01173"></a><span class="lineno"> 1173</span>    {</div>
+<div class="line"><a id="l01174" name="l01174"></a><span class="lineno"> 1174</span>        <span class="keywordflow">return</span> self</div>
+<div class="line"><a id="l01175" name="l01175"></a><span class="lineno"> 1175</span>            .ContainerType&lt;ELEM_ID&gt;::template customComponentVectorHandle&lt;K&gt;(</div>
+<div class="line"><a id="l01176" name="l01176"></a><span class="lineno"> 1176</span>                name);</div>
+<div class="line"><a id="l01177" name="l01177"></a><span class="lineno"> 1177</span>    }</div>
 </div>
-<div class="line"><a id="l01179" name="l01179"></a><span class="lineno"> 1179</span></div>
-<div class="line"><a id="l01205" name="l01205"></a><span class="lineno"> 1205</span>    <span class="keyword">template</span>&lt;ElemId ELEM_ID, <span class="keyword">typename</span> CompType&gt;</div>
-<div class="foldopen" id="foldopen01206" data-start="{" data-end="}">
-<div class="line"><a id="l01206" name="l01206"></a><span class="lineno"><a class="line" href="classvcl_1_1Mesh.html#af051929f4a67afa71a9781f76e3ebba3"> 1206</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1Mesh.html#af051929f4a67afa71a9781f76e3ebba3">serializeElementCustomComponentsOfType</a>(std::ostream&amp; os) <span class="keyword">const</span></div>
-<div class="line"><a id="l01207" name="l01207"></a><span class="lineno"> 1207</span>        <span class="keyword">requires</span> (<a class="code hl_function" href="classvcl_1_1Mesh.html#a7d0840e67b91bd20317a51e7a1295c11">hasElementComponent&lt;ELEM_ID, CompId::CUSTOM_COMPONENTS&gt;</a>())</div>
-<div class="line"><a id="l01208" name="l01208"></a><span class="lineno"> 1208</span>    {</div>
-<div class="line"><a id="l01209" name="l01209"></a><span class="lineno"> 1209</span>        <a class="code hl_typedef" href="classvcl_1_1Mesh.html#acc708efbff8304b6948eef5a4c460c7d">ContainerType&lt;ELEM_ID&gt;::template</a> serializeElemCustomComponentsOfType&lt;</div>
-<div class="line"><a id="l01210" name="l01210"></a><span class="lineno"> 1210</span>            CompType&gt;(os);</div>
-<div class="line"><a id="l01211" name="l01211"></a><span class="lineno"> 1211</span>    }</div>
+<div class="line"><a id="l01178" name="l01178"></a><span class="lineno"> 1178</span></div>
+<div class="line"><a id="l01204" name="l01204"></a><span class="lineno"> 1204</span>    <span class="keyword">template</span>&lt;ElemId ELEM_ID, <span class="keyword">typename</span> CompType&gt;</div>
+<div class="foldopen" id="foldopen01205" data-start="{" data-end="}">
+<div class="line"><a id="l01205" name="l01205"></a><span class="lineno"><a class="line" href="classvcl_1_1Mesh.html#af051929f4a67afa71a9781f76e3ebba3"> 1205</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1Mesh.html#af051929f4a67afa71a9781f76e3ebba3">serializeElementCustomComponentsOfType</a>(std::ostream&amp; os) <span class="keyword">const</span></div>
+<div class="line"><a id="l01206" name="l01206"></a><span class="lineno"> 1206</span>        <span class="keyword">requires</span> (<a class="code hl_function" href="classvcl_1_1Mesh.html#a7d0840e67b91bd20317a51e7a1295c11">hasElementComponent&lt;ELEM_ID, CompId::CUSTOM_COMPONENTS&gt;</a>())</div>
+<div class="line"><a id="l01207" name="l01207"></a><span class="lineno"> 1207</span>    {</div>
+<div class="line"><a id="l01208" name="l01208"></a><span class="lineno"> 1208</span>        <a class="code hl_typedef" href="classvcl_1_1Mesh.html#acc708efbff8304b6948eef5a4c460c7d">ContainerType&lt;ELEM_ID&gt;::template</a> serializeElemCustomComponentsOfType&lt;</div>
+<div class="line"><a id="l01209" name="l01209"></a><span class="lineno"> 1209</span>            CompType&gt;(os);</div>
+<div class="line"><a id="l01210" name="l01210"></a><span class="lineno"> 1210</span>    }</div>
 </div>
-<div class="line"><a id="l01212" name="l01212"></a><span class="lineno"> 1212</span></div>
-<div class="line"><a id="l01225" name="l01225"></a><span class="lineno"> 1225</span>    <span class="keyword">template</span>&lt;ElemId ELEM_ID, <span class="keyword">typename</span> CompType&gt;</div>
-<div class="foldopen" id="foldopen01226" data-start="{" data-end="}">
-<div class="line"><a id="l01226" name="l01226"></a><span class="lineno"><a class="line" href="classvcl_1_1Mesh.html#ac63b9fb236f58f8f8f5bfb8a7265b10e"> 1226</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1Mesh.html#ac63b9fb236f58f8f8f5bfb8a7265b10e">deserializeElementCustomComponentsOfType</a>(std::istream&amp; is)</div>
-<div class="line"><a id="l01227" name="l01227"></a><span class="lineno"> 1227</span>        <span class="keyword">requires</span> (<a class="code hl_function" href="classvcl_1_1Mesh.html#a7d0840e67b91bd20317a51e7a1295c11">hasElementComponent&lt;ELEM_ID, CompId::CUSTOM_COMPONENTS&gt;</a>())</div>
-<div class="line"><a id="l01228" name="l01228"></a><span class="lineno"> 1228</span>    {</div>
-<div class="line"><a id="l01229" name="l01229"></a><span class="lineno"> 1229</span>        <a class="code hl_typedef" href="classvcl_1_1Mesh.html#acc708efbff8304b6948eef5a4c460c7d">ContainerType&lt;ELEM_ID&gt;::template</a> deserializeElemCustomComponentsOfType&lt;</div>
-<div class="line"><a id="l01230" name="l01230"></a><span class="lineno"> 1230</span>            CompType&gt;(is);</div>
-<div class="line"><a id="l01231" name="l01231"></a><span class="lineno"> 1231</span>    }</div>
+<div class="line"><a id="l01211" name="l01211"></a><span class="lineno"> 1211</span></div>
+<div class="line"><a id="l01224" name="l01224"></a><span class="lineno"> 1224</span>    <span class="keyword">template</span>&lt;ElemId ELEM_ID, <span class="keyword">typename</span> CompType&gt;</div>
+<div class="foldopen" id="foldopen01225" data-start="{" data-end="}">
+<div class="line"><a id="l01225" name="l01225"></a><span class="lineno"><a class="line" href="classvcl_1_1Mesh.html#ac63b9fb236f58f8f8f5bfb8a7265b10e"> 1225</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvcl_1_1Mesh.html#ac63b9fb236f58f8f8f5bfb8a7265b10e">deserializeElementCustomComponentsOfType</a>(std::istream&amp; is)</div>
+<div class="line"><a id="l01226" name="l01226"></a><span class="lineno"> 1226</span>        <span class="keyword">requires</span> (<a class="code hl_function" href="classvcl_1_1Mesh.html#a7d0840e67b91bd20317a51e7a1295c11">hasElementComponent&lt;ELEM_ID, CompId::CUSTOM_COMPONENTS&gt;</a>())</div>
+<div class="line"><a id="l01227" name="l01227"></a><span class="lineno"> 1227</span>    {</div>
+<div class="line"><a id="l01228" name="l01228"></a><span class="lineno"> 1228</span>        <a class="code hl_typedef" href="classvcl_1_1Mesh.html#acc708efbff8304b6948eef5a4c460c7d">ContainerType&lt;ELEM_ID&gt;::template</a> deserializeElemCustomComponentsOfType&lt;</div>
+<div class="line"><a id="l01229" name="l01229"></a><span class="lineno"> 1229</span>            CompType&gt;(is);</div>
+<div class="line"><a id="l01230" name="l01230"></a><span class="lineno"> 1230</span>    }</div>
 </div>
-<div class="line"><a id="l01232" name="l01232"></a><span class="lineno"> 1232</span> </div>
-<div class="line"><a id="l01233" name="l01233"></a><span class="lineno"> 1233</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l01237" name="l01237"></a><span class="lineno"> 1237</span>    <span class="keyword">template</span>&lt;ElemId ELEM_ID&gt;</div>
-<div class="line"><a id="l01238" name="l01238"></a><span class="lineno"> 1238</span>    <span class="keyword">requires</span> (<a class="code hl_function" href="classvcl_1_1Mesh.html#af76409bf09afd6f60e6bb8f15ee21dc0">hasContainerOf&lt;ELEM_ID&gt;</a>())</div>
-<div class="foldopen" id="foldopen01239" data-start="{" data-end="}">
-<div class="line"><a id="l01239" name="l01239"></a><span class="lineno"><a class="line" href="classvcl_1_1Mesh.html#a9b58ae2f380901b548210d7270066383"> 1239</a></span>    <a class="code hl_typedef" href="classvcl_1_1Mesh.html#acc708efbff8304b6948eef5a4c460c7d">ContainerType&lt;ELEM_ID&gt;</a>&amp; <a class="code hl_function" href="classvcl_1_1Mesh.html#a9b58ae2f380901b548210d7270066383">container</a>()</div>
-<div class="line"><a id="l01240" name="l01240"></a><span class="lineno"> 1240</span>    {</div>
-<div class="line"><a id="l01241" name="l01241"></a><span class="lineno"> 1241</span>        <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="classvcl_1_1Mesh.html#acc708efbff8304b6948eef5a4c460c7d">ContainerType&lt;ELEM_ID&gt;</a>&amp;<span class="keyword">&gt;</span>(*this);</div>
-<div class="line"><a id="l01242" name="l01242"></a><span class="lineno"> 1242</span>    }</div>
+<div class="line"><a id="l01231" name="l01231"></a><span class="lineno"> 1231</span> </div>
+<div class="line"><a id="l01232" name="l01232"></a><span class="lineno"> 1232</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l01236" name="l01236"></a><span class="lineno"> 1236</span>    <span class="keyword">template</span>&lt;ElemId ELEM_ID&gt;</div>
+<div class="line"><a id="l01237" name="l01237"></a><span class="lineno"> 1237</span>    <span class="keyword">requires</span> (<a class="code hl_function" href="classvcl_1_1Mesh.html#af76409bf09afd6f60e6bb8f15ee21dc0">hasContainerOf&lt;ELEM_ID&gt;</a>())</div>
+<div class="foldopen" id="foldopen01238" data-start="{" data-end="}">
+<div class="line"><a id="l01238" name="l01238"></a><span class="lineno"><a class="line" href="classvcl_1_1Mesh.html#a9b58ae2f380901b548210d7270066383"> 1238</a></span>    <a class="code hl_typedef" href="classvcl_1_1Mesh.html#acc708efbff8304b6948eef5a4c460c7d">ContainerType&lt;ELEM_ID&gt;</a>&amp; <a class="code hl_function" href="classvcl_1_1Mesh.html#a9b58ae2f380901b548210d7270066383">container</a>()</div>
+<div class="line"><a id="l01239" name="l01239"></a><span class="lineno"> 1239</span>    {</div>
+<div class="line"><a id="l01240" name="l01240"></a><span class="lineno"> 1240</span>        <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="classvcl_1_1Mesh.html#acc708efbff8304b6948eef5a4c460c7d">ContainerType&lt;ELEM_ID&gt;</a>&amp;<span class="keyword">&gt;</span>(*this);</div>
+<div class="line"><a id="l01241" name="l01241"></a><span class="lineno"> 1241</span>    }</div>
 </div>
-<div class="line"><a id="l01243" name="l01243"></a><span class="lineno"> 1243</span></div>
-<div class="line"><a id="l01247" name="l01247"></a><span class="lineno"> 1247</span>    <span class="keyword">template</span>&lt;ElemId ELEM_ID&gt;</div>
-<div class="line"><a id="l01248" name="l01248"></a><span class="lineno"> 1248</span>    <span class="keyword">requires</span> (<a class="code hl_function" href="classvcl_1_1Mesh.html#af76409bf09afd6f60e6bb8f15ee21dc0">hasContainerOf&lt;ELEM_ID&gt;</a>())</div>
-<div class="foldopen" id="foldopen01249" data-start="{" data-end="}">
-<div class="line"><a id="l01249" name="l01249"></a><span class="lineno"><a class="line" href="classvcl_1_1Mesh.html#a82b95fb7f737557b43401418f807bb7a"> 1249</a></span>    <span class="keyword">const</span> <a class="code hl_typedef" href="classvcl_1_1Mesh.html#acc708efbff8304b6948eef5a4c460c7d">ContainerType&lt;ELEM_ID&gt;</a>&amp; <a class="code hl_function" href="classvcl_1_1Mesh.html#a82b95fb7f737557b43401418f807bb7a">container</a>() <span class="keyword">const</span></div>
-<div class="line"><a id="l01250" name="l01250"></a><span class="lineno"> 1250</span>    {</div>
-<div class="line"><a id="l01251" name="l01251"></a><span class="lineno"> 1251</span>        <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keyword">const </span><a class="code hl_typedef" href="classvcl_1_1Mesh.html#acc708efbff8304b6948eef5a4c460c7d">ContainerType&lt;ELEM_ID&gt;</a>&amp;<span class="keyword">&gt;</span>(*this);</div>
-<div class="line"><a id="l01252" name="l01252"></a><span class="lineno"> 1252</span>    }</div>
+<div class="line"><a id="l01242" name="l01242"></a><span class="lineno"> 1242</span></div>
+<div class="line"><a id="l01246" name="l01246"></a><span class="lineno"> 1246</span>    <span class="keyword">template</span>&lt;ElemId ELEM_ID&gt;</div>
+<div class="line"><a id="l01247" name="l01247"></a><span class="lineno"> 1247</span>    <span class="keyword">requires</span> (<a class="code hl_function" href="classvcl_1_1Mesh.html#af76409bf09afd6f60e6bb8f15ee21dc0">hasContainerOf&lt;ELEM_ID&gt;</a>())</div>
+<div class="foldopen" id="foldopen01248" data-start="{" data-end="}">
+<div class="line"><a id="l01248" name="l01248"></a><span class="lineno"><a class="line" href="classvcl_1_1Mesh.html#a82b95fb7f737557b43401418f807bb7a"> 1248</a></span>    <span class="keyword">const</span> <a class="code hl_typedef" href="classvcl_1_1Mesh.html#acc708efbff8304b6948eef5a4c460c7d">ContainerType&lt;ELEM_ID&gt;</a>&amp; <a class="code hl_function" href="classvcl_1_1Mesh.html#a82b95fb7f737557b43401418f807bb7a">container</a>() <span class="keyword">const</span></div>
+<div class="line"><a id="l01249" name="l01249"></a><span class="lineno"> 1249</span>    {</div>
+<div class="line"><a id="l01250" name="l01250"></a><span class="lineno"> 1250</span>        <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keyword">const </span><a class="code hl_typedef" href="classvcl_1_1Mesh.html#acc708efbff8304b6948eef5a4c460c7d">ContainerType&lt;ELEM_ID&gt;</a>&amp;<span class="keyword">&gt;</span>(*this);</div>
+<div class="line"><a id="l01251" name="l01251"></a><span class="lineno"> 1251</span>    }</div>
 </div>
-<div class="line"><a id="l01253" name="l01253"></a><span class="lineno"> 1253</span> </div>
-<div class="line"><a id="l01254" name="l01254"></a><span class="lineno"> 1254</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l01255" name="l01255"></a><span class="lineno"> 1255</span>    <span class="keywordtype">void</span> setParentMeshPointer()</div>
-<div class="line"><a id="l01256" name="l01256"></a><span class="lineno"> 1256</span>    {</div>
-<div class="line"><a id="l01257" name="l01257"></a><span class="lineno"> 1257</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_concept" href="conceptvcl_1_1mesh_1_1ElementContainerConcept.html">mesh::ElementContainerConcept&lt;T&gt;</a>) {</div>
-<div class="line"><a id="l01258" name="l01258"></a><span class="lineno"> 1258</span>            this-&gt;T::setParentMesh(<span class="keyword">this</span>);</div>
-<div class="line"><a id="l01259" name="l01259"></a><span class="lineno"> 1259</span>        }</div>
-<div class="line"><a id="l01260" name="l01260"></a><span class="lineno"> 1260</span>    }</div>
-<div class="line"><a id="l01261" name="l01261"></a><span class="lineno"> 1261</span> </div>
-<div class="line"><a id="l01262" name="l01262"></a><span class="lineno"> 1262</span>    <span class="keywordtype">void</span> setParentMeshPointersToContainers()</div>
-<div class="line"><a id="l01263" name="l01263"></a><span class="lineno"> 1263</span>    {</div>
-<div class="line"><a id="l01264" name="l01264"></a><span class="lineno"> 1264</span>        (setParentMeshPointer&lt;Rebound&lt;Args&gt;&gt;(), ...);</div>
-<div class="line"><a id="l01265" name="l01265"></a><span class="lineno"> 1265</span>    }</div>
-<div class="line"><a id="l01266" name="l01266"></a><span class="lineno"> 1266</span> </div>
-<div class="line"><a id="l01267" name="l01267"></a><span class="lineno"> 1267</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l01268" name="l01268"></a><span class="lineno"> 1268</span>    <span class="keywordtype">void</span> enableAllContainer()</div>
-<div class="line"><a id="l01269" name="l01269"></a><span class="lineno"> 1269</span>    {</div>
-<div class="line"><a id="l01270" name="l01270"></a><span class="lineno"> 1270</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (mesh::ElementContainerConcept&lt;T&gt;) {</div>
-<div class="line"><a id="l01271" name="l01271"></a><span class="lineno"> 1271</span>            this-&gt;T::enableAllOptionalComponents();</div>
-<div class="line"><a id="l01272" name="l01272"></a><span class="lineno"> 1272</span>        }</div>
-<div class="line"><a id="l01273" name="l01273"></a><span class="lineno"> 1273</span>    }</div>
-<div class="line"><a id="l01274" name="l01274"></a><span class="lineno"> 1274</span> </div>
-<div class="line"><a id="l01275" name="l01275"></a><span class="lineno"> 1275</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l01276" name="l01276"></a><span class="lineno"> 1276</span>    <span class="keywordtype">void</span> disableAllContainer()</div>
-<div class="line"><a id="l01277" name="l01277"></a><span class="lineno"> 1277</span>    {</div>
-<div class="line"><a id="l01278" name="l01278"></a><span class="lineno"> 1278</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (mesh::ElementContainerConcept&lt;T&gt;) {</div>
-<div class="line"><a id="l01279" name="l01279"></a><span class="lineno"> 1279</span>            this-&gt;T::disableAllOptionalComponents();</div>
-<div class="line"><a id="l01280" name="l01280"></a><span class="lineno"> 1280</span>        }</div>
-<div class="line"><a id="l01281" name="l01281"></a><span class="lineno"> 1281</span>    }</div>
-<div class="line"><a id="l01282" name="l01282"></a><span class="lineno"> 1282</span> </div>
-<div class="line"><a id="l01283" name="l01283"></a><span class="lineno"> 1283</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> Cont, <span class="keyword">typename</span> OtherMeshType&gt;</div>
-<div class="line"><a id="l01284" name="l01284"></a><span class="lineno"> 1284</span>    <span class="keywordtype">void</span> enableSameOptionalComponentsOfContainer(<span class="keyword">const</span> OtherMeshType&amp; m)</div>
-<div class="line"><a id="l01285" name="l01285"></a><span class="lineno"> 1285</span>    {</div>
-<div class="line"><a id="l01286" name="l01286"></a><span class="lineno"> 1286</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (mesh::ElementContainerConcept&lt;Cont&gt;) {</div>
-<div class="line"><a id="l01287" name="l01287"></a><span class="lineno"> 1287</span>            <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (</div>
-<div class="line"><a id="l01288" name="l01288"></a><span class="lineno"> 1288</span>                OtherMeshType::template <a class="code hl_function" href="classvcl_1_1Mesh.html#af76409bf09afd6f60e6bb8f15ee21dc0">hasContainerOf&lt;Cont::ELEMENT_ID&gt;</a>()) {</div>
-<div class="line"><a id="l01289" name="l01289"></a><span class="lineno"> 1289</span>                this-&gt;Cont::enableSameOptionalComponentsOf(</div>
-<div class="line"><a id="l01290" name="l01290"></a><span class="lineno"> 1290</span>                    m.template <a class="code hl_function" href="classvcl_1_1Mesh.html#a9b58ae2f380901b548210d7270066383">container&lt;Cont::ELEMENT_ID&gt;</a>());</div>
-<div class="line"><a id="l01291" name="l01291"></a><span class="lineno"> 1291</span>            }</div>
-<div class="line"><a id="l01292" name="l01292"></a><span class="lineno"> 1292</span>        }</div>
-<div class="line"><a id="l01293" name="l01293"></a><span class="lineno"> 1293</span>    }</div>
-<div class="line"><a id="l01294" name="l01294"></a><span class="lineno"> 1294</span> </div>
-<div class="line"><a id="l01295" name="l01295"></a><span class="lineno"> 1295</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> BaseType, <span class="keyword">typename</span> OtherMeshType&gt;</div>
-<div class="line"><a id="l01296" name="l01296"></a><span class="lineno"> 1296</span>    <span class="keywordtype">void</span> importFromHelper(<span class="keyword">const</span> OtherMeshType&amp; m)</div>
-<div class="line"><a id="l01297" name="l01297"></a><span class="lineno"> 1297</span>    {</div>
-<div class="line"><a id="l01298" name="l01298"></a><span class="lineno"> 1298</span>        this-&gt;BaseType::importFrom(m);</div>
-<div class="line"><a id="l01299" name="l01299"></a><span class="lineno"> 1299</span>    }</div>
-<div class="line"><a id="l01300" name="l01300"></a><span class="lineno"> 1300</span> </div>
-<div class="line"><a id="l01301" name="l01301"></a><span class="lineno"> 1301</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> Cont&gt;</div>
-<div class="line"><a id="l01302" name="l01302"></a><span class="lineno"> 1302</span>    <span class="keywordtype">void</span> saveInitialContainerSize(</div>
-<div class="line"><a id="l01303" name="l01303"></a><span class="lineno"> 1303</span>        std::array&lt;IndexType, ELEM_COUNT&gt;&amp; sizes)<span class="keyword"> const</span></div>
-<div class="line"><a id="l01304" name="l01304"></a><span class="lineno"> 1304</span><span class="keyword">    </span>{</div>
-<div class="line"><a id="l01305" name="l01305"></a><span class="lineno"> 1305</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (mesh::ElementContainerConcept&lt;Cont&gt;) {</div>
-<div class="line"><a id="l01306" name="l01306"></a><span class="lineno"> 1306</span>            sizes[toUnderlying(Cont::ELEMENT_ID)] = this-&gt;Cont::elementContainerSize();</div>
+<div class="line"><a id="l01252" name="l01252"></a><span class="lineno"> 1252</span> </div>
+<div class="line"><a id="l01253" name="l01253"></a><span class="lineno"> 1253</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l01254" name="l01254"></a><span class="lineno"> 1254</span>    <span class="keywordtype">void</span> setParentMeshPointer()</div>
+<div class="line"><a id="l01255" name="l01255"></a><span class="lineno"> 1255</span>    {</div>
+<div class="line"><a id="l01256" name="l01256"></a><span class="lineno"> 1256</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_concept" href="conceptvcl_1_1mesh_1_1ElementContainerConcept.html">mesh::ElementContainerConcept&lt;T&gt;</a>) {</div>
+<div class="line"><a id="l01257" name="l01257"></a><span class="lineno"> 1257</span>            this-&gt;T::setParentMesh(<span class="keyword">this</span>);</div>
+<div class="line"><a id="l01258" name="l01258"></a><span class="lineno"> 1258</span>        }</div>
+<div class="line"><a id="l01259" name="l01259"></a><span class="lineno"> 1259</span>    }</div>
+<div class="line"><a id="l01260" name="l01260"></a><span class="lineno"> 1260</span> </div>
+<div class="line"><a id="l01261" name="l01261"></a><span class="lineno"> 1261</span>    <span class="keywordtype">void</span> setParentMeshPointersToContainers()</div>
+<div class="line"><a id="l01262" name="l01262"></a><span class="lineno"> 1262</span>    {</div>
+<div class="line"><a id="l01263" name="l01263"></a><span class="lineno"> 1263</span>        (setParentMeshPointer&lt;Rebound&lt;Args&gt;&gt;(), ...);</div>
+<div class="line"><a id="l01264" name="l01264"></a><span class="lineno"> 1264</span>    }</div>
+<div class="line"><a id="l01265" name="l01265"></a><span class="lineno"> 1265</span> </div>
+<div class="line"><a id="l01266" name="l01266"></a><span class="lineno"> 1266</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l01267" name="l01267"></a><span class="lineno"> 1267</span>    <span class="keywordtype">void</span> enableAllContainer()</div>
+<div class="line"><a id="l01268" name="l01268"></a><span class="lineno"> 1268</span>    {</div>
+<div class="line"><a id="l01269" name="l01269"></a><span class="lineno"> 1269</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (mesh::ElementContainerConcept&lt;T&gt;) {</div>
+<div class="line"><a id="l01270" name="l01270"></a><span class="lineno"> 1270</span>            this-&gt;T::enableAllOptionalComponents();</div>
+<div class="line"><a id="l01271" name="l01271"></a><span class="lineno"> 1271</span>        }</div>
+<div class="line"><a id="l01272" name="l01272"></a><span class="lineno"> 1272</span>    }</div>
+<div class="line"><a id="l01273" name="l01273"></a><span class="lineno"> 1273</span> </div>
+<div class="line"><a id="l01274" name="l01274"></a><span class="lineno"> 1274</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l01275" name="l01275"></a><span class="lineno"> 1275</span>    <span class="keywordtype">void</span> disableAllContainer()</div>
+<div class="line"><a id="l01276" name="l01276"></a><span class="lineno"> 1276</span>    {</div>
+<div class="line"><a id="l01277" name="l01277"></a><span class="lineno"> 1277</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (mesh::ElementContainerConcept&lt;T&gt;) {</div>
+<div class="line"><a id="l01278" name="l01278"></a><span class="lineno"> 1278</span>            this-&gt;T::disableAllOptionalComponents();</div>
+<div class="line"><a id="l01279" name="l01279"></a><span class="lineno"> 1279</span>        }</div>
+<div class="line"><a id="l01280" name="l01280"></a><span class="lineno"> 1280</span>    }</div>
+<div class="line"><a id="l01281" name="l01281"></a><span class="lineno"> 1281</span> </div>
+<div class="line"><a id="l01282" name="l01282"></a><span class="lineno"> 1282</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> Cont, <span class="keyword">typename</span> OtherMeshType&gt;</div>
+<div class="line"><a id="l01283" name="l01283"></a><span class="lineno"> 1283</span>    <span class="keywordtype">void</span> enableSameOptionalComponentsOfContainer(<span class="keyword">const</span> OtherMeshType&amp; m)</div>
+<div class="line"><a id="l01284" name="l01284"></a><span class="lineno"> 1284</span>    {</div>
+<div class="line"><a id="l01285" name="l01285"></a><span class="lineno"> 1285</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (mesh::ElementContainerConcept&lt;Cont&gt;) {</div>
+<div class="line"><a id="l01286" name="l01286"></a><span class="lineno"> 1286</span>            <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (OtherMeshType::template <a class="code hl_function" href="classvcl_1_1Mesh.html#af76409bf09afd6f60e6bb8f15ee21dc0">hasContainerOf</a>&lt;</div>
+<div class="line"><a id="l01287" name="l01287"></a><span class="lineno"> 1287</span>                              Cont::ELEMENT_ID&gt;()) {</div>
+<div class="line"><a id="l01288" name="l01288"></a><span class="lineno"> 1288</span>                this-&gt;Cont::enableSameOptionalComponentsOf(</div>
+<div class="line"><a id="l01289" name="l01289"></a><span class="lineno"> 1289</span>                    m.template <a class="code hl_function" href="classvcl_1_1Mesh.html#a9b58ae2f380901b548210d7270066383">container&lt;Cont::ELEMENT_ID&gt;</a>());</div>
+<div class="line"><a id="l01290" name="l01290"></a><span class="lineno"> 1290</span>            }</div>
+<div class="line"><a id="l01291" name="l01291"></a><span class="lineno"> 1291</span>        }</div>
+<div class="line"><a id="l01292" name="l01292"></a><span class="lineno"> 1292</span>    }</div>
+<div class="line"><a id="l01293" name="l01293"></a><span class="lineno"> 1293</span> </div>
+<div class="line"><a id="l01294" name="l01294"></a><span class="lineno"> 1294</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> BaseType, <span class="keyword">typename</span> OtherMeshType&gt;</div>
+<div class="line"><a id="l01295" name="l01295"></a><span class="lineno"> 1295</span>    <span class="keywordtype">void</span> importFromHelper(<span class="keyword">const</span> OtherMeshType&amp; m)</div>
+<div class="line"><a id="l01296" name="l01296"></a><span class="lineno"> 1296</span>    {</div>
+<div class="line"><a id="l01297" name="l01297"></a><span class="lineno"> 1297</span>        this-&gt;BaseType::importFrom(m);</div>
+<div class="line"><a id="l01298" name="l01298"></a><span class="lineno"> 1298</span>    }</div>
+<div class="line"><a id="l01299" name="l01299"></a><span class="lineno"> 1299</span> </div>
+<div class="line"><a id="l01300" name="l01300"></a><span class="lineno"> 1300</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> Cont&gt;</div>
+<div class="line"><a id="l01301" name="l01301"></a><span class="lineno"> 1301</span>    <span class="keywordtype">void</span> saveInitialContainerSize(</div>
+<div class="line"><a id="l01302" name="l01302"></a><span class="lineno"> 1302</span>        std::array&lt;IndexType, ELEM_COUNT&gt;&amp; sizes)<span class="keyword"> const</span></div>
+<div class="line"><a id="l01303" name="l01303"></a><span class="lineno"> 1303</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l01304" name="l01304"></a><span class="lineno"> 1304</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (mesh::ElementContainerConcept&lt;Cont&gt;) {</div>
+<div class="line"><a id="l01305" name="l01305"></a><span class="lineno"> 1305</span>            sizes[toUnderlying(Cont::ELEMENT_ID)] =</div>
+<div class="line"><a id="l01306" name="l01306"></a><span class="lineno"> 1306</span>                this-&gt;Cont::elementContainerSize();</div>
 <div class="line"><a id="l01307" name="l01307"></a><span class="lineno"> 1307</span>        }</div>
 <div class="line"><a id="l01308" name="l01308"></a><span class="lineno"> 1308</span>    }</div>
 <div class="line"><a id="l01309" name="l01309"></a><span class="lineno"> 1309</span> </div>
@@ -868,190 +877,201 @@ $(function(){initNavTree('mesh_2mesh_8h_source.html','',''); });
 <div class="line"><a id="l01329" name="l01329"></a><span class="lineno"> 1329</span>        <span class="keyword">const</span> std::array&lt;IndexType, ELEM_COUNT&gt;&amp; initialSizes)</div>
 <div class="line"><a id="l01330" name="l01330"></a><span class="lineno"> 1330</span>    {</div>
 <div class="line"><a id="l01331" name="l01331"></a><span class="lineno"> 1331</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (mesh::ElementContainerConcept&lt;Cont&gt;) {</div>
-<div class="line"><a id="l01332" name="l01332"></a><span class="lineno"> 1332</span>            <span class="keyword">const</span> IndexType startFrom = initialSizes[toUnderlying(Cont::ELEMENT_ID)];</div>
-<div class="line"><a id="l01333" name="l01333"></a><span class="lineno"> 1333</span>            [&amp;]&lt;uint... TargetIDs&gt;(std::integer_sequence&lt;uint, TargetIDs...&gt;) {</div>
-<div class="line"><a id="l01334" name="l01334"></a><span class="lineno"> 1334</span>                (shiftContainerReferences&lt;Cont, static_cast&lt;ElemId&gt;(TargetIDs)&gt;(</div>
-<div class="line"><a id="l01335" name="l01335"></a><span class="lineno"> 1335</span>                     startFrom, initialSizes[TargetIDs]),</div>
-<div class="line"><a id="l01336" name="l01336"></a><span class="lineno"> 1336</span>                 ...);</div>
-<div class="line"><a id="l01337" name="l01337"></a><span class="lineno"> 1337</span>            }(std::make_integer_sequence&lt;uint, ELEM_COUNT&gt; {});</div>
-<div class="line"><a id="l01338" name="l01338"></a><span class="lineno"> 1338</span>        }</div>
-<div class="line"><a id="l01339" name="l01339"></a><span class="lineno"> 1339</span>    }</div>
-<div class="line"><a id="l01340" name="l01340"></a><span class="lineno"> 1340</span> </div>
-<div class="line"><a id="l01341" name="l01341"></a><span class="lineno"> 1341</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> Cont, <span class="keyword">typename</span> MatrixType&gt;</div>
-<div class="line"><a id="l01342" name="l01342"></a><span class="lineno"> 1342</span>    <span class="keywordtype">void</span> updatePosAndNormalsOfContainerAfterAppend(</div>
-<div class="line"><a id="l01343" name="l01343"></a><span class="lineno"> 1343</span>        <span class="keyword">const</span> std::array&lt;IndexType, ELEM_COUNT&gt;&amp; initialSizes,</div>
-<div class="line"><a id="l01344" name="l01344"></a><span class="lineno"> 1344</span>        <span class="keyword">const</span> MatrixType&amp; matrix)</div>
-<div class="line"><a id="l01345" name="l01345"></a><span class="lineno"> 1345</span>    {</div>
-<div class="line"><a id="l01346" name="l01346"></a><span class="lineno"> 1346</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (mesh::ElementContainerConcept&lt;Cont&gt;) {</div>
-<div class="line"><a id="l01347" name="l01347"></a><span class="lineno"> 1347</span>            <span class="keyword">constexpr</span> <a class="code hl_enumeration" href="group__base.html#gaad3b8881d04e1f5089dfe33766882205">ElemId</a> ELEM_ID = Cont::ELEMENT_ID;</div>
-<div class="line"><a id="l01348" name="l01348"></a><span class="lineno"> 1348</span>            <span class="keyword">const</span> IndexType startFrom = initialSizes[toUnderlying(ELEM_ID)];</div>
-<div class="line"><a id="l01349" name="l01349"></a><span class="lineno"> 1349</span>            <span class="keywordflow">if</span> (startFrom &gt;= this-&gt;Cont::elementContainerSize()) {</div>
-<div class="line"><a id="l01350" name="l01350"></a><span class="lineno"> 1350</span>                <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l01351" name="l01351"></a><span class="lineno"> 1351</span>            }</div>
-<div class="line"><a id="l01352" name="l01352"></a><span class="lineno"> 1352</span> </div>
-<div class="line"><a id="l01353" name="l01353"></a><span class="lineno"> 1353</span>            <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (comp::HasComponent&lt;CompId::POSITION, Cont&gt;) {</div>
-<div class="line"><a id="l01354" name="l01354"></a><span class="lineno"> 1354</span>                <span class="keywordflow">if</span> (this-&gt;Cont::template isComponentAvailable&lt;CompId::POSITION&gt;()) {</div>
-<div class="line"><a id="l01355" name="l01355"></a><span class="lineno"> 1355</span>                    <span class="keyword">auto</span> posview = this-&gt;<span class="keyword">template</span> <a class="code hl_function" href="classvcl_1_1Mesh.html#a3fdbfd508aa9b42079eb6f58bb93e855">elements&lt;ELEM_ID&gt;</a>(startFrom) |</div>
-<div class="line"><a id="l01356" name="l01356"></a><span class="lineno"> 1356</span>                                   <a class="code hl_variable" href="group__views.html#ga024277ee104462559734e7c52ed99b71">views::positions</a>;</div>
-<div class="line"><a id="l01357" name="l01357"></a><span class="lineno"> 1357</span>                    multiplyPointsByMatrix(posview, matrix);</div>
-<div class="line"><a id="l01358" name="l01358"></a><span class="lineno"> 1358</span>                }</div>
-<div class="line"><a id="l01359" name="l01359"></a><span class="lineno"> 1359</span>            }</div>
-<div class="line"><a id="l01360" name="l01360"></a><span class="lineno"> 1360</span> </div>
-<div class="line"><a id="l01361" name="l01361"></a><span class="lineno"> 1361</span>            <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (comp::HasComponent&lt;CompId::NORMAL, Cont&gt;) {</div>
-<div class="line"><a id="l01362" name="l01362"></a><span class="lineno"> 1362</span>                <span class="keywordflow">if</span> (this-&gt;Cont::template isComponentAvailable&lt;CompId::NORMAL&gt;()) {</div>
-<div class="line"><a id="l01363" name="l01363"></a><span class="lineno"> 1363</span>                    <span class="keyword">auto</span> norview = this-&gt;<span class="keyword">template</span> <a class="code hl_function" href="classvcl_1_1Mesh.html#a3fdbfd508aa9b42079eb6f58bb93e855">elements&lt;ELEM_ID&gt;</a>(startFrom) |</div>
-<div class="line"><a id="l01364" name="l01364"></a><span class="lineno"> 1364</span>                                   <a class="code hl_variable" href="group__views.html#ga4d6a23dc026174e9415a8a15088801ba">views::normals</a>;</div>
-<div class="line"><a id="l01365" name="l01365"></a><span class="lineno"> 1365</span>                    multiplyNormalsByMatrix(norview, matrix);</div>
-<div class="line"><a id="l01366" name="l01366"></a><span class="lineno"> 1366</span>                }</div>
-<div class="line"><a id="l01367" name="l01367"></a><span class="lineno"> 1367</span>            }</div>
-<div class="line"><a id="l01368" name="l01368"></a><span class="lineno"> 1368</span> </div>
-<div class="line"><a id="l01369" name="l01369"></a><span class="lineno"> 1369</span>            <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (comp::HasComponent&lt;CompId::WEDGE_NORMALS, Cont&gt;) {</div>
-<div class="line"><a id="l01370" name="l01370"></a><span class="lineno"> 1370</span>                <span class="keywordflow">if</span> (this-&gt;Cont::template isComponentAvailable&lt;CompId::WEDGE_NORMALS&gt;()) {</div>
-<div class="line"><a id="l01371" name="l01371"></a><span class="lineno"> 1371</span>                    <span class="keywordflow">for</span> (<span class="keyword">auto</span> f : this-&gt;<span class="keyword">template</span> <a class="code hl_function" href="classvcl_1_1Mesh.html#a3fdbfd508aa9b42079eb6f58bb93e855">elements&lt;ELEM_ID&gt;</a>(startFrom)) {</div>
-<div class="line"><a id="l01372" name="l01372"></a><span class="lineno"> 1372</span>                        <span class="keywordflow">for</span> (<span class="keyword">auto</span> w : f.wedges()) {</div>
-<div class="line"><a id="l01373" name="l01373"></a><span class="lineno"> 1373</span>                            w.normal() = multiplyNormalByMatrix(w.normal(), matrix);</div>
-<div class="line"><a id="l01374" name="l01374"></a><span class="lineno"> 1374</span>                        }</div>
-<div class="line"><a id="l01375" name="l01375"></a><span class="lineno"> 1375</span>                    }</div>
-<div class="line"><a id="l01376" name="l01376"></a><span class="lineno"> 1376</span>                }</div>
-<div class="line"><a id="l01377" name="l01377"></a><span class="lineno"> 1377</span>            }</div>
-<div class="line"><a id="l01378" name="l01378"></a><span class="lineno"> 1378</span> </div>
-<div class="line"><a id="l01379" name="l01379"></a><span class="lineno"> 1379</span>            <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (comp::HasComponent&lt;CompId::TANGENT, Cont&gt;) {</div>
-<div class="line"><a id="l01380" name="l01380"></a><span class="lineno"> 1380</span>                <span class="keywordflow">if</span> (this-&gt;Cont::template isComponentAvailable&lt;CompId::TANGENT&gt;()) {</div>
-<div class="line"><a id="l01381" name="l01381"></a><span class="lineno"> 1381</span>                    <span class="keyword">auto</span> tanview = this-&gt;<span class="keyword">template</span> <a class="code hl_function" href="classvcl_1_1Mesh.html#a3fdbfd508aa9b42079eb6f58bb93e855">elements&lt;ELEM_ID&gt;</a>(startFrom) |</div>
-<div class="line"><a id="l01382" name="l01382"></a><span class="lineno"> 1382</span>                                   <a class="code hl_variable" href="group__views.html#ga86c8b681b57aba01d8261fd9942d5e37">views::tangents</a>;</div>
-<div class="line"><a id="l01383" name="l01383"></a><span class="lineno"> 1383</span>                    multiplyNormalsByMatrix(tanview, matrix);</div>
-<div class="line"><a id="l01384" name="l01384"></a><span class="lineno"> 1384</span> </div>
-<div class="line"><a id="l01385" name="l01385"></a><span class="lineno"> 1385</span>                    Matrix33&lt;double&gt; m33 =</div>
-<div class="line"><a id="l01386" name="l01386"></a><span class="lineno"> 1386</span>                        matrix.template cast&lt;double&gt;().block(0, 0, 3, 3);</div>
-<div class="line"><a id="l01387" name="l01387"></a><span class="lineno"> 1387</span>                    <span class="keywordflow">if</span> (m33.determinant() &lt; 0) {</div>
-<div class="line"><a id="l01388" name="l01388"></a><span class="lineno"> 1388</span>                        <span class="keywordflow">for</span> (<span class="keyword">auto</span> e : this-&gt;<span class="keyword">template</span> <a class="code hl_function" href="classvcl_1_1Mesh.html#a3fdbfd508aa9b42079eb6f58bb93e855">elements&lt;ELEM_ID&gt;</a>(startFrom)) {</div>
-<div class="line"><a id="l01389" name="l01389"></a><span class="lineno"> 1389</span>                            e.tangentRightHanded() = !e.tangentRightHanded();</div>
-<div class="line"><a id="l01390" name="l01390"></a><span class="lineno"> 1390</span>                        }</div>
-<div class="line"><a id="l01391" name="l01391"></a><span class="lineno"> 1391</span>                    }</div>
-<div class="line"><a id="l01392" name="l01392"></a><span class="lineno"> 1392</span>                }</div>
-<div class="line"><a id="l01393" name="l01393"></a><span class="lineno"> 1393</span>            }</div>
-<div class="line"><a id="l01394" name="l01394"></a><span class="lineno"> 1394</span> </div>
-<div class="line"><a id="l01395" name="l01395"></a><span class="lineno"> 1395</span>            <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (comp::HasComponent&lt;CompId::PRINCIPAL_CURVATURE, Cont&gt;) {</div>
-<div class="line"><a id="l01396" name="l01396"></a><span class="lineno"> 1396</span>                <span class="keywordflow">if</span> (this-&gt;Cont::template isComponentAvailable&lt;CompId::PRINCIPAL_CURVATURE&gt;()) {</div>
-<div class="line"><a id="l01397" name="l01397"></a><span class="lineno"> 1397</span>                    <span class="keywordflow">for</span> (<span class="keyword">auto</span> e : this-&gt;<span class="keyword">template</span> <a class="code hl_function" href="classvcl_1_1Mesh.html#a3fdbfd508aa9b42079eb6f58bb93e855">elements&lt;ELEM_ID&gt;</a>(startFrom)) {</div>
-<div class="line"><a id="l01398" name="l01398"></a><span class="lineno"> 1398</span>                        e.principalCurvature().maxDir() =</div>
-<div class="line"><a id="l01399" name="l01399"></a><span class="lineno"> 1399</span>                            multiplyNormalByMatrix(e.principalCurvature().maxDir(), matrix);</div>
-<div class="line"><a id="l01400" name="l01400"></a><span class="lineno"> 1400</span>                        e.principalCurvature().minDir() =</div>
-<div class="line"><a id="l01401" name="l01401"></a><span class="lineno"> 1401</span>                            multiplyNormalByMatrix(e.principalCurvature().minDir(), matrix);</div>
-<div class="line"><a id="l01402" name="l01402"></a><span class="lineno"> 1402</span>                    }</div>
-<div class="line"><a id="l01403" name="l01403"></a><span class="lineno"> 1403</span>                }</div>
-<div class="line"><a id="l01404" name="l01404"></a><span class="lineno"> 1404</span>            }</div>
-<div class="line"><a id="l01405" name="l01405"></a><span class="lineno"> 1405</span>        }</div>
-<div class="line"><a id="l01406" name="l01406"></a><span class="lineno"> 1406</span>    }</div>
-<div class="line"><a id="l01407" name="l01407"></a><span class="lineno"> 1407</span> </div>
-<div class="line"><a id="l01408" name="l01408"></a><span class="lineno"> 1408</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> Cont, <span class="keyword">typename</span> MappingType&gt;</div>
-<div class="line"><a id="l01409" name="l01409"></a><span class="lineno"> 1409</span>    <span class="keywordtype">void</span> updateMaterialIndicesOfContainerAfterAppend(</div>
-<div class="line"><a id="l01410" name="l01410"></a><span class="lineno"> 1410</span>        <span class="keyword">const</span> std::array&lt;IndexType, ELEM_COUNT&gt;&amp; initialSizes,</div>
-<div class="line"><a id="l01411" name="l01411"></a><span class="lineno"> 1411</span>        <span class="keyword">const</span> MappingType&amp; mapping)</div>
-<div class="line"><a id="l01412" name="l01412"></a><span class="lineno"> 1412</span>    {</div>
-<div class="line"><a id="l01413" name="l01413"></a><span class="lineno"> 1413</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (mesh::ElementContainerConcept&lt;Cont&gt;) {</div>
-<div class="line"><a id="l01414" name="l01414"></a><span class="lineno"> 1414</span>            <span class="keyword">constexpr</span> <a class="code hl_enumeration" href="group__base.html#gaad3b8881d04e1f5089dfe33766882205">ElemId</a> ELEM_ID = Cont::ELEMENT_ID;</div>
-<div class="line"><a id="l01415" name="l01415"></a><span class="lineno"> 1415</span>            <span class="keyword">const</span> IndexType startFrom = initialSizes[toUnderlying(ELEM_ID)];</div>
-<div class="line"><a id="l01416" name="l01416"></a><span class="lineno"> 1416</span>            <span class="keywordflow">if</span> (startFrom &gt;= this-&gt;Cont::elementContainerSize()) {</div>
-<div class="line"><a id="l01417" name="l01417"></a><span class="lineno"> 1417</span>                <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l01418" name="l01418"></a><span class="lineno"> 1418</span>            }</div>
-<div class="line"><a id="l01419" name="l01419"></a><span class="lineno"> 1419</span> </div>
-<div class="line"><a id="l01420" name="l01420"></a><span class="lineno"> 1420</span>            <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (comp::HasComponent&lt;CompId::MATERIAL_INDEX, Cont&gt;) {</div>
-<div class="line"><a id="l01421" name="l01421"></a><span class="lineno"> 1421</span>                <span class="keywordflow">if</span> (this-&gt;Cont::template isComponentAvailable&lt;CompId::MATERIAL_INDEX&gt;()) {</div>
-<div class="line"><a id="l01422" name="l01422"></a><span class="lineno"> 1422</span>                    <span class="keywordflow">for</span> (<span class="keyword">auto</span> e : this-&gt;<span class="keyword">template</span> <a class="code hl_function" href="classvcl_1_1Mesh.html#a3fdbfd508aa9b42079eb6f58bb93e855">elements&lt;ELEM_ID&gt;</a>(startFrom)) {</div>
-<div class="line"><a id="l01423" name="l01423"></a><span class="lineno"> 1423</span>                        <span class="keywordflow">if</span> (e.materialIndex() != <a class="code hl_variable" href="group__base.html#ga5022a360a9cf84260ef3b3d86920cb94">USHORT_NULL</a> &amp;&amp;</div>
-<div class="line"><a id="l01424" name="l01424"></a><span class="lineno"> 1424</span>                            e.materialIndex() &lt; mapping.size()) {</div>
-<div class="line"><a id="l01425" name="l01425"></a><span class="lineno"> 1425</span>                            e.materialIndex() = mapping[e.materialIndex()];</div>
-<div class="line"><a id="l01426" name="l01426"></a><span class="lineno"> 1426</span>                        }</div>
-<div class="line"><a id="l01427" name="l01427"></a><span class="lineno"> 1427</span>                    }</div>
-<div class="line"><a id="l01428" name="l01428"></a><span class="lineno"> 1428</span>                }</div>
+<div class="line"><a id="l01332" name="l01332"></a><span class="lineno"> 1332</span>            <span class="keyword">const</span> IndexType startFrom =</div>
+<div class="line"><a id="l01333" name="l01333"></a><span class="lineno"> 1333</span>                initialSizes[toUnderlying(Cont::ELEMENT_ID)];</div>
+<div class="line"><a id="l01334" name="l01334"></a><span class="lineno"> 1334</span>            [&amp;]&lt;uint... TargetIDs&gt;(std::integer_sequence&lt;uint, TargetIDs...&gt;) {</div>
+<div class="line"><a id="l01335" name="l01335"></a><span class="lineno"> 1335</span>                (shiftContainerReferences&lt;Cont, static_cast&lt;ElemId&gt;(TargetIDs)&gt;(</div>
+<div class="line"><a id="l01336" name="l01336"></a><span class="lineno"> 1336</span>                     startFrom, initialSizes[TargetIDs]),</div>
+<div class="line"><a id="l01337" name="l01337"></a><span class="lineno"> 1337</span>                 ...);</div>
+<div class="line"><a id="l01338" name="l01338"></a><span class="lineno"> 1338</span>            }(std::make_integer_sequence&lt;uint, ELEM_COUNT&gt; {});</div>
+<div class="line"><a id="l01339" name="l01339"></a><span class="lineno"> 1339</span>        }</div>
+<div class="line"><a id="l01340" name="l01340"></a><span class="lineno"> 1340</span>    }</div>
+<div class="line"><a id="l01341" name="l01341"></a><span class="lineno"> 1341</span> </div>
+<div class="line"><a id="l01342" name="l01342"></a><span class="lineno"> 1342</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> Cont, <span class="keyword">typename</span> MatrixType&gt;</div>
+<div class="line"><a id="l01343" name="l01343"></a><span class="lineno"> 1343</span>    <span class="keywordtype">void</span> updatePosAndNormalsOfContainerAfterAppend(</div>
+<div class="line"><a id="l01344" name="l01344"></a><span class="lineno"> 1344</span>        <span class="keyword">const</span> std::array&lt;IndexType, ELEM_COUNT&gt;&amp; initialSizes,</div>
+<div class="line"><a id="l01345" name="l01345"></a><span class="lineno"> 1345</span>        <span class="keyword">const</span> MatrixType&amp;                        matrix)</div>
+<div class="line"><a id="l01346" name="l01346"></a><span class="lineno"> 1346</span>    {</div>
+<div class="line"><a id="l01347" name="l01347"></a><span class="lineno"> 1347</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (mesh::ElementContainerConcept&lt;Cont&gt;) {</div>
+<div class="line"><a id="l01348" name="l01348"></a><span class="lineno"> 1348</span>            <span class="keyword">constexpr</span> <a class="code hl_enumeration" href="group__base.html#gaad3b8881d04e1f5089dfe33766882205">ElemId</a> ELEM_ID   = Cont::ELEMENT_ID;</div>
+<div class="line"><a id="l01349" name="l01349"></a><span class="lineno"> 1349</span>            <span class="keyword">const</span> IndexType  startFrom = initialSizes[toUnderlying(ELEM_ID)];</div>
+<div class="line"><a id="l01350" name="l01350"></a><span class="lineno"> 1350</span>            <span class="keywordflow">if</span> (startFrom &gt;= this-&gt;Cont::elementContainerSize()) {</div>
+<div class="line"><a id="l01351" name="l01351"></a><span class="lineno"> 1351</span>                <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l01352" name="l01352"></a><span class="lineno"> 1352</span>            }</div>
+<div class="line"><a id="l01353" name="l01353"></a><span class="lineno"> 1353</span> </div>
+<div class="line"><a id="l01354" name="l01354"></a><span class="lineno"> 1354</span>            <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (comp::HasComponent&lt;CompId::POSITION, Cont&gt;) {</div>
+<div class="line"><a id="l01355" name="l01355"></a><span class="lineno"> 1355</span>                <span class="keywordflow">if</span> (this-&gt;Cont::template isComponentAvailable&lt;</div>
+<div class="line"><a id="l01356" name="l01356"></a><span class="lineno"> 1356</span>                        CompId::POSITION&gt;()) {</div>
+<div class="line"><a id="l01357" name="l01357"></a><span class="lineno"> 1357</span>                    <span class="keyword">auto</span> posview = this-&gt;<span class="keyword">template</span> <a class="code hl_function" href="classvcl_1_1Mesh.html#a3fdbfd508aa9b42079eb6f58bb93e855">elements&lt;ELEM_ID&gt;</a>(startFrom) |</div>
+<div class="line"><a id="l01358" name="l01358"></a><span class="lineno"> 1358</span>                                   <a class="code hl_variable" href="group__views.html#ga024277ee104462559734e7c52ed99b71">views::positions</a>;</div>
+<div class="line"><a id="l01359" name="l01359"></a><span class="lineno"> 1359</span>                    multiplyPointsByMatrix(posview, matrix);</div>
+<div class="line"><a id="l01360" name="l01360"></a><span class="lineno"> 1360</span>                }</div>
+<div class="line"><a id="l01361" name="l01361"></a><span class="lineno"> 1361</span>            }</div>
+<div class="line"><a id="l01362" name="l01362"></a><span class="lineno"> 1362</span> </div>
+<div class="line"><a id="l01363" name="l01363"></a><span class="lineno"> 1363</span>            <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (comp::HasComponent&lt;CompId::NORMAL, Cont&gt;) {</div>
+<div class="line"><a id="l01364" name="l01364"></a><span class="lineno"> 1364</span>                <span class="keywordflow">if</span> (this-&gt;Cont::template isComponentAvailable&lt;</div>
+<div class="line"><a id="l01365" name="l01365"></a><span class="lineno"> 1365</span>                        CompId::NORMAL&gt;()) {</div>
+<div class="line"><a id="l01366" name="l01366"></a><span class="lineno"> 1366</span>                    <span class="keyword">auto</span> norview = this-&gt;<span class="keyword">template</span> <a class="code hl_function" href="classvcl_1_1Mesh.html#a3fdbfd508aa9b42079eb6f58bb93e855">elements&lt;ELEM_ID&gt;</a>(startFrom) |</div>
+<div class="line"><a id="l01367" name="l01367"></a><span class="lineno"> 1367</span>                                   <a class="code hl_variable" href="group__views.html#ga4d6a23dc026174e9415a8a15088801ba">views::normals</a>;</div>
+<div class="line"><a id="l01368" name="l01368"></a><span class="lineno"> 1368</span>                    multiplyNormalsByMatrix(norview, matrix);</div>
+<div class="line"><a id="l01369" name="l01369"></a><span class="lineno"> 1369</span>                }</div>
+<div class="line"><a id="l01370" name="l01370"></a><span class="lineno"> 1370</span>            }</div>
+<div class="line"><a id="l01371" name="l01371"></a><span class="lineno"> 1371</span> </div>
+<div class="line"><a id="l01372" name="l01372"></a><span class="lineno"> 1372</span>            <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (comp::HasComponent&lt;CompId::WEDGE_NORMALS, Cont&gt;) {</div>
+<div class="line"><a id="l01373" name="l01373"></a><span class="lineno"> 1373</span>                <span class="keywordflow">if</span> (this-&gt;Cont::template isComponentAvailable&lt;</div>
+<div class="line"><a id="l01374" name="l01374"></a><span class="lineno"> 1374</span>                        CompId::WEDGE_NORMALS&gt;()) {</div>
+<div class="line"><a id="l01375" name="l01375"></a><span class="lineno"> 1375</span>                    <span class="keywordflow">for</span> (<span class="keyword">auto</span> f : this-&gt;<span class="keyword">template</span> <a class="code hl_function" href="classvcl_1_1Mesh.html#a3fdbfd508aa9b42079eb6f58bb93e855">elements&lt;ELEM_ID&gt;</a>(startFrom)) {</div>
+<div class="line"><a id="l01376" name="l01376"></a><span class="lineno"> 1376</span>                        <span class="keywordflow">for</span> (<span class="keyword">auto</span> w : f.wedges()) {</div>
+<div class="line"><a id="l01377" name="l01377"></a><span class="lineno"> 1377</span>                            w.normal() =</div>
+<div class="line"><a id="l01378" name="l01378"></a><span class="lineno"> 1378</span>                                multiplyNormalByMatrix(w.normal(), matrix);</div>
+<div class="line"><a id="l01379" name="l01379"></a><span class="lineno"> 1379</span>                        }</div>
+<div class="line"><a id="l01380" name="l01380"></a><span class="lineno"> 1380</span>                    }</div>
+<div class="line"><a id="l01381" name="l01381"></a><span class="lineno"> 1381</span>                }</div>
+<div class="line"><a id="l01382" name="l01382"></a><span class="lineno"> 1382</span>            }</div>
+<div class="line"><a id="l01383" name="l01383"></a><span class="lineno"> 1383</span> </div>
+<div class="line"><a id="l01384" name="l01384"></a><span class="lineno"> 1384</span>            <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (comp::HasComponent&lt;CompId::TANGENT, Cont&gt;) {</div>
+<div class="line"><a id="l01385" name="l01385"></a><span class="lineno"> 1385</span>                <span class="keywordflow">if</span> (this-&gt;Cont::template isComponentAvailable&lt;</div>
+<div class="line"><a id="l01386" name="l01386"></a><span class="lineno"> 1386</span>                        CompId::TANGENT&gt;()) {</div>
+<div class="line"><a id="l01387" name="l01387"></a><span class="lineno"> 1387</span>                    <span class="keyword">auto</span> tanview = this-&gt;<span class="keyword">template</span> <a class="code hl_function" href="classvcl_1_1Mesh.html#a3fdbfd508aa9b42079eb6f58bb93e855">elements&lt;ELEM_ID&gt;</a>(startFrom) |</div>
+<div class="line"><a id="l01388" name="l01388"></a><span class="lineno"> 1388</span>                                   <a class="code hl_variable" href="group__views.html#ga86c8b681b57aba01d8261fd9942d5e37">views::tangents</a>;</div>
+<div class="line"><a id="l01389" name="l01389"></a><span class="lineno"> 1389</span>                    multiplyNormalsByMatrix(tanview, matrix);</div>
+<div class="line"><a id="l01390" name="l01390"></a><span class="lineno"> 1390</span> </div>
+<div class="line"><a id="l01391" name="l01391"></a><span class="lineno"> 1391</span>                    Matrix33&lt;double&gt; m33 =</div>
+<div class="line"><a id="l01392" name="l01392"></a><span class="lineno"> 1392</span>                        matrix.template cast&lt;double&gt;().block(0, 0, 3, 3);</div>
+<div class="line"><a id="l01393" name="l01393"></a><span class="lineno"> 1393</span>                    <span class="keywordflow">if</span> (m33.determinant() &lt; 0) {</div>
+<div class="line"><a id="l01394" name="l01394"></a><span class="lineno"> 1394</span>                        <span class="keywordflow">for</span> (<span class="keyword">auto</span> e :</div>
+<div class="line"><a id="l01395" name="l01395"></a><span class="lineno"> 1395</span>                             this-&gt;<span class="keyword">template</span> <a class="code hl_function" href="classvcl_1_1Mesh.html#a3fdbfd508aa9b42079eb6f58bb93e855">elements&lt;ELEM_ID&gt;</a>(startFrom)) {</div>
+<div class="line"><a id="l01396" name="l01396"></a><span class="lineno"> 1396</span>                            e.tangentRightHanded() = !e.tangentRightHanded();</div>
+<div class="line"><a id="l01397" name="l01397"></a><span class="lineno"> 1397</span>                        }</div>
+<div class="line"><a id="l01398" name="l01398"></a><span class="lineno"> 1398</span>                    }</div>
+<div class="line"><a id="l01399" name="l01399"></a><span class="lineno"> 1399</span>                }</div>
+<div class="line"><a id="l01400" name="l01400"></a><span class="lineno"> 1400</span>            }</div>
+<div class="line"><a id="l01401" name="l01401"></a><span class="lineno"> 1401</span> </div>
+<div class="line"><a id="l01402" name="l01402"></a><span class="lineno"> 1402</span>            <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (comp::</div>
+<div class="line"><a id="l01403" name="l01403"></a><span class="lineno"> 1403</span>                              HasComponent&lt;CompId::PRINCIPAL_CURVATURE, Cont&gt;) {</div>
+<div class="line"><a id="l01404" name="l01404"></a><span class="lineno"> 1404</span>                <span class="keywordflow">if</span> (this-&gt;Cont::template isComponentAvailable&lt;</div>
+<div class="line"><a id="l01405" name="l01405"></a><span class="lineno"> 1405</span>                        CompId::PRINCIPAL_CURVATURE&gt;()) {</div>
+<div class="line"><a id="l01406" name="l01406"></a><span class="lineno"> 1406</span>                    <span class="keywordflow">for</span> (<span class="keyword">auto</span> e : this-&gt;<span class="keyword">template</span> <a class="code hl_function" href="classvcl_1_1Mesh.html#a3fdbfd508aa9b42079eb6f58bb93e855">elements&lt;ELEM_ID&gt;</a>(startFrom)) {</div>
+<div class="line"><a id="l01407" name="l01407"></a><span class="lineno"> 1407</span>                        e.principalCurvature().maxDir() =</div>
+<div class="line"><a id="l01408" name="l01408"></a><span class="lineno"> 1408</span>                            multiplyNormalByMatrix(</div>
+<div class="line"><a id="l01409" name="l01409"></a><span class="lineno"> 1409</span>                                e.principalCurvature().maxDir(), matrix);</div>
+<div class="line"><a id="l01410" name="l01410"></a><span class="lineno"> 1410</span>                        e.principalCurvature().minDir() =</div>
+<div class="line"><a id="l01411" name="l01411"></a><span class="lineno"> 1411</span>                            multiplyNormalByMatrix(</div>
+<div class="line"><a id="l01412" name="l01412"></a><span class="lineno"> 1412</span>                                e.principalCurvature().minDir(), matrix);</div>
+<div class="line"><a id="l01413" name="l01413"></a><span class="lineno"> 1413</span>                    }</div>
+<div class="line"><a id="l01414" name="l01414"></a><span class="lineno"> 1414</span>                }</div>
+<div class="line"><a id="l01415" name="l01415"></a><span class="lineno"> 1415</span>            }</div>
+<div class="line"><a id="l01416" name="l01416"></a><span class="lineno"> 1416</span>        }</div>
+<div class="line"><a id="l01417" name="l01417"></a><span class="lineno"> 1417</span>    }</div>
+<div class="line"><a id="l01418" name="l01418"></a><span class="lineno"> 1418</span> </div>
+<div class="line"><a id="l01419" name="l01419"></a><span class="lineno"> 1419</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> Cont, <span class="keyword">typename</span> MappingType&gt;</div>
+<div class="line"><a id="l01420" name="l01420"></a><span class="lineno"> 1420</span>    <span class="keywordtype">void</span> updateMaterialIndicesOfContainerAfterAppend(</div>
+<div class="line"><a id="l01421" name="l01421"></a><span class="lineno"> 1421</span>        <span class="keyword">const</span> std::array&lt;IndexType, ELEM_COUNT&gt;&amp; initialSizes,</div>
+<div class="line"><a id="l01422" name="l01422"></a><span class="lineno"> 1422</span>        <span class="keyword">const</span> MappingType&amp;                       mapping)</div>
+<div class="line"><a id="l01423" name="l01423"></a><span class="lineno"> 1423</span>    {</div>
+<div class="line"><a id="l01424" name="l01424"></a><span class="lineno"> 1424</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (mesh::ElementContainerConcept&lt;Cont&gt;) {</div>
+<div class="line"><a id="l01425" name="l01425"></a><span class="lineno"> 1425</span>            <span class="keyword">constexpr</span> <a class="code hl_enumeration" href="group__base.html#gaad3b8881d04e1f5089dfe33766882205">ElemId</a> ELEM_ID   = Cont::ELEMENT_ID;</div>
+<div class="line"><a id="l01426" name="l01426"></a><span class="lineno"> 1426</span>            <span class="keyword">const</span> IndexType  startFrom = initialSizes[toUnderlying(ELEM_ID)];</div>
+<div class="line"><a id="l01427" name="l01427"></a><span class="lineno"> 1427</span>            <span class="keywordflow">if</span> (startFrom &gt;= this-&gt;Cont::elementContainerSize()) {</div>
+<div class="line"><a id="l01428" name="l01428"></a><span class="lineno"> 1428</span>                <span class="keywordflow">return</span>;</div>
 <div class="line"><a id="l01429" name="l01429"></a><span class="lineno"> 1429</span>            }</div>
-<div class="line"><a id="l01430" name="l01430"></a><span class="lineno"> 1430</span>        }</div>
-<div class="line"><a id="l01431" name="l01431"></a><span class="lineno"> 1431</span>    }</div>
-<div class="line"><a id="l01432" name="l01432"></a><span class="lineno"> 1432</span> </div>
-<div class="line"><a id="l01433" name="l01433"></a><span class="lineno"> 1433</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l01434" name="l01434"></a><span class="lineno"> 1434</span>    <span class="keywordtype">bool</span> isContainerCompact()<span class="keyword"> const</span></div>
-<div class="line"><a id="l01435" name="l01435"></a><span class="lineno"> 1435</span><span class="keyword">    </span>{</div>
-<div class="line"><a id="l01436" name="l01436"></a><span class="lineno"> 1436</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (mesh::ElementContainerConcept&lt;T&gt;) {</div>
-<div class="line"><a id="l01437" name="l01437"></a><span class="lineno"> 1437</span>            <span class="keywordflow">return</span> this-&gt;T::deletedElementCount() == 0;</div>
-<div class="line"><a id="l01438" name="l01438"></a><span class="lineno"> 1438</span>        }</div>
-<div class="line"><a id="l01439" name="l01439"></a><span class="lineno"> 1439</span>        <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l01440" name="l01440"></a><span class="lineno"> 1440</span>            <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l01441" name="l01441"></a><span class="lineno"> 1441</span>        }</div>
-<div class="line"><a id="l01442" name="l01442"></a><span class="lineno"> 1442</span>    }</div>
-<div class="line"><a id="l01443" name="l01443"></a><span class="lineno"> 1443</span> </div>
-<div class="line"><a id="l01444" name="l01444"></a><span class="lineno"> 1444</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l01445" name="l01445"></a><span class="lineno"> 1445</span>    <span class="keywordtype">void</span> clearContainer()</div>
-<div class="line"><a id="l01446" name="l01446"></a><span class="lineno"> 1446</span>    {</div>
-<div class="line"><a id="l01447" name="l01447"></a><span class="lineno"> 1447</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (mesh::ElementContainerConcept&lt;T&gt;) {</div>
-<div class="line"><a id="l01448" name="l01448"></a><span class="lineno"> 1448</span>            this-&gt;T::clearElements();</div>
-<div class="line"><a id="l01449" name="l01449"></a><span class="lineno"> 1449</span>        }</div>
-<div class="line"><a id="l01450" name="l01450"></a><span class="lineno"> 1450</span>    }</div>
-<div class="line"><a id="l01451" name="l01451"></a><span class="lineno"> 1451</span> </div>
-<div class="line"><a id="l01452" name="l01452"></a><span class="lineno"> 1452</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l01453" name="l01453"></a><span class="lineno"> 1453</span>    <span class="keywordtype">void</span> compactContainer()</div>
-<div class="line"><a id="l01454" name="l01454"></a><span class="lineno"> 1454</span>    {</div>
-<div class="line"><a id="l01455" name="l01455"></a><span class="lineno"> 1455</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (mesh::ElementContainerConcept&lt;T&gt;) {</div>
-<div class="line"><a id="l01456" name="l01456"></a><span class="lineno"> 1456</span>            this-&gt;T::compactElements();</div>
-<div class="line"><a id="l01457" name="l01457"></a><span class="lineno"> 1457</span>        }</div>
-<div class="line"><a id="l01458" name="l01458"></a><span class="lineno"> 1458</span>    }</div>
-<div class="line"><a id="l01459" name="l01459"></a><span class="lineno"> 1459</span> </div>
-<div class="line"><a id="l01460" name="l01460"></a><span class="lineno"> 1460</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T, ElemId ELEM_ID&gt;</div>
-<div class="line"><a id="l01461" name="l01461"></a><span class="lineno"> 1461</span>    <span class="keywordtype">void</span> updateContainerReferences(<span class="keyword">const</span> std::vector&lt;IndexType&gt;&amp; newIndices)</div>
-<div class="line"><a id="l01462" name="l01462"></a><span class="lineno"> 1462</span>    {</div>
-<div class="line"><a id="l01463" name="l01463"></a><span class="lineno"> 1463</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (mesh::ElementContainerConcept&lt;T&gt;) {</div>
-<div class="line"><a id="l01464" name="l01464"></a><span class="lineno"> 1464</span>            this-&gt;T::template <a class="code hl_function" href="classvcl_1_1Mesh.html#a5e50f0f1116f00c5413312769d887a4d">updateReferences&lt;ELEM_ID&gt;</a>(newIndices);</div>
-<div class="line"><a id="l01465" name="l01465"></a><span class="lineno"> 1465</span>        }</div>
-<div class="line"><a id="l01466" name="l01466"></a><span class="lineno"> 1466</span>    }</div>
-<div class="line"><a id="l01467" name="l01467"></a><span class="lineno"> 1467</span> </div>
-<div class="line"><a id="l01468" name="l01468"></a><span class="lineno"> 1468</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l01469" name="l01469"></a><span class="lineno"> 1469</span>    <span class="keywordtype">bool</span> isContainerEmpty()<span class="keyword"> const</span></div>
-<div class="line"><a id="l01470" name="l01470"></a><span class="lineno"> 1470</span><span class="keyword">    </span>{</div>
-<div class="line"><a id="l01471" name="l01471"></a><span class="lineno"> 1471</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (mesh::ElementContainerConcept&lt;T&gt;) {</div>
-<div class="line"><a id="l01472" name="l01472"></a><span class="lineno"> 1472</span>            <span class="keywordflow">return</span> this-&gt;T::elementCount() == 0;</div>
-<div class="line"><a id="l01473" name="l01473"></a><span class="lineno"> 1473</span>        }</div>
-<div class="line"><a id="l01474" name="l01474"></a><span class="lineno"> 1474</span>        <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l01475" name="l01475"></a><span class="lineno"> 1475</span>            <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l01476" name="l01476"></a><span class="lineno"> 1476</span>        }</div>
-<div class="line"><a id="l01477" name="l01477"></a><span class="lineno"> 1477</span>    }</div>
-<div class="line"><a id="l01478" name="l01478"></a><span class="lineno"> 1478</span> </div>
-<div class="line"><a id="l01479" name="l01479"></a><span class="lineno"> 1479</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l01480" name="l01480"></a><span class="lineno"> 1480</span>    <span class="keywordtype">void</span> serializeBase(std::ostream&amp; os)<span class="keyword"> const</span></div>
-<div class="line"><a id="l01481" name="l01481"></a><span class="lineno"> 1481</span><span class="keyword">    </span>{</div>
-<div class="line"><a id="l01482" name="l01482"></a><span class="lineno"> 1482</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">requires</span> { this-&gt;T::serialize(os); }) {</div>
-<div class="line"><a id="l01483" name="l01483"></a><span class="lineno"> 1483</span>            this-&gt;T::serialize(os);</div>
-<div class="line"><a id="l01484" name="l01484"></a><span class="lineno"> 1484</span>        }</div>
-<div class="line"><a id="l01485" name="l01485"></a><span class="lineno"> 1485</span>    }</div>
-<div class="line"><a id="l01486" name="l01486"></a><span class="lineno"> 1486</span> </div>
-<div class="line"><a id="l01487" name="l01487"></a><span class="lineno"> 1487</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l01488" name="l01488"></a><span class="lineno"> 1488</span>    <span class="keywordtype">void</span> deserializeBase(std::istream&amp; is)</div>
-<div class="line"><a id="l01489" name="l01489"></a><span class="lineno"> 1489</span>    {</div>
-<div class="line"><a id="l01490" name="l01490"></a><span class="lineno"> 1490</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">requires</span> { this-&gt;T::deserialize(is); }) {</div>
-<div class="line"><a id="l01491" name="l01491"></a><span class="lineno"> 1491</span>            this-&gt;T::deserialize(is);</div>
-<div class="line"><a id="l01492" name="l01492"></a><span class="lineno"> 1492</span>        }</div>
-<div class="line"><a id="l01493" name="l01493"></a><span class="lineno"> 1493</span>    }</div>
-<div class="line"><a id="l01494" name="l01494"></a><span class="lineno"> 1494</span> </div>
-<div class="line"><a id="l01495" name="l01495"></a><span class="lineno"> 1495</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span>...&gt;</div>
-<div class="line"><a id="l01496" name="l01496"></a><span class="lineno"> 1496</span>    <span class="keyword">friend</span> <span class="keyword">class </span>Mesh;</div>
-<div class="line"><a id="l01497" name="l01497"></a><span class="lineno"> 1497</span> </div>
-<div class="line"><a id="l01498" name="l01498"></a><span class="lineno"> 1498</span>    <span class="keyword">template</span>&lt;</div>
-<div class="line"><a id="l01499" name="l01499"></a><span class="lineno"> 1499</span>        <span class="keyword">typename</span> ComponentList,</div>
-<div class="line"><a id="l01500" name="l01500"></a><span class="lineno"> 1500</span>        <span class="keyword">typename</span> ParentMesh,</div>
-<div class="line"><a id="l01501" name="l01501"></a><span class="lineno"> 1501</span>        std::unsigned_integral Index,</div>
-<div class="line"><a id="l01502" name="l01502"></a><span class="lineno"> 1502</span>        <span class="keyword">template</span>&lt;<span class="keyword">typename</span>...&gt; <span class="keyword">class </span>Element&gt;</div>
-<div class="line"><a id="l01503" name="l01503"></a><span class="lineno"> 1503</span>    <span class="keyword">friend</span> <span class="keyword">class </span>mesh::ElementContainer;</div>
-<div class="line"><a id="l01504" name="l01504"></a><span class="lineno"> 1504</span>};</div>
+<div class="line"><a id="l01430" name="l01430"></a><span class="lineno"> 1430</span> </div>
+<div class="line"><a id="l01431" name="l01431"></a><span class="lineno"> 1431</span>            <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (comp::HasComponent&lt;CompId::MATERIAL_INDEX, Cont&gt;) {</div>
+<div class="line"><a id="l01432" name="l01432"></a><span class="lineno"> 1432</span>                <span class="keywordflow">if</span> (this-&gt;Cont::template isComponentAvailable&lt;</div>
+<div class="line"><a id="l01433" name="l01433"></a><span class="lineno"> 1433</span>                        CompId::MATERIAL_INDEX&gt;()) {</div>
+<div class="line"><a id="l01434" name="l01434"></a><span class="lineno"> 1434</span>                    <span class="keywordflow">for</span> (<span class="keyword">auto</span> e : this-&gt;<span class="keyword">template</span> <a class="code hl_function" href="classvcl_1_1Mesh.html#a3fdbfd508aa9b42079eb6f58bb93e855">elements&lt;ELEM_ID&gt;</a>(startFrom)) {</div>
+<div class="line"><a id="l01435" name="l01435"></a><span class="lineno"> 1435</span>                        <span class="keywordflow">if</span> (e.materialIndex() != <a class="code hl_variable" href="group__base.html#ga5022a360a9cf84260ef3b3d86920cb94">USHORT_NULL</a> &amp;&amp;</div>
+<div class="line"><a id="l01436" name="l01436"></a><span class="lineno"> 1436</span>                            e.materialIndex() &lt; mapping.size()) {</div>
+<div class="line"><a id="l01437" name="l01437"></a><span class="lineno"> 1437</span>                            e.materialIndex() = mapping[e.materialIndex()];</div>
+<div class="line"><a id="l01438" name="l01438"></a><span class="lineno"> 1438</span>                        }</div>
+<div class="line"><a id="l01439" name="l01439"></a><span class="lineno"> 1439</span>                    }</div>
+<div class="line"><a id="l01440" name="l01440"></a><span class="lineno"> 1440</span>                }</div>
+<div class="line"><a id="l01441" name="l01441"></a><span class="lineno"> 1441</span>            }</div>
+<div class="line"><a id="l01442" name="l01442"></a><span class="lineno"> 1442</span>        }</div>
+<div class="line"><a id="l01443" name="l01443"></a><span class="lineno"> 1443</span>    }</div>
+<div class="line"><a id="l01444" name="l01444"></a><span class="lineno"> 1444</span> </div>
+<div class="line"><a id="l01445" name="l01445"></a><span class="lineno"> 1445</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l01446" name="l01446"></a><span class="lineno"> 1446</span>    <span class="keywordtype">bool</span> isContainerCompact()<span class="keyword"> const</span></div>
+<div class="line"><a id="l01447" name="l01447"></a><span class="lineno"> 1447</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l01448" name="l01448"></a><span class="lineno"> 1448</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (mesh::ElementContainerConcept&lt;T&gt;) {</div>
+<div class="line"><a id="l01449" name="l01449"></a><span class="lineno"> 1449</span>            <span class="keywordflow">return</span> this-&gt;T::deletedElementCount() == 0;</div>
+<div class="line"><a id="l01450" name="l01450"></a><span class="lineno"> 1450</span>        }</div>
+<div class="line"><a id="l01451" name="l01451"></a><span class="lineno"> 1451</span>        <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l01452" name="l01452"></a><span class="lineno"> 1452</span>            <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l01453" name="l01453"></a><span class="lineno"> 1453</span>        }</div>
+<div class="line"><a id="l01454" name="l01454"></a><span class="lineno"> 1454</span>    }</div>
+<div class="line"><a id="l01455" name="l01455"></a><span class="lineno"> 1455</span> </div>
+<div class="line"><a id="l01456" name="l01456"></a><span class="lineno"> 1456</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l01457" name="l01457"></a><span class="lineno"> 1457</span>    <span class="keywordtype">void</span> clearContainer()</div>
+<div class="line"><a id="l01458" name="l01458"></a><span class="lineno"> 1458</span>    {</div>
+<div class="line"><a id="l01459" name="l01459"></a><span class="lineno"> 1459</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (mesh::ElementContainerConcept&lt;T&gt;) {</div>
+<div class="line"><a id="l01460" name="l01460"></a><span class="lineno"> 1460</span>            this-&gt;T::clearElements();</div>
+<div class="line"><a id="l01461" name="l01461"></a><span class="lineno"> 1461</span>        }</div>
+<div class="line"><a id="l01462" name="l01462"></a><span class="lineno"> 1462</span>    }</div>
+<div class="line"><a id="l01463" name="l01463"></a><span class="lineno"> 1463</span> </div>
+<div class="line"><a id="l01464" name="l01464"></a><span class="lineno"> 1464</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l01465" name="l01465"></a><span class="lineno"> 1465</span>    <span class="keywordtype">void</span> compactContainer()</div>
+<div class="line"><a id="l01466" name="l01466"></a><span class="lineno"> 1466</span>    {</div>
+<div class="line"><a id="l01467" name="l01467"></a><span class="lineno"> 1467</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (mesh::ElementContainerConcept&lt;T&gt;) {</div>
+<div class="line"><a id="l01468" name="l01468"></a><span class="lineno"> 1468</span>            this-&gt;T::compactElements();</div>
+<div class="line"><a id="l01469" name="l01469"></a><span class="lineno"> 1469</span>        }</div>
+<div class="line"><a id="l01470" name="l01470"></a><span class="lineno"> 1470</span>    }</div>
+<div class="line"><a id="l01471" name="l01471"></a><span class="lineno"> 1471</span> </div>
+<div class="line"><a id="l01472" name="l01472"></a><span class="lineno"> 1472</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T, ElemId ELEM_ID&gt;</div>
+<div class="line"><a id="l01473" name="l01473"></a><span class="lineno"> 1473</span>    <span class="keywordtype">void</span> updateContainerReferences(<span class="keyword">const</span> std::vector&lt;IndexType&gt;&amp; newIndices)</div>
+<div class="line"><a id="l01474" name="l01474"></a><span class="lineno"> 1474</span>    {</div>
+<div class="line"><a id="l01475" name="l01475"></a><span class="lineno"> 1475</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (mesh::ElementContainerConcept&lt;T&gt;) {</div>
+<div class="line"><a id="l01476" name="l01476"></a><span class="lineno"> 1476</span>            this-&gt;T::template <a class="code hl_function" href="classvcl_1_1Mesh.html#a5e50f0f1116f00c5413312769d887a4d">updateReferences&lt;ELEM_ID&gt;</a>(newIndices);</div>
+<div class="line"><a id="l01477" name="l01477"></a><span class="lineno"> 1477</span>        }</div>
+<div class="line"><a id="l01478" name="l01478"></a><span class="lineno"> 1478</span>    }</div>
+<div class="line"><a id="l01479" name="l01479"></a><span class="lineno"> 1479</span> </div>
+<div class="line"><a id="l01480" name="l01480"></a><span class="lineno"> 1480</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l01481" name="l01481"></a><span class="lineno"> 1481</span>    <span class="keywordtype">bool</span> isContainerEmpty()<span class="keyword"> const</span></div>
+<div class="line"><a id="l01482" name="l01482"></a><span class="lineno"> 1482</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l01483" name="l01483"></a><span class="lineno"> 1483</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (mesh::ElementContainerConcept&lt;T&gt;) {</div>
+<div class="line"><a id="l01484" name="l01484"></a><span class="lineno"> 1484</span>            <span class="keywordflow">return</span> this-&gt;T::elementCount() == 0;</div>
+<div class="line"><a id="l01485" name="l01485"></a><span class="lineno"> 1485</span>        }</div>
+<div class="line"><a id="l01486" name="l01486"></a><span class="lineno"> 1486</span>        <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l01487" name="l01487"></a><span class="lineno"> 1487</span>            <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l01488" name="l01488"></a><span class="lineno"> 1488</span>        }</div>
+<div class="line"><a id="l01489" name="l01489"></a><span class="lineno"> 1489</span>    }</div>
+<div class="line"><a id="l01490" name="l01490"></a><span class="lineno"> 1490</span> </div>
+<div class="line"><a id="l01491" name="l01491"></a><span class="lineno"> 1491</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l01492" name="l01492"></a><span class="lineno"> 1492</span>    <span class="keywordtype">void</span> serializeBase(std::ostream&amp; os)<span class="keyword"> const</span></div>
+<div class="line"><a id="l01493" name="l01493"></a><span class="lineno"> 1493</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l01494" name="l01494"></a><span class="lineno"> 1494</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">requires</span> { this-&gt;T::serialize(os); }) {</div>
+<div class="line"><a id="l01495" name="l01495"></a><span class="lineno"> 1495</span>            this-&gt;T::serialize(os);</div>
+<div class="line"><a id="l01496" name="l01496"></a><span class="lineno"> 1496</span>        }</div>
+<div class="line"><a id="l01497" name="l01497"></a><span class="lineno"> 1497</span>    }</div>
+<div class="line"><a id="l01498" name="l01498"></a><span class="lineno"> 1498</span> </div>
+<div class="line"><a id="l01499" name="l01499"></a><span class="lineno"> 1499</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l01500" name="l01500"></a><span class="lineno"> 1500</span>    <span class="keywordtype">void</span> deserializeBase(std::istream&amp; is)</div>
+<div class="line"><a id="l01501" name="l01501"></a><span class="lineno"> 1501</span>    {</div>
+<div class="line"><a id="l01502" name="l01502"></a><span class="lineno"> 1502</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">requires</span> { this-&gt;T::deserialize(is); }) {</div>
+<div class="line"><a id="l01503" name="l01503"></a><span class="lineno"> 1503</span>            this-&gt;T::deserialize(is);</div>
+<div class="line"><a id="l01504" name="l01504"></a><span class="lineno"> 1504</span>        }</div>
+<div class="line"><a id="l01505" name="l01505"></a><span class="lineno"> 1505</span>    }</div>
+<div class="line"><a id="l01506" name="l01506"></a><span class="lineno"> 1506</span> </div>
+<div class="line"><a id="l01507" name="l01507"></a><span class="lineno"> 1507</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span>...&gt;</div>
+<div class="line"><a id="l01508" name="l01508"></a><span class="lineno"> 1508</span>    <span class="keyword">friend</span> <span class="keyword">class </span>Mesh;</div>
+<div class="line"><a id="l01509" name="l01509"></a><span class="lineno"> 1509</span> </div>
+<div class="line"><a id="l01510" name="l01510"></a><span class="lineno"> 1510</span>    <span class="keyword">template</span>&lt;</div>
+<div class="line"><a id="l01511" name="l01511"></a><span class="lineno"> 1511</span>        <span class="keyword">typename</span> ComponentList,</div>
+<div class="line"><a id="l01512" name="l01512"></a><span class="lineno"> 1512</span>        <span class="keyword">typename</span> ParentMesh,</div>
+<div class="line"><a id="l01513" name="l01513"></a><span class="lineno"> 1513</span>        std::unsigned_integral Index,</div>
+<div class="line"><a id="l01514" name="l01514"></a><span class="lineno"> 1514</span>        <span class="keyword">template</span>&lt;<span class="keyword">typename</span>...&gt; <span class="keyword">class </span>Element&gt;</div>
+<div class="line"><a id="l01515" name="l01515"></a><span class="lineno"> 1515</span>    <span class="keyword">friend</span> <span class="keyword">class </span>mesh::ElementContainer;</div>
+<div class="line"><a id="l01516" name="l01516"></a><span class="lineno"> 1516</span>};</div>
 </div>
-<div class="line"><a id="l01505" name="l01505"></a><span class="lineno"> 1505</span> </div>
-<div class="line"><a id="l01506" name="l01506"></a><span class="lineno"> 1506</span><span class="comment">/* Mesh Concepts */</span></div>
-<div class="line"><a id="l01507" name="l01507"></a><span class="lineno"> 1507</span></div>
-<div class="line"><a id="l01519" name="l01519"></a><span class="lineno"> 1519</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l01520" name="l01520"></a><span class="lineno"><a class="line" href="conceptvcl_1_1MeshConcept.html"> 1520</a></span><span class="keyword">concept </span><a class="code hl_concept" href="conceptvcl_1_1MeshConcept.html">MeshConcept</a> =</div>
-<div class="line"><a id="l01521" name="l01521"></a><span class="lineno"> 1521</span>    <a class="code hl_variable" href="group__base.html#ga6856c5b5bb830c6061cbb56eeed8a9ea">IsDerivedFromSpecializationOfV&lt;T, Mesh&gt;</a>;</div>
-<div class="line"><a id="l01522" name="l01522"></a><span class="lineno"> 1522</span> </div>
-<div class="line"><a id="l01523" name="l01523"></a><span class="lineno"> 1523</span>} <span class="comment">// namespace vcl</span></div>
-<div class="line"><a id="l01524" name="l01524"></a><span class="lineno"> 1524</span> </div>
-<div class="line"><a id="l01525" name="l01525"></a><span class="lineno"> 1525</span><span class="preprocessor">#endif </span><span class="comment">// VCL_MESH_MESH_H</span></div>
+<div class="line"><a id="l01517" name="l01517"></a><span class="lineno"> 1517</span> </div>
+<div class="line"><a id="l01518" name="l01518"></a><span class="lineno"> 1518</span><span class="comment">/* Mesh Concepts */</span></div>
+<div class="line"><a id="l01519" name="l01519"></a><span class="lineno"> 1519</span></div>
+<div class="line"><a id="l01531" name="l01531"></a><span class="lineno"> 1531</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l01532" name="l01532"></a><span class="lineno"><a class="line" href="conceptvcl_1_1MeshConcept.html"> 1532</a></span><span class="keyword">concept </span><a class="code hl_concept" href="conceptvcl_1_1MeshConcept.html">MeshConcept</a> = <a class="code hl_variable" href="group__base.html#ga6856c5b5bb830c6061cbb56eeed8a9ea">IsDerivedFromSpecializationOfV&lt;T, Mesh&gt;</a>;</div>
+<div class="line"><a id="l01533" name="l01533"></a><span class="lineno"> 1533</span> </div>
+<div class="line"><a id="l01534" name="l01534"></a><span class="lineno"> 1534</span>} <span class="comment">// namespace vcl</span></div>
+<div class="line"><a id="l01535" name="l01535"></a><span class="lineno"> 1535</span> </div>
+<div class="line"><a id="l01536" name="l01536"></a><span class="lineno"> 1536</span><span class="preprocessor">#endif </span><span class="comment">// VCL_MESH_MESH_H</span></div>
 <div class="ttc" id="aclassvcl_1_1Mesh_html"><div class="ttname"><a href="classvcl_1_1Mesh.html">vcl::Mesh</a></div><div class="ttdoc">The Mesh class represents a generic mesh composed of element containers (VertexContainer,...</div><div class="ttdef"><b>Definition</b> mesh.h:59</div></div>
 <div class="ttc" id="aclassvcl_1_1Mesh_html_a007724389433eef3c5498d9f43641b75"><div class="ttname"><a href="classvcl_1_1Mesh.html#a007724389433eef3c5498d9f43641b75">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::isCompact</a></div><div class="ttdeci">bool isCompact() const</div><div class="ttdef"><b>Definition</b> mesh.h:320</div></div>
 <div class="ttc" id="aclassvcl_1_1Mesh_html_a0a5b751c7f2486babefa2bc398b31735"><div class="ttname"><a href="classvcl_1_1Mesh.html#a0a5b751c7f2486babefa2bc398b31735">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::resize</a></div><div class="ttdeci">void resize(std::size_t n)</div><div class="ttdef"><b>Definition</b> mesh.h:718</div></div>
@@ -1060,18 +1080,18 @@ $(function(){initNavTree('mesh_2mesh_8h_source.html','',''); });
 <div class="ttc" id="aclassvcl_1_1Mesh_html_a1cb4f7febd80063f79b6cbb69e53cf75"><div class="ttname"><a href="classvcl_1_1Mesh.html#a1cb4f7febd80063f79b6cbb69e53cf75">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::Mesh</a></div><div class="ttdeci">Mesh()</div><div class="ttdef"><b>Definition</b> mesh.h:258</div></div>
 <div class="ttc" id="aclassvcl_1_1Mesh_html_a1d74cbb79b647eb3523d33c3a3baab5d"><div class="ttname"><a href="classvcl_1_1Mesh.html#a1d74cbb79b647eb3523d33c3a3baab5d">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::empty</a></div><div class="ttdeci">bool empty() const</div><div class="ttdef"><b>Definition</b> mesh.h:341</div></div>
 <div class="ttc" id="aclassvcl_1_1Mesh_html_a1fdbacbe8e1d30649f3700e7be19fd47"><div class="ttname"><a href="classvcl_1_1Mesh.html#a1fdbacbe8e1d30649f3700e7be19fd47">vcl::Mesh::ElementType</a></div><div class="ttdeci">typename ContainerType&lt; ELEM_ID &gt;::ElementType ElementType</div><div class="ttdoc">Type alias for the element type of the container of the given ELEM_ID.</div><div class="ttdef"><b>Definition</b> mesh.h:150</div></div>
-<div class="ttc" id="aclassvcl_1_1Mesh_html_a20704390a8df4cc8d0e7bf0afe29dfeb"><div class="ttname"><a href="classvcl_1_1Mesh.html#a20704390a8df4cc8d0e7bf0afe29dfeb">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::elementCustomComponentNames</a></div><div class="ttdeci">std::vector&lt; std::string &gt; elementCustomComponentNames() const</div><div class="ttdef"><b>Definition</b> mesh.h:1022</div></div>
+<div class="ttc" id="aclassvcl_1_1Mesh_html_a20704390a8df4cc8d0e7bf0afe29dfeb"><div class="ttname"><a href="classvcl_1_1Mesh.html#a20704390a8df4cc8d0e7bf0afe29dfeb">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::elementCustomComponentNames</a></div><div class="ttdeci">std::vector&lt; std::string &gt; elementCustomComponentNames() const</div><div class="ttdef"><b>Definition</b> mesh.h:1021</div></div>
 <div class="ttc" id="aclassvcl_1_1Mesh_html_a2751582fd4c409e660b96aa8f37e9371"><div class="ttname"><a href="classvcl_1_1Mesh.html#a2751582fd4c409e660b96aa8f37e9371">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::deleteElement</a></div><div class="ttdeci">void deleteElement(std::size_t i)</div><div class="ttdef"><b>Definition</b> mesh.h:775</div></div>
 <div class="ttc" id="aclassvcl_1_1Mesh_html_a295125acaac989d0164d9915418fc2b3"><div class="ttname"><a href="classvcl_1_1Mesh.html#a295125acaac989d0164d9915418fc2b3">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::add</a></div><div class="ttdeci">decltype(auto) add(std::size_t n)</div><div class="ttdef"><b>Definition</b> mesh.h:667</div></div>
 <div class="ttc" id="aclassvcl_1_1Mesh_html_a2cf9afbe9b8c768423855b3a576e84a0"><div class="ttname"><a href="classvcl_1_1Mesh.html#a2cf9afbe9b8c768423855b3a576e84a0">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::enableSameOptionalComponentsOf</a></div><div class="ttdeci">void enableSameOptionalComponentsOf(const OtherMeshType &amp;m)</div><div class="ttdef"><b>Definition</b> mesh.h:411</div></div>
 <div class="ttc" id="aclassvcl_1_1Mesh_html_a3485f09ee7c81f444bf5fd88ea9fa371"><div class="ttname"><a href="classvcl_1_1Mesh.html#a3485f09ee7c81f444bf5fd88ea9fa371">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::transformedBoundingBox</a></div><div class="ttdeci">auto transformedBoundingBox() const</div><div class="ttdef"><b>Definition</b> mesh.h:371</div></div>
 <div class="ttc" id="aclassvcl_1_1Mesh_html_a39266dd11d7b5935bc7430d0e578716b"><div class="ttname"><a href="classvcl_1_1Mesh.html#a39266dd11d7b5935bc7430d0e578716b">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;&lt; double, uint &gt;::NULL_INDEX</a></div><div class="ttdeci">static constexpr IndexType NULL_INDEX</div><div class="ttdef"><b>Definition</b> mesh.h:101</div></div>
-<div class="ttc" id="aclassvcl_1_1Mesh_html_a3bea0e2333d3ae58c6728c073bc244df"><div class="ttname"><a href="classvcl_1_1Mesh.html#a3bea0e2333d3ae58c6728c073bc244df">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::elementCustomComponentType</a></div><div class="ttdeci">std::type_index elementCustomComponentType(const std::string &amp;name) const</div><div class="ttdef"><b>Definition</b> mesh.h:1064</div></div>
+<div class="ttc" id="aclassvcl_1_1Mesh_html_a3bea0e2333d3ae58c6728c073bc244df"><div class="ttname"><a href="classvcl_1_1Mesh.html#a3bea0e2333d3ae58c6728c073bc244df">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::elementCustomComponentType</a></div><div class="ttdeci">std::type_index elementCustomComponentType(const std::string &amp;name) const</div><div class="ttdef"><b>Definition</b> mesh.h:1063</div></div>
 <div class="ttc" id="aclassvcl_1_1Mesh_html_a3ceb92dba68aa610e48c35379cb4f380"><div class="ttname"><a href="classvcl_1_1Mesh.html#a3ceb92dba68aa610e48c35379cb4f380">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::element</a></div><div class="ttdeci">decltype(auto) element(this auto &amp;&amp;self, IndexType i)</div><div class="ttdef"><b>Definition</b> mesh.h:582</div></div>
 <div class="ttc" id="aclassvcl_1_1Mesh_html_a3fdbfd508aa9b42079eb6f58bb93e855"><div class="ttname"><a href="classvcl_1_1Mesh.html#a3fdbfd508aa9b42079eb6f58bb93e855">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::elements</a></div><div class="ttdeci">decltype(auto) elements(this auto &amp;&amp;self, bool jumpDeleted=true)</div><div class="ttdef"><b>Definition</b> mesh.h:880</div></div>
 <div class="ttc" id="aclassvcl_1_1Mesh_html_a41aee9e69d73b74b5b68a907458a6534"><div class="ttname"><a href="classvcl_1_1Mesh.html#a41aee9e69d73b74b5b68a907458a6534">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::disableAllOptionalComponents</a></div><div class="ttdeci">void disableAllOptionalComponents()</div><div class="ttdef"><b>Definition</b> mesh.h:356</div></div>
 <div class="ttc" id="aclassvcl_1_1Mesh_html_a420a64be40b1da452e785540c2481fdc"><div class="ttname"><a href="classvcl_1_1Mesh.html#a420a64be40b1da452e785540c2481fdc">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::append</a></div><div class="ttdeci">void append(const Mesh &amp;m)</div><div class="ttdef"><b>Definition</b> mesh.h:429</div></div>
-<div class="ttc" id="aclassvcl_1_1Mesh_html_a42b8192a1d83dc164e1b88fc5f4a8111"><div class="ttname"><a href="classvcl_1_1Mesh.html#a42b8192a1d83dc164e1b88fc5f4a8111">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::enableElementComponent</a></div><div class="ttdeci">void enableElementComponent()</div><div class="ttdef"><b>Definition</b> mesh.h:948</div></div>
+<div class="ttc" id="aclassvcl_1_1Mesh_html_a42b8192a1d83dc164e1b88fc5f4a8111"><div class="ttname"><a href="classvcl_1_1Mesh.html#a42b8192a1d83dc164e1b88fc5f4a8111">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::enableElementComponent</a></div><div class="ttdeci">void enableElementComponent()</div><div class="ttdef"><b>Definition</b> mesh.h:947</div></div>
 <div class="ttc" id="aclassvcl_1_1Mesh_html_a59ce799a91344f85e251b4d1581ee5d2"><div class="ttname"><a href="classvcl_1_1Mesh.html#a59ce799a91344f85e251b4d1581ee5d2">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::reserve</a></div><div class="ttdeci">void reserve(std::size_t n)</div><div class="ttdef"><b>Definition</b> mesh.h:740</div></div>
 <div class="ttc" id="aclassvcl_1_1Mesh_html_a5d21464340651ab5f83b1c2cadb9f30e"><div class="ttname"><a href="classvcl_1_1Mesh.html#a5d21464340651ab5f83b1c2cadb9f30e">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::clear</a></div><div class="ttdeci">void clear()</div><div class="ttdef"><b>Definition</b> mesh.h:328</div></div>
 <div class="ttc" id="aclassvcl_1_1Mesh_html_a5e50f0f1116f00c5413312769d887a4d"><div class="ttname"><a href="classvcl_1_1Mesh.html#a5e50f0f1116f00c5413312769d887a4d">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::updateReferences</a></div><div class="ttdeci">void updateReferences(const std::vector&lt; IndexType &gt; &amp;newIndices)</div><div class="ttdef"><b>Definition</b> mesh.h:851</div></div>
@@ -1081,52 +1101,52 @@ $(function(){initNavTree('mesh_2mesh_8h_source.html','',''); });
 <div class="ttc" id="aclassvcl_1_1Mesh_html_a7d0840e67b91bd20317a51e7a1295c11"><div class="ttname"><a href="classvcl_1_1Mesh.html#a7d0840e67b91bd20317a51e7a1295c11">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::hasElementComponent</a></div><div class="ttdeci">static constexpr bool hasElementComponent()</div><div class="ttdef"><b>Definition</b> mesh.h:208</div></div>
 <div class="ttc" id="aclassvcl_1_1Mesh_html_a7dffa0352cd3967f435b37492a144bf4"><div class="ttname"><a href="classvcl_1_1Mesh.html#a7dffa0352cd3967f435b37492a144bf4">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::Mesh</a></div><div class="ttdeci">Mesh(Mesh &amp;&amp;other) noexcept</div><div class="ttdef"><b>Definition</b> mesh.h:277</div></div>
 <div class="ttc" id="aclassvcl_1_1Mesh_html_a7fe91493efd958eb1039345c7e4b439e"><div class="ttname"><a href="classvcl_1_1Mesh.html#a7fe91493efd958eb1039345c7e4b439e">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::importFrom</a></div><div class="ttdeci">void importFrom(const OtherMeshType &amp;m)</div><div class="ttdef"><b>Definition</b> mesh.h:507</div></div>
-<div class="ttc" id="aclassvcl_1_1Mesh_html_a82a0a307f5148f7c97771601d4ed4432"><div class="ttname"><a href="classvcl_1_1Mesh.html#a82a0a307f5148f7c97771601d4ed4432">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::deleteElementCustomComponent</a></div><div class="ttdeci">void deleteElementCustomComponent(const std::string &amp;name)</div><div class="ttdef"><b>Definition</b> mesh.h:1122</div></div>
-<div class="ttc" id="aclassvcl_1_1Mesh_html_a82b95fb7f737557b43401418f807bb7a"><div class="ttname"><a href="classvcl_1_1Mesh.html#a82b95fb7f737557b43401418f807bb7a">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::container</a></div><div class="ttdeci">const ContainerType&lt; ELEM_ID &gt; &amp; container() const</div><div class="ttdef"><b>Definition</b> mesh.h:1249</div></div>
+<div class="ttc" id="aclassvcl_1_1Mesh_html_a82a0a307f5148f7c97771601d4ed4432"><div class="ttname"><a href="classvcl_1_1Mesh.html#a82a0a307f5148f7c97771601d4ed4432">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::deleteElementCustomComponent</a></div><div class="ttdeci">void deleteElementCustomComponent(const std::string &amp;name)</div><div class="ttdef"><b>Definition</b> mesh.h:1121</div></div>
+<div class="ttc" id="aclassvcl_1_1Mesh_html_a82b95fb7f737557b43401418f807bb7a"><div class="ttname"><a href="classvcl_1_1Mesh.html#a82b95fb7f737557b43401418f807bb7a">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::container</a></div><div class="ttdeci">const ContainerType&lt; ELEM_ID &gt; &amp; container() const</div><div class="ttdef"><b>Definition</b> mesh.h:1248</div></div>
 <div class="ttc" id="aclassvcl_1_1Mesh_html_a882935454251507b091ca9be5506eeef"><div class="ttname"><a href="classvcl_1_1Mesh.html#a882935454251507b091ca9be5506eeef">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::operator=</a></div><div class="ttdeci">Mesh &amp; operator=(Mesh other) noexcept</div><div class="ttdef"><b>Definition</b> mesh.h:292</div></div>
 <div class="ttc" id="aclassvcl_1_1Mesh_html_a89137b2fac36f7d6761ecb8b68264d50"><div class="ttname"><a href="classvcl_1_1Mesh.html#a89137b2fac36f7d6761ecb8b68264d50">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::hasElementOptionalComponent</a></div><div class="ttdeci">static constexpr bool hasElementOptionalComponent()</div><div class="ttdef"><b>Definition</b> mesh.h:243</div></div>
 <div class="ttc" id="aclassvcl_1_1Mesh_html_a892c5205a2244714a17c8aa68a3f5463"><div class="ttname"><a href="classvcl_1_1Mesh.html#a892c5205a2244714a17c8aa68a3f5463">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::compactIndices</a></div><div class="ttdeci">auto compactIndices() const</div><div class="ttdef"><b>Definition</b> mesh.h:805</div></div>
 <div class="ttc" id="aclassvcl_1_1Mesh_html_a8addf99a6865ffb309f75c9261a254ad"><div class="ttname"><a href="classvcl_1_1Mesh.html#a8addf99a6865ffb309f75c9261a254ad">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::indexIfCompact</a></div><div class="ttdeci">IndexType indexIfCompact(IndexType i) const</div><div class="ttdef"><b>Definition</b> mesh.h:819</div></div>
 <div class="ttc" id="aclassvcl_1_1Mesh_html_a8c562fba9559c9d29faa4ce027a973ff"><div class="ttname"><a href="classvcl_1_1Mesh.html#a8c562fba9559c9d29faa4ce027a973ff">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::compact</a></div><div class="ttdeci">void compact()</div><div class="ttdef"><b>Definition</b> mesh.h:336</div></div>
-<div class="ttc" id="aclassvcl_1_1Mesh_html_a908342b7d5828c0f9b7aefc9789830b0"><div class="ttname"><a href="classvcl_1_1Mesh.html#a908342b7d5828c0f9b7aefc9789830b0">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::isElementCustomComponentOfType</a></div><div class="ttdeci">bool isElementCustomComponentOfType(const std::string &amp;name) const</div><div class="ttdef"><b>Definition</b> mesh.h:1043</div></div>
+<div class="ttc" id="aclassvcl_1_1Mesh_html_a908342b7d5828c0f9b7aefc9789830b0"><div class="ttname"><a href="classvcl_1_1Mesh.html#a908342b7d5828c0f9b7aefc9789830b0">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::isElementCustomComponentOfType</a></div><div class="ttdeci">bool isElementCustomComponentOfType(const std::string &amp;name) const</div><div class="ttdef"><b>Definition</b> mesh.h:1042</div></div>
 <div class="ttc" id="aclassvcl_1_1Mesh_html_a9240f680d9f37206e8853b768b745542"><div class="ttname"><a href="classvcl_1_1Mesh.html#a9240f680d9f37206e8853b768b745542">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::Mesh</a></div><div class="ttdeci">Mesh(const Mesh &amp;other)</div><div class="ttdef"><b>Definition</b> mesh.h:265</div></div>
 <div class="ttc" id="aclassvcl_1_1Mesh_html_a9456d4b5a0ef06d3384bef256cb7a2bf"><div class="ttname"><a href="classvcl_1_1Mesh.html#a9456d4b5a0ef06d3384bef256cb7a2bf">vcl::Mesh::ConstElementType</a></div><div class="ttdeci">typename ContainerType&lt; ELEM_ID &gt;::ConstElementType ConstElementType</div><div class="ttdoc">Type alias for the const element type of the container of the given ELEM_ID.</div><div class="ttdef"><b>Definition</b> mesh.h:157</div></div>
-<div class="ttc" id="aclassvcl_1_1Mesh_html_a9b58ae2f380901b548210d7270066383"><div class="ttname"><a href="classvcl_1_1Mesh.html#a9b58ae2f380901b548210d7270066383">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::container</a></div><div class="ttdeci">ContainerType&lt; ELEM_ID &gt; &amp; container()</div><div class="ttdef"><b>Definition</b> mesh.h:1239</div></div>
+<div class="ttc" id="aclassvcl_1_1Mesh_html_a9b58ae2f380901b548210d7270066383"><div class="ttname"><a href="classvcl_1_1Mesh.html#a9b58ae2f380901b548210d7270066383">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::container</a></div><div class="ttdeci">ContainerType&lt; ELEM_ID &gt; &amp; container()</div><div class="ttdef"><b>Definition</b> mesh.h:1238</div></div>
 <div class="ttc" id="aclassvcl_1_1Mesh_html_a9d71478ef07044ea20e0ffc7eae3983d"><div class="ttname"><a href="classvcl_1_1Mesh.html#a9d71478ef07044ea20e0ffc7eae3983d">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::deserialize</a></div><div class="ttdeci">void deserialize(std::istream &amp;is)</div><div class="ttdef"><b>Definition</b> mesh.h:544</div></div>
 <div class="ttc" id="aclassvcl_1_1Mesh_html_a9db797af916e18feecb709b5da7f2f48"><div class="ttname"><a href="classvcl_1_1Mesh.html#a9db797af916e18feecb709b5da7f2f48">vcl::Mesh::Components</a></div><div class="ttdeci">typename FilterTypesByCondition&lt; IsMeshComponentPred, TypeWrapper&lt; Rebound&lt; Args &gt;... &gt; &gt;::type Components</div><div class="ttdoc">Components is an alias to a vcl::TypeWrapper that wraps all the types from which the Mesh inherits (A...</div><div class="ttdef"><b>Definition</b> mesh.h:113</div></div>
 <div class="ttc" id="aclassvcl_1_1Mesh_html_aa0a7e7685dcdaad71d6cb41d87625f0d"><div class="ttname"><a href="classvcl_1_1Mesh.html#aa0a7e7685dcdaad71d6cb41d87625f0d">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::deletedCount</a></div><div class="ttdeci">std::size_t deletedCount() const</div><div class="ttdef"><b>Definition</b> mesh.h:634</div></div>
 <div class="ttc" id="aclassvcl_1_1Mesh_html_aa2943753945345a49bdab4f8a2d42703"><div class="ttname"><a href="classvcl_1_1Mesh.html#aa2943753945345a49bdab4f8a2d42703">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::add</a></div><div class="ttdeci">decltype(auto) add()</div><div class="ttdef"><b>Definition</b> mesh.h:650</div></div>
 <div class="ttc" id="aclassvcl_1_1Mesh_html_aa294a635f7881e427e8c32370dc0c72a"><div class="ttname"><a href="classvcl_1_1Mesh.html#aa294a635f7881e427e8c32370dc0c72a">vcl::Mesh::swap</a></div><div class="ttdeci">void swap(Mesh &amp;other) noexcept</div><div class="ttdoc">Swaps the content of this Mesh with another.</div><div class="ttdef"><b>Definition</b> mesh.h:303</div></div>
 <div class="ttc" id="aclassvcl_1_1Mesh_html_ab7af9815420386d7fbb3cff6cc970f74"><div class="ttname"><a href="classvcl_1_1Mesh.html#ab7af9815420386d7fbb3cff6cc970f74">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::enableAllOptionalComponents</a></div><div class="ttdeci">void enableAllOptionalComponents()</div><div class="ttdef"><b>Definition</b> mesh.h:347</div></div>
-<div class="ttc" id="aclassvcl_1_1Mesh_html_abf8421d39a58649bbe450e25a109a16b"><div class="ttname"><a href="classvcl_1_1Mesh.html#abf8421d39a58649bbe450e25a109a16b">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::addElementCustomComponent</a></div><div class="ttdeci">void addElementCustomComponent(const std::string &amp;name)</div><div class="ttdef"><b>Definition</b> mesh.h:1104</div></div>
-<div class="ttc" id="aclassvcl_1_1Mesh_html_ac63b9fb236f58f8f8f5bfb8a7265b10e"><div class="ttname"><a href="classvcl_1_1Mesh.html#ac63b9fb236f58f8f8f5bfb8a7265b10e">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::deserializeElementCustomComponentsOfType</a></div><div class="ttdeci">void deserializeElementCustomComponentsOfType(std::istream &amp;is)</div><div class="ttdef"><b>Definition</b> mesh.h:1226</div></div>
+<div class="ttc" id="aclassvcl_1_1Mesh_html_abf8421d39a58649bbe450e25a109a16b"><div class="ttname"><a href="classvcl_1_1Mesh.html#abf8421d39a58649bbe450e25a109a16b">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::addElementCustomComponent</a></div><div class="ttdeci">void addElementCustomComponent(const std::string &amp;name)</div><div class="ttdef"><b>Definition</b> mesh.h:1103</div></div>
+<div class="ttc" id="aclassvcl_1_1Mesh_html_ac63b9fb236f58f8f8f5bfb8a7265b10e"><div class="ttname"><a href="classvcl_1_1Mesh.html#ac63b9fb236f58f8f8f5bfb8a7265b10e">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::deserializeElementCustomComponentsOfType</a></div><div class="ttdeci">void deserializeElementCustomComponentsOfType(std::istream &amp;is)</div><div class="ttdef"><b>Definition</b> mesh.h:1225</div></div>
 <div class="ttc" id="aclassvcl_1_1Mesh_html_acc708efbff8304b6948eef5a4c460c7d"><div class="ttname"><a href="classvcl_1_1Mesh.html#acc708efbff8304b6948eef5a4c460c7d">vcl::Mesh::ContainerType</a></div><div class="ttdeci">typename mesh::detail::FindContainer&lt; ELEM_ID, Rebound&lt; Args &gt;... &gt;::type ContainerType</div><div class="ttdoc">Type alias for the container of the given ELEM_ID.</div><div class="ttdef"><b>Definition</b> mesh.h:142</div></div>
-<div class="ttc" id="aclassvcl_1_1Mesh_html_acccbe3147f097043507facb12f923140"><div class="ttname"><a href="classvcl_1_1Mesh.html#acccbe3147f097043507facb12f923140">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::disableElementComponent</a></div><div class="ttdeci">void disableElementComponent()</div><div class="ttdef"><b>Definition</b> mesh.h:966</div></div>
-<div class="ttc" id="aclassvcl_1_1Mesh_html_acd4f8ddfc7432a63bbe3465417648a5d"><div class="ttname"><a href="classvcl_1_1Mesh.html#acd4f8ddfc7432a63bbe3465417648a5d">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::elementCustomComponentNamesOfType</a></div><div class="ttdeci">std::vector&lt; std::string &gt; elementCustomComponentNamesOfType() const</div><div class="ttdef"><b>Definition</b> mesh.h:1084</div></div>
+<div class="ttc" id="aclassvcl_1_1Mesh_html_acccbe3147f097043507facb12f923140"><div class="ttname"><a href="classvcl_1_1Mesh.html#acccbe3147f097043507facb12f923140">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::disableElementComponent</a></div><div class="ttdeci">void disableElementComponent()</div><div class="ttdef"><b>Definition</b> mesh.h:965</div></div>
+<div class="ttc" id="aclassvcl_1_1Mesh_html_acd4f8ddfc7432a63bbe3465417648a5d"><div class="ttname"><a href="classvcl_1_1Mesh.html#acd4f8ddfc7432a63bbe3465417648a5d">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::elementCustomComponentNamesOfType</a></div><div class="ttdeci">std::vector&lt; std::string &gt; elementCustomComponentNamesOfType() const</div><div class="ttdef"><b>Definition</b> mesh.h:1083</div></div>
 <div class="ttc" id="aclassvcl_1_1Mesh_html_acec5ac043a67fb816606a989a73ce54f"><div class="ttname"><a href="classvcl_1_1Mesh.html#acec5ac043a67fb816606a989a73ce54f">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::compactElements</a></div><div class="ttdeci">auto compactElements()</div><div class="ttdef"><b>Definition</b> mesh.h:752</div></div>
-<div class="ttc" id="aclassvcl_1_1Mesh_html_ae710eca6c86b4bf41f9c374592939f31"><div class="ttname"><a href="classvcl_1_1Mesh.html#ae710eca6c86b4bf41f9c374592939f31">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::elementCustomComponentVectorHandle</a></div><div class="ttdeci">decltype(auto) elementCustomComponentVectorHandle(this auto &amp;&amp;self, const std::string &amp;name)</div><div class="ttdef"><b>Definition</b> mesh.h:1170</div></div>
-<div class="ttc" id="aclassvcl_1_1Mesh_html_af051929f4a67afa71a9781f76e3ebba3"><div class="ttname"><a href="classvcl_1_1Mesh.html#af051929f4a67afa71a9781f76e3ebba3">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::serializeElementCustomComponentsOfType</a></div><div class="ttdeci">void serializeElementCustomComponentsOfType(std::ostream &amp;os) const</div><div class="ttdef"><b>Definition</b> mesh.h:1206</div></div>
+<div class="ttc" id="aclassvcl_1_1Mesh_html_ae710eca6c86b4bf41f9c374592939f31"><div class="ttname"><a href="classvcl_1_1Mesh.html#ae710eca6c86b4bf41f9c374592939f31">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::elementCustomComponentVectorHandle</a></div><div class="ttdeci">decltype(auto) elementCustomComponentVectorHandle(this auto &amp;&amp;self, const std::string &amp;name)</div><div class="ttdef"><b>Definition</b> mesh.h:1169</div></div>
+<div class="ttc" id="aclassvcl_1_1Mesh_html_af051929f4a67afa71a9781f76e3ebba3"><div class="ttname"><a href="classvcl_1_1Mesh.html#af051929f4a67afa71a9781f76e3ebba3">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::serializeElementCustomComponentsOfType</a></div><div class="ttdeci">void serializeElementCustomComponentsOfType(std::ostream &amp;os) const</div><div class="ttdef"><b>Definition</b> mesh.h:1205</div></div>
 <div class="ttc" id="aclassvcl_1_1Mesh_html_af76409bf09afd6f60e6bb8f15ee21dc0"><div class="ttname"><a href="classvcl_1_1Mesh.html#af76409bf09afd6f60e6bb8f15ee21dc0">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::hasContainerOf</a></div><div class="ttdeci">static constexpr bool hasContainerOf()</div><div class="ttdef"><b>Definition</b> mesh.h:179</div></div>
-<div class="ttc" id="aclassvcl_1_1Mesh_html_af858b5c6242e0dcc1e003114cfdd8a13"><div class="ttname"><a href="classvcl_1_1Mesh.html#af858b5c6242e0dcc1e003114cfdd8a13">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::elements</a></div><div class="ttdeci">decltype(auto) elements(this auto &amp;&amp;self, IndexType begin, IndexType end=NULL_INDEX)</div><div class="ttdef"><b>Definition</b> mesh.h:906</div></div>
-<div class="ttc" id="aclassvcl_1_1Mesh_html_afc3058fc57eebf67b2da024270823fb8"><div class="ttname"><a href="classvcl_1_1Mesh.html#afc3058fc57eebf67b2da024270823fb8">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::hasElementCustomComponent</a></div><div class="ttdeci">bool hasElementCustomComponent(const std::string &amp;name) const</div><div class="ttdef"><b>Definition</b> mesh.h:1003</div></div>
+<div class="ttc" id="aclassvcl_1_1Mesh_html_af858b5c6242e0dcc1e003114cfdd8a13"><div class="ttname"><a href="classvcl_1_1Mesh.html#af858b5c6242e0dcc1e003114cfdd8a13">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::elements</a></div><div class="ttdeci">decltype(auto) elements(this auto &amp;&amp;self, IndexType begin, IndexType end=NULL_INDEX)</div><div class="ttdef"><b>Definition</b> mesh.h:907</div></div>
+<div class="ttc" id="aclassvcl_1_1Mesh_html_afc3058fc57eebf67b2da024270823fb8"><div class="ttname"><a href="classvcl_1_1Mesh.html#afc3058fc57eebf67b2da024270823fb8">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::hasElementCustomComponent</a></div><div class="ttdeci">bool hasElementCustomComponent(const std::string &amp;name) const</div><div class="ttdef"><b>Definition</b> mesh.h:1002</div></div>
 <div class="ttc" id="aclassvcl_1_1Mesh_html_afeef572ee3fb2ee54ec27bec1b4c9bd1"><div class="ttname"><a href="classvcl_1_1Mesh.html#afeef572ee3fb2ee54ec27bec1b4c9bd1">vcl::Mesh&lt; mesh::VertexContainer&lt; tmpMesh::TmpVertexComponents&lt; Scalar, Index &gt;, Index &gt;, mesh::FaceContainer&lt; tmpMesh::TriFaceComponents&lt; Index &gt;, Index &gt; &gt;::isElementComponentAvailable</a></div><div class="ttdeci">bool isElementComponentAvailable() const</div><div class="ttdef"><b>Definition</b> mesh.h:929</div></div>
 <div class="ttc" id="aconceptvcl_1_1HasBoundingBox_html"><div class="ttname"><a href="conceptvcl_1_1HasBoundingBox.html">vcl::HasBoundingBox</a></div><div class="ttdef"><b>Definition</b> mesh.h:23</div></div>
-<div class="ttc" id="aconceptvcl_1_1MeshConcept_html"><div class="ttname"><a href="conceptvcl_1_1MeshConcept.html">vcl::MeshConcept</a></div><div class="ttdoc">Concept that checks whether a type T satisfies the Mesh concept.</div><div class="ttdef"><b>Definition</b> mesh.h:1520</div></div>
-<div class="ttc" id="aconceptvcl_1_1comp_1_1ComponentConcept_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1ComponentConcept.html">vcl::comp::ComponentConcept</a></div><div class="ttdoc">Concept that checks whether a type T is a Component (has COMPONENT_ID).</div><div class="ttdef"><b>Definition</b> component.h:64</div></div>
-<div class="ttc" id="aconceptvcl_1_1comp_1_1HasComponent_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasComponent.html">vcl::comp::HasComponent</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> component_predicates.h:119</div></div>
-<div class="ttc" id="aconceptvcl_1_1comp_1_1HasOptionalComponent_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasOptionalComponent.html">vcl::comp::HasOptionalComponent</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> component_predicates.h:214</div></div>
-<div class="ttc" id="aconceptvcl_1_1mesh_1_1ElementContainerConcept_html"><div class="ttname"><a href="conceptvcl_1_1mesh_1_1ElementContainerConcept.html">vcl::mesh::ElementContainerConcept</a></div><div class="ttdoc">Concept that checks whether a type T is an ElementContainer.</div><div class="ttdef"><b>Definition</b> element_container.h:1575</div></div>
-<div class="ttc" id="aconceptvcl_1_1mesh_1_1HasMaterials_html"><div class="ttname"><a href="conceptvcl_1_1mesh_1_1HasMaterials.html">vcl::mesh::HasMaterials</a></div><div class="ttdoc">A concept that checks whether a type T (that should be a Mesh) has the Materials component (inherits ...</div><div class="ttdef"><b>Definition</b> materials.h:332</div></div>
+<div class="ttc" id="aconceptvcl_1_1MeshConcept_html"><div class="ttname"><a href="conceptvcl_1_1MeshConcept.html">vcl::MeshConcept</a></div><div class="ttdoc">Concept that checks whether a type T satisfies the Mesh concept.</div><div class="ttdef"><b>Definition</b> mesh.h:1532</div></div>
+<div class="ttc" id="aconceptvcl_1_1comp_1_1ComponentConcept_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1ComponentConcept.html">vcl::comp::ComponentConcept</a></div><div class="ttdoc">Concept that checks whether a type T is a Component (has COMPONENT_ID).</div><div class="ttdef"><b>Definition</b> component.h:67</div></div>
+<div class="ttc" id="aconceptvcl_1_1comp_1_1HasComponent_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasComponent.html">vcl::comp::HasComponent</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> component_predicates.h:137</div></div>
+<div class="ttc" id="aconceptvcl_1_1comp_1_1HasOptionalComponent_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasOptionalComponent.html">vcl::comp::HasOptionalComponent</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> component_predicates.h:232</div></div>
+<div class="ttc" id="aconceptvcl_1_1mesh_1_1ElementContainerConcept_html"><div class="ttname"><a href="conceptvcl_1_1mesh_1_1ElementContainerConcept.html">vcl::mesh::ElementContainerConcept</a></div><div class="ttdoc">Concept that checks whether a type T is an ElementContainer.</div><div class="ttdef"><b>Definition</b> element_container.h:1588</div></div>
+<div class="ttc" id="aconceptvcl_1_1mesh_1_1HasMaterials_html"><div class="ttname"><a href="conceptvcl_1_1mesh_1_1HasMaterials.html">vcl::mesh::HasMaterials</a></div><div class="ttdoc">A concept that checks whether a type T (that should be a Mesh) has the Materials component (inherits ...</div><div class="ttdef"><b>Definition</b> materials.h:323</div></div>
 <div class="ttc" id="aconceptvcl_1_1mesh_1_1HasTransformMatrix_html"><div class="ttname"><a href="conceptvcl_1_1mesh_1_1HasTransformMatrix.html">vcl::mesh::HasTransformMatrix</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> transform_matrix.h:109</div></div>
-<div class="ttc" id="agroup__base_html_ga2ccdc01c2b1b9d73bc34b9cf0aac4cc3"><div class="ttname"><a href="group__base.html#ga2ccdc01c2b1b9d73bc34b9cf0aac4cc3">vcl::CompId</a></div><div class="ttdeci">CompId</div><div class="ttdoc">The CompId struct enumerates the components that can compose a element or a mesh.</div><div class="ttdef"><b>Definition</b> base.h:33</div></div>
+<div class="ttc" id="agroup__base_html_ga2ccdc01c2b1b9d73bc34b9cf0aac4cc3"><div class="ttname"><a href="group__base.html#ga2ccdc01c2b1b9d73bc34b9cf0aac4cc3">vcl::CompId</a></div><div class="ttdeci">CompId</div><div class="ttdoc">The CompId struct enumerates the components that can compose a element or a mesh.</div><div class="ttdef"><b>Definition</b> base.h:32</div></div>
 <div class="ttc" id="agroup__base_html_ga2d64f81d47080f7882cbe9d7fbb76d52"><div class="ttname"><a href="group__base.html#ga2d64f81d47080f7882cbe9d7fbb76d52">vcl::NULL_INDEX</a></div><div class="ttdeci">constexpr Index NULL_INDEX</div><div class="ttdoc">The NULL_INDEX variable template represents a null / invalid sentinel value for a generic unsigned in...</div><div class="ttdef"><b>Definition</b> base.h:63</div></div>
 <div class="ttc" id="agroup__base_html_ga5022a360a9cf84260ef3b3d86920cb94"><div class="ttname"><a href="group__base.html#ga5022a360a9cf84260ef3b3d86920cb94">vcl::USHORT_NULL</a></div><div class="ttdeci">constexpr ushort USHORT_NULL</div><div class="ttdoc">The USHORT_NULL value represent a null value of ushort that is the maximum value that can be represen...</div><div class="ttdef"><b>Definition</b> base.h:48</div></div>
 <div class="ttc" id="agroup__base_html_ga6856c5b5bb830c6061cbb56eeed8a9ea"><div class="ttname"><a href="group__base.html#ga6856c5b5bb830c6061cbb56eeed8a9ea">vcl::IsDerivedFromSpecializationOfV</a></div><div class="ttdeci">constexpr bool IsDerivedFromSpecializationOfV</div><div class="ttdoc">Alias for IsDerivedFromSpecializationOf trait.</div><div class="ttdef"><b>Definition</b> variadic_templates.h:270</div></div>
-<div class="ttc" id="agroup__base_html_gaad3b8881d04e1f5089dfe33766882205"><div class="ttname"><a href="group__base.html#gaad3b8881d04e1f5089dfe33766882205">vcl::ElemId</a></div><div class="ttdeci">ElemId</div><div class="ttdoc">The ElemId struct enumerates the elements that can compose a mesh.</div><div class="ttdef"><b>Definition</b> base.h:39</div></div>
+<div class="ttc" id="agroup__base_html_gaad3b8881d04e1f5089dfe33766882205"><div class="ttname"><a href="group__base.html#gaad3b8881d04e1f5089dfe33766882205">vcl::ElemId</a></div><div class="ttdeci">ElemId</div><div class="ttdoc">The ElemId struct enumerates the elements that can compose a mesh.</div><div class="ttdef"><b>Definition</b> base.h:38</div></div>
 <div class="ttc" id="agroup__core__bounding__box_html_ga1ad883eeb58e2a302d15ce6ba179752f"><div class="ttname"><a href="group__core__bounding__box.html#ga1ad883eeb58e2a302d15ce6ba179752f">vcl::boundingBox</a></div><div class="ttdeci">auto boundingBox(const PointType &amp;p)</div><div class="ttdoc">Compute the bounding box of a single point.</div><div class="ttdef"><b>Definition</b> bounding_box.h:44</div></div>
-<div class="ttc" id="agroup__views_html_ga024277ee104462559734e7c52ed99b71"><div class="ttname"><a href="group__views.html#ga024277ee104462559734e7c52ed99b71">vcl::views::positions</a></div><div class="ttdeci">constexpr detail::PositionsView positions</div><div class="ttdoc">View adaptor that transforms a range of elements into a range of their positions.</div><div class="ttdef"><b>Definition</b> positions.h:70</div></div>
-<div class="ttc" id="agroup__views_html_ga4d6a23dc026174e9415a8a15088801ba"><div class="ttname"><a href="group__views.html#ga4d6a23dc026174e9415a8a15088801ba">vcl::views::normals</a></div><div class="ttdeci">constexpr detail::NormalsView normals</div><div class="ttdoc">View adaptor that transforms a range of elements into a range of their normals.</div><div class="ttdef"><b>Definition</b> normals.h:71</div></div>
-<div class="ttc" id="agroup__views_html_ga86c8b681b57aba01d8261fd9942d5e37"><div class="ttname"><a href="group__views.html#ga86c8b681b57aba01d8261fd9942d5e37">vcl::views::tangents</a></div><div class="ttdeci">constexpr detail::TangentsView tangents</div><div class="ttdoc">View adaptor that transforms a range of elements into a range of their tangents.</div><div class="ttdef"><b>Definition</b> tangents.h:59</div></div>
+<div class="ttc" id="agroup__views_html_ga024277ee104462559734e7c52ed99b71"><div class="ttname"><a href="group__views.html#ga024277ee104462559734e7c52ed99b71">vcl::views::positions</a></div><div class="ttdeci">constexpr detail::PositionsView positions</div><div class="ttdoc">View adaptor that transforms a range of elements into a range of their positions.</div><div class="ttdef"><b>Definition</b> positions.h:72</div></div>
+<div class="ttc" id="agroup__views_html_ga4d6a23dc026174e9415a8a15088801ba"><div class="ttname"><a href="group__views.html#ga4d6a23dc026174e9415a8a15088801ba">vcl::views::normals</a></div><div class="ttdeci">constexpr detail::NormalsView normals</div><div class="ttdoc">View adaptor that transforms a range of elements into a range of their normals.</div><div class="ttdef"><b>Definition</b> normals.h:72</div></div>
+<div class="ttc" id="agroup__views_html_ga86c8b681b57aba01d8261fd9942d5e37"><div class="ttname"><a href="group__views.html#ga86c8b681b57aba01d8261fd9942d5e37">vcl::views::tangents</a></div><div class="ttdeci">constexpr detail::TangentsView tangents</div><div class="ttdoc">View adaptor that transforms a range of elements into a range of their tangents.</div><div class="ttdef"><b>Definition</b> tangents.h:61</div></div>
 <div class="ttc" id="astructvcl_1_1FilterTypesByCondition_html"><div class="ttname"><a href="structvcl_1_1FilterTypesByCondition.html">vcl::type</a></div></div>
 <div class="ttc" id="astructvcl_1_1Mesh_1_1IsElementContainerPred_html"><div class="ttname"><a href="structvcl_1_1Mesh_1_1IsElementContainerPred.html">vcl::Mesh::IsElementContainerPred</a></div><div class="ttdef"><b>Definition</b> mesh.h:91</div></div>
 <div class="ttc" id="astructvcl_1_1Mesh_1_1IsMeshComponentPred_html"><div class="ttname"><a href="structvcl_1_1Mesh_1_1IsMeshComponentPred.html">vcl::Mesh::IsMeshComponentPred</a></div><div class="ttdef"><b>Definition</b> mesh.h:84</div></div>

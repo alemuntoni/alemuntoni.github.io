@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -301,9 +311,9 @@ $(function(){initNavTree('dynamic__vertex__buffer_8h_source.html','',''); });
 <div class="ttc" id="aclassvcl_1_1DynamicVertexBuffer_html_a834047850a881916e6763f5a930124d1"><div class="ttname"><a href="classvcl_1_1DynamicVertexBuffer.html#a834047850a881916e6763f5a930124d1">vcl::DynamicVertexBuffer::DynamicVertexBuffer</a></div><div class="ttdeci">DynamicVertexBuffer()=default</div><div class="ttdoc">Empty constructor.</div></div>
 <div class="ttc" id="aclassvcl_1_1DynamicVertexBuffer_html_aad288a00aac1f5d2b446789d20b671b7"><div class="ttname"><a href="classvcl_1_1DynamicVertexBuffer.html#aad288a00aac1f5d2b446789d20b671b7">vcl::DynamicVertexBuffer::update</a></div><div class="ttdeci">void update(const void *bufferData, uint vertNum, uint attribNumPerVertex, PrimitiveType attribType, uint startIndex=0, bgfx::ReleaseFn releaseFn=nullptr)</div><div class="ttdoc">Updates the dynamic vertex buffer with the given data.</div><div class="ttdef"><b>Definition</b> dynamic_vertex_buffer.h:162</div></div>
 <div class="ttc" id="aclassvcl_1_1DynamicVertexBuffer_html_ab1d7ba0fac1198fda6fbc5eb26f86efd"><div class="ttname"><a href="classvcl_1_1DynamicVertexBuffer.html#ab1d7ba0fac1198fda6fbc5eb26f86efd">vcl::DynamicVertexBuffer::create</a></div><div class="ttdeci">void create(const void *bufferData, uint vertNum, bgfx::Attrib::Enum attrib, uint attribNumPerVertex, PrimitiveType attribType, bool normalize=false, bgfx::ReleaseFn releaseFn=nullptr, bool allowResize=true)</div><div class="ttdoc">Creates the dynamic vertex buffer data for rendering, with the layout given by the vertex attributes ...</div><div class="ttdef"><b>Definition</b> dynamic_vertex_buffer.h:100</div></div>
-<div class="ttc" id="aclassvcl_1_1GenericBuffer_html_a43ce8a561af6d950b6f9cd089848b474"><div class="ttname"><a href="classvcl_1_1GenericBuffer.html#a43ce8a561af6d950b6f9cd089848b474">vcl::GenericBuffer&lt; bgfx::DynamicVertexBufferHandle &gt;::destroy</a></div><div class="ttdeci">void destroy()</div><div class="ttdef"><b>Definition</b> generic_buffer.h:44</div></div>
+<div class="ttc" id="aclassvcl_1_1GenericBuffer_html_a43ce8a561af6d950b6f9cd089848b474"><div class="ttname"><a href="classvcl_1_1GenericBuffer.html#a43ce8a561af6d950b6f9cd089848b474">vcl::GenericBuffer&lt; bgfx::DynamicVertexBufferHandle &gt;::destroy</a></div><div class="ttdeci">void destroy()</div><div class="ttdef"><b>Definition</b> generic_buffer.h:45</div></div>
 <div class="ttc" id="aclassvcl_1_1GenericBuffer_html_a5b91544706f2b378c20bf9c25cf70487"><div class="ttname"><a href="classvcl_1_1GenericBuffer.html#a5b91544706f2b378c20bf9c25cf70487">vcl::GenericBuffer&lt; bgfx::DynamicVertexBufferHandle &gt;::GenericBuffer</a></div><div class="ttdeci">GenericBuffer()=default</div></div>
-<div class="ttc" id="aclassvcl_1_1GenericBuffer_html_abc7ee65f855f1a2b9f9b410df309a19e"><div class="ttname"><a href="classvcl_1_1GenericBuffer.html#abc7ee65f855f1a2b9f9b410df309a19e">vcl::GenericBuffer&lt; bgfx::DynamicVertexBufferHandle &gt;::swap</a></div><div class="ttdeci">void swap(GenericBuffer &amp;other)</div><div class="ttdef"><b>Definition</b> generic_buffer.h:101</div></div>
+<div class="ttc" id="aclassvcl_1_1GenericBuffer_html_abc7ee65f855f1a2b9f9b410df309a19e"><div class="ttname"><a href="classvcl_1_1GenericBuffer.html#abc7ee65f855f1a2b9f9b410df309a19e">vcl::GenericBuffer&lt; bgfx::DynamicVertexBufferHandle &gt;::swap</a></div><div class="ttdeci">void swap(GenericBuffer &amp;other)</div><div class="ttdef"><b>Definition</b> generic_buffer.h:103</div></div>
 <div class="ttc" id="agroup__base_html_ga35a36b617de9550e23e0c1426a783464"><div class="ttname"><a href="group__base.html#ga35a36b617de9550e23e0c1426a783464">vcl::PrimitiveType</a></div><div class="ttdeci">PrimitiveType</div><div class="ttdoc">A simple type that enumerates the main primitive types.</div><div class="ttdef"><b>Definition</b> base.h:73</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

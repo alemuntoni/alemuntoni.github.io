@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -185,7 +195,7 @@ friend&#160;</td><td class="memItemRight" valign="bottom"><b>CanvasType</b></td>
 class vcl::RenderApp&lt; WindowManagerT, CanvasT, Drawers &gt;::CNV</div><p>The <a class="el" href="classvcl_1_1RenderApp_1_1CNV.html" title="The RenderApp::CNV inner class is an Attorney that allow access to some private member functions of t...">RenderApp::CNV</a> inner class is an Attorney that allow access to some private member functions of the <a class="el" href="classvcl_1_1RenderApp.html" title="The RenderApp class is a template class that combines a canvas, a window manager, and a set of drawer...">RenderApp</a> class to the CanvasType class. </p>
 <p>The member functions of the <a class="el" href="classvcl_1_1RenderApp_1_1CNV.html" title="The RenderApp::CNV inner class is an Attorney that allow access to some private member functions of t...">RenderApp::CNV</a> inner class can be called only by the CanvasType class. For example, to call the draw member function, the CanvasType can call it in the following way:</p>
 <div class="fragment"><div class="line"><a class="code hl_function" href="#ac93189b792ef9e966a6ffb2e83d7ac61">RenderApp::CNV::draw</a>(<span class="keyword">static_cast&lt;</span>RenderApp*<span class="keyword">&gt;</span>(<span class="keyword">this</span>));</div>
-<div class="ttc" id="aclassvcl_1_1RenderApp_1_1CNV_html_ac93189b792ef9e966a6ffb2e83d7ac61"><div class="ttname"><a href="#ac93189b792ef9e966a6ffb2e83d7ac61">vcl::RenderApp::CNV::draw</a></div><div class="ttdeci">static void draw(RenderApp *r)</div><div class="ttdoc">The CanvasType is ready to draw, and asks the RenderApp to call the onDraw(uint()) function for every...</div><div class="ttdef"><b>Definition</b> render_app.h:588</div></div>
+<div class="ttc" id="aclassvcl_1_1RenderApp_1_1CNV_html_ac93189b792ef9e966a6ffb2e83d7ac61"><div class="ttname"><a href="#ac93189b792ef9e966a6ffb2e83d7ac61">vcl::RenderApp::CNV::draw</a></div><div class="ttdeci">static void draw(RenderApp *r)</div><div class="ttdoc">The CanvasType is ready to draw, and asks the RenderApp to call the onDraw(uint()) function for every...</div><div class="ttdef"><b>Definition</b> render_app.h:589</div></div>
 </div><!-- fragment --> </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a233529fa07d372c000e49d2f70eeef45" name="a233529fa07d372c000e49d2f70eeef45"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a233529fa07d372c000e49d2f70eeef45">&#9670;&#160;</a></span>resizeDrawers()</h2>

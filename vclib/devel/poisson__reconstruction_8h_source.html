@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -494,16 +504,16 @@ $(function(){initNavTree('poisson__reconstruction_8h_source.html','',''); });
 <div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>    <span class="keywordflow">return</span> outMesh;</div>
 <div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>}</div>
 <div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span> </div>
-<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>} <span class="comment">// namespace vcl::poisson_recon</span></div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>} <span class="comment">// namespace vcl::poiss</span></div>
 <div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span> </div>
 <div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span><span class="preprocessor">#endif </span><span class="comment">// VCL_POISSON_RECON_POISSON_RECONSTRUCTION_H</span></div>
 <div class="ttc" id="aclassvcl_1_1comp_1_1Color_html_a68e4fedf4d68bd127661d55e6386dd9a"><div class="ttname"><a href="classvcl_1_1comp_1_1Color.html#a68e4fedf4d68bd127661d55e6386dd9a">vcl::comp::Color::color</a></div><div class="ttdeci">decltype(auto) color(this auto &amp;&amp;self)</div><div class="ttdoc">Returns a reference to the color of the element. Propagates constness automatically from the caller (...</div><div class="ttdef"><b>Definition</b> color.h:57</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_gad26f6190556c13ddced02796ffbb6d1e"><div class="ttname"><a href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">vcl::ScalarType</a></div><div class="ttdeci">typename detail::ScalarTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ScalarType</div><div class="ttdoc">Extracts the fundamental scalar type (e.g. float, double) from a Vertex position, a Mesh,...</div><div class="ttdef"><b>Definition</b> traits.h:585</div></div>
-<div class="ttc" id="agroup__mesh__traits_html_gae532b224f9433f1f087dec64f772c989"><div class="ttname"><a href="group__mesh__traits.html#gae532b224f9433f1f087dec64f772c989">vcl::PositionType</a></div><div class="ttdeci">typename detail::PositionTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type PositionType</div><div class="ttdoc">Extracts the 3D position type (e.g. Point3f, Point3d) from a Vertex or a Mesh.</div><div class="ttdef"><b>Definition</b> traits.h:575</div></div>
-<div class="ttc" id="agroup__update_html_ga5217f309d49911db6e36a4f6d31acdaa"><div class="ttname"><a href="group__update.html#ga5217f309d49911db6e36a4f6d31acdaa">vcl::scale</a></div><div class="ttdeci">void scale(MeshType &amp;mesh, const PointType &amp;s)</div><div class="ttdoc">Scales the vertex positions of the mesh non-uniformly along each coordinate axis.</div><div class="ttdef"><b>Definition</b> transform.h:160</div></div>
-<div class="ttc" id="agroup__views_html_ga33947d4d6db5271a84ac1ae5555d50d7"><div class="ttname"><a href="group__views.html#ga33947d4d6db5271a84ac1ae5555d50d7">vcl::views::faces</a></div><div class="ttdeci">constexpr detail::FacesView faces</div><div class="ttdoc">A view adaptor that allows to iterate over the Face elements of an object.</div><div class="ttdef"><b>Definition</b> face.h:65</div></div>
-<div class="ttc" id="agroup__views_html_gadf1ef5005674f8a17d8f30e3d67cf5fe"><div class="ttname"><a href="group__views.html#gadf1ef5005674f8a17d8f30e3d67cf5fe">vcl::views::colors</a></div><div class="ttdeci">constexpr detail::ColorsView colors</div><div class="ttdoc">View adaptor that transforms a range of elements into a range of their colors.</div><div class="ttdef"><b>Definition</b> colors.h:71</div></div>
-<div class="ttc" id="agroup__views_html_gae55a7544cb59464c26959bcc4cec23ea"><div class="ttname"><a href="group__views.html#gae55a7544cb59464c26959bcc4cec23ea">vcl::views::vertices</a></div><div class="ttdeci">constexpr detail::VerticesView vertices</div><div class="ttdoc">A view adaptor that allows to iterate over the Vertex elements of an object.</div><div class="ttdef"><b>Definition</b> vertex.h:67</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_gad26f6190556c13ddced02796ffbb6d1e"><div class="ttname"><a href="group__mesh__traits.html#gad26f6190556c13ddced02796ffbb6d1e">vcl::ScalarType</a></div><div class="ttdeci">typename detail::ScalarTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type ScalarType</div><div class="ttdoc">Extracts the fundamental scalar type (e.g. float, double) from a Vertex position, a Mesh,...</div><div class="ttdef"><b>Definition</b> traits.h:587</div></div>
+<div class="ttc" id="agroup__mesh__traits_html_gae532b224f9433f1f087dec64f772c989"><div class="ttname"><a href="group__mesh__traits.html#gae532b224f9433f1f087dec64f772c989">vcl::PositionType</a></div><div class="ttdeci">typename detail::PositionTypeHelper&lt; std::remove_cvref_t&lt; T &gt; &gt;::type PositionType</div><div class="ttdoc">Extracts the 3D position type (e.g. Point3f, Point3d) from a Vertex or a Mesh.</div><div class="ttdef"><b>Definition</b> traits.h:577</div></div>
+<div class="ttc" id="agroup__update_html_ga5217f309d49911db6e36a4f6d31acdaa"><div class="ttname"><a href="group__update.html#ga5217f309d49911db6e36a4f6d31acdaa">vcl::scale</a></div><div class="ttdeci">void scale(MeshType &amp;mesh, const PointType &amp;s)</div><div class="ttdoc">Scales the vertex positions of the mesh non-uniformly along each coordinate axis.</div><div class="ttdef"><b>Definition</b> transform.h:165</div></div>
+<div class="ttc" id="agroup__views_html_ga33947d4d6db5271a84ac1ae5555d50d7"><div class="ttname"><a href="group__views.html#ga33947d4d6db5271a84ac1ae5555d50d7">vcl::views::faces</a></div><div class="ttdeci">constexpr detail::FacesView faces</div><div class="ttdoc">A view adaptor that allows to iterate over the Face elements of an object.</div><div class="ttdef"><b>Definition</b> face.h:69</div></div>
+<div class="ttc" id="agroup__views_html_gadf1ef5005674f8a17d8f30e3d67cf5fe"><div class="ttname"><a href="group__views.html#gadf1ef5005674f8a17d8f30e3d67cf5fe">vcl::views::colors</a></div><div class="ttdeci">constexpr detail::ColorsView colors</div><div class="ttdoc">View adaptor that transforms a range of elements into a range of their colors.</div><div class="ttdef"><b>Definition</b> colors.h:70</div></div>
+<div class="ttc" id="agroup__views_html_gae55a7544cb59464c26959bcc4cec23ea"><div class="ttname"><a href="group__views.html#gae55a7544cb59464c26959bcc4cec23ea">vcl::views::vertices</a></div><div class="ttdeci">constexpr detail::VerticesView vertices</div><div class="ttdoc">A view adaptor that allows to iterate over the Vertex elements of an object.</div><div class="ttdef"><b>Definition</b> vertex.h:71</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

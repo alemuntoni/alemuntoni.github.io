@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -150,20 +160,21 @@ $(function(){initNavTree('classvcl_1_1TextManager.html','',''); });
 
 <p>This is the complete list of members for <a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a>, including all inherited members.</p>
 <table class="directory">
-  <tr bgcolor="#f0f0f0" class="even"><td class="entry"><b>appendStaticText</b>(const vcl::Point2f &amp;pos, const std::string &amp;text, const vcl::Color &amp;color=vcl::Color::Black) (defined in <a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a>)</td><td class="entry"><a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a></td><td class="entry"></td></tr>
-  <tr bgcolor="#f0f0f0" class="odd"><td class="entry"><b>appendTransientText</b>(const vcl::Point2f &amp;pos, const std::string &amp;text, const vcl::Color &amp;color=vcl::Color::Black) (defined in <a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a>)</td><td class="entry"><a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a></td><td class="entry"></td></tr>
-  <tr bgcolor="#f0f0f0" class="even"><td class="entry"><b>clear</b>() (defined in <a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a>)</td><td class="entry"><a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a></td><td class="entry"></td></tr>
-  <tr bgcolor="#f0f0f0" class="odd"><td class="entry"><b>init</b>() (defined in <a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a>)</td><td class="entry"><a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a></td><td class="entry"></td></tr>
-  <tr bgcolor="#f0f0f0" class="even"><td class="entry"><b>loadFont</b>(const std::string &amp;filePath, const std::string &amp;fontName) (defined in <a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a>)</td><td class="entry"><a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a></td><td class="entry"></td></tr>
-  <tr bgcolor="#f0f0f0" class="odd"><td class="entry"><b>mCurrentFont</b> (defined in <a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a>)</td><td class="entry"><a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
-  <tr bgcolor="#f0f0f0" class="even"><td class="entry"><b>mStaticText</b> (defined in <a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a>)</td><td class="entry"><a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
-  <tr bgcolor="#f0f0f0" class="odd"><td class="entry"><b>mTextBufferManager</b> (defined in <a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a>)</td><td class="entry"><a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
-  <tr bgcolor="#f0f0f0" class="even"><td class="entry"><b>mTransientText</b> (defined in <a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a>)</td><td class="entry"><a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
-  <tr bgcolor="#f0f0f0" class="odd"><td class="entry"><b>setCurrentFont</b>(VclFont::Enum font, uint16_t fontSize) (defined in <a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a>)</td><td class="entry"><a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a></td><td class="entry"></td></tr>
-  <tr bgcolor="#f0f0f0" class="even"><td class="entry"><b>setCurrentFont</b>(const std::string &amp;fontName, uint16_t fontSize) (defined in <a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a>)</td><td class="entry"><a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a></td><td class="entry"></td></tr>
-  <tr bgcolor="#f0f0f0" class="odd"><td class="entry"><b>submit</b>(uint viewId) (defined in <a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a>)</td><td class="entry"><a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a></td><td class="entry"></td></tr>
-  <tr bgcolor="#f0f0f0" class="even"><td class="entry"><b>TextManager</b>() (defined in <a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a>)</td><td class="entry"><a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a></td><td class="entry"></td></tr>
-  <tr bgcolor="#f0f0f0" class="odd"><td class="entry"><b>~TextManager</b>() (defined in <a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a>)</td><td class="entry"><a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classvcl_1_1TextManager.html#a7ca60e8d6b2c1434a54a1e97736cb875">appendStaticText</a>(const vcl::Point2f &amp;pos, const std::string &amp;text, const vcl::Color &amp;color=vcl::Color::Black)</td><td class="entry"><a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classvcl_1_1TextManager.html#a50f65432aa54e89d1fdefe74717334ae">appendTransientText</a>(const vcl::Point2f &amp;pos, const std::string &amp;text, const vcl::Color &amp;color=vcl::Color::Black)</td><td class="entry"><a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classvcl_1_1TextManager.html#a64c96256a2081dc16c0b3240bb13bf43">clear</a>()</td><td class="entry"><a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classvcl_1_1TextManager.html#ae74e2b7f15f9c6ac611ada30fd4183f5">init</a>()</td><td class="entry"><a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classvcl_1_1TextManager.html#a0c8e9bbc59c414bafd58041206b1ad7e">loadFont</a>(const std::string &amp;filePath, const std::string &amp;fontName)</td><td class="entry"><a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a></td><td class="entry"></td></tr>
+  <tr bgcolor="#f0f0f0" class="odd"><td class="entry"><b>mCurrentFontName</b> (defined in <a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a>)</td><td class="entry"><a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
+  <tr bgcolor="#f0f0f0" class="even"><td class="entry"><b>mCurrentFontSize</b> (defined in <a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a>)</td><td class="entry"><a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
+  <tr bgcolor="#f0f0f0" class="odd"><td class="entry"><b>mStaticText</b> (defined in <a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a>)</td><td class="entry"><a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
+  <tr bgcolor="#f0f0f0" class="even"><td class="entry"><b>mTextBufferManager</b> (defined in <a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a>)</td><td class="entry"><a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
+  <tr bgcolor="#f0f0f0" class="odd"><td class="entry"><b>mTransientText</b> (defined in <a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a>)</td><td class="entry"><a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classvcl_1_1TextManager.html#a26203cf8724e5fd6a9fb8f578f51042d">setCurrentFont</a>(VclFont::Enum font, uint16_t fontSize)</td><td class="entry"><a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classvcl_1_1TextManager.html#ac78f02e2d0d9e5b04015c4b85842cb4a">setCurrentFont</a>(const std::string &amp;fontName, uint16_t fontSize)</td><td class="entry"><a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classvcl_1_1TextManager.html#a30ff89804d5b31005d48a064e11d2567">submit</a>(uint viewId)</td><td class="entry"><a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classvcl_1_1TextManager.html#a06f41b9f79dcc7409357b9cff29f6c58">TextManager</a>()</td><td class="entry"><a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classvcl_1_1TextManager.html#a1e3ea7547c8cd95ab9f6d30bbdec0367">~TextManager</a>()</td><td class="entry"><a class="el" href="classvcl_1_1TextManager.html">vcl::TextManager</a></td><td class="entry"></td></tr>
 </table></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

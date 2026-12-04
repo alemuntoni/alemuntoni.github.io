@@ -10,7 +10,9 @@ var classvcl_1_1FontManager =
     [ "loadFont", "classvcl_1_1FontManager.html#acd893b2c6f181ffaff8fb26bde7e3866", null ],
     [ "loadTtf", "classvcl_1_1FontManager.html#a86e859c6ddd6f8db10d70cae6c8ba00b", null ],
     [ "loadTtf", "classvcl_1_1FontManager.html#ab38534b29d3bc643dfee43449cf2e4b2", null ],
+    [ "mBaseFontMap", "classvcl_1_1FontManager.html#a077e506969c4b1058a974072fd4f2d20", null ],
+    [ "mFontLRU", "classvcl_1_1FontManager.html#ad6044b428e8a577c58661aaceb4cd791", null ],
     [ "mFontManager", "classvcl_1_1FontManager.html#a5619a3c3fd7f6cc008398e2bae5ae9e6", null ],
-    [ "mFontMap", "classvcl_1_1FontManager.html#a2b462217a4528876479d7c7fcadcd627", null ],
+    [ "mFontMap", "classvcl_1_1FontManager.html#ae227ec2793c72a809bed640f2c1dbc47", null ],
     [ "mTTMap", "classvcl_1_1FontManager.html#a85948977b61e82b6bd7efd06a0decd12", null ]
 ];

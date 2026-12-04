@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -158,7 +168,7 @@ $(function(){initNavTree('conceptvcl_1_1comp_1_1HasOptionalAdjacentEdges.html','
 <div class="line">    <a class="code hl_concept" href="conceptvcl_1_1comp_1_1HasAdjacentEdges.html">HasAdjacentEdges&lt;T&gt;</a> &amp;&amp; <a class="code hl_concept" href="conceptvcl_1_1comp_1_1HasOptionalComponent.html">HasOptionalComponent&lt;CompId::ADJACENT_EDGES, T&gt;</a></div>
 <div class="ttc" id="aconceptvcl_1_1comp_1_1HasAdjacentEdges_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasAdjacentEdges.html">vcl::comp::HasAdjacentEdges</a></div><div class="ttdoc">Concept that checks whether a type T has the AdjacentEdges component.</div><div class="ttdef"><b>Definition</b> adjacent_edges.h:376</div></div>
 <div class="ttc" id="aconceptvcl_1_1comp_1_1HasOptionalAdjacentEdges_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasOptionalAdjacentEdges.html">vcl::comp::HasOptionalAdjacentEdges</a></div><div class="ttdoc">Concept that checks whether a type T has an optional AdjacentEdges component.</div><div class="ttdef"><b>Definition</b> adjacent_edges.h:383</div></div>
-<div class="ttc" id="aconceptvcl_1_1comp_1_1HasOptionalComponent_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasOptionalComponent.html">vcl::comp::HasOptionalComponent</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> component_predicates.h:214</div></div>
+<div class="ttc" id="aconceptvcl_1_1comp_1_1HasOptionalComponent_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasOptionalComponent.html">vcl::comp::HasOptionalComponent</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> component_predicates.h:232</div></div>
 </div><!-- fragment --><a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Concept that checks whether a type T has an optional AdjacentEdges component. </p>
 </div></div><!-- contents -->

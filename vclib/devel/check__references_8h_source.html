@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -186,84 +196,88 @@ $(function(){initNavTree('check__references_8h_source.html','',''); });
 <div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>                <span class="keyword">const</span> <span class="keyword">auto</span> targetContainerSize =</div>
 <div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>                    mesh.template containerSize&lt;TARGET_ELEM_ID&gt;();</div>
 <div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>                <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; el : mesh.template elements&lt;SOURCE_ELEM_ID&gt;()) {</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>                    <span class="keyword">const</span> uint count = Comp::refCount(el);</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>                    <span class="keywordflow">for</span> (uint i = 0; i &lt; count; ++i) {</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>                        <span class="keyword">const</span> <span class="keyword">auto</span> ref = Comp::refIndex(el, i);</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>                        <span class="keywordflow">if</span> (ref == MeshType::NULL_INDEX) {</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>                            <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (Comp::COMPONENT_ID ==</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>                                          CompId::VERTEX_REFERENCES) {</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>                                <span class="keywordflow">throw</span> InconsistentMeshException(</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>                                    <a class="code hl_function" href="group__base.html#gab2bbb176efb4243ea25469bbbd1c53af">elementEnumString&lt;SOURCE_ELEM_ID&gt;</a>() + <span class="stringliteral">&quot; &quot;</span> +</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>                                    std::to_string(el.index()) + <span class="stringliteral">&quot; at vertex &quot;</span> +</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>                                    std::to_string(i) +</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>                                    <span class="stringliteral">&quot; references an unassigned/null vertex (NULL_INDEX).&quot;</span>);</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>                            }</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>                        }</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>                        <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>                            <span class="keywordflow">if</span> (ref &gt;= targetContainerSize) {</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>                                <span class="keywordflow">throw</span> InconsistentMeshException(</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>                                    <a class="code hl_function" href="group__base.html#gab2bbb176efb4243ea25469bbbd1c53af">elementEnumString&lt;SOURCE_ELEM_ID&gt;</a>() + <span class="stringliteral">&quot; &quot;</span> +</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>                                    std::to_string(el.index()) +</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>                                    <span class="stringliteral">&quot; has a reference to &quot;</span> +</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>                                    <a class="code hl_function" href="group__base.html#gab2bbb176efb4243ea25469bbbd1c53af">elementEnumString&lt;TARGET_ELEM_ID&gt;</a>() +</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>                                    <span class="stringliteral">&quot; out of range (&quot;</span> + std::to_string(ref) +</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>                                    <span class="stringliteral">&quot; &gt;= container size &quot;</span> +</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>                                    std::to_string(targetContainerSize) + <span class="stringliteral">&quot;).&quot;</span>);</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>                            }</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>                            <span class="keywordflow">if</span> (mesh.template element&lt;TARGET_ELEM_ID&gt;(ref).deleted()) {</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>                                <span class="keywordflow">throw</span> InconsistentMeshException(</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>                                    <a class="code hl_function" href="group__base.html#gab2bbb176efb4243ea25469bbbd1c53af">elementEnumString&lt;SOURCE_ELEM_ID&gt;</a>() + <span class="stringliteral">&quot; &quot;</span> +</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>                                    std::to_string(el.index()) +</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>                                    <span class="stringliteral">&quot; references a deleted &quot;</span> +</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>                                    <a class="code hl_function" href="group__base.html#gab2bbb176efb4243ea25469bbbd1c53af">elementEnumString&lt;TARGET_ELEM_ID&gt;</a>() +</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>                                    <span class="stringliteral">&quot; (index &quot;</span> + std::to_string(ref) + <span class="stringliteral">&quot;).&quot;</span>);</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>                            }</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>                        }</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>                    }</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>                }</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>            }</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        }</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    };</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span> </div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    [&amp;]&lt;<span class="keyword">typename</span>... Comps&gt;(TypeWrapper&lt;Comps...&gt;) {</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        (checkComp.template operator()&lt;Comps&gt;(), ...);</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    }(SourceComponents{});</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>}</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>} <span class="comment">// namespace detail</span></div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span></div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span><span class="keyword">template</span>&lt;MeshConcept MeshType&gt;</div>
-<div class="foldopen" id="foldopen00109" data-start="{" data-end="}">
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno"><a class="line" href="group__clean.html#gae61cf398e602e7d76961d18307de89fe">  109</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="group__clean.html#gae61cf398e602e7d76961d18307de89fe">checkMeshReferences</a>(<span class="keyword">const</span> MeshType&amp; mesh)</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>{</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    <span class="keyword">using </span>Containers = <span class="keyword">typename</span> MeshType::ElementContainers;</div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span> </div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    <span class="keyword">auto</span> checkTarget = [&amp;]&lt;<span class="keyword">typename</span> TargetCont&gt;() {</div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        <span class="keyword">auto</span> checkSource = [&amp;]&lt;<span class="keyword">typename</span> SourceCont&gt;() {</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>            detail::checkContainerReferences&lt;MeshType, TargetCont, SourceCont&gt;(</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>                mesh);</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        };</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>                <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; el :</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>                     mesh.template elements&lt;SOURCE_ELEM_ID&gt;()) {</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>                    <span class="keyword">const</span> uint count = Comp::refCount(el);</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>                    <span class="keywordflow">for</span> (uint i = 0; i &lt; count; ++i) {</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>                        <span class="keyword">const</span> <span class="keyword">auto</span> ref = Comp::refIndex(el, i);</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>                        <span class="keywordflow">if</span> (ref == MeshType::NULL_INDEX) {</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>                            <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>                                Comp::COMPONENT_ID ==</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>                                CompId::VERTEX_REFERENCES) {</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>                                <span class="keywordflow">throw</span> InconsistentMeshException(</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>                                    <a class="code hl_function" href="group__base.html#gab2bbb176efb4243ea25469bbbd1c53af">elementEnumString&lt;SOURCE_ELEM_ID&gt;</a>() + <span class="stringliteral">&quot; &quot;</span> +</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>                                    std::to_string(el.index()) + <span class="stringliteral">&quot; at vertex &quot;</span> +</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>                                    std::to_string(i) +</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>                                    <span class="stringliteral">&quot; references an unassigned/null vertex &quot;</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>                                    <span class="stringliteral">&quot;(NULL_INDEX).&quot;</span>);</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>                            }</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>                        }</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>                        <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>                            <span class="keywordflow">if</span> (ref &gt;= targetContainerSize) {</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>                                <span class="keywordflow">throw</span> InconsistentMeshException(</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>                                    <a class="code hl_function" href="group__base.html#gab2bbb176efb4243ea25469bbbd1c53af">elementEnumString&lt;SOURCE_ELEM_ID&gt;</a>() + <span class="stringliteral">&quot; &quot;</span> +</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>                                    std::to_string(el.index()) +</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>                                    <span class="stringliteral">&quot; has a reference to &quot;</span> +</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>                                    <a class="code hl_function" href="group__base.html#gab2bbb176efb4243ea25469bbbd1c53af">elementEnumString&lt;TARGET_ELEM_ID&gt;</a>() +</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>                                    <span class="stringliteral">&quot; out of range (&quot;</span> + std::to_string(ref) +</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>                                    <span class="stringliteral">&quot; &gt;= container size &quot;</span> +</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>                                    std::to_string(targetContainerSize) + <span class="stringliteral">&quot;).&quot;</span>);</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>                            }</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>                            <span class="keywordflow">if</span> (mesh.template element&lt;TARGET_ELEM_ID&gt;(ref)</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>                                    .deleted()) {</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>                                <span class="keywordflow">throw</span> InconsistentMeshException(</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>                                    <a class="code hl_function" href="group__base.html#gab2bbb176efb4243ea25469bbbd1c53af">elementEnumString&lt;SOURCE_ELEM_ID&gt;</a>() + <span class="stringliteral">&quot; &quot;</span> +</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>                                    std::to_string(el.index()) +</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>                                    <span class="stringliteral">&quot; references a deleted &quot;</span> +</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>                                    <a class="code hl_function" href="group__base.html#gab2bbb176efb4243ea25469bbbd1c53af">elementEnumString&lt;TARGET_ELEM_ID&gt;</a>() +</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>                                    <span class="stringliteral">&quot; (index &quot;</span> + std::to_string(ref) + <span class="stringliteral">&quot;).&quot;</span>);</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>                            }</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>                        }</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>                    }</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>                }</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>            }</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        }</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    };</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    [&amp;]&lt;<span class="keyword">typename</span>... Comps&gt;(TypeWrapper&lt;Comps...&gt;) {</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        (checkComp.template operator()&lt;Comps&gt;(), ...);</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    }(SourceComponents {});</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>}</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span> </div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>} <span class="comment">// namespace detail</span></div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span></div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span><span class="keyword">template</span>&lt;MeshConcept MeshType&gt;</div>
+<div class="foldopen" id="foldopen00115" data-start="{" data-end="}">
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno"><a class="line" href="group__clean.html#gae61cf398e602e7d76961d18307de89fe">  115</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="group__clean.html#gae61cf398e602e7d76961d18307de89fe">checkMeshReferences</a>(<span class="keyword">const</span> MeshType&amp; mesh)</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>{</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    <span class="keyword">using </span>Containers = <span class="keyword">typename</span> MeshType::ElementContainers;</div>
 <div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span> </div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        [&amp;]&lt;<span class="keyword">typename</span>... SConts&gt;(<a class="code hl_struct" href="structvcl_1_1TypeWrapper.html">TypeWrapper</a>&lt;SConts...&gt;) {</div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>            (checkSource.template operator()&lt;SConts&gt;(), ...);</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>        }(Containers{});</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    };</div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span> </div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    [&amp;]&lt;<span class="keyword">typename</span>... TConts&gt;(<a class="code hl_struct" href="structvcl_1_1TypeWrapper.html">TypeWrapper</a>&lt;TConts...&gt;) {</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>        (checkTarget.template operator()&lt;TConts&gt;(), ...);</div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    }(Containers{});</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span> </div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>}</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    <span class="keyword">auto</span> checkTarget = [&amp;]&lt;<span class="keyword">typename</span> TargetCont&gt;() {</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>        <span class="keyword">auto</span> checkSource = [&amp;]&lt;<span class="keyword">typename</span> SourceCont&gt;() {</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>            detail::checkContainerReferences&lt;MeshType, TargetCont, SourceCont&gt;(</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>                mesh);</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>        };</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span> </div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>        [&amp;]&lt;<span class="keyword">typename</span>... SConts&gt;(<a class="code hl_struct" href="structvcl_1_1TypeWrapper.html">TypeWrapper</a>&lt;SConts...&gt;) {</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>            (checkSource.template operator()&lt;SConts&gt;(), ...);</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>        }(Containers {});</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    };</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span> </div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    [&amp;]&lt;<span class="keyword">typename</span>... TConts&gt;(<a class="code hl_struct" href="structvcl_1_1TypeWrapper.html">TypeWrapper</a>&lt;TConts...&gt;) {</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>        (checkTarget.template operator()&lt;TConts&gt;(), ...);</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    }(Containers {});</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span> </div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>}</div>
 </div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span> </div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>} <span class="comment">// namespace vcl</span></div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span> </div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span><span class="preprocessor">#endif </span><span class="comment">// VCL_ALGORITHMS_MESH_CHECK_REFERENCES_H</span></div>
-<div class="ttc" id="agroup__base_html_gaad3b8881d04e1f5089dfe33766882205"><div class="ttname"><a href="group__base.html#gaad3b8881d04e1f5089dfe33766882205">vcl::ElemId</a></div><div class="ttdeci">ElemId</div><div class="ttdoc">The ElemId struct enumerates the elements that can compose a mesh.</div><div class="ttdef"><b>Definition</b> base.h:39</div></div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span> </div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>} <span class="comment">// namespace vcl</span></div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span> </div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span><span class="preprocessor">#endif </span><span class="comment">// VCL_ALGORITHMS_MESH_CHECK_REFERENCES_H</span></div>
+<div class="ttc" id="agroup__base_html_gaad3b8881d04e1f5089dfe33766882205"><div class="ttname"><a href="group__base.html#gaad3b8881d04e1f5089dfe33766882205">vcl::ElemId</a></div><div class="ttdeci">ElemId</div><div class="ttdoc">The ElemId struct enumerates the elements that can compose a mesh.</div><div class="ttdef"><b>Definition</b> base.h:38</div></div>
 <div class="ttc" id="agroup__base_html_gab2bbb176efb4243ea25469bbbd1c53af"><div class="ttname"><a href="group__base.html#gab2bbb176efb4243ea25469bbbd1c53af">vcl::elementEnumString</a></div><div class="ttdeci">const std::string &amp; elementEnumString()</div><div class="ttdoc">Returns the string associated to the ELEM_ID value.</div><div class="ttdef"><b>Definition</b> base.h:109</div></div>
-<div class="ttc" id="agroup__clean_html_gae61cf398e602e7d76961d18307de89fe"><div class="ttname"><a href="group__clean.html#gae61cf398e602e7d76961d18307de89fe">vcl::checkMeshReferences</a></div><div class="ttdeci">bool checkMeshReferences(const MeshType &amp;mesh)</div><div class="ttdoc">Checks the consistency of all topological references and adjacencies in the mesh.</div><div class="ttdef"><b>Definition</b> check_references.h:109</div></div>
+<div class="ttc" id="agroup__clean_html_gae61cf398e602e7d76961d18307de89fe"><div class="ttname"><a href="group__clean.html#gae61cf398e602e7d76961d18307de89fe">vcl::checkMeshReferences</a></div><div class="ttdeci">bool checkMeshReferences(const MeshType &amp;mesh)</div><div class="ttdoc">Checks the consistency of all topological references and adjacencies in the mesh.</div><div class="ttdef"><b>Definition</b> check_references.h:115</div></div>
 <div class="ttc" id="astructvcl_1_1TypeWrapper_html"><div class="ttname"><a href="structvcl_1_1TypeWrapper.html">vcl::TypeWrapper</a></div><div class="ttdoc">A simple structure that wraps a list of variadic templates, without instantiating anything....</div><div class="ttdef"><b>Definition</b> type_wrapper.h:24</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

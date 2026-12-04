@@ -26,9 +26,9 @@ var group__core__intersection =
     [ "vcl::intersect", "group__core__intersection.html#ga02a5b84d120368279d86092e4c6b2abf", null ],
     [ "vcl::intersect", "group__core__intersection.html#ga6d3ec9a7c7ef081d6b8e1845f2c87654", null ],
     [ "vcl::intersectFunction", "group__core__intersection.html#ga70dad48ffd4a840c11d422b0c3121393", null ],
-    [ "vcl::intersection", "group__core__intersection.html#ga7b79d4eedf32fad30b018aee8f8f5b88", null ],
+    [ "vcl::intersection", "group__core__intersection.html#ga532d09c90c92d4108db004e8564aa1ea", null ],
     [ "vcl::intersection", "group__core__intersection.html#ga5dee7f78e8443c9bdf0d382997a20e44", null ],
     [ "vcl::intersection", "group__core__intersection.html#gaba60df4752cc6a0ad3deb049beb2a289", null ],
-    [ "vcl::intersection", "group__core__intersection.html#ga87f8c90709c6a23414fcd0ebfdaa65b7", null ],
+    [ "vcl::intersection", "group__core__intersection.html#gae6661c4a02502b007ab6790e80d58574", null ],
     [ "vcl::intersection", "group__core__intersection.html#ga27727a8f2e75a537dd740f7aad6c9b98", null ]
 ];

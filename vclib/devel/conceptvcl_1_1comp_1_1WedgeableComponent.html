@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -153,7 +163,7 @@ $(function(){initNavTree('conceptvcl_1_1comp_1_1WedgeableComponent.html','','');
 <div class="line">    <span class="keyword">typename</span> <a class="code hl_struct" href="structvcl_1_1comp_1_1WedgeTraits.html">WedgeTraits&lt;Comp&gt;::ValueType</a>;</div>
 <div class="line">    { <a class="code hl_struct" href="structvcl_1_1comp_1_1WedgeTraits.html">WedgeTraits&lt;Comp&gt;::COMP_ID</a> } -&gt; std::convertible_to&lt;CompId&gt;;</div>
 <div class="line">}</div>
-<div class="ttc" id="aconceptvcl_1_1comp_1_1WedgeableComponent_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1WedgeableComponent.html">vcl::comp::WedgeableComponent</a></div><div class="ttdef"><b>Definition</b> wedge_traits.h:79</div></div>
+<div class="ttc" id="aconceptvcl_1_1comp_1_1WedgeableComponent_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1WedgeableComponent.html">vcl::comp::WedgeableComponent</a></div><div class="ttdef"><b>Definition</b> wedge_traits.h:83</div></div>
 <div class="ttc" id="astructvcl_1_1comp_1_1WedgeTraits_html"><div class="ttname"><a href="structvcl_1_1comp_1_1WedgeTraits.html">vcl::comp::WedgeTraits</a></div><div class="ttdoc">Traits class mapping a component or raw type to its Wedge representation (COMP_ID and ValueType).</div><div class="ttdef"><b>Definition</b> wedge_traits.h:37</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

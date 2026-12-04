@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -220,7 +230,7 @@ $(function(){initNavTree('classvcl_1_1SelectionEditorBGFX.html','',''); });
   <tr bgcolor="#f0f0f0" class="odd"><td class="entry"><b>ViewerDrawer</b> (defined in <a class="el" href="classvcl_1_1Editor.html">vcl::Editor&lt; ViewerDrawer &gt;</a>)</td><td class="entry"><a class="el" href="classvcl_1_1Editor.html">vcl::Editor&lt; ViewerDrawer &gt;</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
   <tr bgcolor="#f0f0f0" class="even"><td class="entry"><b>ViewerDrawerType</b> typedef (defined in <a class="el" href="classvcl_1_1Editor.html">vcl::Editor&lt; ViewerDrawer &gt;</a>)</td><td class="entry"><a class="el" href="classvcl_1_1Editor.html">vcl::Editor&lt; ViewerDrawer &gt;</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classvcl_1_1Editor.html#a0e484c4cf07b13631f8540bbd3bf1289">viewerProjectionMatrix</a>() const</td><td class="entry"><a class="el" href="classvcl_1_1Editor.html">vcl::Editor&lt; ViewerDrawer &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">protected</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classvcl_1_1Editor.html#aaaf97e5573abc139d16b49322cf52ab2">viewerReadIdRequest</a>(double x, double y, std::function&lt; void(uint)&gt; idCallback)</td><td class="entry"><a class="el" href="classvcl_1_1Editor.html">vcl::Editor&lt; ViewerDrawer &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">protected</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classvcl_1_1Editor.html#a971b5aac4ff3c0280bc93a14f55a72d4">viewerReadElementIdRequest</a>(double x, double y, std::function&lt; void(ushort, ushort, uint)&gt; idCallback, uint radius=0)</td><td class="entry"><a class="el" href="classvcl_1_1Editor.html">vcl::Editor&lt; ViewerDrawer &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">protected</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classvcl_1_1Editor.html#acc7e2bd61a059cc4f3a962587305af00">viewerRegisterGlobalAction</a>(const std::string &amp;name, std::pair&lt; Key::Enum, KeyModifiers &gt; defaultShortcut, std::function&lt; void()&gt; callback)</td><td class="entry"><a class="el" href="classvcl_1_1Editor.html">vcl::Editor&lt; ViewerDrawer &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">protected</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classvcl_1_1Editor.html#a4dd0f5810202574607f9d3ed88740a90">viewerSetContinuousRedraw</a>(bool enabled) const</td><td class="entry"><a class="el" href="classvcl_1_1Editor.html">vcl::Editor&lt; ViewerDrawer &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">protected</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classvcl_1_1Editor.html#a0d6e8ce4a28ce424d7a742aa93d49f93">viewerUpdate</a>() const</td><td class="entry"><a class="el" href="classvcl_1_1Editor.html">vcl::Editor&lt; ViewerDrawer &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">protected</span></td></tr>

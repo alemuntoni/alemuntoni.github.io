@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -416,121 +426,122 @@ $(function(){initNavTree('bgfx_2canvas_8h_source.html','',''); });
 <div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>    }</div>
 </div>
 <div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span></div>
-<div class="foldopen" id="foldopen00332" data-start="{" data-end="}">
-<div class="line"><a id="l00332" name="l00332"></a><span class="lineno"><a class="line" href="classvcl_1_1CanvasBGFX.html#ad04e09ced3765fe297643f1c5d5f21a2">  332</a></span>    [[nodiscard]] <span class="keywordtype">bool</span> <a class="code hl_function" href="classvcl_1_1CanvasBGFX.html#ad04e09ced3765fe297643f1c5d5f21a2">onReadId</a>(</div>
-<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>        <span class="keyword">const</span> <a class="code hl_typedef" href="group__space__core.html#gabcd1d34238352136246bc056ee8672e1">Point2i</a>&amp;     point,</div>
-<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>        CallbackReadBuffer callback = <span class="keyword">nullptr</span>)</div>
-<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>    {</div>
-<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>        <span class="keywordflow">if</span> (mReadRequest != std::nullopt      <span class="comment">// read already requested</span></div>
-<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>            || point.<a class="code hl_function" href="classvcl_1_1Point.html#a884b2f0eab66bd96ee9476d84a963483">x</a>() &lt; 0 || point.<a class="code hl_function" href="classvcl_1_1Point.html#a8ea6cb1f27584b4e4a3cb7bbc2638764">y</a>() &lt; 0 <span class="comment">// point out of bounds</span></div>
-<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>            || point.<a class="code hl_function" href="classvcl_1_1Point.html#a884b2f0eab66bd96ee9476d84a963483">x</a>() &gt;= mSize.x() || point.<a class="code hl_function" href="classvcl_1_1Point.html#a8ea6cb1f27584b4e4a3cb7bbc2638764">y</a>() &gt;= mSize.y()) {</div>
-<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>        }</div>
-<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span> </div>
-<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>        mReadRequest.emplace(</div>
-<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>            ReadFromGPUBuffer::Target::ID, mSize, mDefaultClearColor);</div>
-<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>        mReadRequest-&gt;setPendingRead(point, callback);</div>
-<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>    }</div>
+<div class="foldopen" id="foldopen00334" data-start="{" data-end="}">
+<div class="line"><a id="l00334" name="l00334"></a><span class="lineno"><a class="line" href="classvcl_1_1CanvasBGFX.html#aaeea791983ed23d43cca89543dcc1868">  334</a></span>    [[nodiscard]] <span class="keywordtype">bool</span> <a class="code hl_function" href="classvcl_1_1CanvasBGFX.html#aaeea791983ed23d43cca89543dcc1868">onReadId</a>(</div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>        <span class="keyword">const</span> <a class="code hl_typedef" href="group__space__core.html#gabcd1d34238352136246bc056ee8672e1">Point2i</a>&amp;     point,</div>
+<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>        CallbackReadBuffer callback = <span class="keyword">nullptr</span>,</div>
+<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>        uint               radius   = 0)</div>
+<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>    {</div>
+<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>        <span class="keywordflow">if</span> (mReadRequest != std::nullopt      <span class="comment">// read already requested</span></div>
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>            || point.<a class="code hl_function" href="classvcl_1_1Point.html#a884b2f0eab66bd96ee9476d84a963483">x</a>() &lt; 0 || point.<a class="code hl_function" href="classvcl_1_1Point.html#a8ea6cb1f27584b4e4a3cb7bbc2638764">y</a>() &lt; 0 <span class="comment">// point out of bounds</span></div>
+<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>            || point.<a class="code hl_function" href="classvcl_1_1Point.html#a884b2f0eab66bd96ee9476d84a963483">x</a>() &gt;= mSize.x() || point.<a class="code hl_function" href="classvcl_1_1Point.html#a8ea6cb1f27584b4e4a3cb7bbc2638764">y</a>() &gt;= mSize.y()) {</div>
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>        }</div>
+<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span> </div>
+<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>        mReadRequest.emplace(</div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>            ReadFromGPUBuffer::Target::ID, mSize, vcl::Color::White);</div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>        mReadRequest-&gt;setPendingRead(point, callback, radius);</div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>    }</div>
 </div>
-<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span> </div>
-<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>    <span class="comment">// draw offscreen frame</span></div>
-<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>    <span class="keywordtype">bool</span> offscreenFrame()</div>
-<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>    {</div>
-<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>        assert(mReadRequest != std::nullopt &amp;&amp; mReadRequest-&gt;isPending());</div>
-<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span> </div>
-<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>        <span class="keyword">auto</span> originalSize   = mSize;</div>
-<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>        <span class="keyword">auto</span> originalFbh    = mFbh;</div>
-<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>        <span class="keyword">auto</span> originalViewId = mViewId;</div>
-<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span> </div>
-<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>        <span class="comment">// Use a permanent view ID for offscreen rendering.</span></div>
-<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>        <span class="comment">// It&#39;s high priority so it gets a low view ID and executes before the</span></div>
-<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>        <span class="comment">// readback blit.</span></div>
-<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>        <span class="keywordflow">if</span> (mOffscreenViewId == BGFX_INVALID_VIEW) {</div>
-<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>            mOffscreenViewId = <a class="code hl_function" href="classvcl_1_1Context.html#ad04872e399645c2db8bfd07fed57de2d">Context::instance</a>().requestViewId(<span class="keyword">true</span>);</div>
-<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>        }</div>
-<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>        mViewId = mOffscreenViewId;</div>
-<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span> </div>
-<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>        <span class="comment">// the view mode depends on the type of read request (e.g. Sequential</span></div>
-<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>        <span class="comment">// for ID picking)</span></div>
-<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span>        bgfx::setViewMode(mOffscreenViewId, mReadRequest-&gt;preferredViewMode());</div>
-<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span> </div>
-<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span>        <span class="comment">// Disable clear on the read request view, since its ID is higher and</span></div>
-<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span>        <span class="comment">// it executes after additional views. We use mViewId to clear instead.</span></div>
-<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span>        bgfx::setViewClear(mReadRequest-&gt;viewId(), BGFX_CLEAR_NONE);</div>
-<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span>        bgfx::setViewFrameBuffer(</div>
-<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span>            mReadRequest-&gt;viewId(), mReadRequest-&gt;frameBuffer());</div>
-<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span>        bgfx::touch(mReadRequest-&gt;viewId());</div>
-<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span> </div>
-<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span>        mSize = mReadRequest-&gt;<a class="code hl_function" href="classvcl_1_1Point.html#a405e17b98773aa853b2a78456532ea03">size</a>();</div>
-<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span>        DerivedRenderApp::CNV::resizeDrawers(derived(), mSize.<a class="code hl_function" href="classvcl_1_1Point.html#a884b2f0eab66bd96ee9476d84a963483">x</a>(), mSize.<a class="code hl_function" href="classvcl_1_1Point.html#a8ea6cb1f27584b4e4a3cb7bbc2638764">y</a>());</div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span> </div>
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>    <span class="comment">// draw offscreen frame</span></div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>    <span class="keywordtype">bool</span> offscreenFrame()</div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>    {</div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>        assert(mReadRequest != std::nullopt &amp;&amp; mReadRequest-&gt;isPending());</div>
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span> </div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>        <span class="keyword">auto</span> originalSize   = mSize;</div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>        <span class="keyword">auto</span> originalFbh    = mFbh;</div>
+<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>        <span class="keyword">auto</span> originalViewId = mViewId;</div>
+<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span> </div>
+<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>        <span class="comment">// Use a permanent view ID for offscreen rendering.</span></div>
+<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>        <span class="comment">// It&#39;s high priority so it gets a low view ID and executes before the</span></div>
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>        <span class="comment">// readback blit.</span></div>
+<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>        <span class="keywordflow">if</span> (mOffscreenViewId == BGFX_INVALID_VIEW) {</div>
+<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>            mOffscreenViewId = <a class="code hl_function" href="classvcl_1_1Context.html#ad04872e399645c2db8bfd07fed57de2d">Context::instance</a>().requestViewId(<span class="keyword">true</span>);</div>
+<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>        }</div>
+<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>        mViewId = mOffscreenViewId;</div>
+<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span> </div>
+<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span>        <span class="comment">// the view mode depends on the type of read request (e.g. Sequential</span></div>
+<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span>        <span class="comment">// for ID picking)</span></div>
+<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span>        bgfx::setViewMode(mOffscreenViewId, mReadRequest-&gt;preferredViewMode());</div>
+<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span> </div>
+<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span>        <span class="comment">// Disable clear on the read request view, since its ID is higher and</span></div>
+<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span>        <span class="comment">// it executes after additional views. We use mViewId to clear instead.</span></div>
+<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span>        bgfx::setViewClear(mReadRequest-&gt;viewId(), BGFX_CLEAR_NONE);</div>
+<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span>        bgfx::setViewFrameBuffer(</div>
+<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span>            mReadRequest-&gt;viewId(), mReadRequest-&gt;frameBuffer());</div>
+<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span>        bgfx::touch(mReadRequest-&gt;viewId());</div>
 <div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span> </div>
-<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span>        mFbh = mReadRequest-&gt;frameBuffer();</div>
-<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span> </div>
-<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span>        bgfx::setViewFrameBuffer(mViewId, mFbh);</div>
-<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span> </div>
-<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span>        uint32_t clearValue = mDefaultClearColor.rgba();</div>
-<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span>        <span class="keywordflow">if</span> (mReadRequest-&gt;target() == ReadFromGPUBuffer::Target::ID) {</div>
-<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span>            clearValue = Color(<a class="code hl_variable" href="group__base.html#ga9ad8104cd9ccfa9352d33bc7e6ba47e6">UINT_NULL</a>, Color::Format::RGBA).abgr();</div>
-<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span>        }</div>
-<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span>        bgfx::setViewClear(</div>
-<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span>            mViewId,</div>
-<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span>            BGFX_CLEAR_COLOR | BGFX_CLEAR_DEPTH | BGFX_CLEAR_STENCIL,</div>
-<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span>            clearValue);</div>
-<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span> </div>
-<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span>        bgfx::setViewRect(mViewId, 0, 0, mSize.x(), mSize.y());</div>
-<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span> </div>
-<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span>        bgfx::touch(mViewId);</div>
-<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span> </div>
-<div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span>        <span class="keywordflow">switch</span> (mReadRequest-&gt;target()) {</div>
-<div class="line"><a id="l00398" name="l00398"></a><span class="lineno">  398</span>        <span class="keywordflow">case</span> ReadFromGPUBuffer::Target::COLOR:</div>
-<div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span>        <span class="keywordflow">case</span> ReadFromGPUBuffer::Target::DEPTH:</div>
-<div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span>            DerivedRenderApp::CNV::drawContent(derived());</div>
-<div class="line"><a id="l00401" name="l00401"></a><span class="lineno">  401</span>            <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span>        <span class="keywordflow">case</span> ReadFromGPUBuffer::Target::ID:</div>
-<div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span>            DerivedRenderApp::CNV::drawId(derived());</div>
+<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span>        mSize = mReadRequest-&gt;<a class="code hl_function" href="classvcl_1_1Point.html#a405e17b98773aa853b2a78456532ea03">size</a>();</div>
+<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span>        DerivedRenderApp::CNV::resizeDrawers(derived(), mSize.<a class="code hl_function" href="classvcl_1_1Point.html#a884b2f0eab66bd96ee9476d84a963483">x</a>(), mSize.<a class="code hl_function" href="classvcl_1_1Point.html#a8ea6cb1f27584b4e4a3cb7bbc2638764">y</a>());</div>
+<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span> </div>
+<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span>        mFbh = mReadRequest-&gt;frameBuffer();</div>
+<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span> </div>
+<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span>        bgfx::setViewFrameBuffer(mViewId, mFbh);</div>
+<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span> </div>
+<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span>        uint32_t clearValue = mDefaultClearColor.rgba();</div>
+<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span>        <span class="keywordflow">if</span> (mReadRequest-&gt;target() == ReadFromGPUBuffer::Target::ID) {</div>
+<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span>            clearValue = Color(<a class="code hl_variable" href="group__base.html#ga9ad8104cd9ccfa9352d33bc7e6ba47e6">UINT_NULL</a>, Color::Format::RGBA).abgr();</div>
+<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span>        }</div>
+<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span>        bgfx::setViewClear(</div>
+<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span>            mViewId,</div>
+<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span>            BGFX_CLEAR_COLOR | BGFX_CLEAR_DEPTH | BGFX_CLEAR_STENCIL,</div>
+<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span>            clearValue);</div>
+<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span> </div>
+<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span>        bgfx::setViewRect(mViewId, 0, 0, mSize.x(), mSize.y());</div>
+<div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span> </div>
+<div class="line"><a id="l00398" name="l00398"></a><span class="lineno">  398</span>        bgfx::touch(mViewId);</div>
+<div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span> </div>
+<div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span>        <span class="keywordflow">switch</span> (mReadRequest-&gt;target()) {</div>
+<div class="line"><a id="l00401" name="l00401"></a><span class="lineno">  401</span>        <span class="keywordflow">case</span> ReadFromGPUBuffer::Target::COLOR:</div>
+<div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span>        <span class="keywordflow">case</span> ReadFromGPUBuffer::Target::DEPTH:</div>
+<div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span>            DerivedRenderApp::CNV::drawContent(derived());</div>
 <div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span>            <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span>        <span class="keywordflow">default</span>: assert(<span class="keyword">false</span> &amp;&amp; <span class="stringliteral">&quot;unsupported readback type&quot;</span>); <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00406" name="l00406"></a><span class="lineno">  406</span>        }</div>
-<div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span> </div>
-<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span>        <span class="comment">// submit the calls for blitting the offscreen depth buffer BEFORE</span></div>
-<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span>        <span class="comment">// frame() so it happens in the same execution pass</span></div>
-<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span>        <span class="comment">// (mViewOffscreenId executes last)</span></div>
-<div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span>        <span class="keyword">const</span> <span class="keywordtype">bool</span> solecit = mReadRequest-&gt;submit();</div>
-<div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span> </div>
-<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span>        <span class="comment">// Restore view state for the main view now that the frame has been</span></div>
-<div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span>        <span class="comment">// submitted</span></div>
-<div class="line"><a id="l00415" name="l00415"></a><span class="lineno">  415</span>        mFbh    = originalFbh;</div>
-<div class="line"><a id="l00416" name="l00416"></a><span class="lineno">  416</span>        mSize   = originalSize;</div>
-<div class="line"><a id="l00417" name="l00417"></a><span class="lineno">  417</span>        mViewId = originalViewId;</div>
-<div class="line"><a id="l00418" name="l00418"></a><span class="lineno">  418</span> </div>
-<div class="line"><a id="l00419" name="l00419"></a><span class="lineno">  419</span>        <span class="comment">// Restore drawers size</span></div>
-<div class="line"><a id="l00420" name="l00420"></a><span class="lineno">  420</span>        DerivedRenderApp::CNV::resizeDrawers(derived(), mSize.x(), mSize.y());</div>
+<div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span>        <span class="keywordflow">case</span> ReadFromGPUBuffer::Target::ID:</div>
+<div class="line"><a id="l00406" name="l00406"></a><span class="lineno">  406</span>            DerivedRenderApp::CNV::drawId(derived());</div>
+<div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span>        <span class="keywordflow">default</span>: assert(<span class="keyword">false</span> &amp;&amp; <span class="stringliteral">&quot;unsupported readback type&quot;</span>); <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span>        }</div>
+<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span> </div>
+<div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span>        <span class="comment">// submit the calls for blitting the offscreen depth buffer BEFORE</span></div>
+<div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span>        <span class="comment">// frame() so it happens in the same execution pass</span></div>
+<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span>        <span class="comment">// (mViewOffscreenId executes last)</span></div>
+<div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span>        <span class="keyword">const</span> <span class="keywordtype">bool</span> solecit = mReadRequest-&gt;submit();</div>
+<div class="line"><a id="l00415" name="l00415"></a><span class="lineno">  415</span> </div>
+<div class="line"><a id="l00416" name="l00416"></a><span class="lineno">  416</span>        <span class="comment">// Restore view state for the main view now that the frame has been</span></div>
+<div class="line"><a id="l00417" name="l00417"></a><span class="lineno">  417</span>        <span class="comment">// submitted</span></div>
+<div class="line"><a id="l00418" name="l00418"></a><span class="lineno">  418</span>        mFbh    = originalFbh;</div>
+<div class="line"><a id="l00419" name="l00419"></a><span class="lineno">  419</span>        mSize   = originalSize;</div>
+<div class="line"><a id="l00420" name="l00420"></a><span class="lineno">  420</span>        mViewId = originalViewId;</div>
 <div class="line"><a id="l00421" name="l00421"></a><span class="lineno">  421</span> </div>
-<div class="line"><a id="l00422" name="l00422"></a><span class="lineno">  422</span>        <span class="keywordflow">return</span> solecit;</div>
-<div class="line"><a id="l00423" name="l00423"></a><span class="lineno">  423</span>    }</div>
+<div class="line"><a id="l00422" name="l00422"></a><span class="lineno">  422</span>        <span class="comment">// Restore drawers size</span></div>
+<div class="line"><a id="l00423" name="l00423"></a><span class="lineno">  423</span>        DerivedRenderApp::CNV::resizeDrawers(derived(), mSize.x(), mSize.y());</div>
 <div class="line"><a id="l00424" name="l00424"></a><span class="lineno">  424</span> </div>
-<div class="line"><a id="l00425" name="l00425"></a><span class="lineno">  425</span>    <span class="keyword">auto</span>* derived() { <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>DerivedRenderApp*<span class="keyword">&gt;</span>(<span class="keyword">this</span>); }</div>
-<div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span> </div>
-<div class="line"><a id="l00427" name="l00427"></a><span class="lineno">  427</span>    <span class="keyword">const</span> <span class="keyword">auto</span>* derived()<span class="keyword"> const</span></div>
-<div class="line"><a id="l00428" name="l00428"></a><span class="lineno">  428</span><span class="keyword">    </span>{</div>
-<div class="line"><a id="l00429" name="l00429"></a><span class="lineno">  429</span>        <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keyword">const </span>DerivedRenderApp*<span class="keyword">&gt;</span>(<span class="keyword">this</span>);</div>
-<div class="line"><a id="l00430" name="l00430"></a><span class="lineno">  430</span>    }</div>
-<div class="line"><a id="l00431" name="l00431"></a><span class="lineno">  431</span>};</div>
+<div class="line"><a id="l00425" name="l00425"></a><span class="lineno">  425</span>        <span class="keywordflow">return</span> solecit;</div>
+<div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span>    }</div>
+<div class="line"><a id="l00427" name="l00427"></a><span class="lineno">  427</span> </div>
+<div class="line"><a id="l00428" name="l00428"></a><span class="lineno">  428</span>    <span class="keyword">auto</span>* derived() { <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>DerivedRenderApp*<span class="keyword">&gt;</span>(<span class="keyword">this</span>); }</div>
+<div class="line"><a id="l00429" name="l00429"></a><span class="lineno">  429</span> </div>
+<div class="line"><a id="l00430" name="l00430"></a><span class="lineno">  430</span>    <span class="keyword">const</span> <span class="keyword">auto</span>* derived()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00431" name="l00431"></a><span class="lineno">  431</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00432" name="l00432"></a><span class="lineno">  432</span>        <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keyword">const </span>DerivedRenderApp*<span class="keyword">&gt;</span>(<span class="keyword">this</span>);</div>
+<div class="line"><a id="l00433" name="l00433"></a><span class="lineno">  433</span>    }</div>
+<div class="line"><a id="l00434" name="l00434"></a><span class="lineno">  434</span>};</div>
 </div>
-<div class="line"><a id="l00432" name="l00432"></a><span class="lineno">  432</span> </div>
-<div class="line"><a id="l00433" name="l00433"></a><span class="lineno">  433</span>} <span class="comment">// namespace vcl</span></div>
-<div class="line"><a id="l00434" name="l00434"></a><span class="lineno">  434</span> </div>
-<div class="line"><a id="l00435" name="l00435"></a><span class="lineno">  435</span><span class="preprocessor">#endif </span><span class="comment">// VCL_BGFX_CANVAS_H</span></div>
+<div class="line"><a id="l00435" name="l00435"></a><span class="lineno">  435</span> </div>
+<div class="line"><a id="l00436" name="l00436"></a><span class="lineno">  436</span>} <span class="comment">// namespace vcl</span></div>
+<div class="line"><a id="l00437" name="l00437"></a><span class="lineno">  437</span> </div>
+<div class="line"><a id="l00438" name="l00438"></a><span class="lineno">  438</span><span class="preprocessor">#endif </span><span class="comment">// VCL_BGFX_CANVAS_H</span></div>
 <div class="ttc" id="aclassvcl_1_1CanvasBGFX_html_a06267029d72d0514d4ea11c1e14da303"><div class="ttname"><a href="classvcl_1_1CanvasBGFX.html#a06267029d72d0514d4ea11c1e14da303">vcl::CanvasBGFX::screenshot</a></div><div class="ttdeci">bool screenshot(const std::string &amp;filename, uint multiplier=1)</div><div class="ttdoc">Request a screenshot of the canvas.</div><div class="ttdef"><b>Definition</b> canvas.h:120</div></div>
 <div class="ttc" id="aclassvcl_1_1CanvasBGFX_html_a10c02ca2bcd56c4b60cd3704a4167c16"><div class="ttname"><a href="classvcl_1_1CanvasBGFX.html#a10c02ca2bcd56c4b60cd3704a4167c16">vcl::CanvasBGFX::onInit</a></div><div class="ttdeci">void onInit()</div><div class="ttdoc">Functions called by the DerivedRenderApp.</div><div class="ttdef"><b>Definition</b> canvas.h:148</div></div>
 <div class="ttc" id="aclassvcl_1_1CanvasBGFX_html_a11ad6fc0325999402844b30cdd2f9280"><div class="ttname"><a href="classvcl_1_1CanvasBGFX.html#a11ad6fc0325999402844b30cdd2f9280">vcl::CanvasBGFX::onReadDepth</a></div><div class="ttdeci">bool onReadDepth(const Point2i &amp;point, CallbackReadBuffer callback=nullptr)</div><div class="ttdoc">Automatically called by the DerivedRenderApp when a drawer asks to read the depth buffer at a specifi...</div><div class="ttdef"><b>Definition</b> canvas.h:227</div></div>
 <div class="ttc" id="aclassvcl_1_1CanvasBGFX_html_a1dff1a9b24337d7d2dadcc52f922f46a"><div class="ttname"><a href="classvcl_1_1CanvasBGFX.html#a1dff1a9b24337d7d2dadcc52f922f46a">vcl::CanvasBGFX::onPaint</a></div><div class="ttdeci">void onPaint()</div><div class="ttdoc">Automatically called by the DerivedRenderApp when the window asks to repaint.</div><div class="ttdef"><b>Definition</b> canvas.h:175</div></div>
 <div class="ttc" id="aclassvcl_1_1CanvasBGFX_html_a386699ca13267a42bf4f6b9269db9d8a"><div class="ttname"><a href="classvcl_1_1CanvasBGFX.html#a386699ca13267a42bf4f6b9269db9d8a">vcl::CanvasBGFX::onScreenshot</a></div><div class="ttdeci">bool onScreenshot(const std::string &amp;filename, uint multiplier=1)</div><div class="ttdoc">Automatically called by the DerivedRenderApp when a drawer asks for a screenshot. Also called by the ...</div><div class="ttdef"><b>Definition</b> canvas.h:252</div></div>
 <div class="ttc" id="aclassvcl_1_1CanvasBGFX_html_a3dedea54d161da4939acd2f2a661da67"><div class="ttname"><a href="classvcl_1_1CanvasBGFX.html#a3dedea54d161da4939acd2f2a661da67">vcl::CanvasBGFX::screenshot</a></div><div class="ttdeci">bool screenshot(vcl::Image &amp;image, uint multiplier=1)</div><div class="ttdoc">Request a screenshot of the canvas in memory.</div><div class="ttdef"><b>Definition</b> canvas.h:134</div></div>
+<div class="ttc" id="aclassvcl_1_1CanvasBGFX_html_aaeea791983ed23d43cca89543dcc1868"><div class="ttname"><a href="classvcl_1_1CanvasBGFX.html#aaeea791983ed23d43cca89543dcc1868">vcl::CanvasBGFX::onReadId</a></div><div class="ttdeci">bool onReadId(const Point2i &amp;point, CallbackReadBuffer callback=nullptr, uint radius=0)</div><div class="ttdoc">Automatically called by the DerivedRenderApp when a drawer asks to read the ID at a specific point.</div><div class="ttdef"><b>Definition</b> canvas.h:334</div></div>
 <div class="ttc" id="aclassvcl_1_1CanvasBGFX_html_aaf358892a55eeae048af240a6ec5e478"><div class="ttname"><a href="classvcl_1_1CanvasBGFX.html#aaf358892a55eeae048af240a6ec5e478">vcl::CanvasBGFX::onResize</a></div><div class="ttdeci">void onResize(uint width, uint height)</div><div class="ttdoc">Automatically called by the DerivedRenderApp when the window is resized.</div><div class="ttdef"><b>Definition</b> canvas.h:156</div></div>
-<div class="ttc" id="aclassvcl_1_1CanvasBGFX_html_ad04e09ced3765fe297643f1c5d5f21a2"><div class="ttname"><a href="classvcl_1_1CanvasBGFX.html#ad04e09ced3765fe297643f1c5d5f21a2">vcl::CanvasBGFX::onReadId</a></div><div class="ttdeci">bool onReadId(const Point2i &amp;point, CallbackReadBuffer callback=nullptr)</div><div class="ttdoc">Automatically called by the DerivedRenderApp when a drawer asks to read the ID at a specific point.</div><div class="ttdef"><b>Definition</b> canvas.h:332</div></div>
 <div class="ttc" id="aclassvcl_1_1CanvasBGFX_html_aeaa1d602cebe45978bcec5bb8fceb454"><div class="ttname"><a href="classvcl_1_1CanvasBGFX.html#aeaa1d602cebe45978bcec5bb8fceb454">vcl::CanvasBGFX::onScreenshot</a></div><div class="ttdeci">bool onScreenshot(vcl::Image &amp;image, uint multiplier=1)</div><div class="ttdoc">Automatically called by the DerivedRenderApp when a drawer asks for a screenshot in memory....</div><div class="ttdef"><b>Definition</b> canvas.h:293</div></div>
 <div class="ttc" id="aclassvcl_1_1Color_html"><div class="ttname"><a href="classvcl_1_1Color.html">vcl::Color</a></div><div class="ttdoc">The Color class represents a 32 bit color.</div><div class="ttdef"><b>Definition</b> color.h:37</div></div>
 <div class="ttc" id="aclassvcl_1_1Context_html_ad04872e399645c2db8bfd07fed57de2d"><div class="ttname"><a href="classvcl_1_1Context.html#ad04872e399645c2db8bfd07fed57de2d">vcl::Context::instance</a></div><div class="ttdeci">static Context &amp; instance(void *windowHandle=nullptr, void *displayHandle=nullptr, vcl::NativeWindowHandleType windowType=vcl::NativeWindowHandleType::DEFAULT)</div><div class="ttdoc">Return the context instance.</div><div class="ttdef"><b>Definition</b> context.cpp:411</div></div>

@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -377,16 +387,50 @@ $(function(){initNavTree('matrix__camera_8h_source.html','',''); });
 <div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span>    <span class="keywordflow">return</span> p.template head&lt;3&gt;() / p.<a class="code hl_function" href="classvcl_1_1Point.html#a9b4b1d5f22048330b8e4a8fbd7013804">w</a>();</div>
 <div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>}</div>
 </div>
-<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span> </div>
-<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span>} <span class="comment">// namespace vcl</span></div>
-<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span> </div>
-<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span><span class="preprocessor">#endif </span><span class="comment">// VCL_ALGORITHMS_CORE_MATRIX_CAMERA_H</span></div>
+<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span></div>
+<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span><span class="keyword">template</span>&lt;MatrixConcept Matrix44, Po<span class="keywordtype">int</span>3Concept Po<span class="keywordtype">int</span>Type&gt;</div>
+<div class="foldopen" id="foldopen00345" data-start="{" data-end="}">
+<div class="line"><a id="l00345" name="l00345"></a><span class="lineno"><a class="line" href="group__algorithms__core.html#gaa20b99b41d51f7100ad1fc86191d8cf6">  345</a></span>PointType <a class="code hl_function" href="group__algorithms__core.html#gaa20b99b41d51f7100ad1fc86191d8cf6">projectWindowPosition</a>(</div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>    <span class="keyword">const</span> PointType&amp;                         pt,</div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>    <span class="keyword">const</span> Matrix44&amp;                          modelViewProjection,</div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="group__space__core.html#ga87fde1477e3f48fdfb9b255a4d3fa4ee">Point4&lt;typename Matrix44::Scalar&gt;</a>&amp; viewport,</div>
+<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>    <span class="keywordtype">bool</span>                                     homogeneousNDC)</div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>{</div>
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>    PointType res = <a class="code hl_function" href="group__algorithms__core.html#ga60a70455d3cd4e27796f216ab912435d">projectScreenPosition</a>(</div>
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>        pt, modelViewProjection, viewport, homogeneousNDC);</div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>    res.y() = viewport[3] + 2.0 * viewport[1] - res.<a class="code hl_function" href="classvcl_1_1Point.html#a8ea6cb1f27584b4e4a3cb7bbc2638764">y</a>();</div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>    <span class="keywordflow">return</span> res;</div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>}</div>
+</div>
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span></div>
+<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span><span class="keyword">template</span>&lt;MatrixConcept Matrix44, Po<span class="keywordtype">int</span>3Concept Po<span class="keywordtype">int</span>Type&gt;</div>
+<div class="foldopen" id="foldopen00384" data-start="{" data-end="}">
+<div class="line"><a id="l00384" name="l00384"></a><span class="lineno"><a class="line" href="group__algorithms__core.html#ga212834ef81bafcebcfa47bf7af790866">  384</a></span>PointType <a class="code hl_function" href="group__algorithms__core.html#ga212834ef81bafcebcfa47bf7af790866">unprojectWindowPosition</a>(</div>
+<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span>    <span class="keyword">const</span> PointType&amp;                         windowPos,</div>
+<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span>    <span class="keyword">const</span> Matrix44&amp;                          modelViewProjection,</div>
+<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="group__space__core.html#ga87fde1477e3f48fdfb9b255a4d3fa4ee">Point4&lt;typename Matrix44::Scalar&gt;</a>&amp; viewport,</div>
+<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span>    <span class="keywordtype">bool</span>                                     homogeneousNDC)</div>
+<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span>{</div>
+<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span>    PointType screenPos(</div>
+<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span>        windowPos.x(),</div>
+<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span>        viewport[3] + 2.0 * viewport[1] - windowPos.<a class="code hl_function" href="classvcl_1_1Point.html#a8ea6cb1f27584b4e4a3cb7bbc2638764">y</a>(),</div>
+<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span>        windowPos.z());</div>
+<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="group__algorithms__core.html#gaa497ec7bc156d5ac2f9384d15eda21ce">unprojectScreenPosition</a>(</div>
+<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span>        screenPos, modelViewProjection, viewport, homogeneousNDC);</div>
+<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span>}</div>
+</div>
+<div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span> </div>
+<div class="line"><a id="l00398" name="l00398"></a><span class="lineno">  398</span>} <span class="comment">// namespace vcl</span></div>
+<div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span> </div>
+<div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span><span class="preprocessor">#endif </span><span class="comment">// VCL_ALGORITHMS_CORE_MATRIX_CAMERA_H</span></div>
 <div class="ttc" id="aclassvcl_1_1Point_html_a23616bbbee009c5c75393ab48e9710a2"><div class="ttname"><a href="classvcl_1_1Point.html#a23616bbbee009c5c75393ab48e9710a2">vcl::Point::z</a></div><div class="ttdeci">decltype(auto) z(this auto &amp;&amp;self)</div><div class="ttdoc">Returns a reference to the z-component of the Point object.</div><div class="ttdef"><b>Definition</b> point.h:143</div></div>
 <div class="ttc" id="aclassvcl_1_1Point_html_a884b2f0eab66bd96ee9476d84a963483"><div class="ttname"><a href="classvcl_1_1Point.html#a884b2f0eab66bd96ee9476d84a963483">vcl::Point::x</a></div><div class="ttdeci">decltype(auto) x(this auto &amp;&amp;self)</div><div class="ttdoc">Returns a reference to the x-component of the Point object.</div><div class="ttdef"><b>Definition</b> point.h:121</div></div>
 <div class="ttc" id="aclassvcl_1_1Point_html_a8ea6cb1f27584b4e4a3cb7bbc2638764"><div class="ttname"><a href="classvcl_1_1Point.html#a8ea6cb1f27584b4e4a3cb7bbc2638764">vcl::Point::y</a></div><div class="ttdeci">decltype(auto) y(this auto &amp;&amp;self)</div><div class="ttdoc">Returns a reference to the y-component of the Point object.</div><div class="ttdef"><b>Definition</b> point.h:132</div></div>
 <div class="ttc" id="aclassvcl_1_1Point_html_a9b4b1d5f22048330b8e4a8fbd7013804"><div class="ttname"><a href="classvcl_1_1Point.html#a9b4b1d5f22048330b8e4a8fbd7013804">vcl::Point::w</a></div><div class="ttdeci">decltype(auto) w(this auto &amp;&amp;self)</div><div class="ttdoc">Returns a reference to the w-component of the Point object.</div><div class="ttdef"><b>Definition</b> point.h:154</div></div>
 <div class="ttc" id="agroup__algorithms__core_html_ga034a32b0f0dd10eeaaa61b9f34e56abe"><div class="ttname"><a href="group__algorithms__core.html#ga034a32b0f0dd10eeaaa61b9f34e56abe">vcl::lookAtMatrixLeftHanded</a></div><div class="ttdeci">void lookAtMatrixLeftHanded(auto *res, const PointType &amp;eye, const PointType &amp;center, const PointType &amp;up)</div><div class="ttdoc">Creates a left handed look at matrix.</div><div class="ttdef"><b>Definition</b> matrix_camera.h:85</div></div>
+<div class="ttc" id="agroup__algorithms__core_html_ga212834ef81bafcebcfa47bf7af790866"><div class="ttname"><a href="group__algorithms__core.html#ga212834ef81bafcebcfa47bf7af790866">vcl::unprojectWindowPosition</a></div><div class="ttdeci">PointType unprojectWindowPosition(const PointType &amp;windowPos, const Matrix44 &amp;modelViewProjection, const Point4&lt; typename Matrix44::Scalar &gt; &amp;viewport, bool homogeneousNDC)</div><div class="ttdoc">Unprojects a window position to a 3D point.</div><div class="ttdef"><b>Definition</b> matrix_camera.h:384</div></div>
 <div class="ttc" id="agroup__algorithms__core_html_ga60a70455d3cd4e27796f216ab912435d"><div class="ttname"><a href="group__algorithms__core.html#ga60a70455d3cd4e27796f216ab912435d">vcl::projectScreenPosition</a></div><div class="ttdeci">PointType projectScreenPosition(const PointType &amp;pt, const Matrix44 &amp;modelViewProjection, const Point4&lt; typename Matrix44::Scalar &gt; &amp;viewport, bool homogeneousNDC)</div><div class="ttdoc">Projects a 3D point to a screen position.</div><div class="ttdef"><b>Definition</b> matrix_camera.h:258</div></div>
+<div class="ttc" id="agroup__algorithms__core_html_gaa20b99b41d51f7100ad1fc86191d8cf6"><div class="ttname"><a href="group__algorithms__core.html#gaa20b99b41d51f7100ad1fc86191d8cf6">vcl::projectWindowPosition</a></div><div class="ttdeci">PointType projectWindowPosition(const PointType &amp;pt, const Matrix44 &amp;modelViewProjection, const Point4&lt; typename Matrix44::Scalar &gt; &amp;viewport, bool homogeneousNDC)</div><div class="ttdoc">Projects a 3D point to a window position.</div><div class="ttdef"><b>Definition</b> matrix_camera.h:345</div></div>
 <div class="ttc" id="agroup__algorithms__core_html_gaa497ec7bc156d5ac2f9384d15eda21ce"><div class="ttname"><a href="group__algorithms__core.html#gaa497ec7bc156d5ac2f9384d15eda21ce">vcl::unprojectScreenPosition</a></div><div class="ttdeci">PointType unprojectScreenPosition(const PointType &amp;screenPos, const Matrix44 &amp;modelViewProjection, const Point4&lt; typename Matrix44::Scalar &gt; &amp;viewport, bool homogeneousNDC)</div><div class="ttdoc">Unprojects a screen position to a 3D point.</div><div class="ttdef"><b>Definition</b> matrix_camera.h:298</div></div>
 <div class="ttc" id="agroup__algorithms__core_html_gabca5c38061d4e57efe500fa803223afc"><div class="ttname"><a href="group__algorithms__core.html#gabca5c38061d4e57efe500fa803223afc">vcl::lookAtMatrix</a></div><div class="ttdeci">void lookAtMatrix(auto *res, const PointType &amp;eye, const PointType &amp;center, const PointType &amp;up, Handedness handedness=RIGHT_HAND)</div><div class="ttdoc">Creates a look at matrix.</div><div class="ttdef"><b>Definition</b> matrix_camera.h:32</div></div>
 <div class="ttc" id="agroup__base_html_ga47c44328e5dfdb6c7e872aaa04fd2eba"><div class="ttname"><a href="group__base.html#ga47c44328e5dfdb6c7e872aaa04fd2eba">vcl::toRad</a></div><div class="ttdeci">Scalar toRad(const Scalar &amp;deg)</div><div class="ttdoc">Converts an angle in degrees to radians.</div><div class="ttdef"><b>Definition</b> math.h:89</div></div>

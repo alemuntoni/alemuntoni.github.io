@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -169,7 +179,7 @@ Public Types</h2></td></tr>
 using&#160;</td><td class="memItemRight" valign="bottom"><b>CompType</b> = comp::ComponentTypeT&lt;COMP_ID, ContainerType&gt;</td></tr>
 <tr class="memitem:a6ff71fd4375506216a64e0368f9d324d" id="r_a6ff71fd4375506216a64e0368f9d324d"><td class="memItemLeft" align="right" valign="top"><a id="a6ff71fd4375506216a64e0368f9d324d" name="a6ff71fd4375506216a64e0368f9d324d"></a>
 using&#160;</td><td class="memItemRight" valign="bottom"><b>ContainerTraits</b> = Base::ContainerTraits</td></tr>
-<tr class="memitem:ac6bf54fe7ba2948f4143341870948e2b" id="r_ac6bf54fe7ba2948f4143341870948e2b"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac6bf54fe7ba2948f4143341870948e2b">DataType</a></td></tr>
+<tr class="memitem:a8c38d4ba484b202bfa57c3af17aa2d68" id="r_a8c38d4ba484b202bfa57c3af17aa2d68"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8c38d4ba484b202bfa57c3af17aa2d68">DataType</a></td></tr>
 <tr class="memitem:ae56856597b936e031d92e1ca43800205" id="r_ae56856597b936e031d92e1ca43800205"><td class="memItemLeft" align="right" valign="top"><a id="ae56856597b936e031d92e1ca43800205" name="ae56856597b936e031d92e1ca43800205"></a>
 using&#160;</td><td class="memItemRight" valign="bottom"><b>difference_type</b> = Base::difference_type</td></tr>
 <tr class="memitem:a1df3878bfa97123169517d531cdccc88" id="r_a1df3878bfa97123169517d531cdccc88"><td class="memItemLeft" align="right" valign="top"><a id="a1df3878bfa97123169517d531cdccc88" name="a1df3878bfa97123169517d531cdccc88"></a>
@@ -250,8 +260,8 @@ template&lt;<a class="el" href="group__base.html#ga2ccdc01c2b1b9d73bc34b9cf0aac4
 </div><!-- fragment -->
 </div>
 </div>
-<a id="ac6bf54fe7ba2948f4143341870948e2b" name="ac6bf54fe7ba2948f4143341870948e2b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac6bf54fe7ba2948f4143341870948e2b">&#9670;&#160;</a></span>DataType</h2>
+<a id="a8c38d4ba484b202bfa57c3af17aa2d68" name="a8c38d4ba484b202bfa57c3af17aa2d68"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c38d4ba484b202bfa57c3af17aa2d68">&#9670;&#160;</a></span>DataType</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -264,9 +274,9 @@ template&lt;<a class="el" href="group__base.html#ga2ccdc01c2b1b9d73bc34b9cf0aac4
       </table>
 </div><div class="memdoc">
 <b>Initial value:</b><div class="fragment"><div class="line"> std::conditional_t&lt;</div>
-<div class="line">        std::is_const_v&lt;ContainerType&gt;,</div>
-<div class="line">        <span class="keyword">const</span> RawDataType,</div>
-<div class="line">        RawDataType&gt;</div>
+<div class="line">               std::is_const_v&lt;ContainerType&gt;,</div>
+<div class="line">               <span class="keyword">const</span> RawDataType,</div>
+<div class="line">               RawDataType&gt;</div>
 </div><!-- fragment -->
 </div>
 </div>

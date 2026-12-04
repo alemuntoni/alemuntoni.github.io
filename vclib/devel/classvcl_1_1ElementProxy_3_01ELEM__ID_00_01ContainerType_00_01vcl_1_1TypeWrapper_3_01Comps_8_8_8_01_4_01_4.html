@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -173,10 +183,10 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>IndexType</b> = type
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:ade687bf3f8ee84aeb82b66dd3a708f09" id="r_ade687bf3f8ee84aeb82b66dd3a708f09"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="group__base.html#ga2ccdc01c2b1b9d73bc34b9cf0aac4cc3">CompId</a> COMP_ID&gt; <br />
-requires (comp::HasComponent&lt;COMP_ID, Components&gt; &amp;&amp; comp::IsAttributeComponent&lt;COMP_ID&gt;)</td></tr>
-<tr class="memitem:ade687bf3f8ee84aeb82b66dd3a708f09 template"><td class="memItemLeft" align="right" valign="top">decltype(auto)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ade687bf3f8ee84aeb82b66dd3a708f09">componentValue</a> (this auto &amp;&amp;self)</td></tr>
-<tr class="memdesc:ade687bf3f8ee84aeb82b66dd3a708f09"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a reference to the value of the component with COMP_ID.  <br /></td></tr>
+<tr class="memitem:a0a744142a447305279a24eb8483205a2" id="r_a0a744142a447305279a24eb8483205a2"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="group__base.html#ga2ccdc01c2b1b9d73bc34b9cf0aac4cc3">CompId</a> COMP_ID&gt; <br />
+requires ( comp::HasComponent&lt;COMP_ID, Components&gt; &amp;&amp; comp::IsAttributeComponent&lt;COMP_ID&gt;)</td></tr>
+<tr class="memitem:a0a744142a447305279a24eb8483205a2 template"><td class="memItemLeft" align="right" valign="top">decltype(auto)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0a744142a447305279a24eb8483205a2">componentValue</a> (this auto &amp;&amp;self)</td></tr>
+<tr class="memdesc:a0a744142a447305279a24eb8483205a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a reference to the value of the component with COMP_ID.  <br /></td></tr>
 <tr class="memitem:ae09eb467bdd1c341e73a793ed43d9542" id="r_ae09eb467bdd1c341e73a793ed43d9542"><td class="memTemplParams" colspan="2">template&lt;typename OtherElement&gt; <br />
 requires (!std::is_const_v&lt;ContainerType&gt;)</td></tr>
 <tr class="memitem:ae09eb467bdd1c341e73a793ed43d9542 template"><td class="memItemLeft" align="right" valign="top">VCL_ALL_ELEMENT_COMPONENT_METHODS void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae09eb467bdd1c341e73a793ed43d9542">importFrom</a> (const OtherElement &amp;other, bool importRefs=true)</td></tr>
@@ -293,8 +303,8 @@ template&lt;<a class="el" href="group__base.html#gaad3b8881d04e1f5089dfe33766882
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="ade687bf3f8ee84aeb82b66dd3a708f09" name="ade687bf3f8ee84aeb82b66dd3a708f09"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ade687bf3f8ee84aeb82b66dd3a708f09">&#9670;&#160;</a></span>componentValue()</h2>
+<a id="a0a744142a447305279a24eb8483205a2" name="a0a744142a447305279a24eb8483205a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a744142a447305279a24eb8483205a2">&#9670;&#160;</a></span>componentValue()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -302,7 +312,7 @@ template&lt;<a class="el" href="group__base.html#gaad3b8881d04e1f5089dfe33766882
 template&lt;<a class="el" href="group__base.html#gaad3b8881d04e1f5089dfe33766882205">ElemId</a> ELEM_ID, typename ContainerType, typename... Comps&gt; </div>
 <div class="memtemplate">
 template&lt;<a class="el" href="group__base.html#ga2ccdc01c2b1b9d73bc34b9cf0aac4cc3">CompId</a> COMP_ID&gt; <br />
-requires (comp::HasComponent&lt;COMP_ID, Components&gt; &amp;&amp; comp::IsAttributeComponent&lt;COMP_ID&gt;)</div>
+requires ( comp::HasComponent&lt;COMP_ID, Components&gt; &amp;&amp; comp::IsAttributeComponent&lt;COMP_ID&gt;)</div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">

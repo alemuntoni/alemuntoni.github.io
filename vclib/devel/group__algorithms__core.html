@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -218,6 +228,9 @@ Functions</h2></td></tr>
 <tr class="memitem:ga60a70455d3cd4e27796f216ab912435d" id="r_ga60a70455d3cd4e27796f216ab912435d"><td class="memTemplParams" colspan="2">template&lt;MatrixConcept Matrix44, Point3Concept PointType&gt; </td></tr>
 <tr class="memitem:ga60a70455d3cd4e27796f216ab912435d template"><td class="memItemLeft" align="right" valign="top">PointType&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga60a70455d3cd4e27796f216ab912435d">vcl::projectScreenPosition</a> (const PointType &amp;pt, const Matrix44 &amp;modelViewProjection, const <a class="el" href="group__space__core.html#ga87fde1477e3f48fdfb9b255a4d3fa4ee">Point4</a>&lt; typename Matrix44::Scalar &gt; &amp;viewport, bool homogeneousNDC)</td></tr>
 <tr class="memdesc:ga60a70455d3cd4e27796f216ab912435d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Projects a 3D point to a screen position.  <br /></td></tr>
+<tr class="memitem:gaa20b99b41d51f7100ad1fc86191d8cf6" id="r_gaa20b99b41d51f7100ad1fc86191d8cf6"><td class="memTemplParams" colspan="2">template&lt;MatrixConcept Matrix44, Point3Concept PointType&gt; </td></tr>
+<tr class="memitem:gaa20b99b41d51f7100ad1fc86191d8cf6 template"><td class="memItemLeft" align="right" valign="top">PointType&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaa20b99b41d51f7100ad1fc86191d8cf6">vcl::projectWindowPosition</a> (const PointType &amp;pt, const Matrix44 &amp;modelViewProjection, const <a class="el" href="group__space__core.html#ga87fde1477e3f48fdfb9b255a4d3fa4ee">Point4</a>&lt; typename Matrix44::Scalar &gt; &amp;viewport, bool homogeneousNDC)</td></tr>
+<tr class="memdesc:gaa20b99b41d51f7100ad1fc86191d8cf6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Projects a 3D point to a window position.  <br /></td></tr>
 <tr class="memitem:ga5c46b9d1e5b0e1c8e36e091e9d4aeef1" id="r_ga5c46b9d1e5b0e1c8e36e091e9d4aeef1"><td class="memTemplParams" colspan="2">template&lt;Numeric T&gt; </td></tr>
 <tr class="memitem:ga5c46b9d1e5b0e1c8e36e091e9d4aeef1 template"><td class="memItemLeft" align="right" valign="top">T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga5c46b9d1e5b0e1c8e36e091e9d4aeef1">vcl::random</a> (<a class="el" href="group__base.html#gaecdf019bc5518531342e0eed84317651">DistConfig</a>&lt; T &gt; distConf=std::monostate(), <a class="el" href="group__base.html#ga3ae98155672f71e0a623af3189f260cb">RandomConfig</a> config=std::monostate())</td></tr>
 <tr class="memdesc:ga5c46b9d1e5b0e1c8e36e091e9d4aeef1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generate a random number with a specified distribution.  <br /></td></tr>
@@ -275,6 +288,9 @@ Functions</h2></td></tr>
 <tr class="memitem:gaa497ec7bc156d5ac2f9384d15eda21ce" id="r_gaa497ec7bc156d5ac2f9384d15eda21ce"><td class="memTemplParams" colspan="2">template&lt;MatrixConcept Matrix44, Point3Concept PointType&gt; </td></tr>
 <tr class="memitem:gaa497ec7bc156d5ac2f9384d15eda21ce template"><td class="memItemLeft" align="right" valign="top">PointType&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaa497ec7bc156d5ac2f9384d15eda21ce">vcl::unprojectScreenPosition</a> (const PointType &amp;screenPos, const Matrix44 &amp;modelViewProjection, const <a class="el" href="group__space__core.html#ga87fde1477e3f48fdfb9b255a4d3fa4ee">Point4</a>&lt; typename Matrix44::Scalar &gt; &amp;viewport, bool homogeneousNDC)</td></tr>
 <tr class="memdesc:gaa497ec7bc156d5ac2f9384d15eda21ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unprojects a screen position to a 3D point.  <br /></td></tr>
+<tr class="memitem:ga212834ef81bafcebcfa47bf7af790866" id="r_ga212834ef81bafcebcfa47bf7af790866"><td class="memTemplParams" colspan="2">template&lt;MatrixConcept Matrix44, Point3Concept PointType&gt; </td></tr>
+<tr class="memitem:ga212834ef81bafcebcfa47bf7af790866 template"><td class="memItemLeft" align="right" valign="top">PointType&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga212834ef81bafcebcfa47bf7af790866">vcl::unprojectWindowPosition</a> (const PointType &amp;windowPos, const Matrix44 &amp;modelViewProjection, const <a class="el" href="group__space__core.html#ga87fde1477e3f48fdfb9b255a4d3fa4ee">Point4</a>&lt; typename Matrix44::Scalar &gt; &amp;viewport, bool homogeneousNDC)</td></tr>
+<tr class="memdesc:ga212834ef81bafcebcfa47bf7af790866"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unprojects a window position to a 3D point.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <p>List of Core algorithms. </p>
@@ -819,6 +835,54 @@ template&lt;MatrixConcept Matrix44, Point3Concept PointType&gt; </div>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The projected screen position </dd></dl>
+
+</div>
+</div>
+<a id="gaa20b99b41d51f7100ad1fc86191d8cf6" name="gaa20b99b41d51f7100ad1fc86191d8cf6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa20b99b41d51f7100ad1fc86191d8cf6">&#9670;&#160;</a></span>projectWindowPosition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;MatrixConcept Matrix44, Point3Concept PointType&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">PointType vcl::projectWindowPosition </td>
+          <td>(</td>
+          <td class="paramtype">const PointType &amp;</td>          <td class="paramname"><span class="paramname"><em>pt</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Matrix44 &amp;</td>          <td class="paramname"><span class="paramname"><em>modelViewProjection</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="group__space__core.html#ga87fde1477e3f48fdfb9b255a4d3fa4ee">Point4</a>&lt; typename Matrix44::Scalar &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>viewport</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>homogeneousNDC</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Projects a 3D point to a window position. </p>
+<p>This function projects a 3D point to a window position using the given model view projection matrix, the viewport and a flag indicating if the NDC coordinates are homogeneous.</p>
+<p>Unlike <a class="el" href="#ga60a70455d3cd4e27796f216ab912435d">projectScreenPosition</a> (which assumes the OpenGL viewport convention with the origin at the bottom-left corner and the Y axis pointing upwards), this function assumes window coordinates: the origin of the viewport is at the top-left corner of the window, with the X axis pointing rightwards and the Y axis pointing downwards.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">pt</td><td>The 3D point to project </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">modelViewProjection</td><td>The model view projection matrix (or any transform+projection matrix, depending on the space to project from) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">viewport</td><td>The viewport (x, y, width, height) in window coordinates </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">homogeneousNDC</td><td>Flag to indicate if the NDC coordinates are homogeneous (i.e., z is in [-1,1] if true, or [0,1] otherwise) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The projected window position (with x and y in window coordinates and normalized depth z in [0,1])</dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#ga60a70455d3cd4e27796f216ab912435d" title="Projects a 3D point to a screen position.">projectScreenPosition</a> </dd></dl>
 
 </div>
 </div>
@@ -1556,6 +1620,54 @@ template&lt;MatrixConcept Matrix44, Point3Concept PointType&gt; </div>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The unprojected 3D point </dd></dl>
+
+</div>
+</div>
+<a id="ga212834ef81bafcebcfa47bf7af790866" name="ga212834ef81bafcebcfa47bf7af790866"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga212834ef81bafcebcfa47bf7af790866">&#9670;&#160;</a></span>unprojectWindowPosition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;MatrixConcept Matrix44, Point3Concept PointType&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">PointType vcl::unprojectWindowPosition </td>
+          <td>(</td>
+          <td class="paramtype">const PointType &amp;</td>          <td class="paramname"><span class="paramname"><em>windowPos</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Matrix44 &amp;</td>          <td class="paramname"><span class="paramname"><em>modelViewProjection</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="group__space__core.html#ga87fde1477e3f48fdfb9b255a4d3fa4ee">Point4</a>&lt; typename Matrix44::Scalar &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>viewport</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>homogeneousNDC</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Unprojects a window position to a 3D point. </p>
+<p>This function unprojects a window position to a 3D point using the given model view projection matrix, the viewport and a flag indicating if the NDC coordinates are homogeneous.</p>
+<p>Unlike <a class="el" href="#gaa497ec7bc156d5ac2f9384d15eda21ce">unprojectScreenPosition</a> (which assumes the OpenGL viewport convention with the origin at the bottom-left corner and the Y axis pointing upwards), this function assumes window coordinates: the origin of the viewport is at the top-left corner of the window, with the X axis pointing rightwards and the Y axis pointing downwards.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">windowPos</td><td>The window position to unproject (with x and y in window coordinates and normalized depth z in [0,1]) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">modelViewProjection</td><td>The model view projection matrix (or any transform+projection matrix, depending on the space to unproject to) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">viewport</td><td>The viewport (x, y, width, height) in window coordinates </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">homogeneousNDC</td><td>Flag to indicate if the NDC coordinates are homogeneous (i.e., z is in [-1,1] if true, or [0,1] otherwise) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The unprojected 3D point</dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#gaa497ec7bc156d5ac2f9384d15eda21ce" title="Unprojects a screen position to a 3D point.">unprojectScreenPosition</a> </dd></dl>
 
 </div>
 </div>

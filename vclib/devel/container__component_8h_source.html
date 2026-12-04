@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -235,7 +245,7 @@ $(function(){initNavTree('container__component_8h_source.html','',''); });
 <div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span><span class="preprocessor">#endif </span><span class="comment">// VCL_MESH_COMPONENTS_BASE_CONTAINER_COMPONENT_H</span></div>
 <div class="ttc" id="aclassvcl_1_1comp_1_1Component_html"><div class="ttname"><a href="classvcl_1_1comp_1_1Component.html">vcl::comp::Component</a></div><div class="ttdoc">Base class for all components. It exposes the DataType (used by the container to build the tuple) and...</div><div class="ttdef"><b>Definition</b> component.h:40</div></div>
 <div class="ttc" id="aclassvcl_1_1comp_1_1ContainerComponent_html"><div class="ttname"><a href="classvcl_1_1comp_1_1ContainerComponent.html">vcl::comp::ContainerComponent</a></div><div class="ttdoc">Base class for all components that store a collection of elements (statically sized with std::array i...</div><div class="ttdef"><b>Definition</b> container_component.h:61</div></div>
-<div class="ttc" id="agroup__base_html_ga2ccdc01c2b1b9d73bc34b9cf0aac4cc3"><div class="ttname"><a href="group__base.html#ga2ccdc01c2b1b9d73bc34b9cf0aac4cc3">vcl::CompId</a></div><div class="ttdeci">CompId</div><div class="ttdoc">The CompId struct enumerates the components that can compose a element or a mesh.</div><div class="ttdef"><b>Definition</b> base.h:33</div></div>
+<div class="ttc" id="agroup__base_html_ga2ccdc01c2b1b9d73bc34b9cf0aac4cc3"><div class="ttname"><a href="group__base.html#ga2ccdc01c2b1b9d73bc34b9cf0aac4cc3">vcl::CompId</a></div><div class="ttdeci">CompId</div><div class="ttdoc">The CompId struct enumerates the components that can compose a element or a mesh.</div><div class="ttdef"><b>Definition</b> base.h:32</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

@@ -66,6 +66,16 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<style>
+    .vclib-logo-dark { display: none; }
+    .vclib-logo-light { display: inline-block; }
+    html.dark-mode .vclib-logo-dark { display: inline-block; }
+    html.dark-mode .vclib-logo-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) .vclib-logo-dark { display: inline-block; }
+        html:not(.light-mode) .vclib-logo-light { display: none; }
+    }
+</style>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -243,7 +253,7 @@ $(function(){initNavTree('transform__matrix_8h_source.html','',''); });
 <div class="ttc" id="aclassvcl_1_1mesh_1_1TransformMatrix_html_acb0ad8e35beaac1b90a57b9341ca5614"><div class="ttname"><a href="classvcl_1_1mesh_1_1TransformMatrix.html#acb0ad8e35beaac1b90a57b9341ca5614">vcl::mesh::TransformMatrix::deserialize</a></div><div class="ttdeci">void deserialize(std::istream &amp;is)</div><div class="ttdoc">Deserializes the transform matrix from the given input stream.</div><div class="ttdef"><b>Definition</b> transform_matrix.h:90</div></div>
 <div class="ttc" id="aclassvcl_1_1mesh_1_1TransformMatrix_html_acb2299c6415e2d25ec087cb96ad4802a"><div class="ttname"><a href="classvcl_1_1mesh_1_1TransformMatrix.html#acb2299c6415e2d25ec087cb96ad4802a">vcl::mesh::TransformMatrix::TransformMatrixType</a></div><div class="ttdeci">Matrix44&lt; Scalar &gt; TransformMatrixType</div><div class="ttdoc">Expose the type of the transform matrix.</div><div class="ttdef"><b>Definition</b> transform_matrix.h:58</div></div>
 <div class="ttc" id="aclassvcl_1_1mesh_1_1TransformMatrix_html_afbf04504356a3975415135cbfd56e1e5"><div class="ttname"><a href="classvcl_1_1mesh_1_1TransformMatrix.html#afbf04504356a3975415135cbfd56e1e5">vcl::mesh::TransformMatrix::TransformMatrix</a></div><div class="ttdeci">TransformMatrix()=default</div><div class="ttdoc">Default constructor. Initializes the transform matrix to identity.</div></div>
-<div class="ttc" id="aconceptvcl_1_1comp_1_1HasComponent_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasComponent.html">vcl::comp::HasComponent</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> component_predicates.h:119</div></div>
+<div class="ttc" id="aconceptvcl_1_1comp_1_1HasComponent_html"><div class="ttname"><a href="conceptvcl_1_1comp_1_1HasComponent.html">vcl::comp::HasComponent</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> component_predicates.h:137</div></div>
 <div class="ttc" id="aconceptvcl_1_1mesh_1_1HasTransformMatrix_html"><div class="ttname"><a href="conceptvcl_1_1mesh_1_1HasTransformMatrix.html">vcl::mesh::HasTransformMatrix</a></div><div class="ttdoc">Concept that checks whether a type T (which can be a TypeWrapper of components, an ElementProxy,...</div><div class="ttdef"><b>Definition</b> transform_matrix.h:109</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
